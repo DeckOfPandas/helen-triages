@@ -10,7 +10,7 @@
 # tests/test_ci_matches_container.py fails when any pair differs. pytest moves
 # with a kit sync, so it is in dependabot.yml's ignore list.
 pytest==9.1.1
-PyYAML==6.0.3
+PyYAML==6.0.4
 
 # PLAYWRIGHT'S PYTHON BINDING, for the headless smoke test of both indexes
 # (#1200). Its sibling is the npm playwright baked into the image for
