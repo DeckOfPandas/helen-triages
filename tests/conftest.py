@@ -607,6 +607,11 @@ SPELLINGS = {
     r"\bflatleaf\b": "flat-leaf",
     r"\bbouillon cubes?\b": "stock cube",
     r"\bwholewheat\b": "wholemeal",
+    # One order for one either-or (DECISIONS §5).
+    r"\bsheets? (?:of )?ready-rolled puff pastry\b": "ready-rolled puff pastry sheet",
+    r"\blog of soft goat's cheese\b": "soft goat's cheese log",
+    r"\bclotted cream or crème fraîche\b": "crème fraîche or clotted cream",
+    r"\bfine polenta or cornmeal\b": "fine cornmeal or polenta",
 }
 
 DEGREELESS_TEMPERATURE = re.compile(r"\b(\d{2,3})\s*(?:oC|C\b)(?!\w)")
