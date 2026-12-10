@@ -2132,7 +2132,10 @@ second source (§9.2.1).
 ### 9.2.1 Ingesting from photographs — the second source
 
 Helen photographs book pages and a session transcribes them; `/ingest`
-(§11.0.3) is the procedure. Four rules bind every ingest:
+(§11.0.3) is the procedure. A batch arriving as a zip in `tmp/inbox/` is
+opened with `python3 scripts/unzip_inbox.py "tmp/inbox/<name>.zip"
+tmp/<folder>`: the container has no `unzip`, and the script refuses any path
+that would land outside its new folder. Four rules bind every ingest:
 
 - **Resolve every recipe by opening its photo.** Do not infer a batch's
   contents from its folder; batches hold pages from several books and
