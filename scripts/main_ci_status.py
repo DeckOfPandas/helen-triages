@@ -40,7 +40,9 @@ def main() -> int:
     pushes = [r for r in runs if is_main_push(r, repo)]
     if not pushes:
         print(f"No workflow runs on main came back for {repo}. This is NOT green: "
-              "the question went unanswered.", file=sys.stderr)
+              "the question went unanswered. If the repository has no workflows "
+              "(.github/workflows), it has no CI to be red: say that, never 'green'.",
+              file=sys.stderr)
         return 2
 
     for run in runs:

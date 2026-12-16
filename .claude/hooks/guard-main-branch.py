@@ -9,7 +9,8 @@ a `git -C <path>` out of the command, so a nested clone with its own `main` is
 judged by its own branch.
 
 Allowed on purpose: every other git command on `main` (reading, fetching,
-branching, checking out, pushing an existing commit); commit and merge on any
+branching, checking out, pushing an existing commit, and plumbing such as
+`merge-base` and `commit-tree`, which move no branch); commit and merge on any
 other branch, on a detached HEAD or outside a repo; and these words inside a
 quoted string or heredoc, so a commit message may discuss them.
 
@@ -24,7 +25,7 @@ import subprocess
 import sys
 
 _GIT = r"\bgit\s+(?:-\S+\s+\S*\s*)*"
-WRITES_HISTORY = re.compile(_GIT + r"(commit|merge)\b")
+WRITES_HISTORY = re.compile(_GIT + r"(commit|merge)(?![\w-])")
 
 # A guard that fires on WRITING ABOUT a command gets routed around, so quoted
 # spans and heredoc bodies are blanked before matching.

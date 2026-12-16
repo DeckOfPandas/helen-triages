@@ -7,7 +7,7 @@ description: Sync this project's kit-owned files (hooks, wrappers, rules, devcon
 
 Brings this project up to the kit's `main` in one PR. `tools/kit/sync.py`
 does the work; this is the order around it. Follow the kit's rules
-throughout: one plain command per Bash call, branch check in its own call.
+throughout: the branch check before a commit in its own call.
 
 1. **Refuse to start in the kit itself:** `python3 tools/kit/sync.py --status`.
    "this repo is the kit" means stop and say so.
