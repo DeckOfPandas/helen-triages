@@ -29,6 +29,8 @@ food:
     # shorter than the page's heading: Helen's words (#385).
     - text: methods and times
       url: /food/reference/cooking-methods-and-timings/
+    - text: kitchen notes
+      url: /food/reference/kitchen-notes/
 
 cocktails:
   title: Helen Triages Cocktails
