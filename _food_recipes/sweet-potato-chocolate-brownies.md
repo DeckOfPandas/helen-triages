@@ -17,6 +17,8 @@ ingredient_groups:
       item: almond butter
     - amount: "100 g"
       item: maple syrup
+    - amount: "100 g"
+      item: "dark chocolate, 70% cacao, roughly chopped"
     - amount: "50 g"
       item: plain flour
     - amount: "25 g"
@@ -25,8 +27,6 @@ ingredient_groups:
       item: baking powder
     - amount: "25 g"
       item: chopped almonds or whatever, to top
-    - amount: "100 g"
-      item: "dark chocolate, 70% cacao, roughly chopped"
 method:
   - "Roast the sweet potato halves at 180°C fan for 40–50 mins until softened. Leave to cool, then blitz until smooth. Blitz in the almond butter, maple syrup, and 50 g of the chocolate."
   - "Stir the flour, cocoa powder and baking powder into the potato mixture."

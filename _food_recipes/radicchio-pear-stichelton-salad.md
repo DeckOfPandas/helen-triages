@@ -17,15 +17,15 @@ tags: ["salad", "starter"]
 ingredient_groups:
   - name: "salad"
     items:
+    - amount: "40 g"
+      item: "hazelnuts"
+      note: "or walnuts"
     - amount: "1 head (about 250 g)"
       item: "radicchio"
     - amount: "2"
       item: "ripe pears"
     - amount: "100 g"
       item: "Stichelton"
-    - amount: "40 g"
-      item: "hazelnuts"
-      note: "or walnuts"
     - amount: "1 small handful"
       item: "flat-leaf parsley leaves"
   - name: "dressing"

@@ -11,6 +11,10 @@ star_ingredient:
 tags: ["bakes"]
 ingredient_groups:
   - items:
+    - amount: "2 large"
+      item: eggs
+    - amount: "3 fl oz plus 1 tbsp"
+      item: groundnut or canola oil
     - amount: "5 oz"
       item: plain flour
     - amount: "1 oz"
@@ -21,10 +25,6 @@ ingredient_groups:
       item: "salt, to taste"
     - amount: "5 oz"
       item: golden caster sugar
-    - amount: "2 large"
-      item: eggs
-    - amount: "3 fl oz plus 1 tbsp"
-      item: groundnut or canola oil
     - amount: "1 large"
       item: "lemon, zest and juice"
 method:

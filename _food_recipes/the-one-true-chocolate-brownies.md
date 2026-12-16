@@ -12,9 +12,9 @@ tags: ["bakes", "sweet treat"]
 ingredient_groups:
   - items:
     - amount: "300 g"
-      item: unsalted butter
-    - amount: "300 g"
       item: "dark chocolate, 70% cacao"
+    - amount: "300 g"
+      item: unsalted butter
     - amount: "5 large"
       item: eggs
     - amount: "450 g"

@@ -28,10 +28,10 @@ ingredient_groups:
       item: "salted butter, cubed, unclarified, to finish"
     - amount: "1"
       item: "lemon, juiced"
-    - amount: "1 small bunch"
-      item: "flat-leaf parsley, chopped"
     - amount: "1 tsp"
       item: "nonpareille capers"
+    - amount: "1 small bunch"
+      item: "flat-leaf parsley, chopped"
 method:
   - "Cook sole meunière: season, dredge, fry in clarified butter, new pan for beurre noisette, lemon juice, optional capers, parsley, finish."
 method_short:

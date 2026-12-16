@@ -11,10 +11,10 @@ star_ingredient: "chocolate"
 tags: ["extras", "fiddly and fun"]
 ingredient_groups:
   - items:
-    - amount: "150 ml"
-      item: double cream, with a good pinch of salt
     - amount: "150 g"
       item: "dark chocolate, 70% cacao"
+    - amount: "150 ml"
+      item: double cream, with a good pinch of salt
     - amount: "1 tbsp"
       item: unsalted butter
     - item: other flavourings, to taste
