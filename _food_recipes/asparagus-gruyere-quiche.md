@@ -14,33 +14,33 @@ ingredient_groups:
     items:
     - amount: "220 g"
       item: plain flour
-    - amount: "150 g"
-      item: unsalted butter
     - amount: "6 tbsp"
       item: parmesan
-    - amount: "2 large"
-      item: egg yolks
-    - amount: "4 tsp"
-      item: cold water
     - item: salt
     - amount: "1 pinch"
       item: "paprika, unless feeding Helen"
       note: fine to skip
+    - amount: "150 g"
+      item: unsalted butter
+    - amount: "2 large"
+      item: egg yolks
+    - amount: "4 tsp"
+      item: cold water
   - name: "filling"
     items:
     - amount: "1 large"
       item: "onion, diced finely"
+    - amount: "2 bunches"
+      item: "young asparagus, chopped on a diagonal into ½–1-inch pieces"
     - amount: "4 large"
       item: eggs
     - amount: "360 ml"
       item: double cream
-    - amount: "2 bunches"
-      item: "young asparagus, chopped on a diagonal into ½–1-inch pieces"
+    - amount: "20 g"
+      item: plain flour
     - amount: "150 g"
       item: "gruyère, grated"
       note: "all cheese amounts are notional"
-    - amount: "20 g"
-      item: plain flour
     - item: "grated parmesan, to top"
 method_groups:
   - name: "pastry"
