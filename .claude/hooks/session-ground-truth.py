@@ -6,8 +6,9 @@ signal, so the facts go in the first thing a session reads: the checkout's
 path, whether this is the container or the bare host, the branch, uncommitted
 changes, the position against `origin/main` as last fetched, how far the
 project's kit commit (.claude/kit/kit.lock) is behind the kit clone in tmp/kit,
-and which `folder:repo` nested clones in the GitHub config are absent: a test
-suite that reads one collects nothing from it, and reports green.
+which `folder:repo` nested clones in the GitHub config are absent (a test
+suite that reads one collects nothing from it, and reports green), and the
+GitHub token's last check, or the order to make one.
 
 It never waits on the network: a hook that waits on GitHub delays every start.
 The one network call, a fetch of tmp/kit, runs detached and serves the next
@@ -21,6 +22,7 @@ import json
 import os
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 _FALLBACK_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -174,6 +176,36 @@ def _nested_lines(root: Path) -> list[str]:
         f"    sh scripts/git-clone-agent.sh {repo} {folder}" for folder, repo in missing]
 
 
+TOKEN_RECHECK_DAYS = 30
+TOKEN_RECORD = Path("claude-kit") / "token-check.json"
+TOKEN_CHECK = "sh scripts/github-token-check.sh"
+
+
+def _token_line(root: Path, now: datetime) -> str | None:
+    """The clone's last GitHub token check (github-token-check.sh records it
+    in the shared git directory), or the order to run one: none yet, one
+    older than TOKEN_RECHECK_DAYS, or one that found problems. None where the
+    project has no GitHub config or no check script."""
+    if not (root / "scripts" / "github-token-check.sh").is_file() or \
+            _github_conf(root).get("GH_OWNER", "your-org") in ("", "your-org"):
+        return None
+    common = _git_in(root, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    run_it = f"run `{TOKEN_CHECK}` before anything else and tell the human its verdict"
+    try:
+        record = json.loads((Path(common) / TOKEN_RECORD).read_text(encoding="utf-8"))
+        checked = datetime.fromisoformat(record["checked"])
+        problems = list(record.get("problems") or [])
+    except (OSError, ValueError, KeyError, TypeError):
+        return f"github token: NOT CHECKED in this clone -- {run_it}"
+    age = (now - checked).days
+    if problems:
+        return (f"github token: {len(problems)} PROBLEM(S) found {age} days ago, first: "
+                f"{problems[0]} -- tell the human, and {run_it} once they have changed it")
+    if age > TOKEN_RECHECK_DAYS:
+        return f"github token: last checked {age} days ago -- {run_it}"
+    return f"github token: safe (checked {age} days ago)"
+
+
 def main() -> int:
     try:
         raw = sys.stdin.read()
@@ -182,8 +214,9 @@ def main() -> int:
         except (json.JSONDecodeError, ValueError):
             payload = {}
         root = resolve_root(payload if isinstance(payload, dict) else {})
+        token = _token_line(root, datetime.now(timezone.utc))
         lines = [_sandbox_line(), _branch_line(root), _dirty_line(root), _position_line(root),
-                 _kit_line(root), *_nested_lines(root)]
+                 _kit_line(root), *_nested_lines(root), *([token] if token else [])]
         report = f"Where this session actually is -- {root}:\n" + "\n".join(
             f"  {line}" for line in lines
         )

@@ -38,7 +38,7 @@ def test_project_hooks_add_to_the_kits():
 
 
 @pytest.mark.parametrize("project", [
-    {"permissions": {"blockReadsOutsideWorkingDirectories": False}},
+    {"permissions": {"additionalDirectories": "/"}},
     {"worktree": {"baseRef": "origin/main"}},
     {"permissions": {"allow": "Bash(x)"}},
 ])

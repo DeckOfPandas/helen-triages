@@ -1,7 +1,8 @@
 #!/bin/sh
-# Run a short, fixed list of git commands inside a nested clone, without a `cd`
-# or `git -C` at the call site: guard-unanalyzable-bash.py refuses both, and a
-# tmp/ script asks the human every time.
+# Run a short, fixed list of git commands inside a nested clone. With prompts
+# off in the container, plain `git -C <dir>` works too; this stays for a
+# session that runs with prompts (on the host, or with bypass turned off),
+# where an allow rule runs it unasked.
 #
 # USAGE:  sh scripts/git-nested.sh <dir> <verb> [args]
 #
@@ -20,8 +21,9 @@
 #   log       --oneline, --stat, --name-only, -<N>, then plain refs and paths.
 #   show      --stat, --name-only, then plain refs.
 #   branch    --show-current only.
-#   checkout  -b <new-branch> only: switching to an existing branch is how a
-#             session ends up on `main`.
+#   checkout  -b <new-branch>, from here or from origin/main (so a second PR
+#             need not stack on the first); never an existing branch, which
+#             is how a session ends up on `main`.
 #   add       -- then plain paths.
 #   commit    -F <file under tmp/> only, never on `main` or a detached HEAD.
 #             guard-main-branch.py sees no `-C` here and would check the
@@ -101,8 +103,8 @@ case "$verb" in
       || refuse "'branch' takes --show-current and nothing else here"
     ;;
   checkout)
-    [ "$#" -eq 2 ] && [ "$1" = "-b" ] \
-      || refuse "'checkout' takes '-b <new-branch>' and nothing else here"
+    { [ "$#" -eq 2 ] || { [ "$#" -eq 3 ] && [ "$3" = "origin/main" ]; }; } && [ "$1" = "-b" ] \
+      || refuse "'checkout' takes '-b <new-branch> [origin/main]' and nothing else here"
     plain "$2" || refuse "'$2' is not a branch name"
     case "$2" in
       main | master) refuse "'$2' is not a branch to create" ;;
