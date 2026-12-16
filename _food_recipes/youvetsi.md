@@ -24,10 +24,10 @@ ingredient_groups:
       item: "carrots, finely chopped"
     - amount: "2"
       item: "celery sticks, finely chopped"
-    - amount: "4"
-      item: "garlic cloves, minced"
     - amount: "½ bunch"
       item: fresh thyme
+    - amount: "4"
+      item: "garlic cloves, minced"
     - amount: "1 heaped tbsp"
       item: tomato purée
     - amount: "175 ml"

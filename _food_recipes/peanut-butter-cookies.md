@@ -15,6 +15,8 @@ ingredient_groups:
       item: plain flour
     - amount: "3 g"
       item: baking powder
+    - amount: "¼–½ tsp"
+      item: sea salt, to taste
     - amount: "100 g"
       item: "unsalted butter, room temperature"
     - amount: "100 g"
@@ -29,8 +31,6 @@ ingredient_groups:
     - amount: "1 tsp"
       item: vanilla extract
     - item: Extra demerara sugar to coat
-    - amount: "¼–½ tsp"
-      item: sea salt, to taste
 method:
   - Sift the flour, baking powder and salt.
   - "Cream the butter with the sugars, then mix in the peanut butter, then the egg and vanilla extract."

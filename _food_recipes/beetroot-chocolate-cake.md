@@ -12,23 +12,23 @@ tags: ["bakes"]
 ingredient_groups:
   - items:
     - amount: "200 g"
-      item: "salted butter"
-    - amount: "250 g"
-      item: cooked and peeled beetroot
-    - amount: "200 g"
       item: "dark chocolate, 70% cacao"
     - amount: "4 tbsp"
       item: hot cocoa
+    - amount: "250 g"
+      item: cooked and peeled beetroot
+    - amount: "200 g"
+      item: "salted butter"
+    - amount: "5 large"
+      item: "free-range eggs, separated"
+    - amount: "190 g"
+      item: golden caster sugar
     - amount: "135 g"
       item: plain flour
     - amount: "1 heaped tsp"
       item: baking powder
     - amount: "3 tbsp"
       item: cocoa powder, 100& cacao
-    - amount: "5 large"
-      item: "free-range eggs, separated"
-    - amount: "190 g"
-      item: golden caster sugar
     - item: "crème fraîche or double cream, to serve"
 method:
   - "Melt the chocolate in a bain-marie, then pour in the hot cocoa."
