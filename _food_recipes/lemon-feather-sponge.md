@@ -18,7 +18,7 @@ ingredient_groups:
     - amount: "2 tsp"
       item: baking powder
     - amount: "¼ tsp"
-      item: salt
+      item: "salt, to taste"
     - amount: "5 oz"
       item: golden caster sugar
     - amount: "2 large"

@@ -22,7 +22,8 @@ ingredient_groups:
       item: egg yolks
     - amount: "4 tsp"
       item: cold water
-    - item: salt
+    - amount: "1 pinch"
+      item: "salt, to taste"
     - amount: "1 pinch"
       item: "paprika, unless feeding Helen"
       note: fine to skip

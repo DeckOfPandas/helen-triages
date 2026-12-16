@@ -22,7 +22,7 @@ ingredient_groups:
     - amount: "1 large"
       item: egg yolk
     - amount: "1 pinch"
-      item: salt
+      item: "salt, to taste"
   - name: "filling"
     items:
     - item: "[grandma's lemon curd](../grandmas-lemon-curd/)"

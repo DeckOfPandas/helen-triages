@@ -24,7 +24,7 @@ ingredient_groups:
     - amount: "200 g"
       item: plain flour
     - amount: "1 tsp"
-      item: salt
+      item: "salt, to taste"
       note: "don't be shy with the salt"
 method:
   - Melt the chocolate over a bain-marie, then stir in the butter until totally melted and glossy.
