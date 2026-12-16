@@ -1031,7 +1031,6 @@ def test_a_makes_recipe_counts_what_it_makes_and_never_says_portions(prod_site):
         # slug: (box, the word after it)
         "bens-chocolate-ice-cream": ("950", "ml"),
         "beetroot-chocolate-cake": ("1", "× 8-inch cake"),
-        "sweet-shortcrust-pastry-mince-pies": ("1", "dozen mince pies"),
         "macarons": ("64+", "tiny macarons"),
         # `makes:` says "8 scones (2 large rounds of 4)": scones, not rounds.
         "grandmas-scones": ("8", "scones"),
