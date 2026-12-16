@@ -853,6 +853,18 @@ ADJUDICATED_REWRITES = {
             "(made and rewritten), committed for her unchanged; covered by her "
             "standing grant under 026f3224."
         ),
+        "60abdb77": (
+            "Seven 2-make/christmas/ drafts (red cabbage, parfait, chutney, "
+            "crab cups, gougères, pâté, pickled pears), 2026-12-16: Helen's "
+            "moves and flags, made in the agent's worktree and committed for "
+            "her unchanged; covered by her standing grant under 026f3224."
+        ),
+        "df492276": (
+            "4-promote/sweet-shortcrust-pastry-mince-pies.md, 2026-12-16: "
+            "Helen moved her published recipe back to drafts, flag and all; "
+            "the agent's typo fixes rode in the same commit. Covered by her "
+            "standing grant under 026f3224, which she confirmed that day."
+        ),
     },
     "_food_recipes": {
         "2d97c96a": (
