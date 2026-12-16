@@ -17,10 +17,10 @@ ingredient_groups:
       item: salted butter
     - amount: "60 g"
       item: plain flour
-    - amount: "600 ml"
-      item: whole milk
     - amount: "1 tbsp"
       item: English mustard powder
+    - amount: "600 ml"
+      item: whole milk
     - item: "flavourings like curry powder, Worcestershire sauce etc to taste"
     - amount: "100 g"
       item: "mature Cheddar cheese, grated"
