@@ -889,3 +889,70 @@ $list-hues: (
   gap: $space-xl;
   margin: $space-lg 0 0;
 }
+
+// --- choosing: cooking, and still in the running (#1521) ------------------------
+
+.shortlists { overflow-anchor: none; }
+
+.shortlists-group { margin: $space-lg 0 $space-xl; }
+
+.shortlists-group .shortlists-subheading .shortlists-text-button {
+  margin-left: $space-md;
+  font-size: 0.8rem;
+}
+
+.shortlists-card-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-sm $space-md;
+  margin-top: $space-sm;
+}
+
+.shortlists-cook {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid $color-text;
+  border-radius: 4px;
+  background: $color-surface;
+  color: $color-text;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shortlists-cards > .shortlists-ghost {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  border: 1px dashed $color-border;
+  border-radius: 4px;
+  padding: 0 $space-md;
+  color: $color-clear-text;
+}
+
+.shortlists-absent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: $color-clear-text;
+}
+
+.btn-shortlist[data-shortlist-quiet] {
+  opacity: 0.7;
+}
+
+// --- the overview: what is cooking -------------------------------------------------
+
+.shortlists-shopping-link {
+  font-weight: 600;
+  color: $color-recipe-link;
+}
+
+.shortlists-line--quiet { color: $color-clear-text; }
+
+.shortlists-line-cooking {
+  grid-column: 3 / -1;
+  margin: 0 0 $space-sm;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}

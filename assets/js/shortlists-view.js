@@ -21,16 +21,31 @@
     return null;
   }
 
-  // One row per recipe per list: a recipe on two lists is cooked twice.
+  // One row per recipe per list: a recipe cooked on two lists is cooked twice.
   function rows(lists, scope) {
     var chosen = scope === EVERYTHING ? lists : [find(lists, scope)].filter(Boolean);
     var out = [];
     chosen.forEach(function (list) {
       list.items.forEach(function (item) {
-        out.push({ list: list.id, recipe: item.recipe, portions: item.portions });
+        out.push({ list: list.id, recipe: item.recipe, portions: item.portions, cooking: item.cooking === true });
       });
     });
     return out;
+  }
+
+  // The rows the shopping list is made from.
+  function cookingRows(lists, scope) {
+    return rows(lists, scope).filter(function (row) { return row.cooking; });
+  }
+
+  // "cooking 3 of 15" under a list's heading; "3 of 15" on the overview.
+  function ofText(list) {
+    var picked = list.items.filter(function (item) { return item.cooking; }).length;
+    return picked + ' of ' + list.items.length;
+  }
+
+  function shoppingLinkText(n) {
+    return 'shopping list for ' + countText(n);
   }
 
   // A list's colour, 0 to HUES - 1, from the number in its id. The store
@@ -152,6 +167,9 @@
   return {
     EVERYTHING: EVERYTHING,
     rows: rows,
+    cookingRows: cookingRows,
+    ofText: ofText,
+    shoppingLinkText: shoppingLinkText,
     HUES: HUES,
     hueOf: hueOf,
     overviewText: overviewText,
@@ -172,6 +190,8 @@
     intoUrl: function (indexUrl, id) { return withQuery(indexUrl, 'into', id); },
     // A list's own page: the shortlists page with `?list=<id>`.
     pageUrl: function (pageUrl, id) { return withQuery(pageUrl, 'list', id); },
+    // The shopping page: every list's cooking recipes, or with an id one list's.
+    shoppingUrl: function (shoppingUrl, id) { return id ? withQuery(shoppingUrl, 'list', id) : shoppingUrl; },
     listUrl: function (recipeUrl, id) { return withQuery(recipeUrl, 'list', id); }
   };
 });

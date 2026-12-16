@@ -442,7 +442,8 @@ def test_the_recipe_scaler_is_handed_the_half_step_measures():
 
 
 @pytest.mark.parametrize("page, wiring", [
-    (("food", "shortlists.html"), "shortlists-page.js"),
+    (("food", "shortlists.html"), "shortlists-shop.js"),
+    (("food", "shortlists-shopping.html"), "shortlists-shop.js"),
 ])
 def test_the_food_shopping_scripts_load_in_dependency_order(page, wiring):
     """Each script reads the one before it as it parses.
@@ -3403,13 +3404,15 @@ def test_the_leopard_version_is_the_hash_of_the_committed_files():
 
 def _food_shopping_measures():
     """_includes/food/shopping-measures.html, the shopping list's attributes,
-    after checking every page with a food shopping list puts them on it."""
-    for page in (("food", "shortlists.html"),):
-        assert re.search(r'id="shopping-list"[^>]*\{%\s*include food/shopping-measures\.html\s*%\}',
+    after checking every page that builds food shopping lines puts them on the
+    element shortlists-shop.js reads them from."""
+    for page, element in ((("food", "shortlists-shopping.html"), r'id="shopping-list"'),
+                          (("food", "shortlists.html"), r'data-shortlists\b')):
+        assert re.search(element + r'[^>]*\{%\s*include food/shopping-measures\.html\s*%\}',
                          read(*page)), (
-            f"{'/'.join(page)}'s #shopping-list no longer carries "
-            "_includes/food/shopping-measures.html, so its totals are not rounded "
-            "and its counts not made plural.")
+            f"{'/'.join(page)} no longer carries _includes/food/shopping-measures.html "
+            "where shortlists-shop.js reads it, so totals are not rounded, counts "
+            "not made plural, and a recipe's shopping lines not found to untick.")
     return read("_includes", "food", "shopping-measures.html")
 
 
@@ -3430,7 +3433,7 @@ def test_the_index_shopping_list_is_handed_the_by_eye_measures():
         "_includes/food/shopping-measures.html no longer joins "
         "half_step_measures and half_step_counts as data-whole-measures."
     )
-    wiring = read("assets", "js", "shortlists-page.js")
+    wiring = read("assets", "js", "shortlists-shop.js")
     assert "wholeMeasures: words('data-whole-measures')" in wiring, (
         "shortlists-page.js no longer hands data-whole-measures to build(), "
         "so no total is rounded."
@@ -3499,13 +3502,9 @@ def test_the_index_shopping_list_is_handed_the_count_nouns():
         "_includes/food/shopping-measures.html no longer joins "
         "site.data.food.scaling.count_nouns as data-count-nouns."
     )
-    wiring = read("assets", "js", "shortlists-page.js")
+    wiring = read("assets", "js", "shortlists-shop.js")
     assert "countNouns: words('data-count-nouns')" in wiring, (
-        "shortlists-page.js no longer hands the count nouns to build()."
-    )
-    assert 'class="shopping-list-note"' in read("food", "shortlists.html"), (
-        "food/shortlists.html has lost the `(Not scaled: ...)` line's element; "
-        "shortlists-page.js fills it and says nothing when it is missing."
+        "shortlists-shop.js no longer hands the count nouns to build()."
     )
 
 
@@ -3564,4 +3563,4 @@ def test_the_quarter_step_measures_reach_both_scalers():
         r'quarter_step_measures\s*\|\s*join:\s*\',\'', _food_shopping_measures()), (
         "_includes/food/shopping-measures.html no longer joins quarter_step_measures."
     )
-    assert "quarterMeasures: words('data-quarter-measures')" in read("assets", "js", "shortlists-page.js")
+    assert "quarterMeasures: words('data-quarter-measures')" in read("assets", "js", "shortlists-shop.js")

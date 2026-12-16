@@ -68,6 +68,8 @@
     var on = lists.listsWith(key);
     var into = intoList();
     var words = V.buttonWords(on.length, into && { name: into.name, on: on.indexOf(into.id) !== -1 });
+    // A list's own cards: a quiet way to move the recipe or take it off.
+    if (btn.hasAttribute('data-shortlist-quiet')) words = { word: 'lists', on: false };
     btn.textContent = '';
     var word = document.createElement('span');
     word.className = 'btn-shortlist-word';

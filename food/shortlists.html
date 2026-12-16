@@ -8,7 +8,8 @@ permalink: /food/shortlists/
    localStorage (DECISIONS §8.3), so the build can only send what every
    recipe is made of: the page is drawn by assets/js/shortlists-page.js, and
    ships `hidden` behind a no-JavaScript line. One page, two faces: the
-   overview, and a list's own at `?list=<id>`. {% endcomment %}
+   overview of what is cooking, and a list's own at `?list=<id>`, for
+   choosing. The shopping list is food/shortlists-shopping.html. {% endcomment %}
 {% include food/published-recipes.html %}
 
 <article class="shortlists-page">
@@ -17,7 +18,8 @@ permalink: /food/shortlists/
     <p class="shortlists-nojs">Your shortlists live in this browser, and showing them needs JavaScript. Everything else on the site works without it.</p>
   </noscript>
 
-  <div class="shortlists" data-shortlists data-index-url="{{ '/food/' | relative_url }}" hidden>
+  <div class="shortlists" data-shortlists data-index-url="{{ '/food/' | relative_url }}"
+       data-shopping-url="{{ '/food/shortlists/shopping/' | relative_url }}" {% include food/shopping-measures.html %} hidden>
     {% comment %} A list's page: "shortlists / <name> ▾". The ▾ opens the lists as plain
        links, so it is navigation, not a form control. {% endcomment %}
     <nav class="shortlists-crumbs" aria-label="Shortlists" data-shortlists-crumbs hidden></nav>
@@ -40,16 +42,6 @@ permalink: /food/shortlists/
     <p class="visually-hidden" id="shortlists-move-help">Up and down arrow keys move it; Home and End move it to either end.</p>
 
     <div class="shortlists-body" id="shortlists-recipes" data-shortlists-body></div>
-
-    <section class="shopping-list" id="shopping-list" aria-labelledby="shopping-list-title" {% include food/shopping-measures.html %} hidden>
-      <div class="shopping-list-head">
-        <h2 class="shopping-list-title" id="shopping-list-title">Shopping list</h2>
-      </div>
-      <p class="shopping-list-note" hidden></p>
-      <div class="shopping-list-aisles"></div>
-      <p class="shopping-list-total" hidden></p>
-      <p class="shopping-list-untick-row"><button type="button" class="shopping-list-untick" hidden>Untick all</button></p>
-    </section>
 
     {% comment %} A list's page ends on the lists either side of it, in order. {% endcomment %}
     <nav class="shortlists-pager" aria-label="Other lists" data-shortlists-pager hidden></nav>
@@ -89,13 +81,16 @@ permalink: /food/shortlists/
       </form>
     </dialog>
 
-    {% comment %} The jump pill: the results pill's look (_includes/results-pill.html), and
-       two faces of its own: "↓ shopping list" while that is below the screen,
-       "↑ recipes" once it is reached. Ships `hidden`. {% endcomment %}
-    <div class="results-pill shortlists-pill" data-shortlists-pill hidden>
-      <button type="button" class="results-pill-part" data-shortlists-pill-down><span>shopping list</span>{% include icons/arrow-right.svg class="results-pill-arrow" %}</button>
-      <button type="button" class="results-pill-part" data-shortlists-pill-up hidden><span>recipes</span>{% include icons/arrow-right.svg class="results-pill-arrow results-pill-arrow--up" %}</button>
-    </div>
+    <dialog class="shortlists-dialog" data-shortlists-reset aria-labelledby="shortlists-reset-title">
+      <form method="dialog">
+        <h2 class="shortlists-dialog-title" id="shortlists-reset-title">Put everything back?</h2>
+        <p class="shortlists-dialog-text">Every recipe goes back in the running, on every list, and the shopping ticks clear. The lists and their portions stay.</p>
+        <p class="shortlists-dialog-actions">
+          <button type="submit" value="keep" class="shortlists-text-button" autofocus>not yet</button>
+          <button type="submit" value="reset" class="shortlists-text-button">put everything back</button>
+        </p>
+      </form>
+    </dialog>
 
     <p class="shortlists-live visually-hidden" aria-live="polite" data-shortlists-live></p>
   </div>
@@ -103,9 +98,8 @@ permalink: /food/shortlists/
 
 {% include food/recipe-data.html %}
 
-{% comment %} Every recipe as the index shows it, for a list's page to clone its own
-   from: the cards are for reading and choosing, the rows for planning. The
-   draft mark is the index's test, magic bag included. {% endcomment %}
+{% comment %} Every recipe as the index shows it, for a list's page to clone its cards
+   from. The draft mark is the index's test, magic bag included. {% endcomment %}
 <template data-shortlists-cards>
   {% for recipe in _rendered_recipes %}
     {% assign _mb = false %}
@@ -126,6 +120,7 @@ permalink: /food/shortlists/
 <script src="{{ '/assets/js/shopping-list.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/food-shopping-list.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/food-shopping-rows.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/shortlists-shop.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/drag-reorder.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/shortlists-share.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/shortlists-page.js' | relative_url }}"></script>
