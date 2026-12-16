@@ -123,6 +123,9 @@ NOT_FOR_DRAFTS = {
         "test_no_estimated_time_reaches_promotion holds them at 4-promote/",
     "test_ingredient_group_order_matches_title": "6 drafts; flag-only for recipes too",
     "test_spice_order_within_group": "16 drafts; content judgement, MANUAL 10",
+    "test_no_bare_seasoning_line":
+        "content judgement, tidied as each draft comes through (#1548); "
+        "the staged drafts already run it as `recipe`",
     "test_no_oven_conversions":
         "20 drafts, and it fires on exactly the un-rewritten QQ source text "
         "the marker exists to protect -- stripping a gas mark there is editing "
