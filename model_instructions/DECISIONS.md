@@ -686,6 +686,16 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   before a matching one. Call order within a group (#68) is the rule too, but
   it is not reliably automatable and has no test, so a green suite says
   nothing about it.
+- **2026-12-16, #1548 — a seasoning line stays in an ingredients list only if
+  it tells the cook something the method can't.** Helen: *"I mostly don't
+  actually want seasoning in the ingredients list. Sometimes salt is
+  requested in specific quantities, for example as a % of the weight of some
+  protein, in which case it needs to be there."* Kept: a line with an amount,
+  a particular salt doing a job (coarse to cure, flaked to finish), a warning
+  ("more than one might think"), and pepper that is part of the spicing.
+  Gone: plain "salt and pepper", "to taste" and "to season". In baking, salt
+  is `1 pinch`-or-more of `salt, to taste`: *"we trust the cook to add
+  enough."* `test_no_bare_seasoning_line` holds it, with a short kept list.
 
 ### §4.0 The gate flags
 
