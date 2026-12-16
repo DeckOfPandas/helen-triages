@@ -90,33 +90,45 @@ def reason(verdict: dict | None) -> str:
     return verdict["hookSpecificOutput"]["permissionDecisionReason"]
 
 
-def test_a_second_creation_within_five_minutes_is_refused(guard, project, config):
+def test_a_second_creation_within_30_seconds_is_refused(guard, project, config):
     assert not denied(check(guard, project, config, CREATE_PR))
     why = reason(check(guard, project, config, CREATE_ISSUE))
-    assert "checklist" in why and "5 minutes" in why, why
+    assert "checklist" in why and "30 seconds" in why, why
     assert logged(config) == 1, "a refused creation must not be counted"
 
 
-def test_a_creation_after_five_minutes_passes(guard, project, config):
-    seed(config, 5 * 60 + 10)
+def test_after_a_quiet_spell_the_second_may_follow_in_30_seconds(guard, project, config):
+    seed(config, 40)
     assert not denied(check(guard, project, config, CREATE_PR))
 
 
-def test_the_twenty_first_issue_in_a_day_is_refused_but_a_pr_passes(guard, project, config):
-    seed(config, *[HOUR + n * 60 for n in range(20)])
-    assert "24 hours" in reason(check(guard, project, config, CREATE_ISSUE))
-    assert not denied(check(guard, project, config, CREATE_PR))
+def test_a_third_waits_2_minutes_after_the_second(guard, project, config):
+    seed(config, 40, 100)
+    why = reason(check(guard, project, config, CREATE_PR))
+    assert "2 minutes" in why, why
 
 
-def test_the_sixth_pr_in_a_day_passes(guard, project, config):
-    seed(config, *[HOUR + n * 60 for n in range(5)], kind="PR")
-    assert not denied(check(guard, project, config, CREATE_PR))
+@pytest.mark.parametrize("ages", [(130, 190), (125, 250, 375), (40, 40 + 11 * 60)])
+def test_two_minutes_apart_or_a_quick_pair_after_ten_quiet_minutes_passes(guard, project, config, ages):
+    seed(config, *ages)
+    assert not denied(check(guard, project, config, CREATE_PR)), ages
 
 
-def test_the_twenty_first_pr_in_a_day_is_refused_but_an_issue_passes(guard, project, config):
-    seed(config, *[HOUR + n * 60 for n in range(20)], kind="PR")
-    assert "PR" in reason(check(guard, project, config, CREATE_PR))
-    assert not denied(check(guard, project, config, CREATE_ISSUE))
+@pytest.mark.parametrize("command", [
+    'sh scripts/gh-write.sh pr-create o/site feat "Title" tmp/body.md',
+    'sh scripts/gh-write.sh issue-create "o/site" "Title" tmp/body.md',
+])
+def test_an_owner_slash_repo_the_wrapper_refuses_is_refused_uncounted(guard, project, config, command):
+    why = reason(check(guard, project, config, command))
+    assert "not counted" in why and "'site'" in why, why
+    assert logged(config) == 0
+    assert not denied(check(guard, project, config, CREATE_PR)), "the slot is still free"
+
+
+@pytest.mark.parametrize("kind, command", [("issue", CREATE_ISSUE), ("PR", CREATE_PR)])
+def test_there_is_no_daily_cap_only_the_spacing(guard, project, config, kind, command):
+    seed(config, *[HOUR + n * 600 for n in range(40)], kind=kind)
+    assert not denied(check(guard, project, config, command))
 
 
 def test_creations_older_than_a_day_are_forgotten(guard, project, config):

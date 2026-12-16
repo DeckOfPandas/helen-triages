@@ -81,5 +81,10 @@ def test_no_answer_is_not_green(kit_root, body):
     assert verdict(kit_root, body).returncode == 2
 
 
+def test_no_runs_says_what_a_repo_without_workflows_means(kit_root):
+    answer = verdict(kit_root, json.dumps({"workflow_runs": []}))
+    assert "NOT green" in answer.stderr and ".github/workflows" in answer.stderr
+
+
 def test_needs_the_repo(kit_root):
     assert verdict(kit_root, [push("success")], repo="site").returncode == 2

@@ -434,7 +434,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 #   2. move it in a commit of its own, quoting her grant in the message;
 #   3. move it before the next agent edit, or it covers that too.
 # Grants made on parallel branches need the merge commit with both behind it.
-BASELINE_COMMIT = "9c5864c4"   # the sticky soy and miso sauce's `makes:`, Helen's grant; 966772aa and every earlier grant behind it
+BASELINE_COMMIT = "24bb84a7"   # #1544's ingredient reorders and the cauliflower cheese's mustard, Helen's grant; 9fb7a070 and every earlier grant behind it
 AGENT_TRAILER = "co-authored-by: claude"
 
 
@@ -835,6 +835,35 @@ ADJUDICATED_REWRITES = {
             "farls, parfait, pickled pears), 2026-11-21. Helen's rewrites and "
             "flags, rescued from the wrong branch and committed for her; "
             "covered by her standing grant under 026f3224."
+        ),
+        "a048e173": (
+            "Six Bramley drafts (chutney, rye cake, celeriac soup, Dorset "
+            "apple cake, parsnip soup, mincemeat), 2026-11-22: the rebuild of "
+            "food PR #84 on main, carrying Helen's own rewrites and flags "
+            "unchanged; covered by her standing grant under 026f3224."
+        ),
+        "764b8571": (
+            "Roast turkey, black treacle ham and Raymond's roast goose, "
+            "2026-11-22: Helen's reorganisation of the Christmas drafts and "
+            "her rewrites and flags, committed for her unchanged; covered by "
+            "her standing grant under 026f3224."
+        ),
+        "2bae36b3": (
+            "Alain Ducasse's gougères, 2026-11-22: Helen's rewrite and flags "
+            "(made and rewritten), committed for her unchanged; covered by her "
+            "standing grant under 026f3224."
+        ),
+        "60abdb77": (
+            "Seven 2-make/christmas/ drafts (red cabbage, parfait, chutney, "
+            "crab cups, gougères, pâté, pickled pears), 2026-12-16: Helen's "
+            "moves and flags, made in the agent's worktree and committed for "
+            "her unchanged; covered by her standing grant under 026f3224."
+        ),
+        "df492276": (
+            "4-promote/sweet-shortcrust-pastry-mince-pies.md, 2026-12-16: "
+            "Helen moved her published recipe back to drafts, flag and all; "
+            "the agent's typo fixes rode in the same commit. Covered by her "
+            "standing grant under 026f3224, which she confirmed that day."
         ),
     },
     "_food_recipes": {

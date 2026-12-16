@@ -13,13 +13,13 @@ ingredient_groups:
   - items:
     - amount: "100 g"
       item: "dark chocolate, 70% cacao"
+    - item: salted butter, demerara sugar and cocoa powder to coat the ramekins
     - amount: "60 g"
       item: cocoa powder, 100% cacao
     - amount: "8 large"
       item: egg whites
     - amount: "60 g"
       item: golden caster sugar
-    - item: salted butter, demerara sugar and cocoa powder to coat the ramekins
 method:
   - "Melt the chocolate over a bain-marie."
   - "Wipe the insides of the ramekins upwards with melted salted butter to encourage the soufflés to rise."

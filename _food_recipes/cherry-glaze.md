@@ -14,12 +14,12 @@ ingredient_groups:
     items:
     - amount: "3 tbsp"
       item: honey
-    - amount: "1½ tbsp"
-      item: dark soy sauce
     - amount: "3 tbsp"
       item: red wine vinegar
     - amount: "150 ml"
       item: chicken stock
+    - amount: "1½ tbsp"
+      item: dark soy sauce
     - amount: "1 cup"
       item: "cherries, pitted and halved"
 method:

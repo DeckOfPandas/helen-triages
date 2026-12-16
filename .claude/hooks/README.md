@@ -11,23 +11,22 @@ run as `python3 <path>`, so none needs an execute bit. All are wired in
 | `guard-main-branch.py` | PreToolUse Bash | Refuses `git commit` / `git merge` on `main` or `master` |
 | `guard-destructive-git.py` | PreToolUse Bash | Refuses `reset --hard`, `checkout --`, `clean -f`, `restore` on a dirty tree; `stash drop/clear` while stashes exist |
 | `guard-token-expansion.py` | PreToolUse Bash | Refuses commands that would print a secret, embed one in a URL, or dump the environment |
-| `guard-github-burst.py` | PreToolUse Bash | Refuses an issue or PR creation within 5 minutes of the last, or over 20 issues or 5 PRs in 24 hours, counted in the Claude config volume across sessions and worktrees; refuses any creation inside a script, since a script can loop |
+| `guard-github-burst.py` | PreToolUse Bash | Refuses an issue or PR creation within 2 minutes of the last, or 30 seconds when the one before that came after 10 quiet minutes (GitHub publishes no limit, so it only spaces them out), counted in the Claude config volume across sessions and worktrees; refuses any creation inside a script, since a script can loop; refuses, without counting it, a `gh-write.sh` creation naming its repo as `owner/repo`, which the wrapper would refuse |
 | `guard-git-output.py` | PreToolUse Bash | Refuses `--output`, `--no-index`, `--ext-diff` and `--textconv` (and prefixes of them) after `git diff`/`log`/`show`, which the allow list lets run unasked as reads |
-| `guard-dev-null.py` | PreToolUse Bash | Refuses `/dev/null` as a command argument (`ls /dev/null`, `curl -o /dev/null`), which `blockReadsOutsideWorkingDirectories` turns into a prompt; a redirection to it passes |
-| `guard-unanalyzable-bash.py` | PreToolUse Bash | Refuses what the permission checker cannot read statically: heredocs, `$(...)` and backticks, pipes, `&&`/`\|\|`/`;` chains, a lone `&`, globs, a leading `cd`, `git -C`, a leading `NAME=value`, unquoted parentheses, `$[`, an unquoted word starting with `=`, and a quoted `[`/`]`/`\|` in a `sh scripts/...` call |
-| `guard-inline-script.py` | PreToolUse Bash | Refuses `python3 -c`, `node -e`, `ruby -e`, `perl -e`, at any length |
-| `guard-sed.py` | PreToolUse Bash | Refuses any `sed` |
-| `guard-awk.py` | PreToolUse Bash | Refuses any `awk` / `gawk` / `mawk` / `nawk` |
+| `guard-permission-change.py` | PreToolUse Bash | Refuses `chmod`, `chown`, `chgrp`, `sudo`, `su`, `setfacl` and git's `--chmod` anywhere in a command (every part of a chain, past `env`/`xargs`), and in a script or inline program it runs (`os.chmod`, `shutil.chown` too) |
+| `guard-secret-reads.py` | PreToolUse Bash, Read, Edit, Write, NotebookEdit, Grep, Glob | Refuses any path into Claude's config folder but its `projects/` (memory, transcripts), `.env` and `.env.*` files, `.claude/settings.local.json` and `/proc/*/environ`, and a Grep, Glob or recursive command (`grep -r`, `find`, `rg`, `tar`, ...) rooted above the config folder. It replaces the read block, which prompted on every command it could not place |
+| `guard-github-reach.py` | PreToolUse Bash | Refuses a script or inline program that runs `gh`, `gh-agent.sh`, `git push`, GitHub's API or a token variable, other than the scripts/ wrappers: settings `ask` rules show such a call to the human, but cannot see inside a program |
 
-The last five push Claude towards commands the permission checker can analyse,
-so it prompts you less: each refusal says what to do instead, which is
-usually a script in `tmp/` with its arguments written out literally. A
-command that has to reach outside the working directory becomes a committed
-script in `scripts/` with a fixed action, validated arguments and an allow
-rule; `scripts/git-diff-main-checkout.sh` is the model.
+Every guard but `session-ground-truth.py` runs on every Bash command, with
+prompts off as on: in the container, managed settings turn prompts off, and
+these hooks, with settings `deny` and `ask` rules, are what hold. They guard
+what the container cannot: the project's own files and history, file
+permissions, the token, Claude's login, and repositories beyond the
+project's. `guard-secret-reads.py` also runs on the file and search tools.
 
-`tests/kit/test_hooks.py` and `tests/kit/test_text_tool_guards.py` cover what
-each refuses and lets through, and that each is wired in.
+`tests/kit/test_hooks.py` and `tests/kit/test_github_burst.py` cover what each
+refuses and lets through; `test_hooks.py` also that each is wired in, on every
+command.
 
 One more hook lives in the image, not here: `.devcontainer/session-place.py`,
 wired in `/etc/claude-code/managed-settings.json`. A project's hooks don't run

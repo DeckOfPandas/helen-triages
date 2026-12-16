@@ -28,10 +28,26 @@ project. A project's own rules, and any it sets against these, are in its
   `0.0.0.0:<container port>`, and give me `http://localhost:<host port>/`, plus
   the `baseurl` from `_config.yml` for a Jekyll site. Never stop a server you
   did not start. No free pair means I can't reach it: ask me to add one.
-- **Tests:** one test run at a time, never two. The whole suite is
-  `python3 -m pytest`; part of it is `sh scripts/pytest.sh [-q] [-x] [-v]
-  [-k <expr>] tests/<path>...`, never `python3 -m pytest <args>`, which asks
-  me. A green run proves only what
+- **Permission prompts are off in the container** (managed settings): the
+  container is the boundary, so ordinary commands run unasked, chained and
+  piped. What it cannot contain is held by hooks and by settings `deny` and
+  `ask` rules, which apply in every mode and to every part of a chained
+  command: the rules below on git, `main`, the token, permissions and GitHub.
+  On the host, or with prompts back on, the allow list and the scripts/
+  wrappers keep sessions quiet.
+- **Never read a secret.** Claude's config folder holds its login:
+  everything in it but `projects/` (memory and transcripts) stays unread,
+  as do `.env` files, `.claude/settings.local.json` and any process's
+  `environ`. Search folders that don't contain the config folder, never `/`
+  or `~`. `guard-secret-reads.py` refuses all of these, from every tool.
+- Run the scripts/ wrappers as `sh scripts/<name>` from the root: the GitHub
+  guard knows them only by that path.
+- **GitHub only through the scripts/ wrappers, or with my say.** The token
+  reaches repositories beyond this project's, and the wrappers reach only
+  this project's. `gh`, `gh-agent.sh`, `git push` and `curl`/`wget` to GitHub
+  ask me first (`ask` rules); a script or inline program that does any of
+  them is refused (`guard-github-reach.py`): run the call on its own.
+- **Tests:** one test run at a time, never two. A green run proves only what
   ran: an empty parametrisation reports as one skip, not as missing tests, so
   never let a check return early because a scan came back empty.
 - Visual checks (Playwright on): `node tools/dev/shoot.js <base-url> <label>
@@ -43,36 +59,11 @@ project. A project's own rules, and any it sets against these, are in its
   `node tools/dev/styles.js <base-url> <selector> [<page>]`; for the spacing
   under it, `node tools/dev/gaps.js <base-url> <selector> [<page>]`; for
   where the ink sits inside a crop, `python3 tools/dev/inkbox.py
-  tmp/shots/<file>.png`. Use these rather than writing new ones in `tmp/`. A page is relative to the base URL
-  (`.`, `about/`), never `/about/`: a leading `/` reads as a path outside.
-- Reads outside the working directory are refused, except `/opt` and other
-  agents' worktrees. Use `/dev/null` only as a redirection (`> /dev/null`,
-  `2>/dev/null`, `< /dev/null`), which is never checked. As a command argument
-  (`curl -o /dev/null`) it is a read outside that no allow rule lifts:
-  name a file under `tmp/` instead. `guard-dev-null.py` enforces it.
-- **Paths are relative to the working directory.** No leading `cd`, no
-  `git -C`, no absolute paths into the project.
-- **One plain command per Bash call.** Anything that needs a loop, a chain, a
-  pipe, or a variable or `$(...)` expanded into a command goes in a script in
-  `tmp/` with every argument written out literally, run as `sh tmp/<name>.sh`.
-  Programs go in files too: never `python3 -c` or `node -e`. Keep `=` off
-  the start of a word or a regex alternative (`'a|=b'`), quoted or not: the
-  checker reads it as zsh's `=cmd` and asks me. To find text in a file, the
-  Read tool asks nothing. `guard-unanalyzable-bash.py` and
-  `guard-inline-script.py` enforce it.
-- **A subagent you brief gets these rules from you**: one plain command per
-  call, relative paths because it is already in the root, no `cd`, cleverness
-  in a `tmp/` file. A brief that names an absolute working directory gets that
-  path typed into its commands, and every one asks me.
+  tmp/shots/<file>.png`. Use these rather than writing new ones in `tmp/`.
+  A page is relative to the base URL (`.`, `about/`), never `/about/`.
 - **Every Bash `description` says what the call reads or writes, and where**
-  ("Read-only GitHub GET of PR 12's state"), not just its goal. A prompt I have
-  stopped reading guards nothing.
-- **Never `sed` or `awk`**, in any form. Use the Edit tool, or Python in a
-  file. `guard-sed.py` and `guard-awk.py` enforce it.
-- **A command that must reach outside the working directory becomes a script
-  in `scripts/`** with one fixed action and validated arguments, its safety
-  stated in its header, and dry-run tests. Ask me before allowing it in
-  `.claude/settings.json`. `scripts/git-diff-main-checkout.sh` is the model.
+  ("Read-only GitHub GET of PR 12's state"), not just its goal: the calls that
+  still ask me are the ones that matter.
 - **An allow rule is only as narrow as what it lets through.** Before adding
   one, ask what the prompt it removes was the last guard of: a rule ending
   ` *` accepts any option, and `git clone --template=`, `node --import` and
@@ -98,8 +89,9 @@ project. A project's own rules, and any it sets against these, are in its
 ## Critical restrictions
 - NEVER run `rm -rf` outside `tmp/` without asking me first.
 - **NEVER change file permissions without asking me first, every time.** No
-  `chmod`, `chown` or `sudo`. A yes to one is not a yes to the next.
-  `.claude/settings.json` denies all three.
+  `chmod`, `chown`, `chgrp` or `sudo`, in a command, a chain or a program. A
+  yes to one is not a yes to the next. The container's managed settings deny
+  them and `guard-permission-change.py` refuses them in every mode.
 - NEVER read or create `.env` files or `.claude/settings.local.json`.
 - NEVER alter shell dotfiles or system configuration.
 
@@ -127,10 +119,10 @@ project. A project's own rules, and any it sets against these, are in its
   `sh scripts/git-diff-main-checkout.sh` (`--stat`, or `--patch
   tmp/<name>.patch` for `git apply`).
 - **Git inside a nested clone** (a folder path in `NESTED_DIRS` in the GitHub
-  config, `site/_drafts` for a clone inside a clone) is
-  `sh scripts/git-nested.sh <dir> <verb>`: `status`, `diff`, `log`,
-  `show`, `branch --show-current`, `checkout -b`, `add --`, `commit -F tmp/...`.
-  The branch check before a commit is still its own call.
+  config, `site/_drafts` for a clone inside a clone) is plain `git -C <dir>`
+  in the container; with prompts on, `sh scripts/git-nested.sh <dir> <verb>`
+  runs unasked. The branch check before a commit is still its own call, and
+  pushing still goes through `git-push-agent.sh <refspec> <repo> <dir>`.
 - **Update main without checking it out:** `sh scripts/git-fetch-main.sh`, then
   `git merge origin/main`.
 - **The workflow:** push the branch with
@@ -153,12 +145,16 @@ project. A project's own rules, and any it sets against these, are in its
   bare `#N` resolves only in its own repo: elsewhere write `<owner>/<repo>#N`.
 
 ## GitHub
-- The agent account's token is `AGENT_GH_TOKEN`. It reaches only the
+- The agent account's token is `AGENT_GH_TOKEN`. The wrappers reach only the
   repositories in `scripts/github.local.conf` (`scripts/github.conf` is the
-  placeholder template). **Use the wrappers in `scripts/`, never
-  bare `gh` or `git push`.** **Never edit `scripts/github.local.conf`, by any
+  placeholder template); the token itself may reach more
+  (`TOKEN_ALSO_REACHES`). **Use the wrappers in `scripts/`**: anything else
+  that reaches GitHub asks me first. **Never edit `scripts/github.local.conf`, by any
   tool**: it decides what every wrapper may reach. Settings deny the Edit and
   Write tools on it; for Bash, this line is the guard.
+- **The token itself must be narrow** (fine-grained where it can be,
+  expiring, no admin, these repos and the ones I accept). `sh scripts/github-token-check.sh` checks, reading only;
+  when the session-start report asks for it, run it first and tell me.
 - **Never print, echo, log or commit the token, and never put its name in an
   `echo` or `printf`.** `guard-token-expansion.py` enforces it. To find out
   whether it works, use it and read the 401/403.

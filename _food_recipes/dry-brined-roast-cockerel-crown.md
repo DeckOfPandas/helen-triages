@@ -36,12 +36,12 @@ ingredient_groups:
       item: "carrots, halved lengthways"
   - name: "gravy"
     items:
+    - amount: "1 tbsp"
+      item: "plain flour"
     - amount: "100 ml"
       item: "dry white wine"
     - amount: "400 ml"
       item: "chicken stock, preferably home-made"
-    - amount: "1 tbsp"
-      item: "plain flour"
 method_groups:
   - name: "Brine"
     steps:

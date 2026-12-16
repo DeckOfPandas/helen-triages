@@ -55,7 +55,7 @@ def test_existing_notes_and_index_lines_are_kept(kit_root, seed_dir, tmp_path):
     assert run(kit_root, seed_dir, memory).returncode == 0
     assert (memory / first).read_text() == "the user's own version\n"
     index = (memory / "MEMORY.md").read_text()
-    assert index.startswith(f"- [Mine](mine.md) — mine\n- [Theirs]({first}) — edited\n")
+    assert index.splitlines()[:2] == ["- [Mine](mine.md) — mine", f"- [Theirs]({first}) — edited"]
     for name in notes(seed_dir):
         assert index.count(f"({name})") == 1
 

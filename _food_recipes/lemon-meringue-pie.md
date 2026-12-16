@@ -14,15 +14,15 @@ ingredient_groups:
     items:
     - amount: "8 oz"
       item: plain flour
-    - amount: "4 oz"
-      item: unsalted butter
     - amount: "3 oz"
       item: "golden caster sugar"
       note: "or 2 oz, but the pastry will be less crisp"
-    - amount: "1 large"
-      item: egg yolk
     - amount: "1 pinch"
       item: salt
+    - amount: "4 oz"
+      item: unsalted butter
+    - amount: "1 large"
+      item: egg yolk
   - name: "filling"
     items:
     - item: "[grandma's lemon curd](../grandmas-lemon-curd/)"
