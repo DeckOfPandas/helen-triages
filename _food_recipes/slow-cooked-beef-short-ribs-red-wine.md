@@ -23,7 +23,6 @@ ingredient_groups:
       note: preferably Merlot or Cab
     - amount: "1 litre"
       item: good beef stock
-    - item: sea salt and freshly ground black pepper
     - item: "flat-leaf parsley, chopped, to garnish"
 method:
   - "Season the short ribs comprehensively, then sear in a roasting pan for 10–15 mins to brown well on all sides."

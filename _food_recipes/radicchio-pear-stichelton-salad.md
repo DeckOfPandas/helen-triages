@@ -38,7 +38,6 @@ ingredient_groups:
       item: "walnut oil"
     - amount: "1 tbsp"
       item: "olive oil"
-    - item: "salt and black pepper"
 method:
   - "Toast the hazelnuts at 160°C fan for 10–12 mins, or dry-fry on the hob. Rub off the skins in a tea towel and chop roughly."
   - step: "Tear the radicchio into large pieces and soak in iced water for 20 mins. Spin or pat very dry."

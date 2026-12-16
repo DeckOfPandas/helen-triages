@@ -35,7 +35,6 @@ ingredient_groups:
       item: "plain flour"
     - amount: "1 tsp"
       item: "dried tarragon"
-    - item: "salt and pepper"
     - amount: "450 ml"
       item: "chicken stock"
     - amount: "130 ml"
