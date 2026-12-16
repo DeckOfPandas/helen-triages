@@ -78,7 +78,7 @@ test('ticking a recipe into a list sets its portions to the default given', () =
   const { core } = boot();
   const made = core.create(core.empty(), 'Lemons');
   const s = core.setMember(made.state, made.id, A, true, 4);
-  assert.deepStrictEqual(plain(s.lists[0].items), [{ recipe: A, portions: 4 }]);
+  assert.deepStrictEqual(plain(s.lists[0].items), [{ recipe: A, portions: 4, cooking: false }]);
 });
 
 test('a recipe may be on several lists, each with its own portions', () => {
@@ -131,9 +131,6 @@ test('lists and their recipes keep the order given, and move one step or to a pl
   assert.deepStrictEqual(plain(s.lists.map((l) => l.name)), ['Three', 'One', 'Two'], 'moved to the front');
   s = core.moveList(s, ids[2], 99);
   assert.deepStrictEqual(plain(s.lists.map((l) => l.name)), ['One', 'Two', 'Three'], 'past the end lands last');
-  [A, B, C].forEach((r) => { s = core.setMember(s, ids[0], r, true, 1); });
-  s = core.moveItem(s, ids[0], C, 0);
-  assert.deepStrictEqual(plain(s.lists[0].items.map((i) => i.recipe)), [C, A, B]);
 });
 
 // --- delete ---------------------------------------------------------------------
@@ -216,7 +213,7 @@ test('a stored record in the wrong shape reads as no lists, and a bad list costs
     'junk'
   ] }) });
   assert.deepStrictEqual(plain(lists.all()), [
-    { id: 'l1', name: 'Good', items: [{ recipe: A, portions: 4 }], ticked: [] }
+    { id: 'l1', name: 'Good', items: [{ recipe: A, portions: 4, cooking: false }], ticked: [] }
   ]);
 });
 
@@ -261,7 +258,8 @@ test('bringing lists in adds new ones at the end, in order, under free names, in
   assert.strictEqual(writes, 1);
   assert.deepStrictEqual(plain(lists.all().map((l) => l.name)), ['Lemons', 'Lemons (2)', 'Pies']);
   assert.deepStrictEqual(plain(ids), [lists.all()[1].id, lists.all()[2].id]);
-  assert.deepStrictEqual(plain(lists.all()[1].items), [{ recipe: A, portions: 4 }, { recipe: B, portions: 1.5 }]);
+  assert.deepStrictEqual(plain(lists.all()[1].items),
+    [{ recipe: A, portions: 4, cooking: false }, { recipe: B, portions: 1.5, cooking: false }]);
   assert.ok(lists.all()[2].items[0].portions <= 99, 'portions from a link are clamped like any other');
 });
 
@@ -275,7 +273,175 @@ test('a merge adds only what the list lacks, its own portions winning; a skip do
   ]);
   assert.deepStrictEqual(plain(ids), [lemons]);
   assert.deepStrictEqual(plain(lists.all()), [{ id: lemons, name: 'Lemons', ticked: [],
-    items: [{ recipe: A, portions: 8 }, { recipe: B, portions: 3 }] }]);
+    items: [{ recipe: A, portions: 8, cooking: false }, { recipe: B, portions: 3, cooking: false }] }]);
+});
+
+test('a merge brings a new recipe in as the link marks it; one already there keeps its own state', () => {
+  const { lists } = boot();
+  const lemons = lists.create('Lemons').id;
+  lists.setMember(lemons, A, true, 8);
+  lists.bringIn([{ action: 'merge', into: lemons, items: [
+    { recipe: A, portions: 2, cooking: true }, { recipe: B, portions: 3, cooking: true }
+  ] }]);
+  assert.strictEqual(lists.cooking(lemons, A), false, 'my own state wins');
+  assert.strictEqual(lists.cooking(lemons, B), true, 'a new recipe comes in as marked');
+});
+
+// --- cooking or still in the running -------------------------------------------------
+
+function threeOnOne(core) {
+  const made = core.create(core.empty(), 'L');
+  let s = made.state;
+  [A, B, C].forEach((r) => { s = core.setMember(s, made.id, r, true, 2); });
+  return { id: made.id, s };
+}
+
+const order = (s) => plain(s.lists[0].items.map((i) => i.recipe + (i.cooking ? '*' : '')));
+
+test('a recipe starts in the running, however it is added', () => {
+  const { lists } = boot();
+  const one = lists.create('One').id;
+  lists.setMember(one, A, true, 4);
+  lists.bringIn([{ action: 'new', name: 'Two', items: [{ recipe: B, portions: 1 }] }]);
+  assert.strictEqual(lists.cooking(one, A), false);
+  assert.strictEqual(lists.cooking(lists.all()[1].id, B), false);
+});
+
+test('cooking belongs to the recipe on that list, like portions', () => {
+  const { core } = boot();
+  let s = core.empty();
+  const one = core.create(s, 'One'); s = one.state;
+  const two = core.create(s, 'Two'); s = two.state;
+  s = core.setMember(s, one.id, A, true, 4);
+  s = core.setMember(s, two.id, A, true, 4);
+  s = core.setCooking(s, one.id, A, true);
+  assert.strictEqual(core.cooking(s, one.id, A), true);
+  assert.strictEqual(core.cooking(s, two.id, A), false, 'the other list is untouched');
+});
+
+test('picking and putting back never move a recipe, and putting back keeps its portions', () => {
+  const { core } = boot();
+  let { id, s } = threeOnOne(core);
+  s = core.setPortions(s, id, B, 7);
+  s = core.setCooking(s, id, B, true);
+  assert.deepStrictEqual(order(s), [A, B + '*', C]);
+  s = core.setCooking(s, id, B, false);
+  assert.deepStrictEqual(order(s), [A, B, C], 'undoing a mis-tap leaves everything as it was');
+  assert.strictEqual(core.portions(s, id, B), 7);
+});
+
+test('cook all and put all back act on one list, or on every list', () => {
+  const { core } = boot();
+  let s = core.empty();
+  const one = core.create(s, 'One'); s = one.state;
+  const two = core.create(s, 'Two'); s = two.state;
+  s = core.setMember(s, one.id, A, true, 1);
+  s = core.setMember(s, two.id, B, true, 1);
+  s = core.setAllCooking(s, one.id, true);
+  assert.deepStrictEqual([core.cooking(s, one.id, A), core.cooking(s, two.id, B)], [true, false]);
+  s = core.setAllCooking(s, core.EVERYTHING, true);
+  assert.strictEqual(core.cooking(s, two.id, B), true);
+  s = core.setAllCooking(s, core.EVERYTHING, false);
+  assert.deepStrictEqual([core.cooking(s, one.id, A), core.cooking(s, two.id, B)], [false, false]);
+});
+
+test('arranging swaps the cooking recipes among the places they hold; the running stay put', () => {
+  const { core } = boot();
+  const made = core.create(core.empty(), 'L');
+  let s = made.state;
+  const D = '/food/recipes/d/';
+  [A, B, C, D].forEach((r) => { s = core.setMember(s, made.id, r, true, 1); });
+  s = core.setCooking(s, made.id, A, true);
+  s = core.setCooking(s, made.id, C, true);
+  s = core.setCooking(s, made.id, D, true);
+  s = core.moveCooking(s, made.id, D, 0);
+  assert.deepStrictEqual(order(s), [D + '*', B, A + '*', C + '*'], 'D first of the cooking, B where it was');
+  s = core.moveCooking(s, made.id, D, 99);
+  assert.deepStrictEqual(order(s), [A + '*', B, C + '*', D + '*']);
+  const before = order(s);
+  s = core.moveCooking(s, made.id, B, 0);
+  assert.deepStrictEqual(order(s), before, 'a recipe in the running cannot be arranged');
+});
+
+test('cooking survives a save and a reload, and an old record reads as all in the running', () => {
+  const { lists, store } = boot();
+  const id = lists.create('L').id;
+  lists.setMember(id, A, true, 4);
+  lists.setMember(id, B, true, 4);
+  lists.setCooking(id, B, true);
+  lists.setPortions(id, B, 6);
+  lists.moveList(id, 0);
+  lists.setTicked(id, 'onion', true);
+  lists.rename(id, 'Renamed');
+  const again = boot({ [lists.KEY]: store.read(lists.KEY) });
+  assert.deepStrictEqual(plain(again.lists.get(id).items), [
+    { recipe: A, portions: 4, cooking: false }, { recipe: B, portions: 6, cooking: true }
+  ]);
+  const old = boot({ 'htf-lists-food-v1': JSON.stringify({ next: 2, lists: [
+    { id: 'l1', name: 'Old', items: [{ recipe: A, portions: 4 }], ticked: ['flour'] }
+  ] }) });
+  assert.strictEqual(old.lists.cooking('l1', A), false, 'a missing value is not cooking');
+  assert.deepStrictEqual(plain(old.lists.ticked('l1')), ['flour'], 'the ticks survive too');
+});
+
+test('only a stored true is cooking', () => {
+  for (const raw of ['true', 1, 'yes', null]) {
+    const { lists } = boot({ 'htf-lists-food-v1': JSON.stringify({ lists: [
+      { id: 'l1', name: 'L', items: [{ recipe: A, portions: 1, cooking: raw }] }
+    ] }) });
+    assert.strictEqual(lists.cooking('l1', A), false, `${JSON.stringify(raw)} is not cooking`);
+  }
+});
+
+// --- a recipe that moved ---------------------------------------------------------------
+
+const DRAFT = '/food/drafts/2-make/brioche/';
+const MOVED = '/food/drafts/3-ready/brioche/';
+const PUBLISHED = '/food/recipes/brioche/';
+
+test('a list knows a recipe by its exact address, then by its slug', () => {
+  const { core } = boot();
+  const made = core.create(core.empty(), 'L');
+  let s = core.setMember(made.state, made.id, DRAFT, true, 4);
+  assert.deepStrictEqual(plain(core.listsWith(s, PUBLISHED)), [made.id], 'published, it is still on the list');
+  s = core.setMember(s, made.id, PUBLISHED, true, 2);
+  assert.strictEqual(s.lists[0].items.length, 1, 'and ticking it again does not add it twice');
+  s = core.setCooking(s, made.id, MOVED, true);
+  assert.strictEqual(core.cooking(s, made.id, DRAFT), true);
+  s = core.setMember(s, made.id, PUBLISHED, false);
+  assert.strictEqual(s.lists[0].items.length, 0, 'and it comes off by either address');
+});
+
+test('resolving an address tries it exactly, then the slug, preferring a published recipe', () => {
+  const { core } = boot();
+  const known = [MOVED, PUBLISHED, A];
+  assert.strictEqual(core.resolve(MOVED, known), MOVED, 'an exact match wins, draft or not');
+  assert.strictEqual(core.resolve(DRAFT, known), PUBLISHED, 'a slug match prefers the published one');
+  assert.strictEqual(core.resolve(DRAFT, [MOVED, A]), MOVED);
+  assert.strictEqual(core.resolve(DRAFT, [A]), null, 'not on this build');
+});
+
+test('a recipe this build cannot find stays stored, untouched, through any write', () => {
+  const { lists, store } = boot({ 'htf-lists-food-v1': JSON.stringify({ next: 2, lists: [
+    { id: 'l1', name: 'L', items: [{ recipe: DRAFT, portions: 3, cooking: true }] }
+  ] }) });
+  lists.setMember('l1', A, true, 1);
+  lists.setAllCooking('l1', true);
+  const saved = JSON.parse(store.read(lists.KEY)).lists[0].items[0];
+  assert.deepStrictEqual(saved, { recipe: DRAFT, portions: 3, cooking: true });
+});
+
+test('one recipe held twice is kept once, in the first place, published, cooking if either was', () => {
+  const { lists } = boot({ 'htf-lists-food-v1': JSON.stringify({ lists: [
+    { id: 'l1', name: 'L', items: [
+      { recipe: DRAFT, portions: 3, cooking: false },
+      { recipe: A, portions: 1 },
+      { recipe: PUBLISHED, portions: 5, cooking: true }
+    ] }
+  ] }) });
+  assert.deepStrictEqual(plain(lists.get('l1').items), [
+    { recipe: PUBLISHED, portions: 3, cooking: true }, { recipe: A, portions: 1, cooking: false }
+  ]);
 });
 
 test('a write that throws still leaves the lists working for this visit', () => {

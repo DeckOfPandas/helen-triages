@@ -4,6 +4,7 @@ The behaviour is tested in tests/js/shortlists-store.test.js; these hold the
 source to the rules a behaviour test cannot see.
 """
 import re
+import warnings
 from pathlib import Path
 
 import pytest
@@ -21,6 +22,29 @@ FOOD_OLD_KEYS = [
     "htf-shortlist-batches-food-v1", "htf-shortlist-ticked-food-v1",
     "htf-shortlists-food-v1",
 ]
+
+
+def test_a_recipe_slug_names_one_recipe():
+    """A list finds a moved or published draft by its slug (shortlists-store.js
+    `resolve`), so two recipes with one slug would be confused. Two published
+    ones fail; one that involves a draft is reported and never blocks a deploy.
+    Reads the drafts where present: in CI it checks the published half only."""
+    from collections import defaultdict
+    from conftest import ALL_DRAFTS, ALL_MAGIC_BAG, ALL_RECIPES
+
+    published = defaultdict(list)
+    for recipe in ALL_RECIPES + ALL_MAGIC_BAG:
+        published[recipe.slug].append(str(recipe.path.relative_to(ROOT)))
+    clashes = {slug: paths for slug, paths in published.items() if len(paths) > 1}
+    assert not clashes, f"two published recipes share a slug, so a shortlist cannot tell them apart: {clashes}"
+
+    seen = {slug: list(paths) for slug, paths in published.items()}
+    for draft in ALL_DRAFTS:
+        seen.setdefault(draft.slug, []).append(str(draft.path.relative_to(ROOT)))
+    with_drafts = sorted((slug, paths) for slug, paths in seen.items() if len(paths) > 1)
+    for slug, paths in with_drafts:
+        warnings.warn(f"slug {slug!r} names more than one recipe, a draft among them; "
+                      f"a shortlist takes the published one: {paths}")
 
 
 def test_the_storage_key_is_named_in_one_place():

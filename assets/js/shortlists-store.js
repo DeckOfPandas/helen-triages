@@ -1,6 +1,8 @@
 // shortlists-store.js: named shortlists (#1521), as HTF.lists. MANUAL §8.9.
 // `core` is pure: every function takes a state and returns a new one, so the
 // tests need no browser. The rest reads and writes the site's one key.
+// A recipe on a list is cooking or still in the running; a stored item with
+// no `cooking` is in the running.
 // localStorage only, one browser, no account (DECISIONS §8.3). Keys are only
 // ever removed by name: every deckofpandas.github.io site shares the origin.
 
@@ -25,12 +27,16 @@
       lists: state.lists.map(function (list) {
         return {
           id: list.id, name: list.name,
-          items: list.items.map(function (item) { return { recipe: item.recipe, portions: item.portions }; }),
+          items: list.items.map(itemCopy),
           ticked: list.ticked.slice()
         };
       }),
       next: state.next, ticked: state.ticked.slice()
     };
+  }
+
+  function itemCopy(item) {
+    return { recipe: item.recipe, portions: item.portions, cooking: item.cooking === true };
   }
 
   function cleanName(name) {
@@ -93,16 +99,65 @@
     var list = find(next, id);
     if (!list || !recipe) return next;
     var at = indexOfRecipe(list, recipe);
-    if (on && at === -1) list.items.push({ recipe: recipe, portions: clampPortions(defaultPortions) });
+    if (on && at === -1) list.items.push({ recipe: recipe, portions: clampPortions(defaultPortions), cooking: false });
     if (!on && at !== -1) list.items.splice(at, 1);
     return next;
   }
 
+  // A recipe's last folder: drafts move between subfolders and get published,
+  // and a list must still know them (tests/test_shortlists.py holds slugs unique).
+  function slugOf(url) {
+    return String(url).replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop();
+  }
+
+  function isDraft(url) {
+    return /\/drafts\//.test(String(url));
+  }
+
+  // The exact address first, then the same slug.
   function indexOfRecipe(list, recipe) {
+    var slug = slugOf(recipe);
+    var bySlug = -1;
     for (var i = 0; i < list.items.length; i += 1) {
       if (list.items[i].recipe === recipe) return i;
+      if (bySlug === -1 && slugOf(list.items[i].recipe) === slug) bySlug = i;
     }
-    return -1;
+    return bySlug;
+  }
+
+  /* A stored address as one of `known` (the build's recipe addresses): itself,
+     else the recipe with its slug, a published one before a draft; null when
+     this build has neither, and the store keeps it untouched. */
+  function resolve(url, known) {
+    if (known.indexOf(url) !== -1) return url;
+    var slug = slugOf(url);
+    var found = known.filter(function (k) { return slugOf(k) === slug; });
+    var published = found.filter(function (k) { return !isDraft(k); });
+    return published[0] || found[0] || null;
+  }
+
+  function setCooking(state, id, recipe, on) {
+    var next = copy(state);
+    var list = find(next, id);
+    var at = list ? indexOfRecipe(list, recipe) : -1;
+    if (at !== -1) list.items[at].cooking = !!on;
+    return next;
+  }
+
+  function cooking(state, id, recipe) {
+    var list = find(state, id);
+    var at = list ? indexOfRecipe(list, recipe) : -1;
+    return at !== -1 && list.items[at].cooking;
+  }
+
+  // Every recipe on one list, or on every list (EVERYTHING), cooking or back.
+  function setAllCooking(state, scope, on) {
+    var next = copy(state);
+    next.lists.forEach(function (list) {
+      if (scope !== EVERYTHING && list.id !== scope) return;
+      list.items.forEach(function (item) { item.cooking = !!on; });
+    });
+    return next;
   }
 
   function setPortions(state, id, recipe, value) {
@@ -137,11 +192,18 @@
     return next;
   }
 
-  function moveItem(state, id, recipe, to) {
+  /* `to` counts the cooking recipes only, which swap among the places they
+     already hold: a recipe in the running never moves. */
+  function moveCooking(state, id, recipe, to) {
     var next = copy(state);
     var list = find(next, id);
-    var from = list ? indexOfRecipe(list, recipe) : -1;
-    if (from !== -1) moveInArray(list.items, from, to);
+    var at = list ? indexOfRecipe(list, recipe) : -1;
+    if (at === -1 || !list.items[at].cooking) return next;
+    var places = [];
+    list.items.forEach(function (item, i) { if (item.cooking) places.push(i); });
+    var group = places.map(function (i) { return list.items[i]; });
+    moveInArray(group, places.indexOf(at), to);
+    places.forEach(function (place, i) { list.items[place] = group[i]; });
     return next;
   }
 
@@ -196,7 +258,8 @@
   /* Imported or kept lists, in one write. Each plan is { action, name, into,
      items: [{ recipe, portions }] }: 'new' adds a list at the end under a
      free name; 'merge' adds to list `into` the recipes it lacks, its own
-     portions winning; 'skip' does nothing. */
+     portions and cooking winning; 'skip' does nothing. An item may say
+     `cooking`. */
   function bringIn(state, plans) {
     var next = copy(state);
     var ids = [];
@@ -213,7 +276,7 @@
       ids.push(list.id);
       (plan.items || []).forEach(function (item) {
         if (item && item.recipe && indexOfRecipe(list, item.recipe) === -1) {
-          list.items.push({ recipe: item.recipe, portions: clampPortions(item.portions) });
+          list.items.push({ recipe: item.recipe, portions: clampPortions(item.portions), cooking: item.cooking === true });
         }
       });
     });
@@ -221,7 +284,9 @@
   }
 
   // --- a stored record is untrusted input -------------------------------------
-  // Each list is read on its own, so one bad list costs only itself.
+  // Each list is read on its own, so one bad list costs only itself. A
+  // recipe held twice (a draft and its published self) is kept once, in the
+  // first place, at its published address, cooking if either was.
 
   function fromRecord(raw) {
     var state = empty();
@@ -234,10 +299,16 @@
       if (!id || find(state, id) || nameProblem(state, name)) return;
       var list = { id: id, name: name, items: [], ticked: [] };
       (Array.isArray(rawList.items) ? rawList.items : []).forEach(function (item) {
-        if (item && typeof item.recipe === 'string' && item.recipe &&
-            indexOfRecipe(list, item.recipe) === -1) {
-          list.items.push({ recipe: item.recipe, portions: clampPortions(item.portions) });
+        if (!item || typeof item.recipe !== 'string' || !item.recipe) return;
+        var on = item.cooking === true;
+        var at = indexOfRecipe(list, item.recipe);
+        if (at === -1) {
+          list.items.push({ recipe: item.recipe, portions: clampPortions(item.portions), cooking: on });
+          return;
         }
+        var kept = list.items[at];
+        kept.cooking = kept.cooking || on;
+        if (isDraft(kept.recipe) && !isDraft(item.recipe)) kept.recipe = item.recipe;
       });
       list.ticked = strings(rawList.ticked);
       state.lists.push(list);
@@ -261,7 +332,9 @@
     empty: empty, fromRecord: fromRecord, cleanName: cleanName,
     create: create, rename: rename, remove: remove,
     setMember: setMember, setPortions: setPortions, portions: portions, listsWith: listsWith,
-    moveList: moveList, moveItem: moveItem,
+    setCooking: setCooking, cooking: cooking, setAllCooking: setAllCooking,
+    slugOf: slugOf, resolve: resolve,
+    moveList: moveList, moveCooking: moveCooking,
     setTicked: setTicked, ticked: ticked, untick: untick,
     freeName: freeName, bringIn: bringIn
   };
@@ -326,7 +399,10 @@
     portions: function (id, recipe) { return portions(load(), id, recipe); },
     listsWith: function (recipe) { return listsWith(load(), recipe); },
     moveList: function (id, to) { save(moveList(load(), id, to)); },
-    moveItem: function (id, recipe, to) { save(moveItem(load(), id, recipe, to)); },
+    moveCooking: function (id, recipe, to) { save(moveCooking(load(), id, recipe, to)); },
+    setCooking: function (id, recipe, on) { save(setCooking(load(), id, recipe, on)); },
+    cooking: function (id, recipe) { return cooking(load(), id, recipe); },
+    setAllCooking: function (scope, on) { save(setAllCooking(load(), scope, on)); },
     setTicked: function (scope, rowKey, on) { save(setTicked(load(), scope, rowKey, on)); },
     ticked: function (scope) { return ticked(load(), scope); },
     untick: function (scope, rowKeys) { save(untick(load(), scope, rowKeys)); },
