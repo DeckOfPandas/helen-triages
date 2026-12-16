@@ -31,6 +31,7 @@ food:
       url: /food/reference/cooking-methods-and-timings/
     - text: kitchen notes
       url: /food/reference/kitchen-notes/
+      local_only: true
 
 cocktails:
   title: Helen Triages Cocktails
