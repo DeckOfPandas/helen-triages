@@ -1120,12 +1120,15 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   closed lists for the families where synonyms creep plus the audit for the
   long tail; yoghurt joined the closed lists. Her grant covered nine
   published lines.
-- **2026-11-21 — unsalted butter with no salt: a bake gets a pinch of salt, a
-  savoury dish a note.** Thirteen drafts had unsalted butter and neither salt
-  nor a note (`test_unsalted_butter_has_salt_or_a_note`). Helen: *"Bakes salt,
-  savoury note"*: a bake lists `a pinch` of `salt` beside the butter and the
-  method uses it; a savoury dish is already seasoned to taste, so a note says
-  so.
+- **2026-11-21, revised 2026-12-16 (#1548) — unsalted butter with no salt: a
+  bake gets a pinch of salt; a savoury dish salts in its method or prose.**
+  Helen: *"Bakes salt, savoury note"*; then, once seasoning left the
+  ingredients lists, of a front-matter note that only repeats the method: *"I
+  don't see why a front matter note helps, other than as a hack"* and *"I need
+  to be able to say "salt helps" and similar in the prose."* A bake lists
+  `a pinch` of `salt, to taste` and the method uses it.
+  `test_unsalted_butter_has_salt_or_a_note` accepts salt in the method, the
+  prose or a note.
 
 ## §6 `main_ingredients`
 

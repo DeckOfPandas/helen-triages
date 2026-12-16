@@ -1075,7 +1075,7 @@ def test_homemade_pastry_has_salt(recipe):
         )
 
 
-# --- unsalted butter needs salt somewhere, or an explicit note --------------
+# --- unsalted butter needs salt: listed, or said in the method, prose or a note
 # #138. The method need not say "salt" where a catch-all step covers every
 # ingredient ("Blend everything together"). A bare "all" is not one: "mix all
 # the flour in" names one ingredient, and would excuse any method.
@@ -1097,11 +1097,15 @@ def test_unsalted_butter_has_salt_or_a_note(recipe):
             f"single catch-all step that already covers every ingredient)."
         )
         return
+    # Seasoning lives in the method (#1548), so a method step or the prose that
+    # salts counts as much as a note does.
     notes = recipe.fm.get("notes") or []
     note_text = " ".join((n.get("text", "") if isinstance(n, dict) else str(n)) for n in notes)
-    assert _SALT_WORD.search(note_text), (
-        f"{where(recipe)} uses unsalted butter with no salt ingredient and "
-        f"no note explaining it doesn't need one -- add salt, or a note."
+    said = " ".join([note_text, " ".join(recipe.method_steps), recipe.body])
+    assert _SALT_WORD.search(said), (
+        f"{where(recipe)} uses unsalted butter with no salt ingredient, and "
+        f"neither the method, a note nor the prose mentions salt -- season "
+        f"in the method, or say in a note why it needs none."
     )
 
 
