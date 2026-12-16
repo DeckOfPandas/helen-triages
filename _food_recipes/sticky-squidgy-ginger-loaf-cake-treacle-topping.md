@@ -32,7 +32,7 @@ ingredient_groups:
     - amount: "1 tsp"
       item: "bicarbonate of soda"
     - amount: "a good pinch"
-      item: "sea salt"
+      item: "sea salt, to taste"
   - name: "spice blend"
     items:
     - amount: "2 tbsp"
@@ -58,7 +58,7 @@ ingredient_groups:
     - amount: "60 g"
       item: "unsalted butter"
     - amount: "a good pinch"
-      item: "sea salt"
+      item: "sea salt, to taste"
 method_groups:
   - name: "Grind the spice blend"
     steps:

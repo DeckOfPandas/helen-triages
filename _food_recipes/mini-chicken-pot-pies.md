@@ -33,7 +33,6 @@ ingredient_groups:
       item: "garlic, crushed"
     - amount: "60 g"
       item: "plain flour"
-    - item: "salt and pepper"
     - amount: "450 ml"
       item: "chicken stock"
     - amount: "130 ml"

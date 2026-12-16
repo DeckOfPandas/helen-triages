@@ -28,7 +28,6 @@ ingredient_groups:
       note: "I first made this using two legs of a 5.1-kg cockerel"
     - amount: "40 g"
       item: "salted butter"
-    - item: "salt and white pepper"
   - name: "braise"
     items:
     - amount: "3 (about 150 g)"

@@ -19,7 +19,6 @@ ingredient_groups:
   - items:
     - amount: "2"
       item: "Dover or lemon sole"
-    - item: "salt"
     - item: "plain flour, to dust"
       incidental: true
     - amount: "2 tbsp"
