@@ -76,14 +76,15 @@
   Object.keys(data.titles).forEach(function (url) { bySlug[share.slugOf(url)] = url; });
 
   // A read link's slugs as this site's recipes, at the link's portions or
-  // each recipe's own; `missing` counts the slugs the site lacks.
+  // each recipe's own, cooking as the link says; `missing` counts the slugs
+  // the site lacks.
   function resolveLink(read) {
     var items = [];
     var missing = 0;
     read.items.forEach(function (item) {
       var url = bySlug[item.slug];
       if (!url) { missing += 1; return; }
-      items.push({ recipe: url, portions: item.portions || shop.defaultCount(url) });
+      items.push({ recipe: url, portions: item.portions || shop.defaultCount(url), cooking: item.cooking === true });
     });
     return { name: read.name, items: items, missing: missing };
   }
