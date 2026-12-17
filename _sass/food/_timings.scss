@@ -70,27 +70,39 @@
   }
 }
 
-// The finishing temperature, directly under the protein heading: a caption to
-// the heading, the one figure that holds however the thing is cooked (#243).
-// Figure left, link right, so the link does not read as part of the sentence.
-.ct-doneat {
+// The doneness buttons, under the weight: one per level the protein has, and
+// none where it has none, so the row is hidden then (cook-timer.js). The
+// pressed one is filled; the rest are outlined, so the choice reads without
+// colour.
+.ct-doneness {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: $space-md;
-  font-size: 1.06rem;
-  margin: 0 0 $spacing-block-gap 0;
+  gap: $space-sm;
+  margin: $space-lg 0 0 0;
 
-  // A protein with no published finishing temperature renders this empty, and
-  // an empty <p> would keep its bottom margin.
-  &:empty { display: none; }
+  &[hidden] { display: none; }
+}
 
-  a {
-    font-family: $font-body;
-    font-weight: 600;
-    font-size: 0.88rem;
-    white-space: nowrap;
+.ct-level {
+  font-family: $font-label;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: $color-text;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: 999px;
+  padding: $space-xs $space-md;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    color: $color-white;
+    background: $color-blinging-blackberry;
+    border-color: $color-blinging-blackberry;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-blinging-blackberry;
+    outline-offset: 2px;
   }
 }
 
@@ -175,10 +187,9 @@ article.recipe .recipe-body-content .ct-methods {
 // (read), Courier for the method's name (a label), Plex Mono for the time and
 // the oven stages (figures you act on).
 //
-// The time spans all three rows, so a two-line time cannot push the name and
-// the oven stages down. Below 600px it cannot have a column to itself, so it
-// shares the first row only, and a method with a by-doneness time (two lines)
-// gives the time a row of its own under the outcome.
+// The right column spans all three rows, so its four lines cannot push the
+// name and the oven stages down. Below 600px it cannot have a column to
+// itself, so it takes a row of its own under the outcome.
 .ct-method {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -188,11 +199,7 @@ article.recipe .recipe-body-content .ct-methods {
   border-bottom: 1px solid $color-border;
 
   @media (max-width: 600px) {
-    grid-template-areas: "outcome time" "name name" "oven oven";
-
-    &:has(.ct-doneness) {
-      grid-template-areas: "outcome outcome" "time time" "name name" "oven oven";
-    }
+    grid-template-areas: "outcome outcome" "time time" "name name" "oven oven";
   }
 }
 
@@ -221,10 +228,9 @@ article.recipe .recipe-body-content .ct-methods {
   font-family: $font-label;
   font-weight: 600;
 
-  // Wide enough for the widest by-doneness line ("medium 1h20m – 1h50m");
-  // narrower and its last figure drops to a line of its own.
   @media (max-width: 600px) {
-    max-width: 12rem;
+    justify-self: start;
+    text-align: left;
   }
 }
 
@@ -288,26 +294,31 @@ article.recipe .recipe-body-content .ct-methods {
   }
 }
 
-// A method whose rate depends on doneness shows every level, stacked (#246).
-// Each figure must not break mid-span; the stacking is between levels, not
-// inside one.
-.ct-doneness {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: $space-xxs;
-}
-
-.ct-doneness-level {
+// The right-hand column, one line each: the temperature to act on, what it
+// rests to, when to start checking, and the whole estimated time, each a step
+// quieter than the one above.
+.ct-temp,
+.ct-temp-sub,
+.ct-check,
+.ct-total {
   display: block;
 }
 
-.ct-doneness-label {
-  // Named explicitly: this sits inside .ct-method-time, which is Plex Mono,
-  // and "rare" is a label, not a figure you act on.
-  font-family: $font-headings;
+.ct-temp {
+  font-size: 1rem;
+  color: $color-text;
+}
+
+.ct-temp-sub,
+.ct-check {
+  font-size: 0.78rem;
+  color: $color-clear-text;
+  margin-top: $space-xxs;
+}
+
+.ct-total {
+  font-size: 0.7rem;
   font-weight: 400;
   color: $color-clear-text;
-  margin-right: $space-sm;
-  font-size: 0.85em;
+  margin-top: $space-xxs;
 }

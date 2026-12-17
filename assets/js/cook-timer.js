@@ -1,16 +1,9 @@
 /* cook-timer.js
-   The cook timer's DOM wiring: a protein and a weight in, every method's time
-   out. Reads _data/food/cooking_methods.yml and
-   _data/food/internal_temperatures.yml, serialised into the page as JSON.
-
-   The arithmetic is not in this file. It lives in assets/js/cook-schedule.js
-   as HTF.cookSchedule, which must load FIRST (tests/test_site_config.py
-   guards the order, and that no maths moves back here).
-
-   Not every method row is a formula, and none is coerced into a number: a
-   `disputed` or `unparsed` row declines to be timed, and the page says
-   "won't guess". A refusal is a real answer here, not a gap. The shapes are
-   handled in HTF.cookSchedule.resolve. */
+   The methods page's DOM wiring: a protein, a weight and a doneness in; every
+   method's temperature and times out. Reads _data/food/cooking_methods.yml
+   and _data/food/internal_temperatures.yml, serialised into the page as JSON.
+   The arithmetic lives in assets/js/cook-schedule.js (HTF.cookSchedule),
+   which must load FIRST (tests/test_site_config.py guards the order). */
 
 (function () {
   "use strict";
@@ -26,63 +19,60 @@
   var els = {
     protein: root.querySelector("#ct-protein"),
     weight: root.querySelector("#ct-weight"),
-    // Outside #ct-calculator, so it is hidden on its own when the dropdown
-    // says fish.
+    // Outside #ct-calculator, so each is hidden on its own for fish.
     weightField: root.querySelector("#ct-weight-field"),
+    doneness: root.querySelector("#ct-doneness"),
     heading: root.querySelector("#ct-protein-name"),
-    doneat: root.querySelector("#ct-doneat"),
+    chartLink: root.querySelector("#ct-chart-link"),
     methods: root.querySelector("#ct-method-groups"),
     summary: root.querySelector("#ct-summary"),
-    // The two halves the dropdown swaps between (#412).
     calculator: root.querySelector("#ct-calculator"),
     fish: root.querySelector("#ct-fish-shellfish")
   };
 
-  /* --- render -------------------------------------------------------------- */
+  /* The chosen level, kept across a protein change where the new protein
+     has it, so beef rare to lamb stays rare. */
+  var chosen = null;
 
-  /* A range may break only at its dash: each half goes in a nowrap span so
-     the time column can wrap without splitting a figure. The split string is
-     the separator HTF.cookSchedule.span writes. */
+  function label(level) {
+    var s = level.replace(/_/g, " ");
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  /* A range may break only at its dash. */
   function spanHtml(lo, hi) {
     return CS.span(lo, hi).split(" – ").map(function (half) {
       return "<span class='ct-t'>" + half + "</span>";
     }).join(" – ");
   }
 
-  /* One method's time. A by_doneness method shows EVERY level (#246);
-     everything else is a single span. */
-  function timeHtml(r) {
-    if (!r.ok) return null;
-    if (!r.levels || r.levels.length < 2) return spanHtml(r.lo, r.hi);
-    return "<span class='ct-doneness'>" + r.levels.map(function (lv) {
-      /* A space between the word and the figure, so a capped time column
-         can break there rather than overflow. */
-      return "<span class='ct-doneness-level'>" +
-               "<span class='ct-doneness-label'>" + lv.label + "</span> " +
-               spanHtml(lv.lo, lv.hi) +
-             "</span>";
-    }).join("") + "</span>";
-  }
-
-  /* One method, as a block: the outcome and the time on the first line, the
-     method's name under them, then the oven setting. `oven` is a list of
-     short lines, each in its own span so a stage never wraps into the next. */
-  function methodHtml(method, r) {
+  /* One method as a block: outcome, name and oven stages on the left; on the
+     right the temperature, the line under it, when to start checking, and the
+     estimated time. */
+  function methodHtml(method, kg, doneness, all) {
     var oven = [].concat(method.oven).map(function (line) {
       return "<span class='ct-oven-line'>" + line + "</span>";
     }).join("");
+    var t = CS.tempLines(TEMPS, method.temp_ref, doneness) || { head: "", sub: "" };
+    var r = CS.resolve(method, kg, doneness, all);
+    var check = CS.checkFrom(method, kg, doneness, all);
+    var when = check === null
+      ? "<span class='ct-check'>go by the probe</span>"
+      : "<span class='ct-check'>start checking at <span class='ct-t'>" + CS.hhmm(check) + "</span></span>" +
+        (r.ok ? "<span class='ct-total'>about " + spanHtml(r.lo, r.hi) + " in all</span>" : "");
     return "<li class='ct-method'>" +
       "<span class='ct-method-outcome'>" + method.outcome + "</span>" +
-      "<span class='ct-method-time'>" + (r.ok ? timeHtml(r) : "<em>won’t guess</em>") + "</span>" +
+      "<span class='ct-method-time'>" +
+        "<span class='ct-temp'>" + t.head + "</span>" +
+        (t.sub ? "<span class='ct-temp-sub'>" + t.sub + "</span>" : "") +
+        when +
+      "</span>" +
       "<span class='ct-method-name'>" + method.name + "</span>" +
       "<span class='ct-method-oven'>" + oven + "</span>" +
     "</li>";
   }
 
-  /* A cut group's heading. The data writes a group as "name — the cuts it
-     covers", split on the dash here. The name sits in its own span because
-     the rule under it is an inline background that measures the lettering
-     (.ct-group-title in _sass/food/_timings.scss). */
+  /* A cut group's heading: "name — the cuts it covers", split on the dash. */
   function groupHtml(name) {
     var bits = name.split(" — ");
     return "<h3 class='ct-group-name'><span class='ct-group-title'>" + bits[0] + "</span>" +
@@ -90,111 +80,88 @@
     "</h3>";
   }
 
+  /* One button per level the protein has, and none where it has none. */
+  function drawDoneness(levels) {
+    if (levels.indexOf(chosen) < 0) chosen = levels[0] || null;
+    els.doneness.hidden = !levels.length;
+    els.doneness.innerHTML = levels.map(function (l) {
+      return "<button type='button' class='ct-level' data-level='" + l + "' aria-pressed='" +
+        (l === chosen) + "'>" + label(l) + "</button>";
+    }).join("");
+  }
+
   function render() {
-    /* The swap, before anything else: the fish entry is not in METHODS, so
-       `protein` would be undefined and every line below would throw on
-       protein.label. */
+    /* The swap first: the fish entry is not in METHODS. */
     var showingFish = els.protein.value === FISH_KEY;
-    if (els.calculator) els.calculator.hidden = showingFish;
-    if (els.weightField) els.weightField.hidden = showingFish;
-    if (els.fish) els.fish.hidden = !showingFish;
-    if (showingFish) return;
+    els.calculator.hidden = showingFish;
+    els.weightField.hidden = showingFish;
+    els.fish.hidden = !showingFish;
+    if (showingFish) { els.doneness.hidden = true; return; }
 
     var protein = METHODS[els.protein.value];
     var kg = parseFloat(els.weight.value);
-    var doneness = "rare";
 
-    els.methods.innerHTML = "";
-
-    /* The heading and the finishing temperature are about the protein, not
-       the weight, so both are written before the weight is checked: an
-       emptied weight box must not blank the heading. */
     els.heading.textContent = protein.label;
-
-    var temp = CS.finishingTemp(TEMPS, protein.internal_temp_ref);
-    els.doneat.innerHTML = temp
-      ? "<strong>Done at " + temp + "</strong>" +
-        /* Built at runtime, so no link test or build scanner sees this href:
-           check it by hand if the charts page moves (#384). Relative, not
-           root-relative: JS has no `relative_url`, and a literal /food/...
-           would drop the baseurl and 404 in production only. */
-        (protein.chart_anchor
-          ? "<a href='../internal-temperatures/#" + protein.chart_anchor +
-            "'>see other doneness</a>"
-          : "")
-      : "";
+    /* Relative, not root-relative: JS has no `relative_url`. */
+    els.chartLink.href = "../internal-temperatures/#" + protein.chart_anchor;
+    drawDoneness(CS.levelsFor(TEMPS, protein.methods));
+    els.methods.innerHTML = "";
 
     if (!kg || kg <= 0) {
       els.summary.textContent = "Enter a weight to see how long each method takes.";
       return;
     }
-
-    /* The box's own min and max are the range the data is good for; a browser
-       does not enforce them on typing, and past them a time is nonsense
-       ("550000000h"). PLACEHOLDER COPY, not Helen's words yet. */
     var lo = parseFloat(els.weight.min), hi = parseFloat(els.weight.max);
     if ((isFinite(lo) && kg < lo) || (isFinite(hi) && kg > hi)) {
       els.summary.textContent = "Times are worked out for " + els.weight.min +
         " to " + els.weight.max + " kg.";
       return;
     }
-
-    /* Cleared, or the prompt above would be stranded over a filled list once
-       a weight is typed. */
     els.summary.textContent = "";
 
-    /* One section per cut group, in the data's own order, each a list of
-       methods (#1329; shape in _sass/food/_timings.scss). Within a group:
-       shortest first, decliners last (HTF.cookSchedule.orderMethods). */
-    var ordered = CS.orderMethods(protein.methods, kg, doneness);
+    /* One section per cut group in the data's order; shortest first within. */
+    var ordered = CS.orderMethods(protein.methods, kg, chosen);
     var groups = [];
-    protein.methods.forEach(function (method) {
-      if (groups.indexOf(method.group) < 0) groups.push(method.group);
+    protein.methods.forEach(function (m) {
+      if (groups.indexOf(m.group) < 0) groups.push(m.group);
     });
-
     els.methods.innerHTML = groups.map(function (group) {
-      var items = ordered.filter(function (method) { return method.group === group; })
-        .map(function (method) {
-          return methodHtml(method, CS.resolve(method, kg, doneness, protein.methods));
-        }).join("");
+      var items = ordered.filter(function (m) { return m.group === group; })
+        .map(function (m) { return methodHtml(m, kg, chosen, protein.methods); }).join("");
       return "<section class='ct-group'>" + groupHtml(group) +
         "<ul class='ct-methods'>" + items + "</ul></section>";
     }).join("");
   }
 
-  /* Fish and shellfish are a dropdown entry, not a protein (#412): picking it
-     puts the calculator away and shows the static section. The value must
-     never be a key in METHODS: every entry there carries a weight-driven
-     rate, and fish is governed by thickness, shellfish by the shell opening.
-     It sits last in the list, not alphabetically among the proteins. */
+  /* Fish and shellfish are a dropdown entry, not a protein (#412), last in
+     the list. The value must never be a key in METHODS. */
   var FISH_KEY = "fish-shellfish";
-  var FISH_LABEL = "Fish and shellfish";
 
-  function fillProteins() {
-    CS.proteinOrder(METHODS).forEach(function (key) {
-      var opt = document.createElement("option");
-      opt.value = key;
-      opt.textContent = METHODS[key].label;
-      els.protein.appendChild(opt);
-    });
-    var fish = document.createElement("option");
-    fish.value = FISH_KEY;
-    fish.textContent = FISH_LABEL;
-    els.protein.appendChild(fish);
-  }
+  CS.proteinOrder(METHODS).forEach(function (key) {
+    var opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = METHODS[key].label;
+    els.protein.appendChild(opt);
+  });
+  var fish = document.createElement("option");
+  fish.value = FISH_KEY;
+  fish.textContent = "Fish and shellfish";
+  els.protein.appendChild(fish);
 
-  fillProteins();
-
-  /* ?protein=beef, so the temperature charts can link to the timings for one
-     protein. A name this page does not have is ignored silently.
-     ?protein=fish is the fish-and-shellfish entry: an anchor into that block
-     cannot work, because the block is hidden until the entry is picked. */
+  /* ?protein=beef from the charts; ?protein=fish is the fish entry. */
   var wanted = (location.search.match(/[?&]protein=([a-z]+)/) || [])[1];
   if (wanted === "fish") els.protein.value = FISH_KEY;
   else if (wanted && METHODS[wanted]) els.protein.value = wanted;
 
+  els.doneness.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-level]");
+    if (!b) return;
+    chosen = b.getAttribute("data-level");
+    render();
+  });
   ["input", "change"].forEach(function (evt) {
-    root.addEventListener(evt, render);
+    els.protein.addEventListener(evt, render);
+    els.weight.addEventListener(evt, render);
   });
   render();
 })();
