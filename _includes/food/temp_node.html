@@ -16,7 +16,7 @@
   {% assign tn_cks = include.cookings | split: "," %}
 {% else %}
   {% assign tn_list = "" %}
-  {% for tn_c in tn_vocab %}{% if tn.out_at[tn_c[0]] %}{% assign tn_list = tn_list | append: tn_c[0] | append: "," %}{% endif %}{% endfor %}
+  {% for tn_c in tn_vocab %}{% assign tn_k = tn_c[0] %}{% if tn.out_at[tn_k] %}{% assign tn_list = tn_list | append: tn_k | append: "," %}{% endif %}{% endfor %}
   {% assign tn_cks = tn_list | split: "," %}
 {% endif %}
 

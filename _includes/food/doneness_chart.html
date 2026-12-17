@@ -32,7 +32,7 @@
   {% if dc_out %}
     {% if dc_cks == "" %}
       {% assign dc_list = "" %}
-      {% for dc_c in site.data.food.internal_temperatures.cookings %}{% if dc_out[dc_c[0]] %}{% assign dc_list = dc_list | append: dc_c[0] | append: "," %}{% endif %}{% endfor %}
+      {% for dc_c in site.data.food.internal_temperatures.cookings %}{% assign dc_k = dc_c[0] %}{% if dc_out[dc_k] %}{% assign dc_list = dc_list | append: dc_k | append: "," %}{% endif %}{% endfor %}
       {% assign dc_cks = dc_list %}
     {% endif %}
     {% include food/temp_key.html cookings=dc_cks %}

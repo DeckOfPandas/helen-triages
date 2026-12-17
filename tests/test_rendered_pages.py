@@ -453,8 +453,10 @@ def test_every_icon_partial_class_has_a_styled_base(site):
 
 def test_every_chart_line_draws_its_bar(site):
     """Every line with an out-at figure draws its bar, and every head is
-    followed by a block that draws something."""
-    for url in ("/food/reference/internal-temperatures/", "/food/recipes/roast-beef-fillet/"):
+    followed by a block that draws something. The salmon recipe's ref names
+    no way of cooking, so its chart draws every way the node has."""
+    for url in ("/food/reference/internal-temperatures/", "/food/recipes/roast-beef-fillet/",
+                "/food/recipes/teriyaki-salmon/"):
         html = page(site, url)
         fragment = chart_of(html) if "recipes" in url else html
         figures = len(re.findall(r'class="tc-fig">out at', fragment))
