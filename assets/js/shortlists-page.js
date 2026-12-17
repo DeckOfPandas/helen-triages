@@ -342,7 +342,7 @@
     var cooking = kind === 'cooking';
     list.items.forEach(function (item) {
       var ghost = ghosts[item.recipe];
-      if (item.cooking !== cooking) {
+      if ((item.cooking === true) !== cooking) {
         if (ghost && ghost.group === kind) slot.insertAdjacentHTML('beforeend', ghostHtml(item.recipe, ghost));
         return;
       }
