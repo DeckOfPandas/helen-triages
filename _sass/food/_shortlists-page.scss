@@ -956,3 +956,15 @@ $list-hues: (
   list-style: none;
   font-size: 0.9rem;
 }
+
+.shortlists-bulk-undo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-md;
+  margin: 0 0 $space-md;
+  border: 1px dashed $color-border;
+  border-radius: 4px;
+  padding: $space-sm $space-md;
+  color: $color-clear-text;
+}

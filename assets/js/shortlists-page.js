@@ -181,6 +181,15 @@
 
   var ghosts = {};
 
+  // After "cook all of these" or "put all back": the list's picks and ticks
+  // from before, with one "undo" above the groups until anything else changes.
+  var bulk = null;
+
+  function bulkHtml() {
+    return '<p class="shortlists-bulk-undo"><span class="shortlists-ghost-text">' + esc(bulk.text) +
+      '</span> <button type="button" class="shortlists-text-button" data-undo-all>undo</button></p>';
+  }
+
   function ghostHtml(stored, ghost) {
     return '<li class="shortlists-ghost" data-ghost="' + esc(stored) + '" style="min-height:' + ghost.height + 'px">' +
       '<span class="shortlists-ghost-text">' + esc(ghost.title + (ghost.group === 'running' ? ': cooking' : ': back in the running')) +
@@ -372,12 +381,13 @@
     var hasGhost = function (kind) {
       return list.items.some(function (item) { var g = ghosts[item.recipe]; return g && g.group === kind; });
     };
+    if (bulk && bulk.list !== list.id) bulk = null;
     if (!list.items.length) {
       body.innerHTML = '<p class="shortlists-empty">Nothing on ' + esc(list.name) + ' yet.</p>' +
         '<p class="shortlists-browse"><a class="shortlists-link" href="' +
         esc(V.intoUrl(indexUrl, list.id)) + '">Browse recipes to fill it</a></p>';
     } else {
-      body.innerHTML =
+      body.innerHTML = (bulk ? bulkHtml() : '') +
         (n || hasGhost('cooking') ? groupHtml('cooking', 'cooking',
           (n > 1 ? ' <button type="button" class="shortlists-text-button" data-arrange-cooking aria-pressed="' +
             arrangingCooking + '">' + (arrangingCooking ? 'done' : 'arrange') + '</button>' : '') +
@@ -454,6 +464,7 @@
     } else {
       ghosts[stored] = { group: on ? 'running' : 'cooking', height: card.offsetHeight, title: title };
     }
+    bulk = null;
     lists.setCooking(id, stored, on);
     untickLines(id, stored);
     render();
@@ -488,15 +499,28 @@
       turn(listId, stored, ghosts[stored].group === 'cooking', undo);
       return;
     }
+    if (ev.target.closest('[data-undo-all]') && bulk) {
+      lists.restorePicked(bulk.list, bulk.before);
+      bulk = null;
+      render();
+      focusHeading();
+      announce('Undone. Cooking ' + V.ofText(lists.get(listId)) + '.');
+      return;
+    }
     var all = ev.target.closest('[data-cook-all], [data-put-all-back]');
     if (!all) return;
     var on = all.hasAttribute('data-cook-all');
     var list = lists.get(listId);
+    var moved = list.items.filter(function (item) { return item.cooking !== on; }).length;
+    var before = lists.picked(listId);
     list.items.forEach(function (item) { if (item.cooking !== on) untickLines(listId, item.recipe); });
     lists.setAllCooking(listId, on);
     ghosts = {};
+    bulk = { list: listId, before: before,
+      text: V.countText(moved) + (on ? ' moved to cooking.' : ' put back in the running.') };
     render();
-    focusHeading();
+    var undoAll = body.querySelector('[data-undo-all]');
+    if (undoAll) undoAll.focus({ preventScroll: true });
     announce((on ? 'Cooking all of ' : 'Put all back on ') + list.name + '.');
   });
 
@@ -693,6 +717,7 @@
     if (!ev.target.closest('[data-arrange-cooking]')) return;
     arrangingCooking = !arrangingCooking;
     ghosts = {};
+    bulk = null;
     render();
     var target = arrangingCooking ? body.querySelector('[data-reorder-grip]') : body.querySelector('[data-arrange-cooking]');
     if (target) target.focus();
