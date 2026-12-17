@@ -4,16 +4,13 @@ title: "Internal Temperatures"
 permalink: /food/reference/internal-temperatures/
 ---
 
-{% comment %} Every number here comes from _data/food/internal_temperatures.yml, via its
-   numeric fields (out_at_min/out_at_max/rested_min/rested_max, which
-   tests/test_reference_data.py holds to the display strings). Change a
-   temperature in the data file and this page moves. Recipe pages link here.
-   There is no redirect from the old /food/reference/temperatures/ (#384).
-{% endcomment %}
+{% comment %} Every figure here is drawn from _data/food/internal_temperatures.yml by
+   _includes/food/temp_node.html, and the references from
+   temperature_references.yml. Change a figure in the data and the page moves.
+   Recipe pages link here by each node's chart_anchor. No redirect from the old
+   /food/reference/temperatures/ (#384). {% endcomment %}
 
 {% assign t = site.data.food.internal_temperatures %}
-
-
 {% capture axis %}{% include food/temp_axis.html %}{% endcapture %}
 
 <article class="recipe">
@@ -23,288 +20,192 @@ permalink: /food/reference/internal-temperatures/
 
   <div class="recipe-body-content">
 
-    {% comment %} Contents: an id on each h2 and a plain list of anchors, overview last
-       because it is a summary of the others. The list is the page's navigation
-       (#1327): _sass/food/_temperature-chart.scss sticks it to the top as a row of
-       chips, so there is no "top" link under a chart. One word a chip, so every
-       chip is on screen: the row wraps and never scrolls sideways. {% endcomment %}
+    {% comment %} The contents: one-word chips, stuck to the top, wrapping rather than
+       scrolling (#1327). {% endcomment %}
     <ul class="tc-contents">
       <li><a href="#beef-steak">Steak</a></li>
       <li><a href="#beef-tender-roasting-cuts">Beef</a></li>
-      <li><a href="#fish-salmon">Salmon</a></li>
-      <li><a href="#ham">Ham</a></li>
       <li><a href="#lamb">Lamb</a></li>
-      <li><a href="#pork">Pork</a></li>
-      <li><a href="#poultry">Poultry</a></li>
       <li><a href="#venison-tender-roasting-cuts">Venison</a></li>
+      <li><a href="#pork">Pork</a></li>
+      <li><a href="#ham">Ham</a></li>
+      <li><a href="#poultry">Poultry</a></li>
+      <li><a href="#fish-salmon">Fish</a></li>
       <li><a href="#slow-cooked-cuts">Slow-cooked</a></li>
       <li><a href="#all">All</a></li>
+      <li><a href="#references">References</a></li>
     </ul>
 
-    {% comment %} No link to the calculator under the contents list (#368): every section
-       below carries its own. {% endcomment %}
-
     <h2 class="recipe-section-heading" id="beef-steak"><span class="section-heading-text section-heading-text--reference">Beef: steak</span></h2>
-    {% comment %} No "cooking methods" link for steak: there is no steak methods table (#382). {% endcomment %}
-
-    {% include food/temp_key.html rested=true carry=true %}
+    {% comment %} No methods link: there are no steak timings (#382). {% endcomment %}
+    {% include food/temp_key.html cookings="pan" %}
     <div class="tc">
       <div class="tc-plot">
-        {% for level in t.steak.doneness %}
-          {% comment %} spec is assigned first because Jekyll's include tag
-             rejects bracket indexing in a parameter -- `spec=level[1]` is a
-             build-crashing syntax error, not a silent nil. {% endcomment %}
-          {% assign label = level[0] | replace: "_", " " | capitalize %}
-          {% assign spec = level[1] %}
-          {% include food/temp_row.html label=label spec=spec %}
-        {% endfor %}
+        {% include food/temp_official.html kind=t.steak.official %}
+        {% include food/temp_node.html node=t.steak cookings="pan" %}
       </div>
       {{ axis }}
     </div>
 
-    {% comment %} The slow-cooked cuts have one section of their own, near the foot of the
-       page. Each roasting chart they came from carries a second link on its
-       crosslink line, to that section. {% endcomment %}
-
-    <h2 class="recipe-section-heading" id="beef-tender-roasting-cuts"><span class="section-heading-text section-heading-text--reference">Beef: tender roasting cuts</span></h2>
+    <h2 class="recipe-section-heading" id="beef-tender-roasting-cuts"><span class="section-heading-text section-heading-text--reference">Beef: roasting joints</span></h2>
     <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=beef">cooking methods and timings &rarr;</a> <a class="tc-crosslink" href="#slow-cooked-cuts">slow-cooked cuts &rarr;</a></p>
-
-    {% include food/temp_key.html rested=true carry=true %}
+    {% include food/temp_key.html cookings="hot_oven,low_oven,wellington" %}
     <div class="tc">
       <div class="tc-plot">
-        {% for level in t.beef.tender_roast.doneness %}
-          {% comment %} spec is assigned first because Jekyll's include tag
-             rejects bracket indexing in a parameter -- `spec=level[1]` is a
-             build-crashing syntax error, not a silent nil. {% endcomment %}
-          {% assign label = level[0] | replace: "_", " " | capitalize %}
-          {% assign spec = level[1] %}
-          {% include food/temp_row.html label=label spec=spec %}
-        {% endfor %}
-      </div>
-      {{ axis }}
-    </div>
-
-    <h2 class="recipe-section-heading" id="fish-salmon"><span class="section-heading-text section-heading-text--reference">Fish: salmon</span></h2>
-    {% comment %} ?protein=fish, not #fish: the fish list on the methods page is hidden until
-       the dropdown picks "Fish and shellfish", so a bare anchor scrolls to
-       nothing. cook-timer.js reads ?protein=fish as that dropdown entry. {% endcomment %}
-    <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=fish">cooking methods &rarr;</a></p>
-
-    {% include food/temp_key.html rested=true %}
-    <div class="tc">
-      <div class="tc-plot">
-        <div class="tc-unsafe" style="--t:{{ t.fish.salmon.safety_min }};"></div>
-        <div class="tc-threshold-label" style="--t:{{ t.fish.salmon.safety_min }};">{{ t.fish.salmon.safety_label }} &rarr;</div>
-        {% for level in t.fish.salmon.doneness %}
-          {% comment %} spec is assigned first because Jekyll's include tag
-             rejects bracket indexing in a parameter -- `spec=level[1]` is a
-             build-crashing syntax error, not a silent nil. {% endcomment %}
-          {% assign label = level[0] | replace: "_", " " | capitalize %}
-          {% assign spec = level[1] %}
-          {% include food/temp_row.html label=label spec=spec %}
-        {% endfor %}
-      </div>
-      {{ axis }}
-    </div>
-
-    {% comment %} No note under any chart, at Helen's instruction. The shaded zone and its
-       label on the plot carry the figure; the full safety notes stay in
-       internal_temperatures.yml. {% endcomment %}
-
-    <h2 class="recipe-section-heading" id="ham"><span class="section-heading-text section-heading-text--reference">Ham</span></h2>
-    <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=ham">cooking methods and timings &rarr;</a></p>
-
-    {% include food/temp_key.html rested=true %}
-    <div class="tc">
-      <div class="tc-plot">
-        <div class="tc-unsafe" style="--t:{{ t.ham.fresh.safety_min }};"></div>
-        <div class="tc-threshold-label" style="--t:{{ t.ham.fresh.safety_min }};">{{ t.ham.fresh.safety_label }} &rarr;</div>
-        {% for level in t.ham.fresh.doneness %}
-          {% assign label = level[0] | replace: "_", " " | capitalize %}
-          {% assign spec = level[1] %}
-          {% include food/temp_row.html label=label spec=spec %}
-        {% endfor %}
-        {% assign cured = t.ham.cured %}
-        {% include food/temp_row.html label="Cured" spec=cured %}
+        {% include food/temp_official.html kind=t.beef.joint.official %}
+        {% include food/temp_node.html node=t.beef.joint cookings="hot_oven,low_oven,wellington" %}
       </div>
       {{ axis }}
     </div>
 
     <h2 class="recipe-section-heading" id="lamb"><span class="section-heading-text section-heading-text--reference">Lamb</span></h2>
     <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=lamb">cooking methods and timings &rarr;</a> <a class="tc-crosslink" href="#slow-cooked-cuts">slow-cooked cuts &rarr;</a></p>
-
-    {% include food/temp_key.html rested=true carry=true %}
+    {% include food/temp_key.html cookings="hot_oven,low_oven,rack" %}
     <div class="tc">
       <div class="tc-plot">
-        {% for level in t.lamb.roasting.doneness %}
-          {% assign label = level[0] | replace: "_", " " | capitalize %}
-          {% assign spec = level[1] %}
-          {% include food/temp_row.html label=label spec=spec %}
-        {% endfor %}
+        {% include food/temp_official.html kind=t.lamb.joint.official %}
+        {% include food/temp_node.html node=t.lamb.joint cookings="hot_oven,low_oven,rack" %}
+      </div>
+      {{ axis }}
+    </div>
+
+    <h2 class="recipe-section-heading" id="venison-tender-roasting-cuts"><span class="section-heading-text section-heading-text--reference">Venison</span></h2>
+    <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=venison">cooking methods and timings &rarr;</a> <a class="tc-crosslink" href="#slow-cooked-cuts">slow-cooked cuts &rarr;</a></p>
+    {% include food/temp_key.html cookings="hot_oven,low_oven,loin" %}
+    <div class="tc">
+      <div class="tc-plot">
+        {% include food/temp_official.html kind=t.venison.joint.official %}
+        {% include food/temp_node.html node=t.venison.joint cookings="hot_oven,low_oven,loin" %}
       </div>
       {{ axis }}
     </div>
 
     <h2 class="recipe-section-heading" id="pork"><span class="section-heading-text section-heading-text--reference">Pork</span></h2>
     <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=pork">cooking methods and timings &rarr;</a> <a class="tc-crosslink" href="#slow-cooked-cuts">slow-cooked cuts &rarr;</a></p>
-
-    {% include food/temp_key.html rested=true carry=true %}
+    {% include food/temp_key.html cookings="hot_oven,low_oven,tenderloin" %}
     <div class="tc">
       <div class="tc-plot">
-        {% comment %} The shaded zone is pork's FSA line. internal_temperatures.yml flags pork's
-           "medium" as not clearing UK guidance in a safety_note; here the shading says
-           it. Medium's rested figure clears nothing either: FSA's table is about
-           temperature held, not passed through. {% endcomment %}
-        <div class="tc-unsafe" style="--t:{{ t.pork.roasting.safety_min }};"></div>
-        <div class="tc-threshold-label" style="--t:{{ t.pork.roasting.safety_min }};">{{ t.pork.roasting.safety_label }} &rarr;</div>
-        {% for level in t.pork.roasting.doneness %}
-          {% assign label = level[0] | replace: "_", " " | capitalize %}
-          {% assign spec = level[1] %}
-          {% include food/temp_row.html label=label spec=spec %}
-        {% endfor %}
+        {% include food/temp_official.html kind=t.pork.joint.official %}
+        {% include food/temp_node.html node=t.pork.joint cookings="hot_oven,low_oven,tenderloin" %}
       </div>
       {{ axis }}
     </div>
 
+    {% comment %} A fresh ham is a pork leg, so its chart is pork's, with medium named the
+       way ham's recipes say it. Two charts, one heading: the subtitles tell them
+       apart. {% endcomment %}
+    <h2 class="recipe-section-heading" id="ham"><span class="section-heading-text section-heading-text--reference">Ham</span></h2>
+    <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=ham">cooking methods and timings &rarr;</a></p>
+    <p class="recipe-section-subtitle">Fresh</p>
+    {% include food/temp_key.html cookings="hot_oven,low_oven" %}
+    <div class="tc">
+      <div class="tc-plot">
+        {% include food/temp_official.html kind=t.pork.joint.official %}
+        {% include food/temp_node.html node=t.pork.joint cookings="hot_oven,low_oven" rename_from="medium" rename_to="Hint of pink" %}
+      </div>
+      {{ axis }}
+    </div>
+    <p class="recipe-section-subtitle">Gammon</p>
+    {% include food/temp_key.html cookings="roasted,steamed_or_simmered" %}
+    <div class="tc">
+      <div class="tc-plot">
+        {% include food/temp_official.html kind=t.ham.gammon.official %}
+        {% include food/temp_node.html node=t.ham.gammon cookings="roasted,steamed_or_simmered" %}
+      </div>
+      {{ axis }}
+    </div>
+
+    {% comment %} On a whole bird both readings must pass: the breast's out-at and rests-to,
+       and the leg's own figure, which takes no rise. {% endcomment %}
     <h2 class="recipe-section-heading" id="poultry"><span class="section-heading-text section-heading-text--reference">Poultry</span></h2>
     <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=chicken">cooking methods and timings &rarr;</a></p>
-    {% comment %} No "by the thigh" subtitle or wording on the rows: where to probe stays in
-       the data's endpoint strings, which a recipe page and the calculator's "Done
-       at" line print. {% endcomment %}
-
-    {% include food/temp_key.html solid="reaches" %}
+    {% include food/temp_key.html cookings="hot_oven,low_oven" %}
     <div class="tc">
       <div class="tc-plot">
-        {% comment %} Most of these rows sit on top of each other: one endpoint covers every
-           whole bird. Duck breast closes the chart as one span over its levels,
-           which the chart below draws one by one. {% endcomment %}
-        {% for bird in t.poultry %}
-          {% if bird[1].doneness %}{% continue %}{% endif %}
-          {% assign label = bird[0] | replace: "_", " " | capitalize | append: " (whole)" %}
-          {% assign spec = bird[1] %}
-          {% include food/temp_row.html label=label spec=spec %}
-        {% endfor %}
-        {% include food/temp_span.html label="Duck breast" doneness=t.poultry.duck_breast_separate.doneness %}
+        {% include food/temp_official.html kind=t.poultry.whole.official %}
+        {% include food/temp_node.html node=t.poultry.whole.breast cookings="hot_oven,low_oven" label="Breast, on the bird" %}
+        {% include food/temp_node.html node=t.poultry.whole.leg label="Leg, on the bird" %}
+        {% include food/temp_node.html node=t.poultry.whole_duck_or_goose.thigh label="Duck or goose, thigh" %}
+        {% include food/temp_node.html node=t.poultry.duck_leg label="Duck legs" %}
+        {% include food/temp_node.html node=t.poultry.chicken_leg label="Chicken legs and thighs" %}
       </div>
       {{ axis }}
     </div>
 
-    {% comment %} Duck breast cooked on its own is a spectrum, so it is its own chart under
-       the same heading, with no subtitle: duck is poultry. Each row names the
-       duck, since nothing above the chart does. {% endcomment %}
-    {% include food/temp_key.html rested=true carry=true %}
+    <h2 class="recipe-section-heading" id="duck-breast"><span class="section-heading-text section-heading-text--reference">Duck breast</span></h2>
+    {% include food/temp_key.html cookings="pan" %}
     <div class="tc">
       <div class="tc-plot">
-        {% for level in t.poultry.duck_breast_separate.doneness %}
-          {% assign label = level[0] | replace: "_", " " | prepend: "Duck breast, " %}
-          {% assign spec = level[1] %}
-          {% include food/temp_row.html label=label spec=spec %}
-        {% endfor %}
+        {% include food/temp_official.html kind=t.poultry.duck_breast.official %}
+        {% include food/temp_node.html node=t.poultry.duck_breast cookings="pan" %}
       </div>
       {{ axis }}
     </div>
 
-    {% comment %} Venison links to the calculator like every other section: it has an entry
-       in _data/food/cooking_methods.yml, which is what ?protein=venison selects. {% endcomment %}
-
-    <h2 class="recipe-section-heading" id="venison-tender-roasting-cuts"><span class="section-heading-text section-heading-text--reference">Venison: tender roasting cuts</span></h2>
-    <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=venison">cooking methods and timings &rarr;</a> <a class="tc-crosslink" href="#slow-cooked-cuts">slow-cooked cuts &rarr;</a></p>
-
-    {% include food/temp_key.html rested=true carry=true %}
-
-    {% comment %} Two charts, one section. Both start from the same out-at ranges, because UK
-       game sources publish core temperatures for venison rather than per cut; the
-       haunch's dotted stretches are longer because a larger joint carries further
-       out of the oven. {% endcomment %}
-    <p class="recipe-section-subtitle">Loin and tenderloin</p>
+    {% comment %} ?protein=fish, not #fish: the methods page's fish list is hidden until
+       its dropdown picks fish, and cook-timer.js reads ?protein=fish as that entry. {% endcomment %}
+    <h2 class="recipe-section-heading" id="fish-salmon"><span class="section-heading-text section-heading-text--reference">Fish: salmon</span></h2>
+    <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=fish">cooking methods &rarr;</a></p>
+    {% include food/temp_key.html cookings="hot_oven_or_pan,gentle_oven" %}
     <div class="tc">
       <div class="tc-plot">
-        {% for level in t.venison.loin.doneness %}
-          {% comment %} spec is assigned first because Jekyll's include tag
-             rejects bracket indexing in a parameter -- `spec=level[1]` is a
-             build-crashing syntax error, not a silent nil. {% endcomment %}
-          {% assign label = level[0] | replace: "_", " " | capitalize %}
-          {% assign spec = level[1] %}
-          {% include food/temp_row.html label=label spec=spec %}
-        {% endfor %}
+        {% include food/temp_official.html kind=t.fish.salmon.official %}
+        {% include food/temp_node.html node=t.fish.salmon cookings="hot_oven_or_pan,gentle_oven" %}
       </div>
       {{ axis }}
     </div>
 
-    {% comment %} No rest time in the subtitle. The subtitle stays because two charts share
-       one heading and this is how you tell them apart. {% endcomment %}
-    <p class="recipe-section-subtitle">Haunch</p>
+    <h2 class="recipe-section-heading" id="fish-other"><span class="section-heading-text section-heading-text--reference">Fish: others</span></h2>
+    <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=fish">cooking methods &rarr;</a></p>
+    {% include food/temp_key.html cookings="hot_oven_or_pan,gentle_oven" %}
     <div class="tc">
       <div class="tc-plot">
-        {% for level in t.venison.haunch.doneness %}
-          {% assign label = level[0] | replace: "_", " " | capitalize %}
-          {% assign spec = level[1] %}
-          {% include food/temp_row.html label=label spec=spec %}
-        {% endfor %}
+        {% include food/temp_node.html node=t.fish.white_fish cookings="hot_oven_or_pan,gentle_oven" label="White fish" %}
+        {% include food/temp_node.html node=t.fish.swordfish cookings="hot_oven_or_pan" label="Swordfish" %}
+        {% include food/temp_node.html node=t.fish.monkfish cookings="hot_oven_or_pan" label="Monkfish" %}
       </div>
       {{ axis }}
     </div>
-
-    {% comment %} No shaded zone on either chart, deliberately: FSA treats a whole cut of
-       venison as it treats beef and lamb, so there is no line to draw. No note
-       saying so either (#872). {% endcomment %}
+    <p class="recipe-section-subtitle">Tuna</p>
+    <div class="tc">
+      <div class="tc-plot">
+        {% include food/temp_node.html node=t.fish.tuna cookings="" %}
+      </div>
+      {{ axis }}
+    </div>
 
     <h2 class="recipe-section-heading" id="slow-cooked-cuts"><span class="section-heading-text section-heading-text--reference">Slow-cooked cuts</span></h2>
     <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}">cooking methods and timings &rarr;</a></p>
     <p class="recipe-section-subtitle">beef brisket, chuck and short rib; lamb and pork shoulder, breast and belly; venison shoulder, neck and shank</p>
-
-    {% comment %} Every row here is a tenderness threshold, not a doneness, and they sit
-       close together, which is why this is one section rather than a row on each
-       roasting chart. No key: each value already reads "tender at". The methods
-       link carries no ?protein= because the slow-cooked groups live under more
-       than one of the dropdown's proteins. {% endcomment %}
     <div class="tc">
       <div class="tc-plot">
-        {% include food/temp_row.html label="Beef" spec=t.beef.tough_cuts %}
-        {% include food/temp_row.html label="Lamb" spec=t.lamb.slow_cooked %}
-        {% include food/temp_row.html label="Pork" spec=t.pork.slow_cooked %}
-        {% include food/temp_row.html label="Venison" spec=t.venison.shoulder %}
+        {% include food/temp_node.html node=t.slow_cooked label="Beef, lamb, pork, venison" %}
       </div>
       {{ axis }}
     </div>
 
+    {% comment %} Each row links up to its own section (#1501), and is computed from the
+       node, so it moves with the data. {% endcomment %}
     <h2 class="recipe-section-heading" id="all"><span class="section-heading-text section-heading-text--reference">All</span></h2>
     <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}">cooking methods and timings &rarr;</a></p>
+    {% include food/temp_all.html mode="rests" %}
 
-    {% include food/temp_key.html solid="served between" %}
-    <div class="tc">
-      <div class="tc-plot">
-        {% comment %} Every span below is computed from the data, not typed; see
-           _includes/food/temp_span.html for why the obvious
-           `| map: "out_at_min" | sort | first` silently returns nils here. {% endcomment %}
-        {% comment %} Each row links up to its own section (#1501): `anchor` is the
-           node's chart_anchor, which tests/test_reference_data.py holds to an id
-           on this page. {% endcomment %}
-        {% include food/temp_span.html label="Tuna" doneness=t.fish.tuna.doneness anchor=t.fish.tuna.chart_anchor %}
-        {% include food/temp_span.html label="Salmon" doneness=t.fish.salmon.doneness anchor=t.fish.salmon.chart_anchor %}
-        {% include food/temp_span.html label="Steak" doneness=t.steak.doneness anchor=t.steak.chart_anchor %}
-        {% include food/temp_span.html label="Beef roast" doneness=t.beef.tender_roast.doneness anchor=t.beef.tender_roast.chart_anchor %}
-        {% comment %} One venison row, not two: loin and haunch carry identical out-at figures,
-           and this chart plots out-at spans, so a second row would draw a bar exactly
-           on top of the first. What separates the two cuts is carryover, which the
-           section above shows. The list runs by lower bound. {% endcomment %}
-        {% include food/temp_span.html label="Venison roast" doneness=t.venison.loin.doneness anchor=t.venison.loin.chart_anchor %}
-        {% include food/temp_span.html label="Lamb roast" doneness=t.lamb.roasting.doneness anchor=t.lamb.roasting.chart_anchor %}
-        {% include food/temp_span.html label="Pork roast" doneness=t.pork.roasting.doneness anchor=t.pork.roasting.chart_anchor %}
+    <h2 class="recipe-section-heading" id="official-line"><span class="section-heading-text section-heading-text--reference">The official line</span></h2>
+    <p>UK advice is to cook these right through, to 70°C in the middle for 2 minutes: rolled joints, pork, duck and other poultry, and mince.</p>
+    <p>I like some of them pink. I don’t serve them that way to anyone very young, very old, pregnant or immunocompromised.</p>
 
-        {% comment %} The single-figure rows go through temp_row.html like every other row: it
-           builds the figure from the numbers on whichever key the node carries
-           (endpoint, target, tender_at) and says "tender at" for the last. {% endcomment %}
-        {% include food/temp_row.html label="Fish, chefs" spec=t.fish.general_chefs anchor=t.fish.general_chefs.chart_anchor %}
-        {% include food/temp_row.html label="Fish, general" spec=t.fish.general anchor=t.fish.general.chart_anchor %}
-        {% include food/temp_row.html label="Poultry (whole)" spec=t.poultry.chicken anchor=t.poultry.chicken.chart_anchor %}
-        {% include food/temp_row.html label="Duck (whole)" spec=t.poultry.duck anchor=t.poultry.duck.chart_anchor %}
-        {% include food/temp_span.html label="Duck breast" doneness=t.poultry.duck_breast_separate.doneness anchor=t.poultry.duck_breast_separate.chart_anchor %}
-        {% include food/temp_row.html label="Cured ham" spec=t.ham.cured anchor=t.ham.cured.chart_anchor %}
-        {% include food/temp_row.html label="Slow-cooked" spec=t.beef.tough_cuts anchor=t.beef.tough_cuts.chart_anchor %}
-      </div>
-      {{ axis }}
-    </div>
+    {% comment %} Grouped by `section`, in the order the sections first appear. {% endcomment %}
+    <h2 class="recipe-section-heading" id="references"><span class="section-heading-text section-heading-text--reference">References</span></h2>
+    {% assign refs = site.data.food.temperature_references.references %}
+    {% assign ref_sections = refs | map: "section" | uniq %}
+    {% for sec in ref_sections %}
+      <h3 class="tc-ref-section">{{ sec }}</h3>
+      <ul class="tc-refs">
+        {% for r in refs %}{% if r.section == sec %}
+          <li>{{ r.author }}{% unless r.author contains "?" %}.{% endunless %} <a href="{{ r.url }}">{{ r.title }}</a>{% if r.year %}, {{ r.year }}{% endif %}{% unless r.title contains "?" and r.year == nil %}.{% endunless %}</li>
+        {% endif %}{% endfor %}
+      </ul>
+    {% endfor %}
 
   </div>
 </article>

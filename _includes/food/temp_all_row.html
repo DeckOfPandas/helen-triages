@@ -1,0 +1,43 @@
+{% comment %} One row of the ALL chart: a protein's whole span, computed from its node so
+   a figure changed in the data reshapes the bar.
+   node     a node, or a `breast` / `leg` / `thigh` part of one
+   label, anchor   the row's name, and its section, which the row links up to
+   mode     "rests": one bar over everything it rests to; "both": the out-at
+            span in every way of cooking as a bar, and the rests-to span as a box
+   Variables are prefixed `ta_`: an include writes to the page's scope.
+{% endcomment %}
+{% assign ta = include.node %}
+{% assign ta_lo = 999 %}{% assign ta_hi = 0 %}{% assign ta_open = false %}
+{% assign ta_olo = 999 %}{% assign ta_ohi = 0 %}
+{% assign ta_pairs = "" | split: "" %}
+{% if ta.tender %}{% assign ta_pairs = ta_pairs | push: ta.tender %}
+{% elsif ta.best %}{% assign ta_pairs = ta_pairs | push: ta.best %}
+{% elsif ta.rests_to[0] %}{% assign ta_pairs = ta_pairs | push: ta.rests_to %}
+{% else %}{% for ta_l in ta.rests_to %}{% assign ta_pairs = ta_pairs | push: ta_l[1] %}{% endfor %}{% endif %}
+{% for ta_p in ta_pairs %}
+  {% if ta_p[0] < ta_lo %}{% assign ta_lo = ta_p[0] %}{% endif %}
+  {% if ta_p[1] == nil %}{% assign ta_open = true %}{% assign ta_top = ta_p[0] | plus: 2 %}{% else %}{% assign ta_top = ta_p[1] %}{% endif %}
+  {% if ta_top > ta_hi %}{% assign ta_hi = ta_top %}{% endif %}
+{% endfor %}
+{% for ta_c in ta.out_at %}
+  {% if ta_c[1][0] %}{% assign ta_os = "" | split: "" | push: ta_c[1] %}{% else %}{% assign ta_os = "" | split: "" %}{% for ta_l in ta_c[1] %}{% assign ta_os = ta_os | push: ta_l[1] %}{% endfor %}{% endif %}
+  {% for ta_o in ta_os %}
+    {% if ta_o[0] < ta_olo %}{% assign ta_olo = ta_o[0] %}{% endif %}
+    {% assign ta_otop = ta_o[1] | default: ta_o[0] %}
+    {% if ta_otop > ta_ohi %}{% assign ta_ohi = ta_otop %}{% endif %}
+  {% endfor %}
+{% endfor %}
+{% if ta_open %}{% assign ta_shownhi = ta_hi | minus: 2 | append: "°C+" %}{% else %}{% assign ta_shownhi = ta_hi | append: "°C" %}{% endif %}
+<div class="tc-allrow">
+<div class="tc-head"><span class="tc-row-label"><a class="tc-row-link" href="#{{ include.anchor }}">{{ include.label }}</a></span><span class="tc-value">{% if include.mode == "both" and ta_ohi > 0 %}out at {{ ta_olo }}–{{ ta_ohi }}°C, {% endif %}{% if ta.tender %}tender at {% elsif ta.best %}best at {% else %}rests to {% endif %}{% if ta_lo == ta_hi %}{{ ta_shownhi }}{% else %}{{ ta_lo }}–{{ ta_shownhi }}{% endif %}</span></div>
+<div class="tc-lines tc-lines--solo" style="--n:1; --n2:1;">
+  <div class="tc-line tc-k1"><div class="tc-track">
+    {% if include.mode == "both" and ta_ohi > 0 %}
+      <div class="tc-out-at" style="--a:{{ ta_olo }}; --b:{{ ta_ohi }};"></div>
+      <div class="tc-rested tc-rested--inline" style="--a:{{ ta_lo }}; --b:{{ ta_hi }};"></div>
+    {% else %}
+      <div class="tc-out-at" style="--a:{{ ta_lo }}; --b:{{ ta_hi }};"></div>
+    {% endif %}
+  </div></div>
+</div>
+</div>

@@ -1,0 +1,86 @@
+{% comment %} One node of _data/food/internal_temperatures.yml drawn into a .tc-plot: a
+   head line per doneness (its name and what it rests to), then a line per way
+   of cooking (its word, its out-at bar, its figure), with one rests-to box
+   shared by the lines. A single figure (tender, or at least/best) is a head
+   and one bar.
+   node       the node, or poultry.whole's `breast` / `leg`
+   cookings   comma list, in bar order; default every one the node has
+   label      the head for a node with one rests-to pair, or one figure
+   rename_from / rename_to   a level's name on this chart only
+   suggested  the level a recipe recommends, marked in place
+   Variables are prefixed `tn_`: an include writes to the page's scope.
+{% endcomment %}
+{% assign tn = include.node %}
+{% assign tn_vocab = site.data.food.internal_temperatures.cookings %}
+{% if include.cookings and include.cookings != "" %}
+  {% assign tn_cks = include.cookings | split: "," %}
+{% else %}
+  {% assign tn_list = "" %}
+  {% for tn_c in tn_vocab %}{% if tn.out_at[tn_c[0]] %}{% assign tn_list = tn_list | append: tn_c[0] | append: "," %}{% endif %}{% endfor %}
+  {% assign tn_cks = tn_list | split: "," %}
+{% endif %}
+
+{% if tn.tender or tn.best %}
+  {% if tn.tender %}{% assign tn_pair = tn.tender %}{% else %}{% assign tn_pair = tn.best %}{% endif %}
+  {% capture tn_fig %}{% include food/temp_deg.html p=tn_pair %}{% endcapture %}
+  {% if tn.tender %}{% assign tn_fig = tn_fig | prepend: "tender at " %}{% else %}{% capture tn_fig %}at least {{ tn.at_least }}°C, best at {{ tn_fig }}{% endcapture %}{% endif %}
+  <div class="tc-head"><span class="tc-row-label">{{ include.label }}</span><span class="tc-value">{{ tn_fig }}</span></div>
+  <div class="tc-lines tc-lines--solo" style="--n:1; --n2:1;">
+    <div class="tc-line tc-k1"><div class="tc-track"><div class="tc-out-at" style="--a:{{ tn_pair[0] }}; --b:{{ tn_pair[1] }};"></div></div></div>
+  </div>
+{% else %}
+  {% if tn.rests_to[0] %}
+    {% assign tn_levels = "single" | split: "," %}
+  {% else %}
+    {% assign tn_levels = "" %}
+    {% for tn_l in tn.rests_to %}{% assign tn_levels = tn_levels | append: tn_l[0] | append: "," %}{% endfor %}
+    {% assign tn_levels = tn_levels | split: "," %}
+  {% endif %}
+
+  {% for tn_key in tn_levels %}
+    {% if tn_key == "single" %}
+      {% assign tn_rt = tn.rests_to %}
+      {% assign tn_name = include.label | default: "Cooked through" %}
+    {% else %}
+      {% assign tn_rt = tn.rests_to[tn_key] %}
+      {% if include.rename_from == tn_key %}{% assign tn_name = include.rename_to %}{% else %}{% assign tn_name = tn_key | replace: "_", " " | capitalize %}{% endif %}
+    {% endif %}
+    {% assign tn_n = 0 %}
+    {% for tn_c in tn_cks %}
+      {% if tn_key == "single" %}{% assign tn_o = tn.out_at[tn_c] %}{% else %}{% assign tn_o = tn.out_at[tn_c][tn_key] %}{% endif %}
+      {% if tn_o %}{% assign tn_n = tn_n | plus: 1 %}{% endif %}
+    {% endfor %}
+    {% capture tn_rtfig %}{% include food/temp_deg.html p=tn_rt %}{% endcapture %}
+    {% if tn_rt[1] == nil %}{% assign tn_rtb = tn_rt[0] | plus: 2 %}{% else %}{% assign tn_rtb = tn_rt[1] %}{% endif %}
+    {% assign tn_sugg = false %}
+    {% if include.suggested and include.suggested == tn_key %}{% assign tn_sugg = true %}{% endif %}
+
+    <div class="tc-head{% if tn_sugg %} tc-head--suggested{% endif %}"><span class="tc-row-label">{{ tn_name }}{% if tn_sugg %}<span class="tc-suggested">this recipe</span>{% endif %}</span><span class="tc-value">rests to {{ tn_rtfig }}</span></div>
+    {% comment %} No way of cooking at all (tuna's out_at is empty on purpose): the box
+       alone, on a bare track. {% endcomment %}
+    {% if tn_cks.size == 0 %}
+    <div class="tc-lines tc-lines--bare" style="--n:1; --n2:1;">
+      <div class="tc-line"><div class="tc-track"></div></div>
+      <div class="tc-rested" style="--a:{{ tn_rt[0] }}; --b:{{ tn_rtb }};"></div>
+    </div>
+    {% continue %}
+    {% endif %}
+    <div class="tc-lines" style="--n:{{ tn_n }}; --n2:{{ tn_n | times: 2 | minus: 1 }};">
+      {% for tn_c in tn_cks %}
+        {% if tn_key == "single" %}{% assign tn_o = tn.out_at[tn_c] %}{% else %}{% assign tn_o = tn.out_at[tn_c][tn_key] %}{% endif %}
+        <div class="tc-line tc-k{{ forloop.index }}">
+          <span class="tc-word">{{ tn_vocab[tn_c].word }}</span>
+          <div class="tc-track">
+            {% if tn_o %}
+              {% if tn_o[1] == nil %}{% assign tn_ob = tn_o[0] %}{% else %}{% assign tn_ob = tn_o[1] %}{% endif %}
+              <div class="tc-out-at" style="--a:{{ tn_o[0] }}; --b:{{ tn_ob }};"></div>
+              {% if tn_rt[0] > tn_ob %}<div class="tc-carry" style="--a:{{ tn_ob }}; --b:{{ tn_rt[0] }};"></div>{% endif %}
+            {% endif %}
+          </div>
+          <span class="tc-fig">{% if tn_o %}out at {% include food/temp_deg.html p=tn_o %}{% else %}not advised{% endif %}</span>
+        </div>
+      {% endfor %}
+      {% if tn_n > 0 %}<div class="tc-rested" style="--a:{{ tn_rt[0] }}; --b:{{ tn_rtb }};"></div>{% endif %}
+    </div>
+  {% endfor %}
+{% endif %}

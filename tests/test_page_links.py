@@ -258,6 +258,10 @@ TRUSTED_DYNAMIC = (
     # front matter, out of scope as a literal `http://` href is. A dead one
     # rots silently; checking it would take a network call.
     re.compile(r"^\{\{\s*page\.source_url\s*\}\}$"),
+    # A source on the temperatures page's references list, an external
+    # address from _data/food/temperature_references.yml: out of scope for the
+    # same reason.
+    re.compile(r"^\{\{\s*r\.url\s*\}\}$"),
     # A drink page's mood chips, linking to the cocktails index filtered by
     # that mood. `index_home` is `site.data.sites[page.site_key].home`. The
     # `?mood=` query does not change the page fetched, and a stale mood is a

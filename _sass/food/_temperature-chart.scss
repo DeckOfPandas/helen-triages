@@ -8,18 +8,16 @@
 // =============================================================================
 // HELEN TRIAGES FOOD - THE TEMPERATURE CHART
 // =============================================================================
-// The site's drawing of a doneness spectrum, used by
-// /food/reference/internal-temperatures/ and by any recipe whose protein has
-// more than one doneness worth choosing between (#189). One axis in °C, one
-// row per level: the out-at range as a solid bar, the rested range as an open
-// one, and the gap between them is the carryover.
+// The site's drawing of internal temperatures, on
+// /food/reference/internal-temperatures/ and a wired recipe's doneness chart
+// (#189). One axis in °C; per doneness, a bar per way of cooking for its
+// out-at figure, one open box for what they all rest to, and a dotted line
+// between, the carryover.
 //
-// Almost no colour, on purpose. A level's magnitude is already encoded by
-// where its bar sits on the axis, so a colour ramp would state it twice.
-// Colour is spent only on what position cannot show: out-at against rested
-// (one hue, fill against outline) and the food-safety threshold, which takes
-// a hatch and a label rather than a new hue. scripts/check_chart_ramp.py prints
-// the contrast figures a ramp fails on.
+// Almost no colour, on purpose. Position already encodes the temperature, so
+// one hue does the work: the ways of cooking differ by fill and by the word
+// beside each bar, rested is an outline, and the official line takes a hatch
+// and a label rather than a new hue.
 
 // --- The scale ---------------------------------------------------------------
 // One axis for every protein, deliberately not per-protein: comparing salmon
@@ -34,12 +32,10 @@ $tc-max: 100;
 $tc-hue: $color-blinging-blackberry;
 
 $tc-bar-height: 0.85rem;
-// The bar sits right under its caption and all the air is below it, so a bar
-// groups with the caption above it and not with the next row's (#1500).
+// The air under a doneness's last bar, so the bars group with the head above
+// them and not with the next one's (#1500).
 $tc-bar-gap-below: 1.6rem;
-$tc-track-height: $tc-bar-height + $tc-bar-gap-below;
-$tc-track-gap-above: 0;
-// Headroom above the rows for the threshold's own label.
+// Headroom above the rows for the official line's label.
 $tc-threshold-height: 1.35rem;
 
 .tc {
@@ -49,51 +45,40 @@ $tc-threshold-height: 1.35rem;
   margin: 0 0 $spacing-section-gap 0;
 }
 
-// --- The plot area -----------------------------------------------------------
-// A row is two grid rows: the label and the figure share the first, and the
-// track takes the whole of the second (#1327). The track must span every
-// column: .tc-unsafe is drawn on .tc-plot and the bars on .tc-track, and the
-// two share an origin and a width only because nothing sits to the left of
-// the track (tests/test_reference_data.py pins it). The label column is
-// `max-content` and the figure takes the rest: the other way round, a long
-// figure squeezes the label to nothing and prints over it.
-.tc-row {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  column-gap: $space-md;
-  // Baseline, not start: the label and the figure are different faces with
-  // different ascents, and top-aligned they do not read as one line.
-  align-items: baseline;
+// --- The chart's columns -----------------------------------------------------
+// A chart is a word column, the plot, and a figure column (#1327's row of
+// label, figure and bar, with a way of cooking added). Every position on the
+// plot measures from the same two insets, --tc-l and --tc-r: the bars, the
+// rests-to box, the gridlines, the official line and the ticks, so none can
+// drift from another (tests/test_reference_data.py pins it). On a phone the
+// insets are zero and each word and figure sits on a line above its bar.
+$tc-word-col: 6.5rem;
+$tc-fig-col: 8.5rem;
+$tc-narrow: 600px;
+
+.tc {
+  --tc-l: #{$tc-word-col};
+  --tc-r: #{$tc-fig-col};
+
+  @media (max-width: $tc-narrow) {
+    --tc-l: 0px;
+    --tc-r: 0px;
+  }
 }
 
-.tc-row-label {
-  grid-row: 1;
-  grid-column: 1;
-  font-family: $font-headings;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: $color-text;
-  @include lettering(label);
-  line-height: 1.3;
-}
-
-.tc-track {
-  grid-row: 2;
-  grid-column: 1 / -1;
-  position: relative;
-  margin-top: $tc-track-gap-above;
-  height: $tc-track-height;
+// The width of the plot, and where a temperature sits on it, from the left
+// edge of the element the rule is on.
+$tc-plot-width: "(100% - var(--tc-l) - var(--tc-r))";
+@function tc-at($t) {
+  @return calc(var(--tc-l) + #{$tc-plot-width} * (#{$t} - #{$tc-min}) / #{$tc-max - $tc-min});
 }
 
 // --- The gridlines -----------------------------------------------------------
-// A line at every multiple of five, drawn as a gradient on the plot's
-// background: the tens, which the ticks label, in $color-border, and the fives
-// between them paler and unlabelled. Each line is its own pair of stops at the
-// position the ticks and the bars compute for the same figure, so they cannot
-// disagree. The line at $tc-max is drawn one pixel inside the edge, where a
-// line at the edge would be clipped; the left edge ($tc-min) carries none.
+// A line at every multiple of five, drawn as a gradient across the plot
+// column: the tens, which the ticks label, in $color-border, and the fives
+// between them paler. Each line is its own pair of stops at the position the
+// ticks and the bars compute for the same figure. The line at $tc-max is drawn
+// one pixel inside the edge, where a line at the edge would be clipped.
 $tc-gridline-minor: color.mix($color-border, $color-bg, 50%);
 $tc-gridlines: ();
 @for $fives from 0 through 60 {
@@ -116,88 +101,225 @@ $tc-gridlines: ();
 
 .tc-plot {
   position: relative;
-  // Room for the threshold label, which sits above the first row; without it
-  // the label overprints the first level.
+  // Room for the official line's label, above the first row.
   padding-top: $tc-threshold-height;
-  background-image: linear-gradient(to right, $tc-gridlines);
-  background-position: 0 0;
-  background-size: 100% 100%;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: $tc-threshold-height;
+    bottom: 0;
+    left: var(--tc-l);
+    right: var(--tc-r);
+    background-image: linear-gradient(to right, $tc-gridlines);
+    pointer-events: none;
+  }
 }
 
-// --- A bar -------------------------------------------------------------------
-// Positioned from two unitless custom properties, --a and --b, in °C. The
-// arithmetic lives here rather than in the markup, so changing
-// $tc-min/$tc-max moves every bar.
+// --- A doneness: its head line, then a line per way of cooking ---------------
+// The head carries the level's name and what it rests to; under it the lines
+// share one rests-to box. All the air is below the last bar (#1500).
+.tc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: $space-md;
+  margin-bottom: $space-xxs;
+}
+
+.tc-row-label {
+  font-family: $font-headings;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $color-text;
+  @include lettering(label);
+  line-height: 1.3;
+}
+
+// The figures: $font-label, the readout itself. Text wears text tokens,
+// never a bar's colour.
+.tc-value,
+.tc-fig {
+  font-family: $font-label;
+  font-size: 0.76rem;
+  color: $color-clear-text;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.tc-value {
+  font-weight: 600;
+  color: $color-text;
+}
+
+.tc-lines {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tc-l) minmax(0, 1fr) var(--tc-r);
+  align-items: center;
+  row-gap: 0.3rem;
+  margin-bottom: $tc-bar-gap-below;
+
+  // Dense, so each figure goes back up beside its word: in order, it would
+  // land below the full-width bar placed before it.
+  @media (max-width: $tc-narrow) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-auto-flow: row dense;
+    row-gap: 0.1rem;
+  }
+}
+
+// A line is its three cells laid straight into the grid above.
+.tc-line { display: contents; }
+
+.tc-word {
+  grid-column: 1;
+  font-family: $font-headings;
+  font-size: 0.72rem;
+  color: $color-clear-text;
+  line-height: 1.2;
+}
+
+.tc-fig {
+  grid-column: 3;
+  font-weight: 400;
+
+  @media (max-width: $tc-narrow) {
+    grid-column: 2;
+  }
+}
+
+.tc-track {
+  grid-column: 2;
+  position: relative;
+  height: $tc-bar-height;
+
+  @media (max-width: $tc-narrow) {
+    grid-column: 1 / -1;
+  }
+}
+
+// --- The marks ---------------------------------------------------------------
+// Positioned from two unitless custom properties, --a and --b, in °C, as a
+// share of the plot column, which is what a track and the box's grid area
+// both are.
 @mixin tc-span {
   position: absolute;
   left: calc((var(--a) - #{$tc-min}) / #{$tc-max - $tc-min} * 100%);
   width: calc((var(--b) - var(--a)) / #{$tc-max - $tc-min} * 100%);
-  // A single-figure range resolves to a = b; it must not vanish.
-  min-width: 3px;
+  // A single-figure range resolves to a = b; it must not vanish, and a
+  // striped one must still show its stripes.
+  min-width: 6px;
 }
 
-// Out-at: solid. It is the number you act on, so it is the heavier mark.
+// Out-at: a filled bar, the number you act on. Its fill says which way of
+// cooking it is (.tc-k1 to .tc-k3, below); its word says so as well.
 .tc-out-at {
   @include tc-span;
   top: 0;
-  height: $tc-bar-height;
-  background: $tc-hue;
-  border-radius: 4px;
+  bottom: 0;
+  border-radius: 3px;
 }
 
-// Rested: open, same hue. It is the same quantity at a later moment, and a
-// second hue would say "different thing".
-.tc-rested {
-  @include tc-span;
-  top: 0;
-  height: $tc-bar-height;
-  border: 2px solid rgba($tc-hue, 0.55);
-  border-radius: 4px;
-  // A ring in the page ground, so it reads as separate where it overlaps the
-  // solid bar.
-  box-shadow: 0 0 0 2px $color-bg;
-}
-
-// The carryover: a dashed hairline through the bars' middle, from the end of
-// the out-at bar to the start of the rested one.
+// The carryover: a dotted hairline from the out-at bar to the box.
 .tc-carry {
   @include tc-span;
-  top: calc(#{$tc-bar-height * 0.5} - 1px);
+  top: calc(50% - 1px);
   height: 2px;
-  background: repeating-linear-gradient(
-    to right,
-    rgba($tc-hue, 0.9) 0 3px,
-    transparent 3px 6px
-  );
+  background: repeating-linear-gradient(to right,
+    rgba($tc-hue, 0.8) 0 3px, transparent 3px 6px);
 }
 
-// --- The food-safety threshold ----------------------------------------------
-// A hatched zone plus a labelled line: everything left of the line is below
-// the cited safety figure for that protein. Hatched rather than tinted so it
-// survives greyscale and forced-colors. The percentage is of .tc-plot, and
-// is correct only while .tc-track has the same left edge and width (see
-// .tc-row). If a column ever sits to the left of the track, measure from the
-// track instead, or the line draws to the left of the temperature it claims
-// and understates the hazard.
-.tc-unsafe {
+// Rests to: one open box for every line under a head, because every way of
+// cooking rests to the same figure. Absolutely placed in the plot column's
+// grid area across the lines (--n of them; --n2 rows on a phone), so it
+// takes no cell from them.
+.tc-rested {
+  @include tc-span;
+  // Both lines named: an absolutely placed item's missing end line is the
+  // container's edge, not the column's, and the box would measure wide.
+  grid-column: 2 / 3;
+  grid-row: 1 / span var(--n);
+  top: -3px;
+  bottom: -3px;
+  border: 2px solid rgba($tc-hue, 0.6);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px $color-bg;
+  min-width: 8px;
+
+  @media (max-width: $tc-narrow) {
+    grid-column: 1 / -1;
+    grid-row: 2 / span var(--n2);
+  }
+}
+
+// The ALL chart's B form puts the box in the bar's own track, behind it.
+.tc-rested--inline {
+  z-index: -1;
+  box-shadow: none;
+}
+
+.tc-allrow .tc-track { isolation: isolate; }
+
+// A single figure: one bar, no words beside it, so no gap above the next head.
+.tc-lines--solo { row-gap: 0; }
+
+// A doneness with a rests-to figure and no way of cooking: one row, so the box
+// starts on it at every width.
+.tc-lines--bare .tc-rested {
+  @media (max-width: $tc-narrow) {
+    grid-row: 1 / span 1;
+  }
+}
+
+// --- Telling the bars apart ---------------------------------------------------
+// One hue, three fills, so the kinds survive greyscale: the first way of
+// cooking is solid, the second striped, the third pale with an edge. The
+// word beside each bar carries it too.
+@mixin tc-kind($k) {
+  @if $k == 1 {
+    background: $tc-hue;
+  } @else if $k == 2 {
+    background: repeating-linear-gradient(135deg,
+      $tc-hue 0 2px, rgba($tc-hue, 0.3) 2px 4.5px);
+  } @else {
+    background: rgba($tc-hue, 0.16);
+    box-shadow: inset 0 0 0 1.5px $tc-hue;
+  }
+}
+
+@each $k in (1, 2, 3) {
+  .tc-k#{$k} .tc-out-at,
+  .tc-k#{$k} .tc-key-out-at { @include tc-kind($k); }
+}
+
+// --- The official line ---------------------------------------------------------
+// A dashed line at the official figure, labelled. Where the advice covers the
+// whole chart (`shaded`) everything below it is hatched; hatched rather than
+// tinted, so it survives greyscale and forced colours.
+.tc-official {
   position: absolute;
   top: $tc-threshold-height;
   bottom: 0;
-  left: 0;
-  width: calc(100% * (var(--t) - #{$tc-min}) / #{$tc-max - $tc-min});
+  left: var(--tc-l);
+  width: calc(#{$tc-plot-width} * (var(--t) - #{$tc-min}) / #{$tc-max - $tc-min});
+  border-right: 2px dashed rgba($color-text, 0.45);
+  pointer-events: none;
+}
+
+.tc-official--shaded {
   background-image: repeating-linear-gradient(
     135deg,
     rgba($color-text, 0.07) 0 2px,
     transparent 2px 7px
   );
-  border-right: 2px dashed rgba($color-text, 0.45);
-  pointer-events: none;
 }
 
 .tc-threshold-label {
   position: absolute;
   top: 0;
-  left: calc(100% * (var(--t) - #{$tc-min}) / #{$tc-max - $tc-min});
+  left: tc-at(var(--t));
   transform: translateX(-100%);
   padding-right: $space-xs;
   font-family: $font-headings;
@@ -216,12 +338,12 @@ $tc-gridlines: ();
 .tc-axis-scale {
   position: relative;
   height: 1.4rem;
+  margin-left: var(--tc-l);
+  margin-right: var(--tc-r);
   border-top: 1px solid $color-border;
 }
 
-// $font-label: a tick is a number you read a position against (the rule is
-// at $font-label in _palette.scss). An explicit weight, so the ticks read as
-// data rather than as small body prose.
+// $font-label: a tick is a number you read a position against.
 .tc-tick {
   position: absolute;
   top: 0;
@@ -235,32 +357,14 @@ $tc-gridlines: ();
   white-space: nowrap;
 }
 
-// --- Direct labels -----------------------------------------------------------
-// The figures, on the label's line at the right. Text wears text tokens,
-// never the series colour. $font-label because this is the readout itself;
-// .tc-row-label is a name and stays Courier.
-.tc-value {
-  grid-row: 1;
-  grid-column: 2;
-  justify-self: end;
-  text-align: right;
-  font-family: $font-label;
-  font-weight: 600;
-  font-size: 0.76rem;
-  color: $color-clear-text;
-  line-height: 1.3;
-}
-
 // --- Key, one per chart -----------------------------------------------------
-// Each chart carries its own key and declares only the marks it draws, so an
-// entry's presence is informative. Above the plot rather than floating inside
-// it, where it would land on a row's figure. The hatched zone has no entry:
-// the threshold line's own label says what it is.
+// Each chart carries its own key, declaring the ways of cooking it draws and
+// the rests-to box. The official line has no entry: its own label names it.
 .tc-key {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: $space-lg;
+  gap: $space-sm $space-lg;
   align-items: center;
   margin: 0 0 $space-sm 0;
   font-size: 0.72rem;
@@ -280,15 +384,8 @@ $tc-gridlines: ();
     flex-shrink: 0;
   }
 
-  .tc-key-out-at   { background: $tc-hue; }
-  .tc-key-rested { border: 2px solid rgba($tc-hue, 0.55); }
-  .tc-key-carry  {
-    height: 2px;
-    background: repeating-linear-gradient(to right,
-      rgba($tc-hue, 0.9) 0 3px, transparent 3px 6px);
-  }
+  .tc-key-rested { border: 2px solid rgba($tc-hue, 0.6); }
 }
-
 
 // --- On a recipe page ---------------------------------------------------------
 // The same chart, smaller, where doneness is the eater's choice rather than
@@ -326,13 +423,9 @@ $tc-gridlines: ();
 
 // The recipe's own suggestion is marked in place on the scale, not pulled out
 // into its own box, so its distance from the other levels stays visible.
-.tc-row--suggested {
-  .tc-row-label { color: $color-text; }
-
-  .tc-out-at {
-    // A ring rather than a different hue: same quantity, same meaning.
-    box-shadow: 0 0 0 2px $color-bg, 0 0 0 4px rgba($color-blinging-blackberry, 0.45);
-  }
+.tc-head--suggested + .tc-lines .tc-out-at {
+  // A ring rather than a different hue: same quantity, same meaning.
+  box-shadow: 0 0 0 2px $color-bg, 0 0 0 4px rgba($color-blinging-blackberry, 0.45);
 }
 
 .tc-suggested {
@@ -348,16 +441,6 @@ $tc-gridlines: ();
   color: $color-recipe-link;
   line-height: 1.2;
 }
-
-// The threshold in words as well as in shading: a hatch cannot say which
-// levels clear the line, or whose figure it is.
-.doneness-safety {
-  font-size: 0.82rem;
-  color: $color-text;
-  margin: $space-md 0 0 0;
-  max-width: 62ch;
-}
-
 
 // --- Navigation ---------------------------------------------------------------
 // The charts page's contents list is a sticky bar of chips, one per section
@@ -471,7 +554,7 @@ article.recipe .tc-contents ~ .recipe-section-heading {
 // Helen's choice over the darkened link pink. The shared a:hover
 // (shared/_base.scss) is re-declared for the same reason _recipe-header.scss's
 // article link rule gives.
-.tc-row:has(.tc-row-link) { position: relative; }
+.tc-allrow { position: relative; }
 
 .tc-row-link {
   color: inherit;
@@ -491,5 +574,36 @@ article.recipe .tc-contents ~ .recipe-section-heading {
   &:focus-visible::after {
     outline: 2px solid $color-recipe-link-hover;
     outline-offset: 2px;
+  }
+}
+
+// --- References -----------------------------------------------------------------
+.tc-ref-section {
+  margin: $space-lg 0 $space-sm 0;
+  font-family: $font-headings;
+  font-size: 0.72rem;
+  letter-spacing: $letter-spacing-label;
+  text-transform: uppercase;
+  color: $color-clear-text;
+}
+
+// The sources at the foot of the charts page, two columns where there is room.
+// Scoped like .tc-contents, or the body's list rule gives each a dash.
+article.recipe .recipe-body-content .tc-refs {
+  columns: 2 20rem;
+  column-gap: $space-xl;
+  max-width: none;
+  margin: 0 0 $space-xl 0;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+
+  li {
+    break-inside: avoid;
+    margin: 0 0 $space-sm 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+
+    &::before { content: none; }
   }
 }
