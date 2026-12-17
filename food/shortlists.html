@@ -117,10 +117,10 @@ permalink: /food/shortlists/
 {% comment %} In this order: each shopping script reads the one before it as it parses
    (tests/test_site_config.py::test_the_food_shopping_scripts_load_in_dependency_order).
    The store and the view are in the layout's head. {% endcomment %}
-<script src="{{ '/assets/js/shopping-list.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/food-shopping-list.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/food-shopping-rows.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/shortlists-shop.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/drag-reorder.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/shortlists-share.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/shortlists-page.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/shopping-list.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/food-shopping-list.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/food-shopping-rows.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/shortlists-shop.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/drag-reorder.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/shortlists-share.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/shortlists-page.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

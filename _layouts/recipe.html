@@ -474,29 +474,29 @@ layout: default
 
 </article>
 
-<script src="{{ '/assets/js/back-link.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/back-link.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% comment %} page-search.js is not loaded here: _includes/page-search.html loads it with
    the box. {% endcomment %}
-<script src="{{ '/assets/js/method-toggle.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/print-link.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/method-toggle.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/print-link.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% comment %} The scaler, in dependency order (#1005): shopping-list.js is the one amount
    parser, food-shopping-list.js the food formatting built on it, food-scale.js
    one amount times a factor built on both, recipe-scale.js the wiring. Each
    reads the one before it off `HTF` at parse time, so in the wrong order the
    page throws once and the control never appears; tests/test_site_config.py
    guards the order. {% endcomment %}
-<script src="{{ '/assets/js/shopping-list.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/food-shopping-list.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/food-scale.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/recipe-scale.js' | relative_url }}"></script>
-{% if site.show_costs %}<script src="{{ '/assets/js/recipe-cost.js' | relative_url }}"></script>{% endif %}
+<script src="{{ '/assets/js/shopping-list.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/food-shopping-list.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/food-scale.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/recipe-scale.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% if site.show_costs %}<script src="{{ '/assets/js/recipe-cost.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 {% comment %} The stock and spice hints (MANUAL §8.2): their data, then the words, then
    the wiring. {% endcomment %}
 <script type="application/json" id="ingredient-hints-data">{{ site.data.food.ingredient_hints | jsonify }}</script>
-<script src="{{ '/assets/js/food-hints.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/recipe-hints.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/ingredient-ticks.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/ingredient-units.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/food-hints.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/recipe-hints.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/ingredient-ticks.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/ingredient-units.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% comment %} After the scaler and everything that redraws it: a list's own number is
    set last (#1521). {% endcomment %}
-<script src="{{ '/assets/js/recipe-lists.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/recipe-lists.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

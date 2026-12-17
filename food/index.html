@@ -395,15 +395,15 @@ permalink: /food/
   {{ site.data.food.ingredient_words | jsonify }}
 </script>
 
-<script src="{{ '/assets/js/ingredient-search.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/list-view.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/ingredient-search.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/list-view.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% comment %} filter-state.js before filters.js: filters.js reads HTF.filterState at
    startup to apply `?star=…&tag=…` (#40). Guarded by
    tests/test_site_config.py::test_filter_state_js_loads_before_filters_js. {% endcomment %}
-<script src="{{ '/assets/js/filter-state.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/filters.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/filter-state.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/filters.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% comment %} results-bar.js after filters.js: both register a DOMContentLoaded handler,
    and listeners fire in registration order, so the bar's runs after the one
    that builds the `× clear all` it mirrors. Guarded by
    tests/test_site_config.py::test_the_results_bar_loads_after_the_index_script_on_both_indexes. {% endcomment %}
-<script src="{{ '/assets/js/results-bar.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/results-bar.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
