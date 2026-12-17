@@ -8,7 +8,6 @@ prep_time: "10 mins"
 cook_time: "6 hrs"
 main_ingredients: ["duck legs", "coarse sea salt", "fresh thyme", "garlic cloves", "duck fat"]
 star_ingredient: "duck"
-internal_temp_ref: poultry.duck
 tags: ["fiddly and fun", "make-ahead", "main", "knife and fork"]
 ingredient_groups:
   - items:
@@ -24,7 +23,7 @@ method:
   - "Sprinkle more salt, garlic and thyme on top."
   - "Cover and leave in the fridge at least overnight."
   - "Spoon some duck fat into the bottom of the lidded casserole pan or slow cooker."
-  - "Cook on low for about 6 hours, skin side up (check [internal temperatures chart](#doneness))."
+  - "Cook on low for about 6 hours, skin side up."
   - "Transfer legs into a smaller pan and cover with the rendered fat."
   - "Cook within a day or two, or can be longer if totally covered in fat."
   - step: "To finish: pan fry on medium-high heat in a cast iron skillet with no oil, until golden brown and crispy — 4–5 mins skin side, then 1–2 mins other side."
@@ -37,6 +36,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

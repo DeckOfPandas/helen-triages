@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Trout > chicken."
 source: "Adapted from Good Food"
 source_type: website
@@ -13,7 +13,8 @@ prep_time: "5 mins"
 cook_time: "20 mins"
 main_ingredients: ["trout", "romaine lettuce", "parmesan", "anchovies", "rye bread", "mayonnaise", "garlic clove", "red wine vinegar"]
 star_ingredient: "oily fish"
-internal_temp_ref: fish.general
+internal_temp_ref: fish.salmon
+doneness: medium
 tags: ["salad", "main"]
 ingredient_groups:
   - name: "salad"

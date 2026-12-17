@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Any white fish is fine — it's just cold noodles, julienned veg and a soy-ginger-lime dressing."
 source: "Henry"
 source_type: person
@@ -13,7 +13,7 @@ prep_time: "15 mins"
 cook_time: "10 mins"
 main_ingredients: ["white fish", "noodles", "fresh ginger", "sesame oil", "light soy sauce", "lime", "carrots", "cucumber", "rice vinegar", "sesame seeds"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.general
+internal_temp_ref: fish.white_fish
 tags: ["salad", "main"]
 ingredient_groups:
   - name: "salad"

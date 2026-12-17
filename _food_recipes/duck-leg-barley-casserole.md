@@ -8,7 +8,6 @@ prep_time: "30 mins"
 cook_time: "8 hrs"
 main_ingredients: ["Gressingham duck legs", "pearl barley", "red wine", "pancetta", "mushrooms", "carrots", "baby potatoes"]
 star_ingredient: "duck"
-internal_temp_ref: poultry.duck
 tags: ["freezable", "make-ahead", "one-handed food", "main"]
 ingredient_groups:
   - items:
@@ -49,7 +48,7 @@ method:
   - "Add the wine to deglaze, scrape the bottom of the pan thoroughly, and simmer until reduced by half."
   - "Add the stock and bouquet garni."
   - "Add the duck legs."
-  - "Cover and simmer for about 6 hours (check [internal temperatures chart](#doneness)), checking occasionally. Add more stock if needed."
+  - "Cover and simmer for about 6 hours, checking occasionally. Add more stock if needed."
   - "Check the seasoning."
   - "Add the pearl barley."
   - "Cover and simmer again for about 1 hour, to taste."
@@ -68,6 +67,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

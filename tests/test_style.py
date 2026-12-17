@@ -1256,7 +1256,7 @@ _OVEN_TEMP_RE = re.compile(r"\d{2,3}(?:[–-]\d{2,3})?\s*°C(\s*fan)?\b", re.I)
 _INTERNAL_TEMP_RE = re.compile(
     r"(?:(?:internal|thigh|breast|core|centre|center)\s+temp(?:erature)?\s+of"
     r"|(?:take\s+(?:it|them)\s+)?out\s+at"
-    r"|reads?|reach(?:es)?)"
+    r"|reads?|reach(?:es)?|(?:the\s+)?(?:thigh|breast|leg))"
     r"(?:\s+(?:at least|about|around))?\s*$",
     re.I,
 )

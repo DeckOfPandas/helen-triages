@@ -5,10 +5,10 @@ source: "Adapted from delicious. magazine"
 source_type: website
 serves: "4"
 prep_time: "30 mins"
-cook_time: "1 hr 20 mins, plus 20 mins resting"
+cook_time: "1 hr 20 mins – 1 hr 40 mins, plus 20 mins resting"
 main_ingredients: ["whole duck", "blood oranges", "cavolo nero", "star anise", "white wine", "fresh thyme"]
 star_ingredient: "duck"
-internal_temp_ref: poultry.duck
+internal_temp_ref: poultry.whole_duck_or_goose
 tags: ["showstopper", "main", "knife and fork"]
 ingredient_groups:
   - name: "duck"
@@ -35,7 +35,7 @@ method_groups:
   - name: "Roast the duck"
     steps: 
       - step: "Set aside the giblets and pat the duck as dry as possible. Prick the skin all over, particularly in the leg fat, then place in a roasting tray and salt comprehensively."
-      - step: "Roast at 220°C fan for 20 mins, then drop the oven to 180°C fan and roast for a further approximately 50 mins, basting halfway through."
+      - step: "Roast at 220°C fan for 20 mins, then drop the oven to 180°C fan and roast for a further 50–70 mins, until the thigh reads at least 75°C, basting halfway through."
   - name: "Make the duck stock"
     steps:
       - step: "Discard the liver (to avoid making the sauce bitter). Fry the neck and heart over medium heat until browned all over, then add the peppercorns, star anise, thyme and 500 ml water."
@@ -62,5 +62,5 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 ---

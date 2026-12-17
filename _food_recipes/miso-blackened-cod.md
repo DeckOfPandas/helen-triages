@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Marinated for days, if you can wait that long."
 source: "Adapted from Nobu Matsuhisa"
 source_type: author
@@ -13,7 +13,7 @@ prep_time: "10 mins plus marinating for 48–72 hrs"
 cook_time: "10–15 mins"
 main_ingredients: ["cod", "mirin", "white miso paste", "sake", "dark soy sauce", "dark brown muscovado sugar"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.general
+internal_temp_ref: fish.white_fish
 tags: ["fakeaway", "make-ahead", "virtuous", "main", "knife and fork"]
 ingredient_groups:
   - name: "marinade"

@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Simple but not easy. Some small effort can make execution reliably great."
 source: "Adapted from French Provincial Cooking, Elizabeth David"
 source_type: book
@@ -13,7 +13,6 @@ prep_time: "2 mins"
 cook_time: "5 mins"
 main_ingredients: ["sole", "salted butter", "lemon", "flat-leaf parsley", "capers"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.general
 tags: ["main", "knife and fork"]
 ingredient_groups:
   - items:

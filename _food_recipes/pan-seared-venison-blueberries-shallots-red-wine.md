@@ -8,7 +8,7 @@ prep_time: "10 mins"
 cook_time: "15 mins"
 main_ingredients: ["venison loin", "fresh blueberries", "shallots", "garlic cloves", "red wine", "fresh thyme", "juniper berries"]
 star_ingredient: "game"
-internal_temp_ref: venison.loin
+internal_temp_ref: venison.joint.loin
 tags: ["showstopper", "virtuous", "main", "knife and fork"]
 ingredient_groups:
   - items:
@@ -47,6 +47,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

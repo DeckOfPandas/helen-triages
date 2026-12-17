@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Use the marinade in [Miso Blackened Cod](../miso-blackened-cod/) if you prefer it."
 source: "Adapted from Feed Your Soul, Wagamama"
 source_type: book
@@ -13,7 +13,7 @@ prep_time: "10 mins, plus 30 mins marinating"
 cook_time: "15 mins"
 main_ingredients: ["cod", "white miso paste", "soba noodles", "pak choi", "vegetable stock", "light soy sauce", "oyster sauce", "fish sauce", "mirin", "fresh ginger", "sesame oil", "spring onions", "menma"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.general
+internal_temp_ref: fish.white_fish
 tags: ["fakeaway", "soup", "main"]
 ingredient_groups:
   - name: "ramen"

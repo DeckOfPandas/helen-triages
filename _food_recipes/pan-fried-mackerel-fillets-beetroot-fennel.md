@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Quick, tasty and virtuous."
 source: "Adapted from Good Food, December 2017"
 source_type: publication
@@ -13,7 +13,6 @@ prep_time: "10 mins"
 cook_time: "3 mins"
 main_ingredients: ["mackerel", "beetroot", "fennel", "apple", "cucumber", "yoghurt", "dill", "lemon"]
 star_ingredient: "oily fish"
-internal_temp_ref: fish.general
 tags: ["salad", "starter", "virtuous", "main"]
 ingredient_groups:
   - items:
