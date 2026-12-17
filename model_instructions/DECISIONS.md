@@ -6166,9 +6166,8 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   metadata — it's ugly, it spoils the rule of 3, and it's nowhere in sight
   when you're actually cooking."* It renders below Notes, at `#doneness`. The
   same day: the single reference page split into temperatures and timings
-  (#183, #189, #202); roasted duck legs use `poultry.duck`, since "in the
-  thigh" is exactly what a leg is; and drafts are exempt from temperature
-  wiring, which is wasted work until the dish is cooked.
+  (#183, #189, #202); and drafts are exempt from temperature wiring, which is
+  wasted work until the dish is cooked.
 - **2026-08-15, #213, #218, #272 — the reference pages are reached from the
   footer: no nav link and no index page.** Helen, on why the footer and not
   the nav: she uses them *"when I'm planning out what I've decided to cook,
@@ -6176,10 +6175,23 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   (#213) was closed won't-do-for-now and `food/reference/index.html` was
   deleted (#218). Both were listed as not re-opened in the redesign of
   2026-10-08.
-- **2026-08-16, #246 — the timings calculator has no rare/medium control.** A
-  session's call, not Helen's ruling. Only 2 of 73 methods have the
-  `by_doneness` shape, so both figures render on those two and no control was
-  added: a control that usually does nothing reads as broken.
+- **2026-12-17, overturning #246 — the methods page has doneness buttons.**
+  Helen: *"It rested on only two methods varying by doneness. Now most
+  red-meat roasting methods do."* Only the levels the chosen animal has; none
+  for an animal with none.
+- **2026-12-17 — one red-meat scale, and out-at depends on how it is
+  cooked.** Rare to well done rest to the same figures for beef, steak, lamb
+  and venison; the out-at differs by way of cooking, *"the whole reason for
+  this job"*. So a chart draws one bar per way of cooking sharing one
+  "rests to" box, and Wellington is on the beef chart, *"so nobody has to
+  notice that it's different"*. The figures are argued in
+  `model_instructions/RECORD.md`, and the data files win over it.
+- **2026-12-17 — duck legs have their own figure, not the whole bird's.**
+  Helen: *"74–75°C is safe but tough."* `poultry.duck_leg` is tender at
+  79–82°C; a confit or a casserole takes none, being a braise.
+- **2026-12-17 — the temperatures page prints its sources.** Overturning the
+  reference pages' silence on them: a page of numbers this contested shows
+  where each came from, under References. Confidence stays in the data only.
 - **2026-08-19, #382 — there is no methods tables page and no steak table;
   fish and shellfish live on the calculator page.** Nine of the tables page's
   twelve sections duplicated the calculator. Helen, on the steak table: *"I
@@ -6208,10 +6220,12 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   *"braising chicken doesn't need a temperature. Same for all other meats."*
   The youvetsi kind of `NO_TEMPERATURE_BECAUSE` entry, made general: a braised
   or curried cut is never wired, even when the data has its figure.
-- **Undated (August 2026) — pork "medium" and fresh ham's "hint of pink" stay
-  as they are.** Both sit below the cited safety figure. They were flagged and
-  deliberately not corrected: whether to serve pork pink is Helen's call, and
-  no session changes those figures.
+- **2026-12-17 — pink pork, pink duck and pink rolled joints stay; the
+  official rule is shown, and following it is optional.** Helen: *"The
+  official rules are shown, and following them is optional."* The charts draw
+  the line from each node's `official`; The official line section says it in
+  her words, including whom she would not serve them pink to. No session
+  "corrects" those figures.
 - **2026-10-08, #1326 — the reference pages have no tooltips, and nothing that
   lived in one was rehomed.** Offered the four facts that existed only in a
   hover (cured ham's packaging caveat, duck breast off the bone, the fork test
@@ -6363,10 +6377,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **Undated, #333 — the doneness chart's "more" link on a recipe page is
   right-aligned.** Helen: *"so it doesn't feel too close to the footer
   links"*. `.doneness .doneness-more` in `_sass/food/_temperature-chart.scss`.
-- **2026-08-16, #243 — on the methods page the finishing temperature sits
-  directly under the protein heading.** Helen, of where it had been: *"it
-  makes no sense where it is"*. It is a caption to the heading: the one figure
-  that holds however the thing is cooked.
+- **2026-12-17, overturning #243 — the finishing temperature moves from under
+  the protein heading into each method.** One figure cannot hold for every
+  method once out-at depends on the cooking: the old line said *"Done at
+  48–50°C (rare)"* above brisket. Each method leads with its temperature,
+  then "rests to", then "start checking at".
 - **2026-10-10 — a method's two-line time does not push the left column's
   content down.** Helen: *"let's not allow the extra line to push the
   left-column content down too."* The time spans all three rows of the block's
