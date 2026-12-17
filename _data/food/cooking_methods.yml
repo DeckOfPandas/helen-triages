@@ -1,30 +1,18 @@
-# Cooking methods: oven settings, timings and coverings. Edited by hand, and
-# the source of truth: food/reference/cooking-methods-and-timings.html renders
-# from it. scripts/build_cooking_methods.py and build_cooking_methods_prose.py
-# are one-off migration tools pinned to an old commit; running either
-# overwrites the hand edits here. The sourcing notes for these figures are in
-# food/reference/cooking-methods-prose-archive.html (#400). DECISIONS §14.
-#
-# `shape` says what kind of thing a timing is, so the calculator never
-# averages one it cannot multiply:
-#   rate         rate_min/rate_max minutes per kg, plus optional flat_add
-#   total        a fixed time that does not scale with weight
-#   staged       two rates in sequence (simmer, then roast)
-#   by_doneness  a different rate per doneness level
-#   relative     defined against another row; no figure of its own
-#   disputed     sources disagree; refuse, never average
-
-# Steak, fish and shellfish are absent on purpose: they carry no timings.
-# `internal_temp_ref` is a dot-path into internal_temperatures.yml, so a
-# schedule can finish on a thermometer figure. `label` is the dropdown line
-# and the heading the calculator writes over the methods. `oven` is a list of
-# short stage lines, one per oven setting in the order they happen ("220°C fan
-# for 20 min", then "180°C fan for the rest"); a relative row says what it
-# follows and what it adds. test_every_oven_temperature_says_fan reads the
-# lines joined.
+# Cooking methods, edited by hand; never re-run scripts/build_cooking_methods*.py
+# (DECISIONS §14). Sourcing prose: cooking-methods-prose-archive.html (#400).
+# `shape`: rate (rate_min/max min per kg, plus flat_add, which includes any
+# hot start), total (fixed), by_doneness (a rate per level), relative (the
+# first `rate` row in its group, so that row leads it), disputed (no figure).
+# then_min/max   minutes after the main cook (a rest before a blast, a glaze):
+#                in the total, never in "start checking at"
+# check_from     minutes, or check_from_per_kg: overrides "start checking at",
+#                which is otherwise three quarters of the shortest time
+# temp_ref       a ref into internal_temperatures.yml (its header says how);
+#                null for a fork test
+# `oven` is one short line per stage; `confidence` and `sources` are for the
+# maintainer. Steak, fish and shellfish carry no timings.
 chicken:
   label: Chicken (whole)
-  internal_temp_ref: poultry.chicken
   chart_anchor: poultry
   methods:
   - id: standard_constant_roast
@@ -42,6 +30,9 @@ chicken:
     rate_max: 40
     flat_add: 20
     notes: Simple, reliable; skin browns gradually
+    temp_ref: poultry.whole.hot_oven
+    confidence: high
+    sources: [M10]
   - id: high_heat_start_then_reduce
     name: High-heat start, then reduce
     shape: rate
@@ -58,10 +49,13 @@ chicken:
     rate_max: 40
     flat_add: 20
     notes: Kickstarts crisp skin, then finishes gently so it doesn't dry out
+    temp_ref: poultry.whole.hot_oven
+    confidence: high
+    sources: [M10]
   - id: low_and_slow_high_heat_blast_at_end
     name: Low and slow, high-heat blast at end
-    shape: rate
-    timing: ~90–105 min/kg total
+    shape: disputed
+    timing: No reliable rate; go by the probe
     group: Whole bird, roasting methods
     covering: Uncovered until final blast
     temp_change: One step up near the end
@@ -70,9 +64,10 @@ chicken:
     - 150–160°C fan for most of cook
     - 220°C fan for last 15–20 min
     oven_basis: inferred
-    rate_min: 90
-    rate_max: 105
     notes: Very juicy meat; skin crisps at the very end rather than throughout
+    temp_ref: poultry.whole.low_oven
+    confidence: low
+    sources: [T14]
   - id: foil_tented_roast
     name: Foil-tented roast
     shape: rate
@@ -88,6 +83,8 @@ chicken:
     rate_max: 40
     flat_add: 20
     notes: Protects breast from drying/over-browning while legs catch up
+    temp_ref: poultry.whole.hot_oven
+    confidence: low
   - id: fully_foil_wrapped_steam_roast
     name: Fully foil-wrapped (steam-roast)
     shape: rate
@@ -103,20 +100,25 @@ chicken:
     rate_max: 40
     flat_add: 20
     notes: Very moist, almost pot-roast texture; skin won't crisp until unwrapped
+    temp_ref: poultry.whole.hot_oven
+    confidence: low
   - id: roasting_bag
     name: Roasting bag
     shape: rate
-    timing: ~33–44 min/kg (bags cook slightly faster than open roasting, but not as fast as this used to claim)
+    timing: ~28–41 min/kg
     group: Whole bird, roasting methods
     covering: Sealed in bag throughout, slit open for last 10–15 min if you want colour
     temp_change: None
     outcome: Fast, least mess
     oven:
-    - 190–200°C fan, or the bag's max
+    - 160°C fan
     oven_basis: inferred
-    rate_min: 33
-    rate_max: 44
+    rate_min: 28
+    rate_max: 41
     notes: Fast, very moist, minimal oven mess; skin stays pale unless opened at the end
+    temp_ref: poultry.whole.hot_oven
+    confidence: medium
+    sources: [M13]
   - id: spatchcocked_flattened
     name: Spatchcocked (flattened)
     shape: total
@@ -131,15 +133,16 @@ chicken:
     total_min: 40
     total_max: 40
     notes: Much faster and more even than trussed roasting; not "whole" in shape but often grouped with whole-bird methods
+    temp_ref: poultry.whole.hot_oven
+    confidence: low
 turkey:
   label: Turkey (whole)
-  internal_temp_ref: poultry.turkey
   chart_anchor: poultry
   methods:
   - id: standard_constant_roast
     name: Standard constant roast
     shape: rate
-    timing: ~35–40 min/kg unstuffed
+    timing: ~30–40 min/kg unstuffed
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: None
@@ -150,12 +153,15 @@ turkey:
     weight_range: 4–8 kg
     weight_min: 4
     weight_max: 8
-    rate_min: 35
+    rate_min: 30
     rate_max: 40
+    temp_ref: poultry.whole.hot_oven
+    confidence: high
+    sources: [M11, M10]
   - id: high_heat_start_then_reduce
     name: High-heat start, then reduce
     shape: rate
-    timing: ~35–46 min/kg total after the initial blast
+    timing: ~30–44 min/kg, including the blast
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: One step down
@@ -167,30 +173,36 @@ turkey:
     weight_range: 4–8 kg
     weight_min: 4
     weight_max: 8
-    rate_min: 35
-    rate_max: 46
+    rate_min: 30
+    rate_max: 44
     notes: Browns skin early, then finishes gently
+    temp_ref: poultry.whole.hot_oven
+    confidence: medium
+    sources: [M10, M11]
   - id: foil_tented_throughout_removed_at_end
     name: Foil-tented throughout, removed at end
     shape: rate
-    timing: ~30–35 min/kg (estimated by analogy to the standard rate above — not separately sourced)
+    timing: ~35–44 min/kg
     group: Whole bird, roasting methods
     covering: Loosely tented whole time, foil off for last 30–45 min
     temp_change: None
     outcome: For the biggest birds
     oven:
-    - 160–180°C fan
+    - 170°C fan
     oven_basis: inferred
     weight_range: 4–10 kg
     weight_min: 4
     weight_max: 10
-    rate_min: 30
-    rate_max: 35
+    rate_min: 35
+    rate_max: 44
     notes: Standard for larger birds; essential above ~6 kg
+    temp_ref: poultry.whole.hot_oven
+    confidence: medium
+    sources: [M10]
   - id: fully_wrapped_steam_roast
     name: Fully wrapped/steam-roast
     shape: rate
-    timing: ~25–30 min/kg, unwrapped for last 30–40 min (estimated — not separately sourced)
+    timing: ~30–40 min/kg, unwrapped for last 30–40 min
     group: Whole bird, roasting methods
     covering: Fully wrapped, opened at end
     temp_change: None
@@ -201,9 +213,11 @@ turkey:
     weight_range: 4–8 kg
     weight_min: 4
     weight_max: 8
-    rate_min: 25
-    rate_max: 30
+    rate_min: 30
+    rate_max: 40
     notes: Very moist; skin only crisps once unwrapped
+    temp_ref: poultry.whole.hot_oven
+    confidence: low
   - id: roasting_bag
     name: Roasting bag
     shape: rate
@@ -213,75 +227,86 @@ turkey:
     temp_change: None
     outcome: Fastest enclosed method
     oven:
-    - 180–190°C fan, or the bag's max
+    - 160°C fan
     oven_basis: inferred
-    weight_range: 4–8 kg
-    weight_min: 4
-    weight_max: 8
+    weight_range: 4.5–5.5 kg
+    weight_min: 4.5
+    weight_max: 5.5
     rate_min: 20
     rate_max: 24
     notes: Faster and more even than open roasting — but this is the fastest of the enclosed methods, not the fastest thing on the page
+    temp_ref: poultry.whole.hot_oven
+    confidence: medium
+    sources: [M13]
   - id: low_and_slow_blast_at_end
     name: Low and slow, blast at end
     shape: rate
-    timing: ~45–55 min/kg total (estimated by analogy — chicken's low-and-slow row undershot by a similar margin; not directly sourced for turkey at this exact temperature)
+    timing: ~38–50 min/kg total, unstuffed
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: One step up at the end
     outcome: Most tender, long haul
     oven:
-    - 120–140°C fan for most of cook
+    - 145°C fan for most of cook
     - 220°C fan for last 20–30 min
     oven_basis: inferred
     weight_range: 4–7 kg
     weight_min: 4
     weight_max: 7
-    rate_min: 45
-    rate_max: 55
+    rate_min: 38
+    rate_max: 50
     notes: Very tender, but a long commitment
+    temp_ref: poultry.whole.low_oven
+    confidence: medium
   - id: spatchcocked
     name: Spatchcocked
     shape: rate
-    timing: ~10–16 min/kg (much faster overall)
+    timing: ~13–16 min/kg
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: None
     outcome: Fastest overall
     oven:
-    - 200–220°C fan
+    - 210°C fan
     oven_basis: inferred
-    weight_range: 3–6.5 kg
-    weight_min: 3
+    weight_range: 5–6.5 kg
+    weight_min: 5
     weight_max: 6.5
-    rate_min: 10
+    rate_min: 13
     rate_max: 16
     notes: Rarely done above ~6.5 kg — too large to lie flat in most ovens
+    temp_ref: poultry.whole.hot_oven
+    confidence: medium
+  - id: crown_roast
+    name: Crown (legs off)
+    shape: rate
+    timing: ~20 min/kg + 70 min
+    group: Whole bird, roasting methods
+    covering: Foil over the breast if it browns too fast
+    temp_change: One small step up at the end
+    outcome: Breast only, easiest carving
+    oven:
+    - 170°C fan
+    - 180°C fan for last 30 min
+    oven_basis: inferred
+    weight_range: 1–4 kg
+    weight_min: 1
+    weight_max: 4
+    rate_min: 20
+    rate_max: 20
+    flat_add: 70
+    notes: Above 4 kg, add 90 min instead of 70.
+    temp_ref: poultry.crown.hot_oven
+    confidence: medium
+    sources: [M12]
 goose:
   label: Goose (whole)
-  internal_temp_ref: poultry.goose
   chart_anchor: poultry
   methods:
-  - id: standard_constant_roast
-    name: Standard constant roast
-    shape: rate
-    timing: ~30–40 min/kg
-    group: Whole bird, roasting methods
-    covering: Uncovered
-    temp_change: None
-    outcome: Reliable default
-    oven:
-    - 160–170°C fan
-    oven_basis: inferred
-    weight_range: 3.5–6 kg
-    weight_min: 3.5
-    weight_max: 6
-    rate_min: 30
-    rate_max: 40
-    notes: Goose renders a lot of fat; draining the tray periodically is standard practice
   - id: high_heat_start_then_reduce
     name: High-heat start, then reduce
     shape: rate
-    timing: ~25–30 min/kg after initial blast
+    timing: ~30–33 min/kg after the blast
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: One step down
@@ -293,13 +318,17 @@ goose:
     weight_range: 3.5–6 kg
     weight_min: 3.5
     weight_max: 6
-    rate_min: 25
-    rate_max: 30
+    rate_min: 30
+    rate_max: 33
     notes: Crisps skin before the long, fatty render
+    flat_add: 20
+    flat_add_max: 30
+    temp_ref: poultry.whole_duck_or_goose
+    confidence: low
   - id: low_and_slow_blast_at_end
     name: Low and slow, blast at end
     shape: rate
-    timing: ~40–50 min/kg total
+    timing: ~30–50 min/kg total
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: One step up at the end
@@ -311,26 +340,33 @@ goose:
     weight_range: 3.5–5.5 kg
     weight_min: 3.5
     weight_max: 5.5
-    rate_min: 40
+    rate_min: 30
     rate_max: 50
     notes: Common approach — long, gentle render of fat before final crisping
+    temp_ref: poultry.whole_duck_or_goose
+    confidence: low
   - id: foil_tented_removed_at_end
-    name: Foil-tented, removed at end
+    name: Covered, then uncovered
     shape: rate
-    timing: ~30–35 min/kg (estimated by analogy to the standard rate above — not separately sourced)
+    timing: ~30–33 min/kg + 20–30 min
     group: Whole bird, roasting methods
-    covering: Tented for first ⅔, off for last 30 min
+    covering: Foil for most of it, off for last 20–30 min
     temp_change: None
-    outcome: Protects the breast
+    outcome: Reliable default
     oven:
-    - 160–170°C fan
-    oven_basis: inferred
-    weight_range: 4–6.5 kg
-    weight_min: 4
+    - 180°C fan
+    oven_basis: stated
+    weight_range: 3.5–6.5 kg
+    weight_min: 3.5
     weight_max: 6.5
     rate_min: 30
-    rate_max: 35
-    notes: Less common than with turkey (goose skin needs open air to render fat), useful for very large birds
+    rate_max: 33
+    notes: Both UK guides cover the goose for most of the roast; the skin crisps once the foil is off
+    flat_add: 20
+    flat_add_max: 30
+    temp_ref: poultry.whole_duck_or_goose
+    confidence: high
+    sources: [M8, M9]
   - id: steaming_parboil_assisted
     name: Steaming/parboil-assisted
     shape: rate
@@ -349,33 +385,37 @@ goose:
     rate_min: 25
     rate_max: 30
     notes: Traditional method — renders fat and tightens skin before roasting
+    temp_ref: poultry.whole_duck_or_goose
+    confidence: low
 duck:
   label: Duck (whole)
-  internal_temp_ref: poultry.duck
   chart_anchor: poultry
   methods:
   - id: standard_constant_roast
     name: Standard constant roast
     shape: rate
-    timing: ~35–40 min/kg + 20 min
+    timing: ~40 min/kg + 10 min
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: None
     outcome: Reliable default
     oven:
-    - 200–220°C fan
-    oven_basis: inferred
+    - 180°C fan
+    oven_basis: stated
     weight_range: 1.5–3 kg
     weight_min: 1.5
     weight_max: 3
-    rate_min: 35
+    rate_min: 40
     rate_max: 40
-    flat_add: 20
-    notes: A true 180°C-throughout version would need longer than this; no source found for that specific combination, so it isn't listed as its own row
+    flat_add: 10
+    notes: Gressingham's own figure. Allow 10–20 min more for a thigh at 79–82°C
+    temp_ref: poultry.whole_duck_or_goose
+    confidence: high
+    sources: [M7]
   - id: high_heat_start_then_reduce
     name: High-heat start, then reduce
     shape: rate
-    timing: ~35 min/kg after initial blast
+    timing: ~35 min/kg after the blast
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: One step down
@@ -389,25 +429,31 @@ duck:
     weight_max: 3
     rate_min: 35
     rate_max: 35
-    notes: Renders and crisps skin quickly before finishing. Rate roughly confirmed — a 2 kg duck at this rate (~100 min) matches Gressingham's own 220°C figure closely
+    notes: Renders and crisps skin quickly before finishing
+    flat_add: 15
+    flat_add_max: 20
+    temp_ref: poultry.whole_duck_or_goose
+    confidence: low
   - id: low_and_slow_blast_at_end
-    name: Low and slow, blast at end
+    name: Hot start, then low and slow
     shape: rate
-    timing: ~70–90 min/kg total (widened from ~45–50 — see note)
+    timing: ~70–100 min/kg total
     group: Whole bird, roasting methods
     covering: Uncovered
-    temp_change: One step up at the end
+    temp_change: One step down
     outcome: Maximum fat render
     oven:
-    - 150–160°C fan for most of cook
-    - 220°C fan for last 15 min
+    - 200°C fan for 30 min
+    - 140°C fan for the rest
     oven_basis: inferred
     weight_range: 1.5–2.5 kg
     weight_min: 1.5
     weight_max: 2.5
     rate_min: 70
-    rate_max: 90
-    notes: Favoured for maximum fat render without drying the meat. Not directly sourced at this exact temperature — Nigella's genuine low-temp method runs hotter (170°C) and still takes ~120 min/kg for a similar-size duck, which suggests an even lower 150–160°C would need at least this long, possibly more
+    rate_max: 100
+    notes: Favoured for maximum fat render without drying the meat
+    temp_ref: poultry.whole_duck_or_goose
+    confidence: medium
   - id: steaming_parboil_assisted
     name: Steaming/parboil-assisted
     shape: rate
@@ -426,26 +472,42 @@ duck:
     rate_min: 30
     rate_max: 35
     notes: Classic technique for very crisp skin
-  - id: spatchcocked
-    name: Spatchcocked
-    shape: disputed
-    timing: ~20–60 min/kg — genuinely conflicting sources, see note
+    temp_ref: poultry.whole_duck_or_goose
+    confidence: low
+  - id: spatchcocked_hot
+    name: Spatchcocked, hot
+    shape: total
+    timing: ~50–60 min total
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: None
+    outcome: Fastest, crisp skin
+    oven:
+    - Skin down in a pan for 15 min
+    - 180°C fan for 35–45 min
+    oven_basis: inferred
+    total_min: 50
+    total_max: 60
+    temp_ref: poultry.whole_duck_or_goose
+    confidence: medium
+  - id: spatchcocked_slow
+    name: Spatchcocked, slow
+    shape: total
+    timing: ~2 hrs 20 min total for a 2 kg bird
+    group: Whole bird, roasting methods
+    covering: Uncovered
+    temp_change: One step up at the end
     outcome: Even breast and leg
     oven:
-    - 200–220°C fan
+    - 130°C fan for 2 hours
+    - 200°C fan for last 20–25 min
     oven_basis: inferred
-    weight_range: 1.5–2.5 kg
-    weight_min: 1.5
-    weight_max: 2.5
-    rate_min: 20
-    rate_max: 60
-    notes: Good for smaller ducks where breast and leg doneness otherwise diverge. One US recipe (450°F) matches the fast end of this range; one UK recipe uses a gentler 160–180°C for 120 min on a 2 kg bird — nearly 3× longer. Use a thermometer rather than trusting either end
+    total_min: 140
+    total_max: 145
+    temp_ref: poultry.whole_duck_or_goose
+    confidence: medium
 beef:
   label: Beef
-  internal_temp_ref: beef.tender_roast
   chart_anchor: beef-tender-roasting-cuts
   methods:
   - id: standard_constant_roast
@@ -464,15 +526,21 @@ beef:
         rate_min: 40
         rate_max: 40
         flat_add: 20
+      medium_rare:
+        rate_min: 45
+        rate_max: 45
+        flat_add: 20
       medium:
         rate_min: 50
         rate_max: 50
         flat_add: 25
     notes: Reliable, even results; use a thermometer
+    temp_ref: beef.joint.hot_oven
+    confidence: medium
   - id: high_heat_sear_then_reduce
     name: High-heat sear, then reduce
-    shape: rate
-    timing: ~33 min/kg (rare) to 44 min/kg (medium) after the sear
+    shape: by_doneness
+    timing: ~33 min/kg (rare) to 44 min/kg (medium), after a 20 min sear
     group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: One step down
@@ -481,10 +549,23 @@ beef:
     - 220–230°C fan for 20 min
     - 160°C fan for the rest
     oven_basis: inferred
-    rate_min: 33
-    rate_max: 33
     notes: Builds a crust before the gentle finish; popular for rib roast
     source_note: Drop-to temperature confirmed — Delia's version uses 190°C at a similar rate, so 160°C and 190°C both seem to work
+    by_doneness:
+      rare:
+        rate_min: 33
+        rate_max: 33
+        flat_add: 20
+      medium_rare:
+        rate_min: 38
+        rate_max: 38
+        flat_add: 20
+      medium:
+        rate_min: 44
+        rate_max: 44
+        flat_add: 20
+    temp_ref: beef.joint.hot_oven
+    confidence: medium
   - id: low_temp_roast_reverse_method
     name: Low-temp roast (reverse method)
     shape: rate
@@ -499,27 +580,50 @@ beef:
     rate_min: 55
     rate_max: 75
     notes: Extremely even edge-to-edge colour, minimal grey band
+    temp_ref: beef.joint.low_oven
+    confidence: medium
   - id: low_temp_roast_hot_blast_at_end
-    name: Low-temp roast + hot blast at end
+    name: Low-temp roast, rest, then hot blast
     shape: rate
-    timing: ~55–75 min/kg + 10–15 min
+    timing: ~55–75 min/kg, then rest and blast
     group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: One step up at the end
     outcome: Even, with a crust
     oven:
     - 100–120°C fan for most of cook
-    - 230°C fan for last 10–15 min
+    - Rest 20–30 min
+    - 230°C fan for last 6–12 min
     oven_basis: inferred
     rate_min: 55
     rate_max: 75
-    flat_add: 10
-    flat_add_max: 15
-    notes: Combines even cook with a crisp exterior. Same base-rate correction as the row above
+    notes: Combines even cook with a crisp exterior. Carve straight after the blast
+    then_min: 26
+    then_max: 42
+    temp_ref: beef.joint.low_then_blast
+    confidence: medium
+  - id: beef_wellington
+    name: Beef Wellington, 400 g
+    shape: total
+    timing: ~25–35 min total, per 400 g Wellington
+    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    covering: In its pastry
+    temp_change: None
+    outcome: Pink fillet, crisp pastry
+    oven:
+    - 180°C fan, from fridge-cold
+    oven_basis: inferred
+    total_min: 25
+    total_max: 35
+    check_from: 15
+    notes: Thickness sets the time, not weight. Link to the recipe.
+    temp_ref: beef.joint.wellington
+    confidence: medium
+    sources: [T5, T6]
   - id: oven_brisket_covered_no_liquid
     name: Oven brisket, covered, no liquid
     shape: rate
-    timing: ~1–1.25 hrs/kg
+    timing: ~1.5–2 hrs/kg
     group: Tough/working cuts — brisket, chuck, short rib, pot roast
     liquid: None (self-bastes)
     covering: Tightly foil-wrapped throughout
@@ -527,13 +631,16 @@ beef:
     oven:
     - 150–160°C fan
     oven_basis: inferred
-    rate_min: 60
-    rate_max: 75
+    rate_min: 90
+    rate_max: 120
     notes: Simple; texture closer to roast than braise
+    temp_ref: slow_cooked
+    confidence: medium
+    sources: [M16, M17]
   - id: oven_brisket_low_and_slow
     name: Oven brisket, low and slow
     shape: rate
-    timing: ~2.2–3.3 hrs/kg (widened from ~1.5–2, moderate confidence)
+    timing: ~2.2–2.75 hrs/kg
     group: Tough/working cuts — brisket, chuck, short rib, pot roast
     liquid: None or a splash of water/stock
     covering: Covered (foil or lidded pan)
@@ -541,14 +648,17 @@ beef:
     oven:
     - 120–140°C fan
     oven_basis: inferred
-    rate_min: 132
-    rate_max: 198
+    rate_min: 130
+    rate_max: 165
     notes: Very tender, more forgiving of timing
-    source_note: Widely-cited BBQ/oven guidance for brisket runs closer to 1–1.5 hr/lb at 250°F/121°C, which is this range once converted
+    source_note: Widely-cited BBQ/oven guidance for brisket runs 1–1.5 hr/lb at 250°F/121°C
+    temp_ref: slow_cooked
+    confidence: medium
+    sources: [M17]
   - id: pot_roast_chuck_or_similar_braised
     name: Pot roast (chuck or similar), braised
     shape: rate
-    timing: ~1–1.5 hrs/kg
+    timing: ~1.5–2.25 hrs/kg
     group: Tough/working cuts — brisket, chuck, short rib, pot roast
     liquid: Fully or half-submerged
     covering: Covered (lidded pot)
@@ -556,13 +666,16 @@ beef:
     oven:
     - 150–160°C fan
     oven_basis: inferred
-    rate_min: 60
-    rate_max: 90
+    rate_min: 90
+    rate_max: 135
     notes: A wet braise rather than a dry roast
+    temp_ref: slow_cooked
+    confidence: medium
+    sources: [M16]
   - id: short_rib_braised
     name: Short rib, braised
     shape: total
-    timing: ~2.5–3.5 hrs total (timed by piece, not weight)
+    timing: ~3–4 hrs total (timed by piece, not weight)
     group: Tough/working cuts — brisket, chuck, short rib, pot roast
     liquid: Half-submerged
     covering: Covered
@@ -570,13 +683,16 @@ beef:
     oven:
     - 140–150°C fan
     oven_basis: inferred
-    total_min: 150
-    total_max: 210
+    total_min: 180
+    total_max: 240
     notes: Cook until meat pulls easily from bone
+    temp_ref: null
+    confidence: medium
+    sources: [M16]
   - id: chuck_roast_dry_covered_no_liquid
     name: Chuck roast, dry-covered (no liquid)
     shape: rate
-    timing: ~1.25–1.5 hrs/kg
+    timing: ~1.75–2.25 hrs/kg
     group: Tough/working cuts — brisket, chuck, short rib, pot roast
     liquid: None
     covering: Tightly covered
@@ -584,13 +700,31 @@ beef:
     oven:
     - 140–150°C fan
     oven_basis: inferred
-    rate_min: 75
-    rate_max: 90
+    rate_min: 105
+    rate_max: 135
     notes: More roast-like (less shreddy) texture than a wet braise
     source_note: Not independently re-checked this pass — the other rows here mostly held up, so this wasn't specifically flagged, but it wasn't specifically confirmed either
+    temp_ref: slow_cooked
+    confidence: low
+  - id: shin_cheek_oxtail_braised
+    name: Shin, cheek or oxtail, braised
+    shape: total
+    timing: ~3–3.5 hrs total, up to 5 for big pieces
+    group: Tough/working cuts — brisket, chuck, short rib, pot roast
+    liquid: Half-submerged
+    covering: Covered (lidded pot)
+    outcome: Sticky, falls apart
+    oven:
+    - 150°C fan
+    oven_basis: inferred
+    total_min: 180
+    total_max: 210
+    notes: Fork test, not a probe.
+    temp_ref: null
+    confidence: medium
+    sources: [M16]
 pork:
   label: Pork
-  internal_temp_ref: pork.roasting
   chart_anchor: pork
   methods:
   - id: standard_constant_roast_lean_loin_no_crackling
@@ -608,70 +742,69 @@ pork:
     rate_max: 40
     flat_add: 20
     notes: Reliable default for a boneless loin joint
+    temp_ref: pork.joint.hot_oven
+    confidence: medium
   - id: standard_constant_roast_leg_shoulder_with_crackling
-    name: Standard constant roast — leg/shoulder with crackling
+    name: Leg with crackling
     shape: rate
-    timing: ~60 min/kg
-    group: Roasting cuts — loin, leg/fresh ham, rack/crown roast, tenderloin
-    covering: Uncovered
-    temp_change: None
-    outcome: Leg with crackling
-    oven:
-    - 180°C fan
-    oven_basis: inferred
-    rate_min: 60
-    rate_max: 60
-    notes: New row, split out from the old single "loin or leg" figure — a bone-in leg with crackling runs meaningfully slower than lean loin, not the same rate
-  - id: high_heat_start_then_reduce
-    name: High-heat start, then reduce
-    shape: rate
-    timing: ~55–60 min/kg after the initial blast
+    timing: ~60–70 min/kg + 30 min, including the hot start
     group: Roasting cuts — loin, leg/fresh ham, rack/crown roast, tenderloin
     covering: Uncovered
     temp_change: One step down
-    outcome: Crackling early
+    outcome: Leg with crackling
     oven:
-    - 220°C fan for 20–25 min
-    - 180°C fan for the rest
-    oven_basis: inferred
-    rate_min: 55
-    rate_max: 60
-    notes: Crisps crackling early if skin is scored, then finishes gently
+    - 200–210°C fan for 20–30 min
+    - 160–170°C fan for the rest
+    oven_basis: stated
+    rate_min: 60
+    rate_max: 70
+    notes: A bone-in leg with crackling runs much slower than lean loin. Published rates are for well done; medium gets there sooner
+    flat_add: 30
+    check_from_per_kg: 40
+    temp_ref: pork.joint.hot_oven
+    confidence: medium
+    sources: [M1]
   - id: low_temp_roast_reverse_method
     name: Low-temp roast (reverse method)
     shape: rate
-    timing: ~50–60 min/kg
+    timing: ~60–80 min/kg
     group: Roasting cuts — loin, leg/fresh ham, rack/crown roast, tenderloin
     covering: Uncovered
     temp_change: None
     outcome: Evenest, most forgiving
     oven:
-    - 120–140°C fan throughout
+    - 130–140°C fan throughout
     oven_basis: inferred
-    rate_min: 50
-    rate_max: 60
+    rate_min: 60
+    rate_max: 80
     notes: Very even, minimal grey band; slow and forgiving
+    temp_ref: pork.joint.low_oven
+    confidence: low
+    sources: [M3]
   - id: low_temp_roast_hot_blast_at_end
     name: Low-temp roast + hot blast at end
     shape: rate
-    timing: ~50–60 min/kg + 15–20 min
+    timing: ~60–80 min/kg, then rest and blast
     group: Roasting cuts — loin, leg/fresh ham, rack/crown roast, tenderloin
     covering: Uncovered
     temp_change: One step up at the end
     outcome: Even, with a crisp finish
     oven:
-    - 120–140°C fan for most of cook
-    - 230°C fan for last 15–20 min
+    - 130–140°C fan for most of cook
+    - Rest 20 min
+    - 230°C fan for last 10–15 min
     oven_basis: inferred
-    rate_min: 50
-    rate_max: 60
-    flat_add: 15
-    flat_add_max: 20
+    rate_min: 60
+    rate_max: 80
     notes: Combines even cooking with a crisp finish
+    then_min: 30
+    then_max: 35
+    temp_ref: pork.joint.low_then_blast
+    confidence: low
   - id: foil_tented_removed_at_end
     name: Foil-tented, removed at end
     shape: rate
-    timing: ~35–40 min/kg + 20 min (not independently re-checked this pass)
+    timing: ~40 min/kg + 20 min for loin
     group: Roasting cuts — loin, leg/fresh ham, rack/crown roast, tenderloin
     covering: Loosely tented for first ⅔, off for last 25–30 min
     temp_change: None
@@ -679,87 +812,105 @@ pork:
     oven:
     - 180°C fan
     oven_basis: inferred
-    rate_min: 35
+    rate_min: 40
     rate_max: 40
     flat_add: 20
     notes: Useful for leg/ham to stop the outside drying before the centre catches up
+    temp_ref: pork.joint.hot_oven
+    confidence: low
   - id: tenderloin_high_heat_throughout
     name: Tenderloin, high heat throughout
-    shape: rate
-    timing: ~40–60 min/kg (much faster than a leg or loin joint, but not as fast as this used to claim)
+    shape: total
+    timing: ~20–30 min total per tenderloin
     group: Roasting cuts — loin, leg/fresh ham, rack/crown roast, tenderloin
     covering: Uncovered
     temp_change: None
     outcome: Quickest, easy to overshoot
     oven:
-    - 200–220°C fan
+    - 200°C fan
     oven_basis: inferred
-    rate_min: 40
-    rate_max: 60
     notes: Cooks far quicker; easy to overshoot, check early
+    total_min: 20
+    total_max: 30
+    check_from: 15
+    temp_ref: pork.joint.tenderloin
+    confidence: high
+    sources: [M3]
   - id: shoulder_low_and_slow
     name: Shoulder, low and slow
     shape: rate
-    timing: ~1–1.25 hrs/kg for a moderately tender result; real "falls apart" recipes at this temperature band run up to ~3–4 hrs/kg — the right number depends on how far you want to push it, not one fixed rate
+    timing: ~2–3 hrs/kg
     group: Slow-cooked cuts — shoulder/pork butt, belly
-    covering: Uncovered (or loosely tented if browning too fast)
+    covering: Sealed in foil with a little liquid
     outcome: Pulled pork
     oven:
-    - 140–150°C fan
-    oven_basis: inferred
-    rate_min: 60
-    rate_max: 75
-    notes: Classic "pulled pork" style cook. Widened from a single ~1–1.25 hrs/kg figure, which is plausible for a lighter result but understates genuine pulled-pork timing
+    - 130–140°C fan
+    oven_basis: stated
+    rate_min: 120
+    rate_max: 180
+    notes: Classic "pulled pork" style cook
+    temp_ref: slow_cooked
+    confidence: medium
+    sources: [M1]
   - id: shoulder_very_low_and_slow
     name: Shoulder, very low and slow
     shape: rate
-    timing: ~1.5–2 hrs/kg, though real examples at even lower temperatures (100°C, 12 hrs for a 1.6 kg shoulder ≈ 5.5 hrs/kg) suggest true low-temp fall-apart cooking runs considerably longer than this at the low end of the range — moderate-to-low confidence
+    timing: ~3–4.5 hrs/kg
     group: Slow-cooked cuts — shoulder/pork butt, belly
     covering: Uncovered
     outcome: Most tender, most forgiving
     oven:
     - 110–120°C fan
     oven_basis: inferred
-    rate_min: 90
-    rate_max: 120
+    rate_min: 180
+    rate_max: 270
     notes: Maximises tenderness; very forgiving of timing
+    temp_ref: slow_cooked
+    confidence: low
   - id: shoulder_covered_then_uncovered
     name: Shoulder, covered then uncovered
     shape: rate
-    timing: ~1–1.25 hrs/kg covered + final blast (not independently re-checked this pass)
+    timing: ~2–2.5 hrs/kg covered, then the blast
     group: Slow-cooked cuts — shoulder/pork butt, belly
     covering: Covered for bulk of cook, uncovered at the end
     outcome: Moist, crisp at the end
     oven:
-    - 150°C fan, covered
+    - 140–150°C fan, covered
     - 220°C fan, uncovered, for last 20–30 min
     oven_basis: inferred
-    rate_min: 60
-    rate_max: 75
+    rate_min: 120
+    rate_max: 150
     notes: Keeps meat moist, crisps skin only at the end
+    then_min: 20
+    then_max: 30
+    temp_ref: slow_cooked
+    confidence: medium
   - id: belly_low_and_slow_then_blast
     name: Belly, low and slow then blast
     shape: rate
-    timing: ~50–60 min/kg total (not independently re-checked this pass)
+    timing: ~90 min/kg + 45 min total
     group: Slow-cooked cuts — shoulder/pork butt, belly
     covering: Uncovered throughout
     outcome: Crackling on belly
     oven:
-    - 140–150°C fan for most of cook
-    - 220°C fan for last 20–30 min
-    oven_basis: inferred
-    rate_min: 50
-    rate_max: 60
+    - 140°C fan for most of cook
+    - 220–240°C fan for last 20–30 min
+    oven_basis: stated
+    rate_min: 90
+    rate_max: 90
     notes: High fat self-bastes; final blast essential for crackling
+    flat_add: 45
+    temp_ref: slow_cooked
+    confidence: high
+    sources: [M1]
 lamb:
   label: Lamb
-  internal_temp_ref: lamb.roasting
   chart_anchor: lamb
   methods:
   - id: standard_constant_roast
     name: Standard constant roast
-    shape: rate
-    timing: ~25–30 min/kg + 20 min (optimistic — not confirmed, see note)
+    shape: by_doneness
+    timing: ~20 min/kg + 20 min for pink, ~25–30 min/kg + 20 min for well done
     group: Roasting cuts — leg, rack, saddle, loin
     covering: Uncovered
     temp_change: None
@@ -767,14 +918,31 @@ lamb:
     oven:
     - 180°C fan
     oven_basis: inferred
-    rate_min: 25
-    rate_max: 30
-    flat_add: 20
-    notes: Reliable default for leg. The American Lamb Board's own figures (15–25 min/lb ≈ 33–55 min/kg) are at a cooler 163°C, which should if anything cook slower than our hotter 180°C — but that's an indirect comparison at a different temperature, not a same-temperature check, so this row is flagged rather than changed outright
+    notes: Reliable default for leg. Rest it 45–60 min
+    by_doneness:
+      rare:
+        rate_min: 20
+        rate_max: 20
+        flat_add: 20
+      medium_rare:
+        rate_min: 20
+        rate_max: 20
+        flat_add: 20
+      medium:
+        rate_min: 20
+        rate_max: 25
+        flat_add: 20
+      well_done:
+        rate_min: 25
+        rate_max: 30
+        flat_add: 20
+    temp_ref: lamb.joint.hot_oven
+    confidence: medium
+    sources: [M15]
   - id: high_heat_start_then_reduce
     name: High-heat start, then reduce
     shape: rate
-    timing: ~20–25 min/kg after the initial blast
+    timing: ~20–25 min/kg after the blast
     group: Roasting cuts — leg, rack, saddle, loin
     covering: Uncovered
     temp_change: One step down
@@ -787,36 +955,47 @@ lamb:
     rate_max: 25
     notes: Browns exterior early, finishes gently
     source_note: Confirmed — Jamie Oliver's 2.4 kg leg recipe (220°C→180°C, medium doneness, 70 min cook) triangulates to ~21–23 min/kg after the blast
+    flat_add: 20
+    temp_ref: lamb.joint.hot_oven
+    confidence: medium
   - id: low_temp_roast_reverse_method
     name: Low-temp roast (reverse method)
     shape: rate
-    timing: ~40–50 min/kg (not independently re-checked this pass)
+    timing: ~40–60 min/kg
     group: Roasting cuts — leg, rack, saddle, loin
     covering: Uncovered
     temp_change: None
     outcome: Evenest colour throughout
     oven:
-    - 120–140°C fan throughout
+    - 110–120°C fan throughout
     oven_basis: inferred
     rate_min: 40
-    rate_max: 50
+    rate_max: 60
     notes: Very even, minimal grey band
+    temp_ref: lamb.joint.low_oven
+    confidence: low
+    sources: [T10]
   - id: low_temp_roast_hot_blast_at_end
-    name: Low-temp roast + hot blast at end
+    name: Low-temp roast, rest, then hot blast
     shape: rate
-    timing: ~40–50 min/kg + 15 min
+    timing: ~40–60 min/kg, then rest and blast
     group: Roasting cuts — leg, rack, saddle, loin
     covering: Uncovered
     temp_change: One step up at the end
     outcome: Even, with a crisp finish
     oven:
-    - 120–140°C fan for most of cook
-    - 230°C fan for last 15 min
+    - 110–120°C fan for most of cook
+    - Rest 30 min
+    - 230°C fan for last 10–15 min
     oven_basis: inferred
     rate_min: 40
-    rate_max: 50
-    flat_add: 15
+    rate_max: 60
     notes: Combines even cooking with a crisp finish
+    then_min: 40
+    then_max: 45
+    temp_ref: lamb.joint.low_then_blast
+    confidence: medium
+    sources: [T10]
   - id: rack_high_heat_throughout
     name: Rack, high heat throughout
     shape: total
@@ -831,6 +1010,10 @@ lamb:
     total_min: 15
     total_max: 25
     notes: Cooks quickly; check early. Given as a total time, not min/kg — a rack is too small/thin for a per-kg rate to mean much; the old "~15–20 min/kg" here implied a much longer cook than any real rack recipe actually takes
+    check_from: 12
+    temp_ref: lamb.joint.rack
+    confidence: medium
+    sources: [T13]
   - id: rack_sear_then_oven_finish
     name: Rack, sear then oven finish
     shape: total
@@ -846,36 +1029,43 @@ lamb:
     total_min: 10
     total_max: 15
     notes: Common restaurant method
+    temp_ref: lamb.joint.rack
+    confidence: low
   - id: shoulder_low_and_slow
     name: Shoulder, low and slow
     shape: rate
-    timing: ~1–1.25 hrs/kg for a moderately tender result; genuinely fall-apart shoulder recipes at this band run notably longer (a 2.5 kg shoulder at 160°C for 6 hrs ≈ 2.4 hrs/kg) — depends how far you want to push it, same pattern as pork shoulder above
+    timing: ~1.5–2 hrs/kg
     group: Slow-cooked cuts — shoulder, breast
-    covering: Uncovered (or loosely tented if browning too fast)
+    covering: Covered for most of it
     outcome: Pulled lamb
     oven:
     - 140–150°C fan
     oven_basis: inferred
-    rate_min: 60
-    rate_max: 75
-    notes: Classic "pulled lamb" style cook. Widened from a single ~1–1.25 hrs/kg figure
+    rate_min: 90
+    rate_max: 120
+    notes: Classic "pulled lamb" style cook
+    temp_ref: slow_cooked
+    confidence: medium
+    sources: [M14]
   - id: shoulder_very_low_and_slow
     name: Shoulder, very low and slow
     shape: rate
-    timing: ~1.5–2 hrs/kg (not independently re-checked this pass)
+    timing: ~2–3 hrs/kg
     group: Slow-cooked cuts — shoulder, breast
     covering: Uncovered
     outcome: Most tender, most forgiving
     oven:
     - 110–120°C fan
     oven_basis: inferred
-    rate_min: 90
-    rate_max: 120
+    rate_min: 120
+    rate_max: 180
     notes: Maximises tenderness; very forgiving
+    temp_ref: slow_cooked
+    confidence: low
   - id: shoulder_covered_then_uncovered
     name: Shoulder, covered then uncovered
     shape: rate
-    timing: ~1–1.25 hrs/kg covered + final blast (not independently re-checked this pass)
+    timing: ~1.5 hrs/kg covered, then the blast
     group: Slow-cooked cuts — shoulder, breast
     covering: Covered for bulk, uncovered at the end
     outcome: Moist, crisp at the end
@@ -883,13 +1073,18 @@ lamb:
     - 150°C fan, covered
     - 220°C fan, uncovered, for last 20–30 min
     oven_basis: inferred
-    rate_min: 60
-    rate_max: 75
+    rate_min: 90
+    rate_max: 90
     notes: Keeps meat moist, crisps exterior only at the end
+    then_min: 30
+    then_max: 30
+    temp_ref: slow_cooked
+    confidence: medium
+    sources: [M14]
   - id: breast_low_and_slow_then_blast
     name: Breast, low and slow then blast
-    shape: rate
-    timing: ~1–1.25 hrs/kg total (not independently re-checked this pass)
+    shape: disputed
+    timing: No reliable rate; go by the probe
     group: Slow-cooked cuts — shoulder, breast
     covering: Uncovered throughout
     outcome: Self-basting, crisp finish
@@ -897,61 +1092,53 @@ lamb:
     - 140–150°C fan for most of cook
     - 220°C fan for last 20 min
     oven_basis: inferred
-    rate_min: 60
-    rate_max: 75
     notes: High fat self-bastes; final blast crisps exterior
+    temp_ref: slow_cooked
+    confidence: low
 ham:
   label: Ham
-  internal_temp_ref: ham.cured
   chart_anchor: ham
   methods:
-  - id: standard_constant_roast_plain
-    name: Standard constant roast, plain
-    shape: rate
-    timing: ~35–40 min/kg + 20 min
-    group: Fresh (uncured, raw) ham — bone-in or boneless
-    covering: Uncovered
-    temp_change: None
-    outcome: Reliable default
-    oven:
-    - 180°C fan
-    oven_basis: inferred
-    rate_min: 35
-    rate_max: 40
-    flat_add: 20
-    notes: Same base rate as pork leg — a fresh ham is pork leg
   - id: high_heat_start_then_reduce_plain
-    name: High-heat start, then reduce, plain
+    name: Roast with crackling, plain
     shape: rate
-    timing: ~30–35 min/kg after initial blast
+    timing: ~60–70 min/kg + 30 min, including the hot start
     group: Fresh (uncured, raw) ham — bone-in or boneless
     covering: Uncovered
     temp_change: One step down
     outcome: Crackling early
     oven:
-    - 220°C fan for 20–25 min
-    - 180°C fan for the rest
-    oven_basis: inferred
-    rate_min: 30
-    rate_max: 35
+    - 200–210°C fan for 20–30 min
+    - 160–170°C fan for the rest
+    oven_basis: stated
+    rate_min: 60
+    rate_max: 70
     notes: Crisps skin/crackling early if scored
+    flat_add: 30
+    check_from_per_kg: 40
+    temp_ref: pork.joint.hot_oven
+    confidence: medium
+    sources: [M1]
   - id: low_and_slow_hot_blast_plain
     name: Low and slow + hot blast, plain
     shape: rate
-    timing: ~50–60 min/kg + 15–20 min
+    timing: ~60–80 min/kg, then rest and blast
     group: Fresh (uncured, raw) ham — bone-in or boneless
     covering: Uncovered
     temp_change: One step up at the end
     outcome: Evenest, most tender
     oven:
-    - 120–140°C fan for most of cook
-    - 230°C fan for last 15–20 min
+    - 130–140°C fan for most of cook
+    - Rest 20 min
+    - 230°C fan for last 10–15 min
     oven_basis: inferred
-    rate_min: 50
-    rate_max: 60
-    flat_add: 15
-    flat_add_max: 20
+    rate_min: 60
+    rate_max: 80
     notes: Very even, tender result
+    then_min: 30
+    then_max: 35
+    temp_ref: pork.joint.low_then_blast
+    confidence: low
   - id: sugar_rubbed_roast
     name: Sugar-rubbed roast
     shape: relative
@@ -965,7 +1152,9 @@ ham:
     - Rub on for last 20–30 min
     oven_basis: inferred
     relative_to: Same as plain equivalent
-    notes: Rub applied for the last third of cooking, not from the start, or it burns
+    notes: Rub applied for the last 20–30 min of cooking, not from the start, or it burns
+    temp_ref: pork.joint.hot_oven
+    confidence: medium
   - id: marmalade_or_treacle_glazed
     name: Marmalade or treacle glazed
     shape: relative
@@ -980,6 +1169,8 @@ ham:
     oven_basis: inferred
     relative_to: Same as plain equivalent
     notes: Sugar burns if applied too early; scoring fat first helps glaze adhere
+    temp_ref: pork.joint.hot_oven
+    confidence: medium
   - id: boneless_netted_rolled
     name: Boneless, netted/rolled
     shape: relative
@@ -993,26 +1184,8 @@ ham:
     oven_basis: inferred
     relative_to: Add ~10% to time vs. same-weight bone-in
     notes: Denser without the bone conducting heat
-  - id: boil_then_roast_plain
-    name: Boil then roast, plain
-    shape: staged
-    timing: Simmer ~45 min/kg, then roast ~15–20 min/kg
-    group: Cured (and/or smoked) whole ham — bone-in or boneless
-    covering: Uncovered during roast
-    temp_change: None during roast phase
-    outcome: Less salty, traditional
-    oven:
-    - Simmer in water first
-    - 180°C fan
-    oven_basis: inferred
-    stages:
-    - name: simmer
-      rate_min: 45
-      rate_max: 45
-    - name: roast
-      rate_min: 15
-      rate_max: 20
-    notes: Traditional — boiling removes excess surface salt; skin removed and scored before roasting
+    temp_ref: pork.joint.hot_oven
+    confidence: low
   - id: roast_only_plain
     name: Roast only, plain
     shape: rate
@@ -1029,6 +1202,51 @@ ham:
     flat_add: 30
     notes: Slightly gentler and slower than fresh ham
     source_note: Temperature itself wasn't actually wrong — written out here as fan/conventional explicitly since a cited "180°C" source turned out to mean the same oven setting as our existing 160–170°C fan figure, not a different one
+    temp_ref: ham.gammon.roasted
+    confidence: high
+    sources: [M2]
+  - id: boil_then_roast_plain
+    name: Simmer, then glaze
+    shape: rate
+    timing: Simmer ~45 min/kg + 20 min, then glaze 20–30 min
+    group: Cured (and/or smoked) whole ham — bone-in or boneless
+    covering: Uncovered during roast
+    temp_change: None during the glaze
+    outcome: Less salty, traditional
+    oven:
+    - Simmer in water first
+    - 180–190°C fan to glaze
+    oven_basis: inferred
+    notes: Traditional — boiling removes excess surface salt; skin removed and scored before glazing
+    rate_min: 45
+    rate_max: 45
+    flat_add: 20
+    then_min: 20
+    then_max: 30
+    temp_ref: ham.gammon.steamed_or_simmered
+    confidence: high
+    sources: [M4]
+  - id: steam_then_glaze
+    name: Steam, then glaze
+    shape: rate
+    timing: Steam ~45–55 min/kg + 20 min, rest 30, glaze 30
+    group: Cured (and/or smoked) whole ham — bone-in or boneless
+    covering: Uncovered
+    temp_change: None during the glaze
+    outcome: Juiciest, no big pot
+    oven:
+    - Full steam first
+    - Rest 30 min
+    - 190°C fan for 30 min to glaze
+    oven_basis: stated
+    rate_min: 45
+    rate_max: 55
+    flat_add: 20
+    then_min: 60
+    then_max: 60
+    temp_ref: ham.gammon.steamed_or_simmered
+    confidence: low
+    sources: [M5]
   - id: sugar_rubbed_after_boil_or_roast_base
     name: Sugar-rubbed (after boil or roast base)
     shape: relative
@@ -1039,10 +1257,12 @@ ham:
     outcome: Caramelised crust
     oven:
     - As the base method
-    - 200–220°C fan, uncovered, for last 15–20 min
+    - 180–190°C fan, uncovered, for last 20–30 min
     oven_basis: inferred
     relative_to: Base method + final uncovered stage
     notes: Applied only at the very end
+    temp_ref: ham.gammon.steamed_or_simmered
+    confidence: medium
   - id: marmalade_or_treacle_glazed_after_boil_or_roast_base
     name: Marmalade or treacle glazed (after boil or roast base)
     shape: relative
@@ -1053,10 +1273,13 @@ ham:
     outcome: Glazed finish
     oven:
     - As the base method
-    - 200–220°C fan, uncovered, for last 15–20 min
+    - 180–190°C fan, uncovered, for last 20–30 min
     oven_basis: inferred
     relative_to: Base method + final glazing stage
     notes: Glaze goes on right before the final high-heat stage
+    temp_ref: ham.gammon.steamed_or_simmered
+    confidence: medium
+    sources: [M2, M5]
   - id: boneless_netted_rolled_cured
     name: Boneless, netted/rolled, cured
     shape: relative
@@ -1070,37 +1293,45 @@ ham:
     oven_basis: inferred
     relative_to: Add ~10% to time vs. same-weight bone-in
     notes: Same adjustment as fresh ham
+    temp_ref: ham.gammon.roasted
+    confidence: low
 venison:
   label: Venison
-  internal_temp_ref: venison.haunch
   chart_anchor: venison-tender-roasting-cuts
   methods:
   - id: haunch_high_heat_start_then_reduce
     name: Haunch, high-heat start then reduce
     shape: by_doneness
-    timing: ~15–20 mins/kg + 20 mins for rare, ~20–30 mins/kg + 20 mins for medium
+    timing: ~15–20 mins/kg + 20 mins for rare, ~25–40 mins/kg + 20 mins for medium
     group: Roasting cuts — haunch, loin, saddle, rack
     covering: Uncovered
     temp_change: One step down
     outcome: Crusted outside, pink centre
     oven:
     - 200°C fan for 20 min
-    - 140–160°C fan for the rest
-    oven_basis: stated
+    - 150°C fan for the rest
+    oven_basis: inferred
     by_doneness:
       rare:
         rate_min: 15
         rate_max: 20
         flat_add: 20
-      medium:
+      medium_rare:
         rate_min: 20
         rate_max: 30
         flat_add: 20
-    notes: The standard UK haunch method — a hard blast to seal a very lean joint, then a long gentle finish. For 1.8 kg, about 50 mins to 1 hr for rare, 1 hr to 1 hr 15 for medium.
+      medium:
+        rate_min: 25
+        rate_max: 40
+        flat_add: 20
+    notes: The standard UK haunch method — a hard blast to seal a very lean joint, then a long gentle finish. For 1.8 kg, about 45 mins to 1 hr for rare, 1 hr 5 to 1 hr 30 for medium.
+    temp_ref: venison.joint.hot_oven
+    confidence: medium
+    sources: [M18]
   - id: haunch_standard_constant_roast
     name: Haunch, standard constant roast
     shape: rate
-    timing: ~30 mins/kg
+    timing: ~30–35 mins/kg
     group: Roasting cuts — haunch, loin, saddle, rack
     covering: Uncovered
     temp_change: None
@@ -1109,22 +1340,28 @@ venison:
     - 160°C fan
     oven_basis: inferred
     rate_min: 30
-    rate_max: 30
+    rate_max: 35
     notes: 'One temperature from start to finish, and the least there is to get wrong. For 2 kg: ~1 hr.'
+    temp_ref: venison.joint.hot_oven
+    confidence: medium
+    sources: [T12]
   - id: haunch_foil_wrapped
     name: Haunch, foil-wrapped
     shape: rate
     timing: ~33 mins/kg
     group: Roasting cuts — haunch, loin, saddle, rack
-    covering: Wrapped in foil throughout, foil replaced to rest
+    covering: Wrapped in foil, off for last 30 min
     temp_change: None
-    outcome: Moist, no crust
+    outcome: Moist, browned at the end
     oven:
     - 160°C fan
     oven_basis: inferred
     rate_min: 33
     rate_max: 33
-    notes: 'The Wild Meat Company''s own instruction for a rolled haunch — wrapped, so it steams rather than roasts and never browns. Rest it still wrapped, about 11 mins per kg. For 1.5 kg: ~50 mins.'
+    notes: 'The Wild Meat Company''s own instruction for a rolled haunch — wrapped, so it steams rather than roasts, then unwrapped for the last 30 mins to brown. Rest it loosely wrapped, about 11 mins per kg. For 1.5 kg: ~50 mins.'
+    temp_ref: venison.joint.hot_oven
+    confidence: high
+    sources: [T12]
   - id: rack_high_heat_throughout
     name: Rack, high heat throughout
     shape: total
@@ -1139,10 +1376,12 @@ venison:
     total_min: 10
     total_max: 15
     notes: Timed by the piece rather than per kg, the same way this site's lamb rack rows are — a rack is too small and too thin for a per-kg rate to mean anything.
+    temp_ref: venison.joint.rack
+    confidence: low
   - id: loin_sear_then_oven_finish
     name: Loin, sear then oven finish
     shape: total
-    timing: ~5–7 mins total oven time after searing
+    timing: ~7–10 mins total oven time after searing
     group: Roasting cuts — haunch, loin, saddle, rack
     covering: Uncovered
     temp_change: None
@@ -1151,9 +1390,12 @@ venison:
     - Sear on the stove first
     - 160°C fan
     oven_basis: inferred
-    total_min: 5
-    total_max: 7
+    total_min: 7
+    total_max: 10
     notes: A hard sear for colour, then just long enough in the oven to bring the middle up. Easy to overshoot — a thermometer cut, not a clock one.
+    check_from: 5
+    temp_ref: venison.joint.loin
+    confidence: medium
   - id: shoulder_low_and_slow
     name: Shoulder, low and slow
     shape: rate
@@ -1168,10 +1410,12 @@ venison:
     rate_min: 80
     rate_max: 96
     notes: 'The classic pulled-venison cook, covered the whole way because venison shoulder has nothing like pork shoulder''s fat to protect it. Done when it pulls apart with two forks, not when the clock says so. For 2.5 kg: ~4 hrs.'
+    temp_ref: slow_cooked
+    confidence: medium
   - id: shoulder_pot_roast_braised
     name: Shoulder, pot-roasted (braised)
     shape: rate
-    timing: ~1–1.5 hrs/kg
+    timing: ~1–1.5 hrs/kg; expect the long end
     group: Slow-cooked cuts — shoulder, neck, shank
     liquid: Half-submerged
     covering: Covered (lidded pot)
@@ -1181,7 +1425,9 @@ venison:
     oven_basis: inferred
     rate_min: 60
     rate_max: 90
-    notes: 'Seared first, then braised in liquid rather than dry-roasted. Neck goes here too, on the same rate. For 2 kg: ~3 hrs.'
+    notes: 'Seared first, then braised in liquid rather than dry-roasted. Neck takes about twice as long. For 2 kg: ~3 hrs.'
+    temp_ref: slow_cooked
+    confidence: low
   - id: shank_braised
     name: Shank, braised
     shape: total
@@ -1196,3 +1442,5 @@ venison:
     total_min: 120
     total_max: 180
     notes: Venison osso buco. Shanks are sold by the piece and vary from muntjac-small to red-deer-large, so this is a total time like beef short rib rather than a rate. Done when the meat leaves the bone.
+    temp_ref: null
+    confidence: medium
