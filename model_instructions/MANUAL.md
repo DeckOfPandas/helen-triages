@@ -488,6 +488,9 @@ only by typing its URL. `test_site_nav_links_resolve_to_real_pages` inverts
 for such a link rather than skipping it — it must point at a page that is
 unpublished — so clearing either flag alone goes red.
 `grep local_only _data/sites.yml` shows whether any link carries it now.
+A page script can be gated the same way: the methods page hands cook-timer.js
+Kitchen Notes' URL only where `show_local_reference_links` is set, and
+`test_no_published_page_links_to_kitchen_notes` holds production to it.
 
 #### Guards
 
@@ -5316,6 +5319,13 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   `check_from_per_kg`; a row's `then_` minutes are in the total, never in
   the check. A level a row has no rate for uses the nearest lower level it
   has, so a check comes early.
+- A part cooked apart has its own line: `temp_ref` may be a map,
+  `{breast: poultry.crown.hot_oven, leg: poultry.chicken_leg}`, and each part's
+  lines are named by its key (turkey's jointed row). A `disputed` row, with no
+  figure to time it by, says "cook to target temperature".
+- A row's `kitchen_note` names an entry on Kitchen Notes, and its name links
+  there only where that page builds (§2.5);
+  `test_a_kitchen_note_names_an_entry_on_the_page` checks the anchor.
 - The fish and shellfish are definition lists, hand-written in the page.
 
 **Trap:** a method block's vertical padding is declared on the `.ct-methods
@@ -5402,15 +5412,16 @@ its evidence is argued in `model_instructions/RECORD.md`.
 - The temperatures data has no figure for pieces (diced, thighs in a
   sauce) or for grilled chunks; the recipes that would need one are the
   "cut the data doesn't cover" entries in `NO_TEMPERATURE_BECAUSE`.
-- Almost nothing links a recipe to the methods page; a link into the
-  calculator is hand-written in a method step (`?protein=`).
+- A recipe links to the methods page only from under its chart ("cook it
+  another way →", from `cooking_methods:`), never from a step.
 
 ### The cocktails reference layer
 
 `cocktails/reference/` holds two pages, both in the footer's cocktails
 column. A page is shipped or held back with two halves of one switch, set
 and cleared in one commit: `published: false` on the page and `local_only:
-true` on its `sites.yml` entry (§2.5). Nothing is marked `local_only` today.
+true` on its `sites.yml` entry (§2.5). No cocktails page is held back today;
+food's Kitchen Notes is.
 
 **The test for a page here** is that it answers a question the cards moved
 to the reader, not that it reprints a vocabulary. A bare list of the rum

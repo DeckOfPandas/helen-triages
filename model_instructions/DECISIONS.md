@@ -6210,6 +6210,16 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   one violet, solid then striped (her pick of three candidates). A bar's figure reads "out-at → rests-to" and the doneness
   name sits alone: *"The figure you act on comes first everywhere."* The ALL
   chart is the out-at span as a bar and the rests-to span as a box.
+- **2026-12-18 — a bird whose breast and legs want different temperatures is
+  jointed before it cooks, never roasted whole with the crown taken off
+  early.** Kitchen Notes: *"The breast wants to come out at 68°C and the legs
+  want 80–90°C. In one oven, they won't both get what they want."* Turkey's
+  methods gain "Jointed: crown and legs separately", whose name links to that
+  entry where Kitchen Notes builds. A row with no figure to time it by says
+  "cook to target temperature". `test_no_method_takes_the_crown_off_a_roasting_bird`.
+- **2026-12-18 — Kitchen Notes' equilibrium brine has a calculator, in half-gram
+  steps.** Helen: *"I have good scales."* The formula and worked example stay
+  in the page's text, so it works with JavaScript off.
 - **2026-12-18 — a recipe step says its temperature one way, and never links
   to the methods page.** "until the middle reads [42–44°C for medium rare]":
   the figure is the link, and the level sits inside it where there is one,
