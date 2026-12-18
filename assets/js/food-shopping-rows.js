@@ -333,14 +333,20 @@
         esc('which recipes use ' + row.label) + '"></button>';
     }
 
-    function fromHtml(row, id, open) {
+    // `listsOf(url)`, if given, names the lists a recipe is cooked from.
+    function fromHtml(row, id, open, listsOf) {
       return '<ul class="shopping-list-from" id="' + id + '"' + (open ? '' : ' hidden') + '>' +
-        row.recipes.map(function (url) { return '<li>' + recipeLink(url) + '</li>'; }).join('') + '</ul>';
+        row.recipes.map(function (url) {
+          var names = listsOf ? listsOf(url) : [];
+          return '<li>' + recipeLink(url) + (names.length ? ' <span class="shopping-list-from-list">' +
+            esc(names.join(', ')) + '</span>' : '') + '</li>';
+        }).join('') + '</ul>';
     }
 
     /* The aisles as markup. `ticks` gives each row its box and class (#1457):
        `box(key)` and `rowClass(key)`. `from`, if given, adds each row's
-       breakdown: `open(key)` says whether it starts open. */
+       breakdown: `open(key)` says whether it starts open, and `listsOf`, if
+       given, names each recipe's lists in it. */
     function aislesHtml(aisles, ticks, from) {
       var n = 0;
       return aisles.map(function (aisle) {
@@ -358,7 +364,7 @@
             // No not-scaled bracket: the breakdown names every recipe already.
             return '<li class="shopping-list-row shopping-list-row--from' + ticks.rowClass(row.key) + '">' +
               '<div class="shopping-list-row-main">' + rowLineHtml(row, ticks, fromToggleHtml(row, id, open)) +
-              priceHtml(row) + '</div>' + fromHtml(row, id, open) + '</li>';
+              priceHtml(row) + '</div>' + fromHtml(row, id, open, from.listsOf) + '</li>';
           }).join('') +
           '</ul></section>';
       }).join('');

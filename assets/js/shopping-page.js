@@ -1,6 +1,6 @@
 // shopping-page.js: food/shortlists-shopping.html (#1521). MANUAL §8.9.
-// The shopping list for the recipes being cooked: on every list, or on one
-// at `?list=<id>`, with that scope's ticks. Its words and totals are
+// The shopping list for the cook lists: every list's, or one list's at
+// `?list=<id>`, with that scope's ticks. Its words and totals are
 // HTF.foodShoppingRows'; this file draws and listens.
 
 (function () {
@@ -32,7 +32,7 @@
     return listId && lists.get(listId) ? listId : EVERYTHING;
   }
 
-  // The cooking rows this build has, at the build's address.
+  // The cook lists' rows this build has, at the build's address.
   function rows() {
     var out = [];
     V.cookingRows(lists.all(), scope()).forEach(function (row) {
@@ -61,6 +61,18 @@
     };
   }
 
+  // Shopping for every list, a breakdown names each recipe's lists.
+  function listsOf(someRows) {
+    var names = {};
+    someRows.forEach(function (row) {
+      var list = lists.get(row.list);
+      if (!list) return;
+      names[row.recipe] = names[row.recipe] || [];
+      if (names[row.recipe].indexOf(list.name) === -1) names[row.recipe].push(list.name);
+    });
+    return function (url) { return names[url] || []; };
+  }
+
   // A line's breakdown stays open through redraws, for this visit only.
   var opened = {};
 
@@ -73,15 +85,16 @@
         '<a class="shortlists-crumb" href="' + esc(back) + '">' + esc(list.name) + '</a>' : '');
     var some = rows();
     if (!some.length) {
-      summaryEl.innerHTML = 'Nothing is marked to cook' + (list ? ' on ' + esc(list.name) : '') + ' yet. ' +
-        '<a class="shortlists-link" href="' + esc(back) + '">Choose from ' + (list ? 'the list' : 'your shortlists') + '</a>';
+      summaryEl.innerHTML = 'Nothing on ' + (list ? esc(list.name) + '\u2019s cook list' : 'a cook list') + ' yet. ' +
+        '<a class="shortlists-link" href="' + esc(back) + '">Choose from ' + (list ? 'the list' : 'the shortlists') + '</a>';
       shoppingEl.hidden = true;
       return;
     }
     summaryEl.textContent = 'for ' + V.countText(some.length) + (list ? ' on ' + list.name : '');
     var aisles = shop.build(entries(some));
     aislesEl.innerHTML = shop.aislesHtml(aisles, ticks(), {
-      open: function (key) { return !!opened[key]; }
+      open: function (key) { return !!opened[key]; },
+      listsOf: list ? null : listsOf(some)
     });
     var shown = [];
     aisles.forEach(function (aisle) { shown = shown.concat(aisle.items); });
@@ -117,7 +130,7 @@
     if (first) first.focus();
   });
 
-  // Back from a list or a recipe, which may have changed what is cooking.
+  // Back from a list or a recipe, which may have changed a cook list.
   window.addEventListener('pageshow', function (ev) {
     if (!ev.persisted) return;
     lists.refresh();

@@ -280,6 +280,13 @@
   font-size: 0.85rem;
 }
 
+// Shopping for every list: which list a recipe is cooked from, small and grey.
+.shopping-list-from-list {
+  font-size: 0.78rem;
+  color: $color-clear-text;
+  text-transform: lowercase;
+}
+
 // Magenta, the shortlist's own "on" colour (_shortlist.scss): a tick is the
 // same act of marking a thing. The edge is the quiet text colour, because
 // $color-border is too faint to read as a control.
