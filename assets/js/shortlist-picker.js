@@ -2,7 +2,8 @@
 // "adding to" mode (#1521). MANUAL §8.9. The lists are HTF.lists; the words
 // are HTF.listsView's; the markup is _includes/shortlist-picker.html's.
 //
-// - A button reads "+ shortlist", or "✓ 2 lists", and opens the picker: a
+// - A button reads "+ shortlist", or "✓ 2 lists" (the recipe page's pill, on
+//   one list, "✓ <its name>"), and opens the picker: a
 //   tick box per list, "+ new list" (made with this recipe on it) and the
 //   way to the shortlists page. With no lists yet, one tap makes "Shortlist"
 //   with the recipe on it, so the first shortlisting is as quick as ever.
@@ -67,7 +68,9 @@
     var key = btn.getAttribute('data-shortlist-key');
     var on = lists.listsWith(key);
     var into = intoList();
-    var words = V.buttonWords(on.length, into && { name: into.name, on: on.indexOf(into.id) !== -1 });
+    var only = on.length === 1 && btn.closest('.page-actions') ? lists.get(on[0]) : null;
+    var words = V.buttonWords(on.length, into && { name: into.name, on: on.indexOf(into.id) !== -1 },
+      only && only.name);
     // A list's own cards: a quiet way to move the recipe or take it off.
     if (btn.hasAttribute('data-shortlist-quiet')) words = { word: 'lists', on: false };
     btn.textContent = '';

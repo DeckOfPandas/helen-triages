@@ -93,6 +93,10 @@
   vertical-align: bottom;
 }
 
+// The recipe page's pill has the heading's line to itself: room for a list's
+// name of ordinary length.
+.page-actions .btn-shortlist-word { max-width: 18em; }
+
 // --- The chevron, filling one list ---------------------------------------------
 // Beside each button, opening the full picker the button no longer opens.
 .btn-shortlist-more {
