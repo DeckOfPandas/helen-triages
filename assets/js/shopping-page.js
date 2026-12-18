@@ -31,8 +31,8 @@
   var live = root.querySelector('[data-shopping-live]');
   var pageTitle = document.title;
   var share = HTF.listsShare;
-  // What is usually in already goes last, under this (_data/food/pantry.yml).
-  var PANTRY = 'check the cupboard';
+  // What is usually in already goes last, under this (_data/food/cupboard.yml).
+  var CUPBOARD = 'check the cupboard';
 
   var fromLink = share.read(location.search);
   var shared = fromLink ? data.resolveLink(fromLink) : null;
@@ -116,6 +116,7 @@
   }
 
   function render() {
+    lists.settle(data.lineKeys);
     var it = subject();
     document.title = (it.name ? it.name + ' · ' : '') + pageTitle;
     crumbsEl.innerHTML = '<a class="shortlists-crumb" href="' + esc(shortlistsUrl) + '">shortlists</a>' +
@@ -125,14 +126,14 @@
     var some = rows();
     shareBtn.hidden = !!shared || !some.length;
     if (!some.length) {
-      summaryEl.innerHTML = 'Nothing on ' + (it.name ? esc(it.name) + '\u2019s cook list' : 'a cook list') + ' yet. ' +
+      summaryEl.innerHTML = 'Nothing on ' + (it.name ? 'the cook list for ' + esc(it.name) : 'a cook list') + ' yet. ' +
         '<a class="shortlists-link" href="' + esc(it.back) + '">Choose from ' + (it.name ? 'the list' : 'the shortlists') + '</a>';
       shoppingEl.hidden = true;
       return;
     }
     summaryEl.textContent = 'for ' + V.countText(some.length) + (it.name ? ' on ' + it.name : '') +
       (shared && shared.missing ? ' · ' + V.missingText(shared.missing) : '');
-    var aisles = shop.pantryLast(shop.build(entries(some)), data.pantry, PANTRY);
+    var aisles = shop.cupboardLast(shop.build(entries(some)), data.cupboard, CUPBOARD);
     aislesEl.innerHTML = shop.aislesHtml(aisles, ticks(), {
       open: function (key) { return !!opened[key]; },
       listsOf: it.name ? null : listsOf(some)

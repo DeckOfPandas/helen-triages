@@ -429,16 +429,9 @@
     if (HTF.tagShapes) HTF.tagShapes();
   }
 
-
   // --- the cook list, and removing ----------------------------------------------------
-  // A tick changes its card in place, so nothing on the page moves. A change
-  // makes a new shop for the recipe's lines, on its list and overall.
-
-  function untickLines(id, stored) {
-    var keys = data.lineKeys(stored);
-    lists.untick(id, keys);
-    lists.untick(EVERYTHING, keys);
-  }
+  // A tick changes its card in place, so nothing on the page moves. The
+  // store notes each change, and the shopping page unticks the recipe's lines.
 
   function cssString(text) {
     return String(text).replace(/["\\]/g, '\\$&');
@@ -450,7 +443,6 @@
     var card = box.closest('li[data-stored]');
     var stored = card.getAttribute('data-stored');
     lists.setCooking(listId, stored, box.checked);
-    untickLines(listId, stored);
     card.classList.toggle('is-cook', box.checked);
     var list = lists.get(listId);
     summaryEl.innerHTML = summaryHtml(list);
@@ -477,7 +469,6 @@
     removed.push({ id: list.id, list: list.name, stored: stored, item: item, height: card.offsetHeight,
       title: data.title(stored), before: seq[at + 1] ? entryKey(seq[at + 1]) : null });
     lists.setMember(list.id, stored, false);
-    if (item.cooking) untickLines(list.id, stored);
     render();
     var held = holdStill('[data-ghost="' + cssString(stored) + '"]', top);
     if (held) held.querySelector('[data-undo]').focus({ preventScroll: true });
@@ -520,12 +511,11 @@
     return { el: div, id: div.getAttribute('data-list'), stored: div.getAttribute('data-url') };
   }
 
-  function setCount(c, site, n, before) {
+  function setCount(c, site, n) {
     lists.setPortions(c.id, c.stored, n);
     c.el.querySelector('.shortlists-unit').textContent = unitWords(site, n);
     c.el.querySelector('[data-step="-1"]').disabled = shop.stepCount(site, n, -1) === n;
     c.el.querySelector('[data-step="1"]').disabled = shop.stepCount(site, n, 1) === n;
-    if (n !== before) untickLines(c.id, c.stored);
   }
 
   body.addEventListener('input', function (ev) {
@@ -542,7 +532,7 @@
     } else {
       n = shop.portionCount(input.value);
     }
-    if (n) setCount(c, site, n, before);
+    if (n) setCount(c, site, n);
   });
 
   // − and +: the box shows the new count, and focus stays on the button
@@ -557,7 +547,7 @@
     var n = shop.stepCount(site, before, Number(step.getAttribute('data-step')));
     if (n === before) return;
     box.value = String(n);
-    setCount(c, site, n, before);
+    setCount(c, site, n);
     if (step.disabled) box.focus();
   });
 
@@ -794,16 +784,19 @@
       '" value="' + value + '"' + (checked ? ' checked' : '') + '> ' + esc(text) + '</label>';
   }
 
+  // With no name in use, one line says so, at the top.
   function previewHtml() {
+    var allNew = incoming.every(function (list) { return !clashOf(list.name || lists.UNNAMED); });
     return '<h2 class="shortlists-preview-title">' + (keeping ? 'Keeping ' : 'Bringing in ') +
       (incoming.length === 1 ? 'one list' : incoming.length + ' lists') + '</h2>' +
+      (allNew ? '<p class="shortlists-preview-note">all new, added at the end</p>' : '') +
       incoming.map(function (list, i) {
         var name = list.name || lists.UNNAMED;
         var clash = clashOf(name);
         var html = '<fieldset class="shortlists-preview-list"><legend>' + esc(name) + ' · ' +
           V.countText(list.items.length) + '</legend>' +
           (list.missing ? '<p class="shortlists-preview-note">' + esc(V.missingText(list.missing)) + '</p>' : '');
-        if (!clash) return html + '<p class="shortlists-preview-note">A new list, at the end.</p></fieldset>';
+        if (!clash) return html + (allNew ? '' : '<p class="shortlists-preview-note">A new list, at the end.</p>') + '</fieldset>';
         var words = V.clashChoices(clash.name, lists.freeName(name));
         return html + '<p class="shortlists-preview-note">' + esc(words.question) + '</p>' +
           choiceHtml(i, 'new', words.both, true) + choiceHtml(i, 'merge', words.merge) +

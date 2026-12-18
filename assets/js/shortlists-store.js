@@ -2,7 +2,9 @@
 // `core` is pure: every function takes a state and returns a new one, so the
 // tests need no browser. The rest reads and writes the site's one key.
 // A recipe on a list is cooking or still in the running; a stored item with
-// no `cooking` is in the running.
+// no `cooking` is in the running. A change to a recipe's portions or cook
+// list, from any page, notes it in `changed`; the shopping page unticks its
+// lines everywhere before drawing (settle).
 // localStorage only, one browser, no account (DECISIONS §8.3). Keys are only
 // ever removed by name: every deckofpandas.github.io site shares the origin.
 
@@ -19,7 +21,7 @@
   // --- core ------------------------------------------------------------------
 
   function empty() {
-    return { lists: [], next: 1, ticked: [] };
+    return { lists: [], next: 1, ticked: [], changed: [] };
   }
 
   function copy(state) {
@@ -31,8 +33,12 @@
           ticked: list.ticked.slice()
         };
       }),
-      next: state.next, ticked: state.ticked.slice()
+      next: state.next, ticked: state.ticked.slice(), changed: state.changed.slice()
     };
+  }
+
+  function noteChange(state, recipe) {
+    if (recipe && state.changed.indexOf(recipe) === -1) state.changed.push(recipe);
   }
 
   function itemCopy(item) {
@@ -100,7 +106,10 @@
     if (!list || !recipe) return next;
     var at = indexOfRecipe(list, recipe);
     if (on && at === -1) list.items.push({ recipe: recipe, portions: clampPortions(defaultPortions), cooking: false });
-    if (!on && at !== -1) list.items.splice(at, 1);
+    if (!on && at !== -1) {
+      if (list.items[at].cooking) noteChange(next, list.items[at].recipe);
+      list.items.splice(at, 1);
+    }
     return next;
   }
 
@@ -140,7 +149,10 @@
     var next = copy(state);
     var list = find(next, id);
     var at = list ? indexOfRecipe(list, recipe) : -1;
-    if (at !== -1) list.items[at].cooking = !!on;
+    if (at !== -1 && list.items[at].cooking !== !!on) {
+      list.items[at].cooking = !!on;
+      noteChange(next, list.items[at].recipe);
+    }
     return next;
   }
 
@@ -155,7 +167,10 @@
     var next = copy(state);
     next.lists.forEach(function (list) {
       if (scope !== EVERYTHING && list.id !== scope) return;
-      list.items.forEach(function (item) { item.cooking = !!on; });
+      list.items.forEach(function (item) {
+        if (item.cooking !== !!on) noteChange(next, item.recipe);
+        item.cooking = !!on;
+      });
     });
     return next;
   }
@@ -170,6 +185,7 @@
     var kept = { recipe: item.recipe, portions: clampPortions(item.portions), cooking: item.cooking === true };
     if (at === -1) list.items.push(kept);
     else list.items.splice(at, 0, kept);
+    if (kept.cooking) noteChange(next, kept.recipe);
     return next;
   }
 
@@ -177,7 +193,10 @@
     var next = copy(state);
     var list = find(next, id);
     var at = list ? indexOfRecipe(list, recipe) : -1;
-    if (at !== -1) list.items[at].portions = clampPortions(value);
+    if (at !== -1 && list.items[at].portions !== clampPortions(value)) {
+      list.items[at].portions = clampPortions(value);
+      if (list.items[at].cooking) noteChange(next, list.items[at].recipe);
+    }
     return next;
   }
 
@@ -202,21 +221,6 @@
     var next = copy(state);
     var from = next.lists.indexOf(find(next, id));
     if (from !== -1) moveInArray(next.lists, from, to);
-    return next;
-  }
-
-  /* `to` counts the cooking recipes only, which swap among the places they
-     already hold: a recipe in the running never moves. */
-  function moveCooking(state, id, recipe, to) {
-    var next = copy(state);
-    var list = find(next, id);
-    var at = list ? indexOfRecipe(list, recipe) : -1;
-    if (at === -1 || !list.items[at].cooking) return next;
-    var places = [];
-    list.items.forEach(function (item, i) { if (item.cooking) places.push(i); });
-    var group = places.map(function (i) { return list.items[i]; });
-    moveInArray(group, places.indexOf(at), to);
-    places.forEach(function (place, i) { list.items[place] = group[i]; });
     return next;
   }
 
@@ -249,6 +253,19 @@
     var keep = rowKeys ? ticks.filter(function (key) { return rowKeys.indexOf(key) === -1; }) : [];
     ticks.length = 0;
     keep.forEach(function (key) { ticks.push(key); });
+    return next;
+  }
+
+  /* The changed recipes' shopping lines unticked in every scope, and the
+     note cleared. `keysOf(recipe)` gives a recipe's line keys, from the
+     build: only the shopping page has them. */
+  function settle(state, keysOf) {
+    if (!state.changed.length) return state;
+    var keys = [];
+    state.changed.forEach(function (recipe) { keys = keys.concat(keysOf(recipe) || []); });
+    var next = untick(state, EVERYTHING, keys);
+    next.lists.forEach(function (list) { next = untick(next, list.id, keys); });
+    next.changed = [];
     return next;
   }
 
@@ -290,6 +307,7 @@
       (plan.items || []).forEach(function (item) {
         if (item && item.recipe && indexOfRecipe(list, item.recipe) === -1) {
           list.items.push({ recipe: item.recipe, portions: clampPortions(item.portions), cooking: item.cooking === true });
+          if (item.cooking === true) noteChange(next, item.recipe);
         }
       });
     });
@@ -329,6 +347,7 @@
     });
     state.next = Math.max(biggest + 1, Number(raw.next) || 0);
     state.ticked = strings(raw.ticked);
+    state.changed = strings(raw.changed);
     return state;
   }
 
@@ -348,8 +367,8 @@
     setCooking: setCooking, cooking: cooking, setAllCooking: setAllCooking,
     insertBefore: insertBefore,
     slugOf: slugOf, resolve: resolve,
-    moveList: moveList, moveCooking: moveCooking,
-    setTicked: setTicked, ticked: ticked, untick: untick,
+    moveList: moveList,
+    setTicked: setTicked, ticked: ticked, untick: untick, settle: settle,
     freeName: freeName, bringIn: bringIn
   };
 
@@ -413,7 +432,6 @@
     portions: function (id, recipe) { return portions(load(), id, recipe); },
     listsWith: function (recipe) { return listsWith(load(), recipe); },
     moveList: function (id, to) { save(moveList(load(), id, to)); },
-    moveCooking: function (id, recipe, to) { save(moveCooking(load(), id, recipe, to)); },
     setCooking: function (id, recipe, on) { save(setCooking(load(), id, recipe, on)); },
     cooking: function (id, recipe) { return cooking(load(), id, recipe); },
     setAllCooking: function (scope, on) { save(setAllCooking(load(), scope, on)); },
@@ -421,6 +439,7 @@
     setTicked: function (scope, rowKey, on) { save(setTicked(load(), scope, rowKey, on)); },
     ticked: function (scope) { return ticked(load(), scope); },
     untick: function (scope, rowKeys) { save(untick(load(), scope, rowKeys)); },
+    settle: function (keysOf) { if (load().changed.length) save(settle(load(), keysOf)); },
     freeName: function (name) { return freeName(load(), name); },
     // The ids written to, in the plans' order.
     bringIn: function (plans) {

@@ -40,6 +40,7 @@ test('a new list keeps its trimmed name and starts empty', () => {
   assert.strictEqual(made.error, undefined, 'a good name is accepted');
   assert.deepStrictEqual(plain(made.state.lists),
     [{ id: made.id, name: 'Christmas starters', items: [], ticked: [] }]);
+  assert.deepStrictEqual(plain(made.state.changed), []);
 });
 
 test('an empty or all-space name is refused, saying so', () => {
@@ -168,6 +169,33 @@ test('unticking named rows leaves the rest, and no names unticks them all', () =
   assert.deepStrictEqual(plain(core.ticked(s, core.EVERYTHING)), ['onion'], 'and only in that scope');
   s = core.untick(s, made.id);
   assert.deepStrictEqual(plain(core.ticked(s, made.id)), [], 'no names is every row');
+});
+
+test('a change to a recipe\'s portions or cook list, anywhere, unticks its lines everywhere once settled', () => {
+  const { core } = boot();
+  const one = core.create(core.empty(), 'L');
+  const two = core.create(one.state, 'M');
+  let s = core.setMember(two.state, one.id, A, true, 4);
+  s = core.setMember(s, two.id, B, true, 2);
+  s = core.setCooking(s, two.id, B, true);
+  ['onion', 'flour'].forEach((key) => {
+    s = core.setTicked(s, one.id, key, true);
+    s = core.setTicked(s, core.EVERYTHING, key, true);
+  });
+  s = core.settle(s, () => []);
+  s = core.setPortions(s, one.id, A, 4);
+  assert.deepStrictEqual(plain(s.changed), [], 'the same portions, or a recipe not on the cook list, changes nothing');
+  s = core.setCooking(s, one.id, A, true);
+  assert.deepStrictEqual(plain(s.changed), [A]);
+  s = core.setPortions(s, two.id, B, 3);
+  assert.deepStrictEqual(plain(s.changed), [A, B]);
+  const keysOf = (recipe) => ({ [A]: ['onion'], [B]: ['egg'] }[recipe]);
+  s = core.settle(s, keysOf);
+  assert.deepStrictEqual(plain(core.ticked(s, one.id)), ['flour'], 'its lines unticked on its list');
+  assert.deepStrictEqual(plain(core.ticked(s, core.EVERYTHING)), ['flour'], 'and on everything');
+  assert.deepStrictEqual(plain(s.changed), [], 'and the note cleared');
+  s = core.setMember(s, two.id, B, false);
+  assert.deepStrictEqual(plain(s.changed), [B], 'a cooking recipe taken off is a change');
 });
 
 // --- storage --------------------------------------------------------------------
@@ -361,24 +389,6 @@ test('a removed recipe goes back where it was, with its portions and its cook-li
   s = core.setMember(s, id, C, false);
   s = core.insertBefore(s, id, { recipe: C, portions: 2 }, null);
   assert.deepStrictEqual(order(s), [A, B + '*', C], 'with nothing after it, at the end');
-});
-
-test('arranging swaps the cooking recipes among the places they hold; the running stay put', () => {
-  const { core } = boot();
-  const made = core.create(core.empty(), 'L');
-  let s = made.state;
-  const D = '/food/recipes/d/';
-  [A, B, C, D].forEach((r) => { s = core.setMember(s, made.id, r, true, 1); });
-  s = core.setCooking(s, made.id, A, true);
-  s = core.setCooking(s, made.id, C, true);
-  s = core.setCooking(s, made.id, D, true);
-  s = core.moveCooking(s, made.id, D, 0);
-  assert.deepStrictEqual(order(s), [D + '*', B, A + '*', C + '*'], 'D first of the cooking, B where it was');
-  s = core.moveCooking(s, made.id, D, 99);
-  assert.deepStrictEqual(order(s), [A + '*', B, C + '*', D + '*']);
-  const before = order(s);
-  s = core.moveCooking(s, made.id, B, 0);
-  assert.deepStrictEqual(order(s), before, 'a recipe in the running cannot be arranged');
 });
 
 test('cooking survives a save and a reload, and an old record reads as all in the running', () => {
