@@ -190,25 +190,11 @@
         esc(href || hrefs[url] || url) + '">' + esc(text || title(url)) + '</a>';
     }
 
-    // Everything after the box; the caller rewrites it in place as a number
-    // is typed, so the box is never re-rendered under the caret.
-    function rowInner(url, n, href) {
-      var words = rowWords(url, title(url), n);
-      return '<span class="shopping-list-count-word">' +
-        esc(words.word) + '</span>' + (words.word ? ' ' : '') +
-        esc(words.pre) + recipeLink(url, words.title, href) + esc(words.post);
-    }
-
     /* The same words split for the shortlists page's columns (#1521): the
        unit after the box ("batches of 40", "× 20-cm"), then the name. */
     function unitText(url, n) {
       var words = rowWords(url, title(url), n);
       return (words.word + ' ' + words.pre).replace(/\s+/g, ' ').trim();
-    }
-
-    function nameHtml(url, n, href) {
-      var words = rowWords(url, title(url), n);
-      return recipeLink(url, words.title, href) + esc(words.post);
     }
 
     /* What − or + makes of a count: one portion or one batch either way,
@@ -218,28 +204,6 @@
       if (way > 0) return n < 1 ? 1 : Math.min(99, n + 1);
       if (n > 1) return n - 1;
       return isBatch(url) && halfOffered(url) ? 0.5 : n;
-    }
-
-    /* What a row costs as cooked, n portions or batches of it (#1458):
-       { min, max, partial, text }, or null where nothing is costed. */
-    function rowCost(url, n) {
-      if (!options.costUnits || !has(url)) return null;
-      return foodShoppingList.recipeCost(entries(url, scale(url, n)), 1, options);
-    }
-
-    /* Several rows' costs added, for a list's subtotal and everything's
-       total: partial if any part is. null where none is costed. */
-    function sumCosts(costs) {
-      var known = costs.filter(Boolean);
-      if (!known.length) return null;
-      var sum = { min: 0, max: 0, partial: false };
-      known.forEach(function (c) {
-        sum.min += c.min;
-        sum.max += c.max;
-        sum.partial = sum.partial || !!c.partial || known.length < costs.length;
-      });
-      sum.text = foodShoppingList.moneyText(sum);
-      return sum;
     }
 
     function has(url) { return Object.prototype.hasOwnProperty.call(RECIPES, url); }
@@ -283,13 +247,6 @@
         'aria-label="portions of ' + esc(name + relative) + '">';
     }
 
-    // A recipe with no portion count adds its ingredients once, and says why.
-    function unscalableHtml(url, href) {
-      return '<span>' + recipeLink(url, title(url), href) +
-        '<span class="shopping-list-yield-missing">' +
-        'no serving size — open <code>serves:</code> with a number</span></span>';
-    }
-
     /* One recipe's lines as build() takes them; `recipe` and the four marks
        are #1297's, `rate` #1458's. */
     function entries(url, factor) {
@@ -301,24 +258,6 @@
           rate: ing.r
         };
       });
-    }
-
-    // " @ £1.80 a portion" or " @ £4.20 a batch" (#1458), from the recipe as
-    // written; '' where nothing is costed.
-    function costSuffix(url) {
-      if (!options.costUnits) return '';
-      var per = isBatch(url) ? 1 : (hasPortions(url) ? RECIPES[url].p : 0);
-      var each = foodShoppingList.recipeCost(entries(url, 1), per, options);
-      if (!each) return '';
-      return ' @ ' + each.text + (isBatch(url) ? ' a batch' : ' a portion');
-    }
-
-    // The sentence and its price in one inline box, so the price wraps with it.
-    function withCost(url, sentence) {
-      var text = costSuffix(url);
-      if (!text) return sentence;
-      return '<span>' + sentence +
-        '<span class="shopping-list-cost">' + esc(text) + '</span></span>';
     }
 
     function build(list) {
@@ -458,13 +397,11 @@
     return {
       has: has,
       title: title,
-      unitText: unitText, nameHtml: nameHtml, stepCount: stepCount,
-      rowCost: rowCost, sumCosts: sumCosts,
+      unitText: unitText, stepCount: stepCount,
       hasPortions: hasPortions, isBatch: isBatch, halfOffered: halfOffered,
       defaultCount: defaultCount, count: count, scale: scale,
       batchCount: batchCount, portionCount: portionCount,
-      rowWords: rowWords, rowInner: rowInner, recipeLink: recipeLink,
-      boxHtml: boxHtml, unscalableHtml: unscalableHtml, withCost: withCost,
+      rowWords: rowWords, recipeLink: recipeLink, boxHtml: boxHtml,
       entries: entries, build: build, aislesHtml: aislesHtml, amountText: amountText,
       cupboardMatcher: cupboardMatcher, cupboardLast: cupboardLast, total: total
     };

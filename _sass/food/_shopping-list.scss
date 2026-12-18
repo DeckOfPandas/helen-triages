@@ -241,13 +241,6 @@ $shopping-amount: 8.5rem;
   white-space: nowrap;
 }
 
-// "@ £1.80 a portion" after a recipe's sentence: dimmed, an aside.
-.shopping-list-cost {
-  color: $color-clear-text;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
 .shopping-list-total {
   margin: $space-sm 0 0;
   padding-top: $space-xs;

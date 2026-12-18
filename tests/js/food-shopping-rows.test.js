@@ -92,7 +92,12 @@ function rows(extra) {
 }
 
 const text = (html) => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-const said = (url, n) => text(rows().rowInner(url, n));
+// A row's sentence: the words before the name, the name, then the rest.
+function sentence(r, url, n) {
+  const w = r.rowWords(url, r.title(url), n);
+  return text(w.word + (w.word ? ' ' : '') + w.pre + w.title + w.post);
+}
+const said = (url, n) => sentence(rows(), url, n);
 
 // --- what a row counts --------------------------------------------------------
 
@@ -169,10 +174,10 @@ test('a batch says what it is a batch OF, the title\'s own noun going singular b
 });
 
 function sayOne(recipe, title, n) {
-  return text(rowsModule.create({
+  return sentence(rowsModule.create({
     recipes: { '/r/': recipe }, titles: { '/r/': title }, escape: esc,
     containerNouns: ['jar', 'tin', 'batch', 'bowl']
-  }).rowInner('/r/', n || 1));
+  }), '/r/', n || 1);
 }
 
 test('a sized bowl holds the dish: "× 24-cm trifle bowl of", not after the name', () => {
@@ -207,24 +212,15 @@ test('"enough marinade for 4 portions of fish" follows the name, as written', ()
 
 test('NO PORTION FIGURE IS PRINTED FOR A `makes:` RECIPE, in its words, title or label', () => {
   const r = rows();
-  const html = (r.boxHtml('/food/recipes/gelato/', 2) + r.rowInner('/food/recipes/gelato/', 2))
+  const html = (r.boxHtml('/food/recipes/gelato/', 2) + said('/food/recipes/gelato/', 2))
     .replace(/ class="[^"]*"/g, '');
   assert.ok(!/portion/.test(html), html);
   assert.ok(html.includes('which makes About 750 ml'), 'the yield, in its own words');
 });
 
-test('the name is a link in the row title\'s class, the figure and words outside it', () => {
-  const html = rows({ hrefs: { '/food/recipes/cookies/': '/base/food/recipes/cookies/' } })
-    .rowInner('/food/recipes/cookies/', 1);
-  assert.ok(html.includes(
-    '18 <a class="shopping-list-recipe-link" href="/base/food/recipes/cookies/">Peanut Butter Cookies</a>'), html);
-  assert.ok(rows().rowInner('/food/recipes/a/', 4, '/x/?list=l1').includes('href="/x/?list=l1"'),
-    'a caller may send the link somewhere of its own');
-});
-
 test('a title is escaped wherever it goes', () => {
   const r = rows({ titles: { '/food/recipes/a/': 'Fish <& chips>' } });
-  const html = r.rowInner('/food/recipes/a/', 4) + r.boxHtml('/food/recipes/a/', 4);
+  const html = r.boxHtml('/food/recipes/a/', 4);
   assert.ok(!html.includes('<&'), html);
   assert.ok(html.includes('Fish &lt;&amp; chips&gt;'));
 });
@@ -237,7 +233,7 @@ test('a portions box quotes the yield on hover and to a screen reader, never bes
   assert.match(html, /value="4" data-url="\/food\/recipes\/a\/"/);
   assert.ok(html.includes('title="Aubergine thing, which serves 4"'), html);
   assert.ok(html.includes('aria-label="portions of Aubergine thing, which serves 4"'), html);
-  assert.ok(!rows().rowInner('/food/recipes/a/', 4).includes('serves'), 'the yield is beside the name again');
+  assert.ok(!said('/food/recipes/a/', 4).includes('serves'), 'the yield is beside the name again');
 });
 
 test('a batch box steps in halves only where a half is offered, and says what it counts', () => {
@@ -256,10 +252,8 @@ test('a caller\'s attributes ride on the box', () => {
   assert.match(rows().boxHtml('/food/recipes/a/', 4, 'data-list="l3"'), /data-url="\/food\/recipes\/a\/" data-list="l3"/);
 });
 
-test('a recipe with NO portion count gets no box, and says why', () => {
-  const r = rows();
-  assert.strictEqual(r.boxHtml('/food/recipes/qq/', 1), '', 'no control that cannot work');
-  assert.match(r.unscalableHtml('/food/recipes/qq/'), /no serving size — open <code>serves:<\/code> with a number/);
+test('a recipe with NO portion count gets no box', () => {
+  assert.strictEqual(rows().boxHtml('/food/recipes/qq/', 1), '', 'no control that cannot work');
 });
 
 // --- the aisles ---------------------------------------------------------------------
@@ -404,10 +398,8 @@ test('the unit column is the words before the name, and the name column the rest
   assert.strictEqual(r.unitText('/food/recipes/cookies/', 1), 'batch of 18');
   assert.strictEqual(r.unitText('/food/recipes/a/', 4), 'portions of');
   assert.strictEqual(r.unitText('/food/recipes/cake/', 2), '× 8-inch');
-  assert.strictEqual(text(r.nameHtml('/food/recipes/squares/', 2)), 'Sweet Potato Chocolate Brownie squares',
-    'what the title does not name follows it, in the name column');
-  assert.strictEqual(r.unitText('/food/recipes/squares/', 2) + ' ' + text(r.nameHtml('/food/recipes/squares/', 2)),
-    said('/food/recipes/squares/', 2), 'together the two columns say the row\'s sentence');
+  assert.ok(said('/food/recipes/squares/', 2).startsWith(r.unitText('/food/recipes/squares/', 2) + ' '),
+    'the unit is the start of the row\'s sentence');
 });
 
 test('− and + step a portion or a batch, down to a half batch only where one is offered', () => {
@@ -420,15 +412,6 @@ test('− and + step a portion or a batch, down to a half batch only where one i
   assert.strictEqual(r.stepCount('/food/recipes/a/', 99, 1), 99, '99 is the ceiling');
 });
 
-test('costs add up, "from" if any part is unknown', () => {
-  const r = rows({ buildOptions: { aisles: AISLES, costUnits: {} } });
-  assert.strictEqual(r.sumCosts([{ min: 1, max: 2 }, { min: 3, max: 4 }]).text, '£5.00 (£4.00–£6.00)');
-  assert.strictEqual(r.sumCosts([{ min: 1, max: 1 }, null]).text, 'from £1.00');
-  assert.strictEqual(r.sumCosts([{ min: 1, max: 1, partial: true }]).text, 'from £1.00');
-  assert.strictEqual(r.sumCosts([null, null]), null);
-});
-
 test('with no cost units nothing is costed or totalled', () => {
   assert.strictEqual(rows().total([{ label: 'x', cost: { min: 1, max: 1 } }]), null);
-  assert.strictEqual(rows().withCost('/food/recipes/a/', '<span>s</span>'), '<span>s</span>');
 });

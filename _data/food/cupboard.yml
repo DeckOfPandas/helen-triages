@@ -1,8 +1,8 @@
-# The shopping list's "check the cupboard" group (#1521, Helen's list,
-# 2026-12-18): shelf-stable things a kitchen usually has, gathered last.
-# Not pantry.yml, which sinks staples on the index and includes fresh ones.
+# The shopping list's "check the cupboard" group, Helen's list (DECISIONS
+# §8.2): shelf-stable things a kitchen usually has, gathered last. Not
+# pantry.yml, which sinks staples on the index and includes fresh ones.
 # A line goes in the group when its name holds a `terms` entry as whole
-# words, an s or es allowed after it, and no `never` entry.
+# words, an s or es allowed after either, and no `never` entry.
 # assets/js/food-shopping-rows.js reads it (cupboardMatcher).
 
 terms:
