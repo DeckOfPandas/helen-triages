@@ -265,7 +265,7 @@ def test_a_recipe_chart_draws_every_level_once(site):
 def test_a_cut_with_its_own_chart_links_to_it(site):
     """Wellington has its own chart, so its recipe's "more temperatures" goes
     there and not to the roasting joints' chart above it."""
-    html = page(site, "/food/recipes/beef-wellington/")
+    html = page(site, "/food/recipes/gordon-ramsays-two-half-wellingtons/")
     assert "internal-temperatures/#beef-wellington" in chart_of(html)
 
 
