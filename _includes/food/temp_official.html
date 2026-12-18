@@ -1,0 +1,10 @@
+{% comment %} The official line on a chart: `kind` is a node's `official` (all, rolled,
+   us_fish, none), looked up in internal_temperatures.yml's `official_line`.
+   A `shaded` line shades everything below it; `rolled` is the line alone,
+   because it covers only some joints. A recipe page passes `skip="rolled"`:
+   none of those recipes is a rolled roast. {% endcomment %}
+{% assign to_line = site.data.food.internal_temperatures.official_line[include.kind] %}
+{% if to_line and include.skip != include.kind %}
+  <div class="tc-official{% if to_line.shaded %} tc-official--shaded{% endif %}" style="--t:{{ to_line.temp }};"></div>
+  <div class="tc-threshold-label" style="--t:{{ to_line.temp }};">{{ to_line.label }}</div>
+{% endif %}

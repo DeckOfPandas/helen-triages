@@ -21,7 +21,8 @@ ingredient_groups:
       item: "ground almonds"
     - amount: "125 g"
       item: "demerara sugar (or light brown soft sugar, or a half-and-half mix of the two)"
-    - item: "salt, to taste"
+    - amount: "1 pinch"
+      item: "salt, to taste"
       note: "don't hold back, more likely to under-do it than over-do it"
 method:
   - "Blend everything together in a food processor. Or rub the butter into the dry ingredients with your fingertips if for some reason you want to spend ages getting the same result."

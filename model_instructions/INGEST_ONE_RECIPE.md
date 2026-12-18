@@ -160,6 +160,7 @@ name you give is a courtesy rather than a contract.
 | a tip printed under the source's own label | **Transcribe the tip; drop the label.** Good Food runs its asides under a standing `gf tip` rubric, which on her page is an abbreviation nobody can expand, or one that reads as *gluten-free*: a false allergen claim. `source:` already carries the attribution. Keep the label only where it is doing work inside the sentence (*"the magazine likes Kallo"* stays). **Never carry an unexplained abbreviation across**: expand it while the source is in front of you, or drop it. |
 | a nutrition box, or badges | **Ignore them entirely**: kcal, fat, carbs, "per serving", and badges such as "gluten free", "iron", "2 of 5-a-day", "V". Not a note, not a line in your list. Helen: *"Drop them and add clear instructions for ingestion to ignore these."* |
 | a dietary claim — vegan, vegetarian, gluten-free, dairy-free | **Helen does not mark dietary restrictions.** Helen: *"I don't mark dietary restrictions."* Never add a tag, a note or a field for one, and never ask her to: there is no such filter and none is planned. A claim inside an intro you are quoting verbatim stays in that `QQ original`; it is not a question for your list. |
+| an allergy concern — an "Allergy check" section, a warning about chilli, nuts or a stock's label | **Never note one, anywhere**: not a note, not a body section, not an ingredient note, not a line in your list. Helen: *"never to note allergy concerns anywhere -- I will always sort that myself, and I only ever delete its lines."* Drop the source's allergy text entirely. |
 | a "you will need" list | **Ignore it.** Cake rings, thermometers, palette knives and foil are never an ingredient group or a note. Helen: *"the rule is "trust the cook"."* |
 | page furniture | **Drop anything that sells something**: a show appearance, a ticket line or phone number, a book plug, a TV listing, a "next month" teaser, a web pointer, a "what to drink" box with bottles and prices. **Keep writing about the dish**: an essay, a bio of the cook, a boxed aside, which go in the body below the front matter. Helen: *"Drop ads, keep essays."* |
 | a sidebar box with no list | A box such as "Kale crisps" or "Mastering perfect mash" becomes a file in the usual shape (quantities lifted from its text, per §2) and **has no body**: its words are already in the `QQ original` lines, and a body repeating them would publish the book's text unmarked. |
@@ -305,6 +306,17 @@ line item saying "The source gave "butter"."* Where the source does say —
 "unsalted butter", "medium eggs", "whole milk" — that is reading, and you
 write it, with no note.
 
+**A note records a choice, never a rename.** Write "the source gave …" only
+where the house picked between things the source left open: which butter,
+milk or egg size, golden caster sugar, light soy sauce, whole or ground
+cloves. Where the house name means exactly what the source said — "light
+brown sugar" to `light brown soft sugar`, "cider vinegar" to `apple cider
+vinegar`, "salad onions" to `spring onions`, "yellow mustard seed" to `white
+mustard seeds` — write the house name and **no note**. Helen (#1531): *"where
+a fix is just updating e.g. "light brown sugar" to "light brown soft sugar",
+don't add a note to the ingredient line. Same for other similar small
+mechanical fixes."*
+
 **A 2-lb loaf tin is written one way**: "2-lb (900 g) loaf tin, about 25 x
 12.5 x 8 cm", in the `QQ Claude` line (the `QQ original` keeps the source's
 words).
@@ -382,8 +394,8 @@ method:
 
 **A recipe developed in this chat, not transcribed from a page, has `QQ
 Claude` lines only** — there is no source text to keep beside them. Its
-notes are QQ-labelled notes, and an allergy check goes in the body under a
-`QQ Allergy check` heading, word for word. Helen: *"QQ Claude lines only"*.
+notes are QQ-labelled notes, and any allergy check it carries is dropped
+(above). Helen: *"QQ Claude lines only"*.
 
 `QQ` is Helen's marker for "not yet in my voice". It stays on the file
 indefinitely; she takes it off one step at a time as she reads. Never remove
@@ -429,6 +441,30 @@ prose at the cook step. Trust the cook."* The grill is the same: "grill on its
 highest setting for 5 mins". The `QQ original` keeps the source's own step,
 preheat and all, and **a source step that only heats the oven gets no `QQ
 Claude` line at all**.
+
+### A temperature to cook to
+
+**Where the source gives a temperature to cook meat or fish to, the `QQ
+Claude` line says it one way: "until the middle reads 52°C".** Name the place
+the source names ("the thickest part", "the thigh"), give the figure as
+printed, and put the doneness straight after it where the source gives one:
+"until the middle reads 52°C for medium rare". Helen: *"the number and
+doneness are a pair."* Two parts are two clauses: "until the breast reads
+68°C and the thigh 75°C".
+
+- **Never add a link to a step**, to a chart or anywhere else. Her repository
+  links the figure to its chart when it wires the recipe to her temperature
+  data, and only then.
+- **Never "internal temperature of", "check the chart" or "use a meat
+  thermometer".** "Reads" already says how.
+- **Never a figure the source does not print**, from a safety table or from
+  general knowledge. A source that goes by "until the juices run clear" keeps
+  exactly that, and your list says it gives no temperature.
+- **A figure that is not safe on its own keeps the source's hold beside it**
+  ("rest until it has held 65°C for 10 mins"). If the source gives none, say
+  so in your list; never supply one.
+- **Leave out `internal_temp_ref`, `doneness` and `cooking_methods`.** They
+  point into data you do not have, and her repository fills them in.
 
 ### One `QQ original` per source step; split the rewrite where it is dense
 
@@ -501,6 +537,14 @@ field, and do not split a recipe the source ran as one sequence — that is
 restructuring somebody else's recipe, which §3's rules forbid everywhere else.
 One unnamed ingredient group and a flat `method:` is the matching pair, and it
 is correct for plenty of recipes.
+
+**Few groups, never a heading per step.** Helen: *"not to split the method
+into too many groups (it's really annoying!)"*. A group is a phase that makes
+its own thing (a crumble, a sauce, a pastry) or happens at another time (the
+day before). A run of steps on one pan is one group however many verbs it has:
+a soup's soften, simmer and blend are `soup`, not three groups. Two or three
+groups is usual; more than four is almost always too many, and a group of one
+short step should join its neighbour.
 
 ### What the rewrite must NOT change
 
@@ -886,6 +930,8 @@ agonising over.** Get it right where it is easy; do not let it slow down section
 - **Never reconstruct a truncated method**, even when the pattern is obvious.
 - **Never convert a baking recipe's ounces to grams**, or a source's
   temperature to a different scale.
+- **Never link a step**, to a temperature chart or anything else, and never
+  add `internal_temp_ref`, `doneness` or `cooking_methods` (§3).
 
 ---
 

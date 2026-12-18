@@ -17,15 +17,15 @@ tags: ["salad", "starter"]
 ingredient_groups:
   - name: "salad"
     items:
+    - amount: "40 g"
+      item: "hazelnuts"
+      note: "or walnuts"
     - amount: "1 head (about 250 g)"
       item: "radicchio"
     - amount: "2"
       item: "ripe pears"
     - amount: "100 g"
       item: "Stichelton"
-    - amount: "40 g"
-      item: "hazelnuts"
-      note: "or walnuts"
     - amount: "1 small handful"
       item: "flat-leaf parsley leaves"
   - name: "dressing"
@@ -38,7 +38,6 @@ ingredient_groups:
       item: "walnut oil"
     - amount: "1 tbsp"
       item: "olive oil"
-    - item: "salt and black pepper"
 method:
   - "Toast the hazelnuts at 160°C fan for 10–12 mins, or dry-fry on the hob. Rub off the skins in a tea towel and chop roughly."
   - step: "Tear the radicchio into large pieces and soak in iced water for 20 mins. Spin or pat very dry."

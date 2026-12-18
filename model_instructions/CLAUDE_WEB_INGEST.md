@@ -157,7 +157,10 @@ derive one. A tagline
 is her voice on a published page and it is never the ingest's: on a cocktail it
 is a bare "QQ"; on a dish it is "QQ original <the source's intro> QQ Claude
 <your plain rewrite of it>" where the source has an intro, and a bare "QQ"
-where it has none. Never draft a line of your own for either.
+where it has none. Never draft a line of your own for either. A temperature
+to cook meat or fish to is the source's own figure, written "until the middle
+reads 52°C for medium rare", with no link in the step and never a figure from
+a safety table (INGEST_ONE_RECIPE.md §3).
 
 IF HELEN ASKS FOR A FILE INSTEAD OF AN ENVELOPE, the yaml block inside the
 envelope is the file: give exactly that content under the filename the file's

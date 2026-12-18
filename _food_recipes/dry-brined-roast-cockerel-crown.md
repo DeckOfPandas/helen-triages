@@ -13,7 +13,8 @@ prep_time: "20 mins, plus min 3 hrs dry brining"
 cook_time: "1½ hrs, plus 30 mins resting"
 main_ingredients: ["cockerel crown", "fine salt", "salted butter", "lemon", "thyme", "onions", "carrots", "dry white wine", "chicken stock"]
 star_ingredient: "poultry"
-internal_temp_ref: poultry.chicken
+internal_temp_ref: poultry.crown
+cooking_methods: chicken
 tags: ["main", "knife and fork"]
 ingredient_groups:
   - name: "crown"
@@ -36,12 +37,12 @@ ingredient_groups:
       item: "carrots, halved lengthways"
   - name: "gravy"
     items:
+    - amount: "1 tbsp"
+      item: "plain flour"
     - amount: "100 ml"
       item: "dry white wine"
     - amount: "400 ml"
       item: "chicken stock, preferably home-made"
-    - amount: "1 tbsp"
-      item: "plain flour"
 method_groups:
   - name: "Brine"
     steps:
@@ -53,8 +54,9 @@ method_groups:
       - "Don't rinse the crown; just pat it dry."
       - "Loosen the skin over each breast with fingers, push the butter underneath and smooth it out from the outside."
       - "Sit the crown skin up on the onions and carrots in a roasting tin, with the lemon halves and thyme alongside. Place an in-oven temperature probe."
-      - "Roast at 220°C fan for 20 mins, then the rest at 160°C fan, until the breast reads 63°C, about 1–1¼ hours more. If the skin colours too fast, tent loosely with foil."
+      - "Roast at 220°C fan for 20 mins, then the rest at 160°C fan, until the breast reads 63°C, about 1–1¼ hours more. That is not safe on its own: it is once it has held 65°C or above for 10 mins as it rests. If the skin colours too fast, tent loosely with foil."
       - "Rest on a board, under loosely tented foil, for 30 mins, to 66–68°C."
+      - "Check that the lowest reading stays at 65°C or above for 10 mins; if it doesn't, put it back in."
   - name: "Gravy"
     steps:
       - "Spoon most of the fat out of the tin. Put the tin on the hob, or scrape everything into a pan. Stir in the flour, and cook for a minute."

@@ -17,12 +17,12 @@ ingredient_groups:
       item: salted butter
     - amount: "2 oz"
       item: golden caster sugar
+    - amount: "4 oz"
+      item: sultanas
     - amount: "1 large"
       item: egg
     - amount: "2 tbsp"
       item: milk (any kind)
-    - amount: "4 oz"
-      item: sultanas
 method:
   - "Rub the butter into the flour lightly with fingertips, adding a pinch of salt."
   - "Mix in the sugar then add the fruit."

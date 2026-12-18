@@ -70,72 +70,52 @@ def test_doneness_names_a_real_level(recipe, internal_temperatures):
     """`doneness` names a level the resolved node offers, and the node is one
     that offers levels at all (#189).
 
-    Both failures are silent in Liquid: a typo'd level renders the label and
-    its link with no figure between them, and `doneness` on a single-figure
-    node does nothing while looking like it configures something.
+    Both failures are silent in Liquid: a typo'd level renders no figure, and
+    `doneness` on a single-figure node does nothing while looking like it
+    configures something.
     """
+    from test_reference_data import resolve_ref
     ref, level = recipe.fm.get("internal_temp_ref"), recipe.fm.get("doneness")
     if not ref or not level:
         return
-
-    node = internal_temperatures
-    for key in ref.split("."):
-        node = node.get(key) if isinstance(node, dict) else None
+    node, cooking = resolve_ref(internal_temperatures, ref)
     if node is None:
         return                      # test_internal_temp_ref_resolves owns this
 
-    assert "doneness" in node, (
-        f"{where(recipe)} sets `doneness: {level}`, but {ref} has no doneness "
-        f"levels — it is a single figure, so there is nothing to choose."
+    levels = node.get("rests_to")
+    assert isinstance(levels, dict), (
+        f"{where(recipe)} sets `doneness: {level}`, but {ref} is a single "
+        f"figure, so there is nothing to choose."
     )
-    assert level in node["doneness"], (
+    offered = (node.get("out_at") or {}).get(cooking) or levels
+    assert level in offered, (
         f"{where(recipe)} sets `doneness: {level}`, which {ref} doesn't offer. "
-        f"It has: {sorted(node['doneness'])}"
+        f"It has: {list(offered)}"
     )
 
 
 def test_internal_temp_ref_resolves(recipe, internal_temperatures):
-    """`internal_temp_ref` (+ optional `doneness`) resolves to a real path in
-    _data/food/internal_temperatures.yml.
-
-    _layouts/recipe.html walks it the same way, dot-segment by dot-segment,
-    and a typo'd path there renders no "Internal temp" line with no error.
+    """`internal_temp_ref` resolves to a node in internal_temperatures.yml,
+    optionally ending in a way of cooking (`beef.joint.hot_oven`); without
+    one the recipe's chart draws them all. _layouts/recipe.html walks it the
+    same way, and a bad path renders no chart and no error.
     """
+    from test_reference_data import resolve_ref
     ref = recipe.fm.get("internal_temp_ref")
     doneness = recipe.fm.get("doneness")
 
     if ref is None:
         assert doneness is None, (
             f"{where(recipe)} sets `doneness: {doneness!r}` with no "
-            f"`internal_temp_ref:` to apply it to — it does nothing on its own."
+            f"`internal_temp_ref:` to apply it to -- it does nothing on its own."
         )
         return
 
-    node = internal_temperatures
-    walked = []
-    for key in ref.split("."):
-        walked.append(key)
-        assert isinstance(node, dict) and key in node, (
-            f"{where(recipe)} has `internal_temp_ref: {ref}`, but "
-            f"{'.'.join(walked)} doesn't exist in "
-            f"_data/food/internal_temperatures.yml."
-        )
-        node = node[key]
-
-    if doneness is not None:
-        assert isinstance(node, dict) and "doneness" in node, (
-            f"{where(recipe)} sets `doneness: {doneness!r}`, but "
-            f"internal_temp_ref: {ref} has no `doneness` map in "
-            f"_data/food/internal_temperatures.yml -- that entry uses a "
-            f"different shape (endpoint/target/tender_at), which doesn't "
-            f"take a doneness level."
-        )
-        assert doneness in node["doneness"], (
-            f"{where(recipe)} has `doneness: {doneness!r}`, which isn't one "
-            f"of {sorted(node['doneness'].keys())} under "
-            f"internal_temp_ref: {ref} in "
-            f"_data/food/internal_temperatures.yml."
-        )
+    node, cooking = resolve_ref(internal_temperatures, ref)
+    assert node is not None, (
+        f"{where(recipe)} has `internal_temp_ref: {ref}`, which doesn't resolve "
+        f"in _data/food/internal_temperatures.yml (its header says how a ref reads)."
+    )
 
 
 # --- duplicate YAML keys are silent data loss ------------------------------
@@ -434,7 +414,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 #   2. move it in a commit of its own, quoting her grant in the message;
 #   3. move it before the next agent edit, or it covers that too.
 # Grants made on parallel branches need the merge commit with both behind it.
-BASELINE_COMMIT = "966772aa"   # made_before seeded on every published recipe, Helen's grant; bffc53ec and every earlier grant behind it
+BASELINE_COMMIT = "aa683503"   # #1551's 28 rewired recipes, Helen's grant; 98b8bab1 and every earlier grant behind it
 AGENT_TRAILER = "co-authored-by: claude"
 
 
@@ -835,6 +815,35 @@ ADJUDICATED_REWRITES = {
             "farls, parfait, pickled pears), 2026-11-21. Helen's rewrites and "
             "flags, rescued from the wrong branch and committed for her; "
             "covered by her standing grant under 026f3224."
+        ),
+        "a048e173": (
+            "Six Bramley drafts (chutney, rye cake, celeriac soup, Dorset "
+            "apple cake, parsnip soup, mincemeat), 2026-11-22: the rebuild of "
+            "food PR #84 on main, carrying Helen's own rewrites and flags "
+            "unchanged; covered by her standing grant under 026f3224."
+        ),
+        "764b8571": (
+            "Roast turkey, black treacle ham and Raymond's roast goose, "
+            "2026-11-22: Helen's reorganisation of the Christmas drafts and "
+            "her rewrites and flags, committed for her unchanged; covered by "
+            "her standing grant under 026f3224."
+        ),
+        "2bae36b3": (
+            "Alain Ducasse's gougères, 2026-11-22: Helen's rewrite and flags "
+            "(made and rewritten), committed for her unchanged; covered by her "
+            "standing grant under 026f3224."
+        ),
+        "60abdb77": (
+            "Seven 2-make/christmas/ drafts (red cabbage, parfait, chutney, "
+            "crab cups, gougères, pâté, pickled pears), 2026-12-16: Helen's "
+            "moves and flags, made in the agent's worktree and committed for "
+            "her unchanged; covered by her standing grant under 026f3224."
+        ),
+        "df492276": (
+            "4-promote/sweet-shortcrust-pastry-mince-pies.md, 2026-12-16: "
+            "Helen moved her published recipe back to drafts, flag and all; "
+            "the agent's typo fixes rode in the same commit. Covered by her "
+            "standing grant under 026f3224, which she confirmed that day."
         ),
     },
     "_food_recipes": {

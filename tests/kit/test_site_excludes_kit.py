@@ -122,7 +122,7 @@ def test_read_config_handles_block_and_flow_lists():
 
 
 @pytest.mark.parametrize("path,expected", [
-    (".claude/hooks/guard-sed.py", True),
+    (".claude/hooks/guard-main-branch.py", True),
     (".well-known/security.txt", False),
     ("scripts/gh-read.sh", True),
     ("tools/dev/shoot.js", True),

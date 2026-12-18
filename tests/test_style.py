@@ -514,7 +514,7 @@ _QUALIFIED_SUGAR = {
 _COMPOUND_EXCLUDE = {
     "butter": re.compile(
         r"\b(butter beans?|peanut butter|almond butter|cashew butter"
-        r"|pistachio butter|all-butter)\b", re.I,
+        r"|pistachio butter|hazelnut butter|nut butters?|all-butter)\b", re.I,
     ),
     "sugar": re.compile(r"\bsugar snaps?\b|\bsugar-free\b|\bsugar flowers?\b", re.I),
     "ginger": re.compile(
@@ -938,11 +938,15 @@ def _whole_egg_items(recipe):
 def test_egg_size_is_stated(recipe):
     """#144, #145. Every whole-egg ingredient states a UK size
     (small/medium/large/extra large) in its `amount:` field, not in `item:`
-    ("large eggs, lightly beaten" with amount: "3" fails).
+    ("large eggs, lightly beaten" with amount: "3" fails). Duck and quails'
+    eggs are not sold by UK size, so they carry none: Helen, "Duck eggs
+    don't need a size".
     """
     bad = []
     for item in _whole_egg_items(recipe):
         amount = str(item.get("amount", ""))
+        if re.search(r"\b(duck|quails?'?)\s+eggs?\b", str(item.get("item", "")), re.I):
+            continue
         if not _EGG_SIZE_RE.search(amount):
             bad.append(item.get("item"))
     assert not bad, (
@@ -982,6 +986,22 @@ def test_main_ingredients_egg_count_agrees(recipe):
 # mushrooms") keeps its size as an adjective, and "small bunch" with no number
 # is itself the amount. scripts/tidy_drafts.py imports the pattern from here.
 _LEADING_SIZE_WORD = re.compile(r"^(small|medium|large|extra large|baby)\s+", re.I)
+
+# A measurement that modifies a noun takes a hyphen, "3-cm chunks", as "a
+# 20-cm cake" already does; one that describes stays open, "1 cm thick".
+# Helen's copyediting; the nouns are read off the drafts' own phrases.
+# scripts/tidy_drafts.py imports it (`--only cm`); tests/test_drafts.py holds it.
+_CM_NOUNS = (
+    r"pieces?|chunks?|cubes?|dice|slices?|rounds?|circles?|squares?|strips?|"
+    r"lengths?|sticks?|discs?|rings?|border|rim|tins?|cakes?|sandwich|"
+    r"springform|loose-bottomed|fluted|ovenproof|baking|pies?|tarts?|"
+    r"traybake|sponge|nozzle|cutters?|rectangles?|hole|opening|frying|pan|"
+    r"dish|ramekins?|skillet|mould|cheesecake|wedges?|batons?")
+CM_ADJECTIVE = re.compile(
+    rf"(?<![\w.,-])(\d+(?:[.,]\d+)?|\d*[½¼¾⅓⅔]) cm (?=(?:{_CM_NOUNS})\b)")
+# An `amount:` is a quantity the scaler and the paste hint parse ("2 cm
+# piece"), not prose, so the rule never reaches one.
+CM_AMOUNT_LINE = re.compile(r"^\s*-?\s*amount:")
 
 
 def test_size_word_is_with_the_count_not_the_item(recipe):
@@ -1055,7 +1075,7 @@ def test_homemade_pastry_has_salt(recipe):
         )
 
 
-# --- unsalted butter needs salt somewhere, or an explicit note --------------
+# --- unsalted butter needs salt: listed, or said in the method, prose or a note
 # #138. The method need not say "salt" where a catch-all step covers every
 # ingredient ("Blend everything together"). A bare "all" is not one: "mix all
 # the flour in" names one ingredient, and would excuse any method.
@@ -1077,11 +1097,15 @@ def test_unsalted_butter_has_salt_or_a_note(recipe):
             f"single catch-all step that already covers every ingredient)."
         )
         return
+    # Seasoning lives in the method (#1548), so a method step or the prose that
+    # salts counts as much as a note does.
     notes = recipe.fm.get("notes") or []
     note_text = " ".join((n.get("text", "") if isinstance(n, dict) else str(n)) for n in notes)
-    assert _SALT_WORD.search(note_text), (
-        f"{where(recipe)} uses unsalted butter with no salt ingredient and "
-        f"no note explaining it doesn't need one -- add salt, or a note."
+    said = " ".join([note_text, " ".join(recipe.method_steps), recipe.body])
+    assert _SALT_WORD.search(said), (
+        f"{where(recipe)} uses unsalted butter with no salt ingredient, and "
+        f"neither the method, a note nor the prose mentions salt -- season "
+        f"in the method, or say in a note why it needs none."
     )
 
 
@@ -1232,11 +1256,14 @@ _OVEN_WORD_RE = re.compile(r"\b(?:bake|roast|blast|oven)\w*\b", re.I)
 _OVEN_TEMP_RE = re.compile(r"\d{2,3}(?:[–-]\d{2,3})?\s*°C(\s*fan)?\b", re.I)
 # The phrasings that mark a °C figure as an INTERNAL temperature, so the fan
 # rule does not demand "fan" on a thermometer reading. "out at" is the site's
-# own wording for it (never "pull at"), so it has to be on this list.
+# own wording for it (never "pull at"), so it has to be on this list. So is
+# the second figure of "reads 42–44°C for rare or 46–48°C for medium rare",
+# and a hold ("held 65°C or above").
 _INTERNAL_TEMP_RE = re.compile(
     r"(?:(?:internal|thigh|breast|core|centre|center)\s+temp(?:erature)?\s+of"
     r"|(?:take\s+(?:it|them)\s+)?out\s+at"
-    r"|reads?|reach(?:es)?)"
+    r"|°C(?:\s+for\s+[a-z ]+?)?\s+or"
+    r"|reads?|reach(?:es)?|held|(?:the\s+)?(?:thigh|breast|leg))"
     r"(?:\s+(?:at least|about|around))?\s*$",
     re.I,
 )

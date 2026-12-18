@@ -23,6 +23,7 @@ def nested(project: Path, *args: str):
     (["show", "--stat", "HEAD^"], ["show", "--no-ext-diff", "--no-textconv", "--stat", "HEAD^"]),
     (["branch", "--show-current"], ["branch", "--show-current"]),
     (["checkout", "-b", "tidy/x"], ["checkout", "-b", "tidy/x"]),
+    (["checkout", "-b", "tidy/y", "origin/main"], ["checkout", "-b", "tidy/y", "origin/main"]),
     (["add", "--", ".", "a/b.md"], ["add", "--", ".", "a/b.md"]),
 ])
 def test_accepted_calls_run_with_hooks_off(project, args, tail):
@@ -63,6 +64,9 @@ def test_a_clone_inside_a_clone(project):
     ["_drafts", "branch", "-D", "x"],
     ["_drafts", "checkout", "main"],
     ["_drafts", "checkout", "-b", "main"],
+    ["_drafts", "checkout", "-b", "main", "origin/main"],
+    ["_drafts", "checkout", "-b", "x", "other-branch"],
+    ["_drafts", "checkout", "-b", "x", "origin/main", "--force"],
     ["_drafts", "checkout", "--", "a"],
     ["_drafts", "add", "."],
     ["_drafts", "add", "--", "--chmod=+x"],

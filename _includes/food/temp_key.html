@@ -1,18 +1,11 @@
-{% comment %} The key for one chart, sitting at its top right.
-
-   Parameters
-   solid    label for the filled bar ("out at", or "reaches" where the figure
-   is an endpoint rather than a moment you act on)
-   rested   true if this chart draws the open rested bar
-   carry    true if this chart draws the carryover connector
-
-   A figure carries its own legend: each chart declares only the marks it
-   draws, so an entry appearing at all is information. No entry for the shaded
-   zone, which has a label of its own on the plot, at the line.
-{% endcomment %}
-
-<div class="tc-key">
-  <span><i class="tc-key-out-at"></i> {{ include.solid | default: "out at" }}</span>
-  {% if include.carry %}<span><i class="tc-key-carry"></i> carryover</span>{% endif %}
-  {% if include.rested %}<span><i class="tc-key-rested"></i> rests to</span>{% endif %}
-</div>
+{% comment %} A chart's key: one entry per way of cooking it draws, in bar order, and the
+   rests-to box. `cookings` is the comma list the chart's nodes were drawn
+   with; blank for a chart of single figures, which needs no key. {% endcomment %}
+{% if include.cookings and include.cookings != "" %}
+  {% assign tk_vocab = site.data.food.internal_temperatures.cookings %}
+  <div class="tc-key">
+    {% assign tk_cks = include.cookings | split: "," %}
+    {% for tk_c in tk_cks %}<span class="tc-k{{ forloop.index }}"><i class="tc-key-out-at"></i> {{ tk_vocab[tk_c].key }}</span>{% endfor %}
+    <span><i class="tc-key-rested"></i> Rests to</span>
+  </div>
+{% endif %}

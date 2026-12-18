@@ -25,5 +25,5 @@
     <button type="submit" class="page-search-go" aria-label="Search {{ search_site.title }}">{% include icons/search.svg class="page-search-mark" %}</button>
     <div class="page-search-results" id="page-search-results" role="listbox" hidden></div>
   </form>
-  <script src="{{ '/assets/js/page-search.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/page-search.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endif %}

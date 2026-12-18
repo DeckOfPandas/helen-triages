@@ -14,10 +14,10 @@ ingredient_groups:
     - amount: "480 ml"
       item: whipping cream, about 38% fat
       note: substituted for the US request for "heavy cream", 36–40% fat
-    - amount: "160 ml"
-      item: "single cream, about 18% fat"
     - amount: "150 g"
       item: golden caster sugar
+    - amount: "160 ml"
+      item: "single cream, about 18% fat"
 method:
   - "Whisk the sugar into the cream gradually, then continue whisking until fully blended, about 1 min more."
   - "Pour in the single cream and whisk to blend."

@@ -3,6 +3,10 @@ layout: default
 ---
 
 {% include back-to-index.html %}
+{% comment %} Opened from a list (`?list=`), the way back to that list's page (#1521):
+   recipe-lists.js names it, points it at the list and moves it onto the
+   furniture line. {% endcomment %}
+<a class="shortlists-back" href="{{ '/food/shortlists/' | relative_url }}" data-shortlists-back hidden>shortlists</a>
 
 <article class="recipe">
   <div class="recipe-title">
@@ -17,33 +21,28 @@ layout: default
 
   {% if page.tagline %}<p class="recipe-tagline">{{ page.tagline | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
 
-  {% comment %} Internal temp wiring, optional. `internal_temp_ref` is a dot-path into
-     _data/food/internal_temperatures.yml (e.g. "beef.tender_roast"); `doneness`
-     picks a level within that entry's `doneness` map where one exists. Front
-     matter is never Liquid-templated (MANUAL §4), so the layout is the only
-     place a value from that file can render. The shapes in the data file are not
-     uniform, so this checks which keys are present on what it resolved to; see
-     that file's header. {% endcomment %}
-  {% assign _internal_temp = nil %}
-  {% assign _temp_spectrum = nil %}
+  {% comment %} Internal temp wiring, optional. `internal_temp_ref` is a ref into
+     _data/food/internal_temperatures.yml, a node optionally ending in a way of
+     cooking ("beef.joint.wellington"; that file's header). `doneness` names the
+     level the recipe suggests. Front matter is never Liquid-templated (MANUAL
+     §4), so the layout is the only place a value from that file can render. {% endcomment %}
+  {% assign _temp_node = nil %}
+  {% assign _temp_cooking = "" %}
   {% if page.internal_temp_ref %}
     {% assign _temp_node = site.data.food.internal_temperatures %}
     {% assign _temp_path = page.internal_temp_ref | split: "." %}
     {% for _key in _temp_path %}
-      {% assign _temp_node = _temp_node[_key] %}
-    {% endfor %}
-    {% comment %} A node carrying a `doneness` map is a spectrum. With `doneness:` in front
-       matter, resolve to that one level. Without one, do not resolve into the node
-       itself: it has no figure of its own, only the map, and the page would render
-       a label with no figure (#202). {% endcomment %}
-    {% if _temp_node.doneness %}
-      {% assign _temp_spectrum = _temp_node %}
-      {% if page.doneness %}
-        {% assign _internal_temp = _temp_node.doneness[page.doneness] %}
+      {% if _temp_node[_key] %}
+        {% assign _temp_node = _temp_node[_key] %}
+      {% elsif forloop.last and _temp_node.out_at[_key] %}
+        {% assign _temp_cooking = _key %}
+      {% elsif forloop.last and _temp_node.breast.out_at[_key] %}
+        {% assign _temp_cooking = _key %}
+      {% else %}
+        {% assign _temp_node = nil %}
+        {% break %}
       {% endif %}
-    {% else %}
-      {% assign _internal_temp = _temp_node %}
-    {% endif %}
+    {% endfor %}
   {% endif %}
 
   <ul class="recipe-meta">
@@ -63,7 +62,7 @@ layout: default
            measures the inside of the meat, not the oven. The metadata box keeps the
            "but check" hedge because it qualifies the cook time beside it; body copy
            uses the shorter "(check internal temperatures chart)". {% endcomment %}
-        <span>{{ page.cook_time | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if _temp_spectrum or _internal_temp %}, but check <a href="#doneness">internal temperatures chart</a>{% endif %}</span>
+        <span>{{ page.cook_time | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if _temp_node %}, but check <a href="#doneness">internal temperatures chart</a>{% endif %}</span>
       </li>
     {% endif %}
     {% comment %} No internal-temp cell in this grid: it is read once, while deciding whether
@@ -182,6 +181,7 @@ layout: default
       <button type="button" class="recipe-scale-step recipe-scale-plus" aria-label="make more">+</button>
     </div>
     <p class="recipe-scale-note" hidden></p>
+    <p class="recipe-lists-note" data-recipe-lists hidden></p>
   {% elsif page.portions and page.ingredient_groups.size > 0 %}
     <div class="recipe-scale-controls" hidden data-half-step-measures="{{ site.data.food.scaling.half_step_measures | concat: site.data.food.scaling.half_step_counts | join: '|' | escape }}" data-quarter-step-measures="{{ site.data.food.scaling.quarter_step_measures | join: '|' | escape }}" data-trailing="{{ site.data.food.ingredient_words.trailing_phrases | join: '|' | escape }}" data-singulars="{{ site.data.food.ingredient_words.singulars | jsonify | escape }}" data-count-nouns="{{ site.data.food.scaling.count_nouns | join: '|' | escape }}">
       <button type="button" class="recipe-scale-step recipe-scale-minus" aria-label="one fewer portion">&minus;</button>
@@ -192,6 +192,7 @@ layout: default
       <button type="button" class="recipe-scale-step recipe-scale-plus" aria-label="one more portion">+</button>
     </div>
     <p class="recipe-scale-note" hidden></p>
+    <p class="recipe-lists-note" data-recipe-lists hidden></p>
   {% endif %}
 
   {% comment %} short_method_enabled (_config.yml) turns off both the toggle and the print
@@ -312,16 +313,15 @@ layout: default
   {% endif %}
 
   {% comment %} Below Notes, and with an id, because it is a thing you are sent to: it must
-     not sit above the fold. Rendered for any wired recipe, not only one with a
-     spectrum: this is the only place a single figure appears, such as a tough
-     cut's "tender at". {% endcomment %}
-  {% if _temp_spectrum or _internal_temp %}
+     not sit above the fold. Rendered for any wired recipe: this is the only
+     place a single figure appears, such as a tough cut's "tender at". {% endcomment %}
+  {% if _temp_node %}
     <div id="doneness" class="recipe-section-temp">
       <h2 class="recipe-section-heading">
-        <span class="section-heading-text">{% if _temp_spectrum %}Doneness{% else %}Internal temp{% endif %}</span>
+        <span class="section-heading-text">{% if _temp_node.rests_to and _temp_node.rests_to[0] == nil %}Doneness{% else %}Internal temp{% endif %}</span>
       </h2>
     </div>
-    {% include food/doneness_chart.html node=_temp_spectrum single=_internal_temp suggested=page.doneness %}
+    {% include food/doneness_chart.html node=_temp_node cooking=_temp_cooking suggested=page.doneness methods=page.cooking_methods %}
   {% endif %}
 
   {% comment %} What it costs (#1458), on a local build only: `site.show_costs` is
@@ -468,26 +468,29 @@ layout: default
 
 </article>
 
-<script src="{{ '/assets/js/back-link.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/back-link.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% comment %} page-search.js is not loaded here: _includes/page-search.html loads it with
    the box. {% endcomment %}
-<script src="{{ '/assets/js/method-toggle.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/print-link.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/method-toggle.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/print-link.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% comment %} The scaler, in dependency order (#1005): shopping-list.js is the one amount
    parser, food-shopping-list.js the food formatting built on it, food-scale.js
    one amount times a factor built on both, recipe-scale.js the wiring. Each
    reads the one before it off `HTF` at parse time, so in the wrong order the
    page throws once and the control never appears; tests/test_site_config.py
    guards the order. {% endcomment %}
-<script src="{{ '/assets/js/shopping-list.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/food-shopping-list.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/food-scale.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/recipe-scale.js' | relative_url }}"></script>
-{% if site.show_costs %}<script src="{{ '/assets/js/recipe-cost.js' | relative_url }}"></script>{% endif %}
+<script src="{{ '/assets/js/shopping-list.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/food-shopping-list.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/food-scale.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/recipe-scale.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% if site.show_costs %}<script src="{{ '/assets/js/recipe-cost.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 {% comment %} The stock and spice hints (MANUAL §8.2): their data, then the words, then
    the wiring. {% endcomment %}
 <script type="application/json" id="ingredient-hints-data">{{ site.data.food.ingredient_hints | jsonify }}</script>
-<script src="{{ '/assets/js/food-hints.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/recipe-hints.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/ingredient-ticks.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/ingredient-units.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/food-hints.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/recipe-hints.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/ingredient-ticks.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/ingredient-units.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% comment %} After the scaler and everything that redraws it: a list's own number is
+   set last (#1521). {% endcomment %}
+<script src="{{ '/assets/js/recipe-lists.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

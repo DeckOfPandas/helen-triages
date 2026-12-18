@@ -21,8 +21,8 @@ ingredient_groups:
       item: plain flour
     - amount: "1 tsp"
       item: baking powder
-    - amount: ¼ tsp
-      item: salt
+    - amount: "¼ tsp"
+      item: "salt, to taste"
     - amount: "1 tbsp"
       item: melted salted butter
 method:

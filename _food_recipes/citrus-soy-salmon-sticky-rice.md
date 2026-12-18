@@ -9,6 +9,7 @@ cook_time: "30 mins"
 main_ingredients: ["salmon", "sticky rice", "edamame", "light soy sauce", "oyster sauce", "limes", "fresh ginger", "sesame seeds", "cucumbers", "coriander", "Greek yoghurt", "spring onions"]
 star_ingredient: "oily fish"
 internal_temp_ref: fish.salmon
+cooking_methods: fish-shellfish
 doneness: medium
 tags: ["virtuous", "main"]
 ingredient_groups:
@@ -50,7 +51,7 @@ ingredient_groups:
       item: "coriander, roughly chopped"
 method:
   - "Cook the rinsed rice in a covered saucepan, with some salt, and leave to steam with the lid on."
-  - "Season the salmon. Simmer the soy, garlic, ginger, lime zest and juice, oyster sauce, and sugar into a glaze, then brush it over the salmon and bake until it starts to flake with a fork, or to an internal temperature of 57°C."
+  - "Season the salmon. Simmer the soy, garlic, ginger, lime zest and juice, oyster sauce, and sugar into a glaze, then brush it over the salmon and bake at 200°C fan for 10–12 mins, checking from 8, until the thickest part reads [45–49°C for medium](#doneness)."
   - "Toast the sesame seeds, mix most into the yoghurt with the sesame oil and salt, then toss with the cucumber slices and scatter the rest over."
   - "Curl the spring onion strips in iced water, microwave the edamame and season, then drain the spring onions and toss with the coriander."
   - "Flake the salmon over the rice, then top with the greens, with the yoghurt dressing, edamame and lime wedges on the side."

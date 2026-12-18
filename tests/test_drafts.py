@@ -123,6 +123,9 @@ NOT_FOR_DRAFTS = {
         "test_no_estimated_time_reaches_promotion holds them at 4-promote/",
     "test_ingredient_group_order_matches_title": "6 drafts; flag-only for recipes too",
     "test_spice_order_within_group": "16 drafts; content judgement, MANUAL 10",
+    "test_no_bare_seasoning_line":
+        "content judgement, tidied as each draft comes through (#1548); "
+        "the staged drafts already run it as `recipe`",
     "test_no_oven_conversions":
         "20 drafts, and it fires on exactly the un-rewritten QQ source text "
         "the marker exists to protect -- stripping a gas mark there is editing "
@@ -320,6 +323,20 @@ def test_tags_entries_are_quoted(draft):
 
 def test_number_ranges_use_en_dashes(draft):
     _st.test_number_ranges_use_en_dashes(draft)
+
+
+def test_a_measurement_before_a_noun_is_hyphenated(draft):
+    """"3-cm chunks", not "3 cm chunks": Helen's copyediting. A `QQ original`
+    line keeps the source's words; `tidy_drafts.py --only cm` fixes the rest.
+    """
+    from conftest import _QQ_LINE
+    bad = [line.strip()[:70] for line in draft.path.read_text(encoding="utf-8").split("\n")
+           if not _QQ_LINE.match(line) and not _st.CM_AMOUNT_LINE.match(line)
+           and _st.CM_ADJECTIVE.search(line)]
+    assert not bad, (
+        f"{where_draft(draft)} writes a measurement before a noun without its "
+        f"hyphen: {bad}. Run `python3 scripts/tidy_drafts.py --site food --only cm --apply`."
+    )
 
 
 def test_weight_is_in_the_amount_not_the_item(draft):
