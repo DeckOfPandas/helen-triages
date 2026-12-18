@@ -345,27 +345,22 @@ test('cook all and put all back act on one list, or on every list', () => {
   assert.deepStrictEqual([core.cooking(s, one.id, A), core.cooking(s, two.id, B)], [false, false]);
 });
 
-test('undo after cook all or put all back restores exactly the picks and ticks from before', () => {
+test('a removed recipe goes back where it was, with its portions and its cook-list tick', () => {
   const { core } = boot();
   let { id, s } = threeOnOne(core);
+  s = core.setPortions(s, id, B, 7);
   s = core.setCooking(s, id, B, true);
-  s = core.setTicked(s, id, 'eggs', true);
-  s = core.setTicked(s, core.EVERYTHING, 'flour', true);
-  const other = core.create(s, 'Other'); s = other.state;
-  s = core.setMember(s, other.id, A, true, 1);
-  s = core.setCooking(s, other.id, A, true);
-  const before = core.picked(s, id);
-  [true, false].forEach((on) => {
-    let changed = core.setAllCooking(s, id, on);
-    changed = core.untick(changed, id);
-    changed = core.untick(changed, core.EVERYTHING);
-    const back = core.restorePicked(changed, id, before);
-    assert.deepStrictEqual(order(back), [A, B + '*', C], 'only B is cooking again');
-    assert.deepStrictEqual(plain(core.ticked(back, id)), ['eggs']);
-    assert.deepStrictEqual(plain(core.ticked(back, core.EVERYTHING)), ['flour']);
-    assert.strictEqual(core.cooking(back, other.id, A), true, 'another list is never touched');
-  });
-  assert.strictEqual(core.picked(s, 'l99'), null);
+  const item = s.lists[0].items[1];
+  s = core.setMember(s, id, B, false);
+  assert.deepStrictEqual(order(s), [A, C]);
+  s = core.insertBefore(s, id, item, C);
+  assert.deepStrictEqual(order(s), [A, B + '*', C]);
+  assert.strictEqual(core.portions(s, id, B), 7);
+  s = core.insertBefore(s, id, item, A);
+  assert.deepStrictEqual(order(s), [A, B + '*', C], 'one already there is left alone');
+  s = core.setMember(s, id, C, false);
+  s = core.insertBefore(s, id, { recipe: C, portions: 2 }, null);
+  assert.deepStrictEqual(order(s), [A, B + '*', C], 'with nothing after it, at the end');
 });
 
 test('arranging swaps the cooking recipes among the places they hold; the running stay put', () => {

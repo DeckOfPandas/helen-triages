@@ -38,23 +38,20 @@
     return rows(lists, scope).filter(function (row) { return row.cooking; });
   }
 
-  // "cooking 3 of 15" under a list's heading; "3 of 15" on the overview.
+  // "3 of 15": on the cook list, of the list's recipes.
   function ofText(list) {
     var picked = list.items.filter(function (item) { return item.cooking; }).length;
     return picked + ' of ' + list.items.length;
   }
 
+  // The overview's way to the shopping list: "shopping list for cook lists (5 recipes)".
   function shoppingLinkText(n) {
-    return 'shopping list for ' + countText(n);
+    return 'shopping list for cook lists (' + countText(n) + ')';
   }
 
-  // A list's colour, 0 to HUES - 1, from the number in its id. The store
-  // never reuses a number, so the hues go round in the order lists were
-  // made, and moving or deleting a list leaves every other list's hue alone.
-  var HUES = 7;
-  function hueOf(id) {
-    var n = /^l(\d+)$/.exec(String(id));
-    return n ? (Number(n[1]) - 1 + HUES) % HUES : -1;
+  // What the overview's reset asks: n is every cook list's recipes.
+  function resetQuestion(n) {
+    return (n === 1 ? 'Put 1 recipe' : 'Put all ' + n + ' recipes') + ' back in the running?';
   }
 
   function countText(n) {
@@ -96,10 +93,13 @@
   }
 
   /* A recipe button's word: how many lists it is on, or, filling one list
-     (`into`: { name, on }), that list's name. The mark is the stylesheet's. */
-  function buttonWords(count, into) {
+     (`into`: { name, on }), that list's name. `onlyName`, the name of the
+     one list it is on, is the word instead of "1 list" (the recipe page's
+     pill). The mark is the stylesheet's. */
+  function buttonWords(count, into, onlyName) {
     if (into) return { word: into.name, on: !!into.on };
     if (!count) return { word: 'shortlist', on: false };
+    if (count === 1 && onlyName) return { word: onlyName, on: true };
     return { word: count + (count === 1 ? ' list' : ' lists'), on: true };
   }
 
@@ -170,8 +170,7 @@
     cookingRows: cookingRows,
     ofText: ofText,
     shoppingLinkText: shoppingLinkText,
-    HUES: HUES,
-    hueOf: hueOf,
+    resetQuestion: resetQuestion,
     overviewText: overviewText,
     listText: listText,
     neighbours: neighbours,
@@ -190,7 +189,7 @@
     intoUrl: function (indexUrl, id) { return withQuery(indexUrl, 'into', id); },
     // A list's own page: the shortlists page with `?list=<id>`.
     pageUrl: function (pageUrl, id) { return withQuery(pageUrl, 'list', id); },
-    // The shopping page: every list's cooking recipes, or with an id one list's.
+    // The shopping page: every cook list, or with an id one list's.
     shoppingUrl: function (shoppingUrl, id) { return id ? withQuery(shoppingUrl, 'list', id) : shoppingUrl; },
     listUrl: function (recipeUrl, id) { return withQuery(recipeUrl, 'list', id); }
   };

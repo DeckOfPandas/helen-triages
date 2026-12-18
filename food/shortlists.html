@@ -8,8 +8,8 @@ permalink: /food/shortlists/
    localStorage (DECISIONS §8.3), so the build can only send what every
    recipe is made of: the page is drawn by assets/js/shortlists-page.js, and
    ships `hidden` behind a no-JavaScript line. One page, two faces: the
-   overview of what is cooking, and a list's own at `?list=<id>`, for
-   choosing. The shopping list is food/shortlists-shopping.html. {% endcomment %}
+   overview of every list and its cook list, and a list's own at
+   `?list=<id>`, for ticking. The shopping list is food/shortlists-shopping.html. {% endcomment %}
 {% include food/published-recipes.html %}
 
 <article class="shortlists-page">
@@ -81,13 +81,19 @@ permalink: /food/shortlists/
       </form>
     </dialog>
 
+    {% comment %} The overview's last thing, well away from the rest: every cook list
+       emptied, after asking. The question's count is the script's. {% endcomment %}
+    <p class="shortlists-reset" data-shortlists-reset-row hidden>
+      <button type="button" class="shortlists-text-button" data-reset>reset all cook lists</button>
+    </p>
+
     <dialog class="shortlists-dialog" data-shortlists-reset aria-labelledby="shortlists-reset-title">
       <form method="dialog">
-        <h2 class="shortlists-dialog-title" id="shortlists-reset-title">Put everything back?</h2>
-        <p class="shortlists-dialog-text">Every recipe goes back in the running, on every list, and the shopping ticks clear. The lists and their portions stay.</p>
+        <h2 class="shortlists-dialog-title" id="shortlists-reset-title" data-shortlists-reset-question>Put all back in the running?</h2>
+        <p class="shortlists-dialog-text">Shortlists and portions stay as they are.</p>
         <p class="shortlists-dialog-actions">
           <button type="submit" value="keep" class="shortlists-text-button" autofocus>not yet</button>
-          <button type="submit" value="reset" class="shortlists-text-button">put everything back</button>
+          <button type="submit" value="reset" class="shortlists-text-button">reset</button>
         </p>
       </form>
     </dialog>
@@ -99,18 +105,12 @@ permalink: /food/shortlists/
 {% include food/recipe-data.html %}
 
 {% comment %} Every recipe as the index shows it, for a list's page to clone its cards
-   from. The draft mark is the index's test, magic bag included. {% endcomment %}
+   from, with no draft stamp; the page takes off the row's button. {% endcomment %}
 <template data-shortlists-cards>
   {% for recipe in _rendered_recipes %}
     {% assign _mb = false %}
     {% if recipe.collection == "food_magic_bag" %}{% assign _mb = true %}{% endif %}
-    {% assign _draft = false %}
-    {% if recipe.collection == "food_drafts" %}{% assign _draft = true %}{% endif %}
-    {% if _mb %}
-      {% assign _draft = true %}
-      {% if recipe.meta.awaiting_fix == false and recipe.meta.proofread == true %}{% assign _draft = false %}{% endif %}
-    {% endif %}
-    {% include food/recipe-row.html recipe=recipe draft=_draft magic_bag=_mb %}
+    {% include food/recipe-row.html recipe=recipe magic_bag=_mb %}
   {% endfor %}
 </template>
 

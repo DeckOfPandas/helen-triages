@@ -1,6 +1,5 @@
-@use "sass:color";
-@use "sass:list";
 @use "food/palette" as *;
+@use "food/recipe-list" as *;
 @use "food/shopping-list" as *;
 @use "shared/rule" as *;
 @use "shared/tokens" as *;
@@ -28,33 +27,9 @@
   background: $color-surface;
 }
 
-// --- a colour per list ------------------------------------------------------------
-// Seven, given out by the number in a list's id (HTF.listsView.hueOf), in
-// this order. Never violet: it is every list heading's second rule.
-// `--list-ink` is the lettering on the bright tape: white where ink on the
-// hue is under 4.5:1. Turquoise is the palette's mint (once medium spring
-// green).
-$list-hues: (
-  ($color-dazzling-dragonfruit, $color-text),
-  ($color-wild-wasabi, $color-text),
-  ($color-sparkling-spirulina, $color-text),
-  ($color-torrid-tangerine, $color-text),
-  ($color-marauding-mint, $color-text),
-  ($color-blazing-banana, $color-text),
-  ($color-electric-cobalt, $color-white)
-);
-
-@for $i from 1 through list.length($list-hues) {
-  $hue: list.nth(list.nth($list-hues, $i), 1);
-  .list-hue-#{$i - 1} {
-    --list-hue: #{$hue};
-    --list-ink: #{list.nth(list.nth($list-hues, $i), 2)};
-  }
-}
-
 // --- a list's page: where it is -------------------------------------------------
 // "shortlists / <name> ▾", in the small labels' Courier. The ▾ opens the lists
-// as a plain column of links under it, each with its colour's mark.
+// as a plain column of links under it.
 
 .shortlists-crumbs {
   position: relative;
@@ -148,14 +123,6 @@ $list-hues: (
     text-decoration: none;
     overflow-wrap: anywhere;
 
-    &::before {
-      content: '';
-      flex: 0 0 auto;
-      width: 0.9rem;
-      height: 0.3rem;
-      background: var(--list-hue);
-    }
-
     &:hover,
     &:focus-visible { color: $color-recipe-link-hover; }
 
@@ -176,9 +143,8 @@ $list-hues: (
 
 // --- the overview's list of lists ----------------------------------------------------
 // One line per list, in the reader's order, its cells in columns down the
-// list: grip (arranging only), a short mark in the list's colour, the name
-// (its page), the count and the subtotal. One grid, each line a subgrid of
-// it, as the rows are.
+// list: grip (arranging only), the name (its page) and the count. One grid,
+// each line a subgrid of it.
 
 .shortlists-overview {
   margin: 0 0 $space-xl;
@@ -194,7 +160,7 @@ $list-hues: (
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   column-gap: $space-md;
 }
 
@@ -208,14 +174,6 @@ $list-hues: (
 }
 
 .shortlists-contents.is-arranging .shortlists-line { align-items: center; }
-
-// A piece of the headings' rule, in the list's colour.
-.shortlists-mark {
-  align-self: center;
-  width: 1.4rem;
-  height: 0.38em;
-  background: var(--list-hue, transparent);
-}
 
 .shortlists-line-name {
   min-width: 0;
@@ -266,20 +224,12 @@ $list-hues: (
     grid-template-columns: 1fr;
   }
 
-  // The count and the subtotal stack at the right; the name takes the rest.
+  // The count at the right; the name takes the rest, and the cook list's
+  // names go under it.
   .shortlists-line {
     grid-column: auto;
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "grip mark name count"
-      "grip mark name price";
+    grid-template-columns: auto minmax(0, 1fr) auto;
     column-gap: $space-sm;
-
-    > :nth-child(1) { grid-area: grip; }
-    > :nth-child(2) { grid-area: mark; }
-    > :nth-child(3) { grid-area: name; }
-    > :nth-child(4) { grid-area: count; text-align: right; }
-    > :nth-child(5) { grid-area: price; }
   }
 }
 
@@ -418,36 +368,10 @@ $list-hues: (
   &:focus { outline: none; }
 }
 
-// A list's name over the site's ruled underline (shared/_rule.scss): the
-// list's colour is the main rule and violet the second, as under every other
-// heading. A wrapped name wears it under each line.
+// The heading over the site's ruled underline (shared/_rule.scss), magenta
+// over violet as on a recipe's title. A wrapped name wears it under each line.
 .shortlists-marked {
-  @include overlapping-rule-double(var(--list-hue), $color-section-underline-2);
-}
-
-// Everything's name over the band of every list's colour, in list order,
-// where a list's rule would be: at the rule's depth and thickness, behind
-// the letters as the rule's background is.
-.shortlists-marked--band {
-  position: relative;
-  isolation: isolate;
-  background-image: none;
-}
-
-.shortlists-band {
-  position: absolute;
-  z-index: -1;
-  left: $rule-indent;
-  right: 0;
-  top: $rule-drop;
-  height: $rule-thickness;
-  display: flex;
-  pointer-events: none;
-
-  > span {
-    flex: 1 1 0;
-    background: var(--list-hue);
-  }
+  @include overlapping-rule-double($color-dazzling-dragonfruit, $color-section-underline-2);
 }
 
 .shortlists-actions {
@@ -890,44 +814,92 @@ $list-hues: (
   margin: $space-lg 0 0;
 }
 
-// --- choosing: cooking, and still in the running (#1521) ------------------------
+// --- a list's page: the cards, ticked in place (#1521) ------------------------------
+// The index's rows, each with a tick at its left and a column at its right:
+// "remove", then − n + and its unit. A tick moves nothing: every card keeps
+// the pink edge's width, transparent until ticked, and the column holds the
+// stepper's place whether it shows or not, so a card's height never changes.
 
 .shortlists { overflow-anchor: none; }
 
-.shortlists-group { margin: $space-lg 0 $space-xl; }
+.shortlists-cards > li[data-stored] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "tick content controls";
+  column-gap: $space-md;
+  padding-left: $space-sm;
+  border-left: 4px solid transparent;
 
-.shortlists-group .shortlists-subheading .shortlists-text-button {
-  margin-left: $space-md;
-  font-size: 0.8rem;
+  &.is-cook { border-left-color: $color-dazzling-dragonfruit; }
+
+  > .shortlists-cook-box { grid-area: tick; }
+  > .recipe-row-content { grid-area: content; }
+  > .shortlists-card-controls { grid-area: controls; }
+}
+
+// The box sits on the title's first line; the label is the 44px target.
+.shortlists-cook-box {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-xxs;
+  min-width: 44px;
+  min-height: 44px;
+  padding-top: 0.15rem;
+  cursor: pointer;
+}
+
+.shortlists-cook-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: $color-recipe-link;
+  cursor: pointer;
+}
+
+.shortlists-cook-word {
+  font-family: $font-headings;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: $color-clear-text;
 }
 
 .shortlists-card-controls {
   display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $space-sm;
+}
+
+.shortlists-remove-card { line-height: $recipe-title-size * $recipe-title-line-height; }
+
+.shortlists-portions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-xxs;
+  visibility: hidden;
+}
+
+.is-cook .shortlists-portions { visibility: visible; }
+
+// A removed card's place, at its height.
+.shortlists-cards > .shortlists-ghost {
+  box-sizing: border-box;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: $space-sm $space-md;
-  margin-top: $space-sm;
-}
-
-.shortlists-cook {
-  padding: 0.35rem 0.9rem;
-  border: 1px solid $color-text;
-  border-radius: 4px;
-  background: $color-surface;
-  color: $color-text;
-  font: inherit;
-  cursor: pointer;
-}
-
-.shortlists-cards > .shortlists-ghost {
-  display: flex;
-  align-items: center;
-  gap: $space-md;
+  gap: $space-xs $space-sm;
   border: 1px dashed $color-border;
   border-radius: 4px;
-  padding: 0 $space-md;
+  padding: $space-sm $space-md;
   color: $color-clear-text;
 }
+
+.shortlists-ghost-text { text-transform: lowercase; }
 
 .shortlists-absent {
   margin: 0;
@@ -936,11 +908,7 @@ $list-hues: (
   color: $color-clear-text;
 }
 
-.btn-shortlist[data-shortlist-quiet] {
-  opacity: 0.7;
-}
-
-// --- the overview: what is cooking -------------------------------------------------
+// --- the overview: what is on the cook lists -------------------------------------------------
 
 .shortlists-shopping-link {
   font-weight: 600;
@@ -949,22 +917,45 @@ $list-hues: (
 
 .shortlists-line--quiet { color: $color-clear-text; }
 
+// Unseen, and out of reach of focus and screen readers, but holding its place.
+.shortlists-summary-more.is-unseen { visibility: hidden; }
+
+// Names in the cards' case, as the cards print them.
 .shortlists-line-cooking {
-  grid-column: 3 / -1;
+  grid-column: 2 / -1;
   margin: 0 0 $space-sm;
   padding: 0;
   list-style: none;
   font-size: 0.9rem;
+  text-transform: lowercase;
 }
 
-.shortlists-bulk-undo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: $space-md;
-  margin: 0 0 $space-md;
-  border: 1px dashed $color-border;
-  border-radius: 4px;
-  padding: $space-sm $space-md;
-  color: $color-clear-text;
+// Last on the overview, set well apart from everything else.
+.shortlists-reset {
+  max-width: 48rem;
+  margin: $space-xxl * 2 0 0;
+  padding-top: $space-lg;
+  border-top: 1px solid $color-border;
+
+  &[hidden] { display: none; }
+}
+
+// On a phone the card's column goes under its words, as one row: "remove"
+// at the left, − n + and its unit at the right, its place held all the same.
+@media (max-width: 600px) {
+  .shortlists-cards > li[data-stored] {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "tick content"
+      ". controls";
+  }
+
+  .shortlists-card-controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: $space-sm;
+  }
+
+  .shortlists-portions { flex-direction: row; }
 }

@@ -160,25 +160,16 @@
     return next;
   }
 
-  // One list's picks and the ticks on it and on EVERYTHING, before a change to
-  // the whole list: restorePicked puts back exactly these, for its undo.
-  function picked(state, id) {
-    var list = find(state, id);
-    if (!list) return null;
-    return {
-      cooking: list.items.filter(function (item) { return item.cooking; })
-        .map(function (item) { return item.recipe; }),
-      ticked: list.ticked.slice(), everything: state.ticked.slice()
-    };
-  }
-
-  function restorePicked(state, id, snapshot) {
+  // An item back on a list in front of `before` (a recipe on it), or at the
+  // end: the undo of a remove. One already there is left as it is.
+  function insertBefore(state, id, item, before) {
     var next = copy(state);
     var list = find(next, id);
-    if (!list || !snapshot) return next;
-    list.items.forEach(function (item) { item.cooking = snapshot.cooking.indexOf(item.recipe) !== -1; });
-    list.ticked = snapshot.ticked.slice();
-    next.ticked = snapshot.everything.slice();
+    if (!list || !item || !item.recipe || indexOfRecipe(list, item.recipe) !== -1) return next;
+    var at = before ? indexOfRecipe(list, before) : -1;
+    var kept = { recipe: item.recipe, portions: clampPortions(item.portions), cooking: item.cooking === true };
+    if (at === -1) list.items.push(kept);
+    else list.items.splice(at, 0, kept);
     return next;
   }
 
@@ -355,7 +346,7 @@
     create: create, rename: rename, remove: remove,
     setMember: setMember, setPortions: setPortions, portions: portions, listsWith: listsWith,
     setCooking: setCooking, cooking: cooking, setAllCooking: setAllCooking,
-    picked: picked, restorePicked: restorePicked,
+    insertBefore: insertBefore,
     slugOf: slugOf, resolve: resolve,
     moveList: moveList, moveCooking: moveCooking,
     setTicked: setTicked, ticked: ticked, untick: untick,
@@ -426,8 +417,7 @@
     setCooking: function (id, recipe, on) { save(setCooking(load(), id, recipe, on)); },
     cooking: function (id, recipe) { return cooking(load(), id, recipe); },
     setAllCooking: function (scope, on) { save(setAllCooking(load(), scope, on)); },
-    picked: function (id) { return picked(load(), id); },
-    restorePicked: function (id, snapshot) { save(restorePicked(load(), id, snapshot)); },
+    insertBefore: function (id, item, before) { save(insertBefore(load(), id, item, before)); },
     setTicked: function (scope, rowKey, on) { save(setTicked(load(), scope, rowKey, on)); },
     ticked: function (scope) { return ticked(load(), scope); },
     untick: function (scope, rowKeys) { save(untick(load(), scope, rowKeys)); },

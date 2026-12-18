@@ -47,16 +47,11 @@ test('counts say recipes, in the singular for one', () => {
   assert.strictEqual(view.countText(4), '4 recipes');
 });
 
-test('a list\'s colour goes round seven hues in the order lists were made', () => {
-  assert.deepStrictEqual(['l1', 'l2', 'l7', 'l8', 'l15'].map(view.hueOf), [0, 1, 6, 0, 0]);
-  assert.strictEqual(view.hueOf('everything'), -1, 'everything has no hue of its own');
-  assert.strictEqual(view.hueOf('shared'), -1);
-});
-
-test('a list\'s colour is its own: moving or deleting another list leaves it alone', () => {
-  const before = LISTS.map((l) => view.hueOf(l.id));
-  const moved = [LISTS[2], LISTS[0]];
-  assert.deepStrictEqual(moved.map((l) => view.hueOf(l.id)), [before[2], before[0]]);
+test('the overview names the cook lists and asks before putting them all back', () => {
+  assert.strictEqual(view.shoppingLinkText(5), 'shopping list for cook lists (5 recipes)');
+  assert.strictEqual(view.shoppingLinkText(1), 'shopping list for cook lists (1 recipe)');
+  assert.strictEqual(view.resetQuestion(5), 'Put all 5 recipes back in the running?');
+  assert.strictEqual(view.resetQuestion(1), 'Put 1 recipe back in the running?');
 });
 
 // --- the merged shopping list -------------------------------------------------
@@ -110,6 +105,12 @@ test('the recipe button says how many lists, or offers to shortlist', () => {
   assert.deepStrictEqual(plainButton(view.buttonWords(0)), { word: 'shortlist', on: false });
   assert.deepStrictEqual(plainButton(view.buttonWords(1)), { word: '1 list', on: true });
   assert.deepStrictEqual(plainButton(view.buttonWords(3)), { word: '3 lists', on: true });
+});
+
+test('the recipe page\'s pill names its one list, and counts two or more', () => {
+  assert.deepStrictEqual(plainButton(view.buttonWords(1, null, 'christmas canapes')), { word: 'christmas canapes', on: true });
+  assert.deepStrictEqual(plainButton(view.buttonWords(2, null, 'christmas canapes')), { word: '2 lists', on: true });
+  assert.deepStrictEqual(plainButton(view.buttonWords(0, null, '')), { word: 'shortlist', on: false });
 });
 
 test('in adding-to mode the button names the list and says whether the recipe is on it', () => {

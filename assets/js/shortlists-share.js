@@ -3,10 +3,10 @@
 // and by require() in the tests.
 //
 // A list's link is the shortlists page with `?shortlist=slug,slug`, then
-// `&portions=4,1.5` (what each is stored at, in the same order), `&cooking=0,1`
-// when any is cooking, and `&list=Name`. Slugs, not keys: a slug survives a
+// `&portions=4,1.5` (what each is stored at, in the same order), `&cook=0,1`
+// when any is on the cook list, and `&list=Name`. Slugs, not keys: a slug survives a
 // folder move. A block is one "Name: link" line per list. Reading is lenient:
-// no portions takes each recipe's default, no `cooking` leaves every recipe
+// no portions takes each recipe's default, no `cook` leaves every recipe
 // in the running, no name is unnamed, and a line with no link is passed over.
 
 (function (root, factory) {
@@ -36,7 +36,7 @@
     var cooking = list.items.map(function (item) { return item.cooking === true ? '1' : '0'; });
     return base + '?shortlist=' + slugs.join(',') +
       (portions.length ? '&portions=' + portions.join(',') : '') +
-      (cooking.indexOf('1') !== -1 ? '&cooking=' + cooking.join(',') : '') +
+      (cooking.indexOf('1') !== -1 ? '&cook=' + cooking.join(',') : '') +
       '&list=' + encodeURIComponent(list.name);
   }
 
@@ -69,7 +69,7 @@
     var p = params(query);
     if (!Object.prototype.hasOwnProperty.call(p, 'shortlist')) return null;
     var portions = (p.portions || '').split(',');
-    var cooking = (p.cooking || '').split(',');
+    var cooking = (p.cook || '').split(',');
     var items = [];
     p.shortlist.split(',').forEach(function (raw, i) {
       var slug = raw.trim().toLowerCase();

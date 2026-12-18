@@ -54,22 +54,22 @@ test('reading is lenient: odd slugs and repeats dropped, bad portions defaulted,
   assert.strictEqual(share.read('?list=Lemons'), null, 'no shortlist, no list');
 });
 
-test('a link marks which recipes are cooking, and only when any is', () => {
+test('a link marks which recipes are on the cook list, and only when any is', () => {
   const picked = { name: 'Eve', items: [
     { recipe: '/food/recipes/a/', portions: 2, cooking: false },
     { recipe: '/food/recipes/b/', portions: 4, cooking: true }
   ] };
   const url = share.link(BASE, picked);
-  assert.strictEqual(url, BASE + '?shortlist=a,b&portions=2,4&cooking=0,1&list=Eve');
+  assert.strictEqual(url, BASE + '?shortlist=a,b&portions=2,4&cook=0,1&list=Eve');
   assert.deepStrictEqual(share.read(url).items,
     [{ slug: 'a', portions: 2, cooking: false }, { slug: 'b', portions: 4, cooking: true }]);
-  assert.ok(!share.link(BASE, STARTERS).includes('cooking='), 'nothing cooking, no `cooking`');
+  assert.ok(!share.link(BASE, STARTERS).includes('cook='), 'nothing on the cook list, no `cook`');
 });
 
-test('an older link with no `cooking` reads every recipe as in the running', () => {
+test('an older link with no `cook` reads every recipe as in the running', () => {
   const old = 'Sides: https://x.org/food/shortlists/?shortlist=a,b&portions=2,3&list=Sides';
   assert.deepStrictEqual(share.readBlock(old)[0].items.map((item) => item.cooking), [false, false]);
-  assert.deepStrictEqual(share.read('?shortlist=a,b,c&cooking=1,x').items.map((item) => item.cooking),
+  assert.deepStrictEqual(share.read('?shortlist=a,b,c&cook=1,x').items.map((item) => item.cooking),
     [true, false, false], 'only a 1 is cooking; a short or odd list leaves the rest in the running');
 });
 
