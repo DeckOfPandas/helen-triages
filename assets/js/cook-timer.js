@@ -42,26 +42,28 @@
   }
 
   /* One method as a block: outcome, name and oven stages on the left; on the
-     right the doneness it is for, the temperature, the line under it, when to
-     start checking, and the estimated time. */
+     right one line per temperature instruction, then when to start checking
+     and the estimated time on one small line. */
   function methodHtml(method, kg, doneness, all) {
     var oven = [].concat(method.oven).map(function (line) {
       return "<span class='ct-oven-line'>" + line + "</span>";
     }).join("");
-    var t = CS.tempLines(TEMPS, method.temp_ref, doneness) || { head: "", sub: "" };
+    var temps = (CS.tempLines(TEMPS, method.temp_ref, doneness) || []).map(function (l) {
+      return "<span class='ct-temp'>" +
+        (l.who ? "<span class='ct-temp-who'>" + l.who + "</span> " : "") +
+        (l.act ? "<b class='ct-temp-act'>" + l.act + "</b>" : "") + l.rest +
+      "</span>";
+    }).join("");
     var r = CS.resolve(method, kg, doneness, all);
     var check = CS.checkFrom(method, kg, doneness, all);
     var when = check === null
-      ? "<span class='ct-check'>go by the probe</span>"
-      : "<span class='ct-check'>start checking at <span class='ct-t'>" + CS.hhmm(check) + "</span></span>" +
-        (r.ok ? "<span class='ct-total'>about " + spanHtml(r.lo, r.hi) + " in all</span>" : "");
+      ? "go by the probe"
+      : "start checking at <span class='ct-t'>" + CS.hhmm(check) + "</span>" +
+        (r.ok ? " · <span class='ct-t'>about " + spanHtml(r.lo, r.hi) + " in all</span>" : "");
     return "<li class='ct-method'>" +
       "<span class='ct-method-outcome'>" + method.outcome + "</span>" +
-      "<span class='ct-method-time'>" +
-        (t.level ? "<span class='ct-temp-level'>" + t.level + "</span>" : "") +
-        "<span class='ct-temp'>" + t.head + "</span>" +
-        (t.sub ? "<span class='ct-temp-sub'>" + t.sub + "</span>" : "") +
-        when +
+      "<span class='ct-method-time'>" + temps +
+        "<span class='ct-check'>" + when + "</span>" +
       "</span>" +
       "<span class='ct-method-name'>" + method.name + "</span>" +
       "<span class='ct-method-oven'>" + oven + "</span>" +

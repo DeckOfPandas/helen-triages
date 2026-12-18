@@ -139,34 +139,38 @@
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
-  /* What a method leads with, the line under it, and on a doneness
-     spectrum the level it is for, which a row names even where it has no
-     figure for it. */
+  /* A method's temperature lines, each a whole instruction in three parts:
+     who it is for ("breast"), what to act on ("out at 68°C", drawn bold),
+     and the rest of the sentence, which carries its own leading separator. */
   function tempLines(temps, ref, doneness) {
-    if (!ref) return { head: "Until fork-tender", sub: "" };
+    if (!ref) return [{ who: "", act: "", rest: "until fork-tender" }];
     var hit = lookup(temps, ref);
     if (!hit) return null;
     var n = hit.node, c = hit.cooking;
-    if (n.tender) return { head: "Tender at " + degrees(n.tender), sub: "" };
+    if (n.tender) return [{ who: "", act: "tender at " + degrees(n.tender), rest: "" }];
     if (n.thigh) {
-      return { head: "Thigh at least " + n.thigh.at_least + "°C",
-               sub: "best at " + degrees(n.thigh.best) };
+      return [{ who: "thigh", act: "out at " + n.thigh.at_least + "°C or more",
+                rest: ", best " + degrees(n.thigh.best) }];
     }
     if (n.breast) {
-      return { head: "Breast " + degrees(n.breast.out_at[c]) + ", leg at least " +
-                     n.leg.at_least + "°C",
-               sub: "breast rests to " + degrees(n.breast.rests_to) };
+      return [
+        { who: "breast", act: "out at " + degrees(n.breast.out_at[c]),
+          rest: " → rest to " + degrees(n.breast.rests_to) },
+        { who: "leg", act: "out at " + n.leg.at_least + "°C or more", rest: "" }
+      ];
     }
     if (Array.isArray(n.rests_to)) {
-      return { head: "Out at " + degrees(n.out_at[c]), sub: "rests to " + degrees(n.rests_to) };
+      return [{ who: "", act: "out at " + degrees(n.out_at[c]),
+                rest: " → rest to " + degrees(n.rests_to) }];
     }
     var out = n.out_at[c] && n.out_at[c][doneness];
-    if (!out) return { level: levelName(doneness), head: "Not advised", sub: "" };
-    return {
-      level: levelName(doneness),
-      head: "Out at " + degrees(out),
-      sub: (c === "low_then_blast" ? "finishes at " : "rests to ") + degrees(n.rests_to[doneness])
-    };
+    if (!out) {
+      return [{ who: "", act: "", rest: "not advised for " + levelName(doneness).toLowerCase() }];
+    }
+    return [{
+      who: "", act: "out at " + degrees(out),
+      rest: (c === "low_then_blast" ? " → finishes at " : " → rest to ") + degrees(n.rests_to[doneness])
+    }];
   }
 
   /* The doneness levels a protein's methods offer, in the data's order:

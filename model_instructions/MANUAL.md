@@ -5302,16 +5302,20 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   methods. The doneness buttons are only the levels the chosen animal's
   methods reach, none for an animal with none; the choice survives a change
   of animal where the new one has the level.
-- Each method block names the chosen doneness small, then leads with its
-  temperature ("Not advised" where the row has no figure for that level),
-  then "rests to" (or
-  "finishes at" after a blast), then **"start checking at"**, then the full
-  estimated time small. Start checking is three quarters of the shortest main
-  cook, unless the row sets `check_from` or `check_from_per_kg`; a row's
-  `then_` minutes are in the total, never in the check. A level a row has no
-  rate for uses the nearest lower level it has, so a check comes early.
-- A `slow_cooked` row says "Tender at 90–95°C"; a row with no `temp_ref`
-  says "Until fork-tender".
+- Each method block's left column is the outcome as its title (punched,
+  uppercase, violet), the method's name, then the oven stages. The right
+  column is one line per temperature instruction, the figure to act on bold
+  in `$color-sparkling-spirulina-dark` (the one text-safe blue): "out at
+  46–48°C → rest to 54–57°C", "→ finishes at" after a blast; a whole bird
+  has a "breast" line and a "leg out at 75°C or more" line; a duck or goose
+  "thigh out at 75°C or more, best 79–82°C"; a `slow_cooked` row "tender at
+  90–95°C"; a row with no `temp_ref` "until fork-tender"; a level a row has
+  no figure for, "not advised for well done". Under them, small, "start
+  checking at 1h25m · about 1h55m in all". Start checking is three quarters
+  of the shortest main cook, unless the row sets `check_from` or
+  `check_from_per_kg`; a row's `then_` minutes are in the total, never in
+  the check. A level a row has no rate for uses the nearest lower level it
+  has, so a check comes early.
 - The fish and shellfish are definition lists, hand-written in the page.
 
 **Trap:** a method block's vertical padding is declared on the `.ct-methods

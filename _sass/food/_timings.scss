@@ -190,9 +190,9 @@ article.recipe .recipe-body-content .ct-methods {
   }
 }
 
-// One method, as a block. Three faces, one job each: body for the outcome
-// (read), Courier for the method's name (a label), Plex Mono for the time and
-// the oven stages (figures you act on).
+// One method, as a block. Two faces, one job each: Courier for the outcome
+// and the method's name (labels), Plex Mono for the temperatures, times and
+// oven stages (figures you act on).
 //
 // The right column spans all three rows, so its four lines cannot push the
 // name and the oven stages down. Below 600px it cannot have a column to
@@ -210,20 +210,28 @@ article.recipe .recipe-body-content .ct-methods {
   }
 }
 
+// The row's title: the outcome, punched like the charts' row labels, in
+// violet, the page's non-clickable accent. The stroke follows the letter's
+// colour, not the label tier's grey.
 .ct-method-outcome {
   grid-area: outcome;
-  font-size: 1rem;
-  font-weight: 600;
-  color: $color-text;
+  font-family: $font-headings;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-label;
+  color: $color-blinging-blackberry;
+  --lettering-label-stroke-c: #{$color-blinging-blackberry};
+  @include lettering(label);
   line-height: 1.35;
 }
 
 .ct-method-name {
   grid-area: name;
   font-family: $font-headings;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
-  color: $color-clear-text;
+  color: $color-text;
   line-height: 1.4;
 }
 
@@ -233,11 +241,11 @@ article.recipe .recipe-body-content .ct-methods {
   justify-self: end;
   text-align: right;
   font-family: $font-label;
-  font-weight: 600;
 
   @media (max-width: 600px) {
     justify-self: start;
     text-align: left;
+    margin-bottom: $space-sm;
   }
 }
 
@@ -301,39 +309,31 @@ article.recipe .recipe-body-content .ct-methods {
   }
 }
 
-// The right-hand column, one line each: the doneness it is for, the
-// temperature to act on, what it rests to, when to start checking, and the
-// whole estimated time.
-.ct-temp-level,
+// The right-hand column: one line per temperature instruction, then when to
+// start checking and the whole estimated time. The figure to act on is bold
+// and blue; who a line is for ("breast", "leg") is secondary ink.
 .ct-temp,
-.ct-temp-sub,
-.ct-check,
-.ct-total {
+.ct-check {
   display: block;
 }
 
-.ct-temp-level {
-  font-size: 0.7rem;
-  font-weight: 400;
-  color: $color-clear-text;
-  margin-bottom: $space-xxs;
-}
-
 .ct-temp {
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: $color-text;
+  line-height: 1.45;
 }
 
-.ct-temp-sub,
+.ct-temp-who {
+  color: $color-clear-text;
+}
+
+.ct-temp-act {
+  font-weight: 700;
+  color: $color-sparkling-spirulina-dark;
+}
+
 .ct-check {
-  font-size: 0.78rem;
-  color: $color-clear-text;
-  margin-top: $space-xxs;
-}
-
-.ct-total {
   font-size: 0.7rem;
-  font-weight: 400;
   color: $color-clear-text;
-  margin-top: $space-xxs;
+  margin-top: $space-xs;
 }

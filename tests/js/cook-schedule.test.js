@@ -150,28 +150,34 @@ test('lookup splits a ref into node and way of cooking', () => {
   assert.strictEqual(CS.lookup(TEMPS, 'beef.nope'), null);
 });
 
-test('a method names its doneness, then leads with its out-at and what it rests to', () => {
-  assert.deepStrictEqual(CS.tempLines(TEMPS, 'beef.joint.hot_oven', 'medium_rare'),
-    { level: 'Medium rare', head: 'Out at 46–48°C', sub: 'rests to 54–57°C' });
-  assert.deepStrictEqual(CS.tempLines(TEMPS, 'ham.gammon.roasted', 'rare'),
-    { head: 'Out at 67–69°C', sub: 'rests to 70–75°C' });
+// Each line read whole, as the row prints it.
+const said = lines => lines.map(l => (l.who ? l.who + ' ' : '') + l.act + l.rest);
+
+test('a method line says what to take it out at and what it rests to', () => {
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'beef.joint.hot_oven', 'medium_rare')),
+    ['out at 46–48°C → rest to 54–57°C']);
+  assert.strictEqual(CS.tempLines(TEMPS, 'beef.joint.hot_oven', 'medium_rare')[0].act, 'out at 46–48°C');
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'ham.gammon.roasted', 'rare')),
+    ['out at 67–69°C → rest to 70–75°C']);
 });
 
 test('a blast finishes rather than rests', () => {
-  assert.strictEqual(CS.tempLines(TEMPS, 'beef.joint.low_then_blast', 'rare').sub, 'finishes at 50–52°C');
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'beef.joint.low_then_blast', 'rare')),
+    ['out at 45–47°C → finishes at 50–52°C']);
 });
 
 test('a level a way of cooking does not reach says so, and names the level', () => {
   assert.deepStrictEqual(CS.tempLines(TEMPS, 'beef.joint.wellington', 'well_done'),
-    { level: 'Well done', head: 'Not advised', sub: '' });
+    [{ who: '', act: '', rest: 'not advised for well done' }]);
 });
 
 test('birds, slow cooks and fork tests have their own lines', () => {
-  assert.deepStrictEqual(CS.tempLines(TEMPS, 'poultry.whole.hot_oven', 'rare'),
-    { head: 'Breast 68°C, leg at least 75°C', sub: 'breast rests to 72–74°C' });
-  assert.strictEqual(CS.tempLines(TEMPS, 'poultry.whole_duck_or_goose', 'rare').head, 'Thigh at least 75°C');
-  assert.strictEqual(CS.tempLines(TEMPS, 'slow_cooked', 'rare').head, 'Tender at 90–95°C');
-  assert.strictEqual(CS.tempLines(TEMPS, null, 'rare').head, 'Until fork-tender');
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'poultry.whole.hot_oven', 'rare')),
+    ['breast out at 68°C → rest to 72–74°C', 'leg out at 75°C or more']);
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'poultry.whole_duck_or_goose', 'rare')),
+    ['thigh out at 75°C or more, best 79–82°C']);
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'slow_cooked', 'rare')), ['tender at 90–95°C']);
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, null, 'rare')), ['until fork-tender']);
 });
 
 test('the doneness buttons are only the levels the animal has', () => {

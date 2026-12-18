@@ -6198,10 +6198,12 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   chart is the out-at span as a bar and the rests-to span as a box.
 - **2026-12-18 — the methods page's what, weight and doneness are one control
   panel, with the link to that animal's charts in it.** No protein heading
-  and no "Cooking methods" heading. Each row names the chosen doneness small
-  above "Out at", and a row with no figure for it says "not advised" rather
-  than dropping. The full estimated time stays, small, after "start checking
-  at".
+  and no "Cooking methods" heading. Each row's title is its outcome, in
+  violet; its temperature lines are whole instructions ("out at 46–48°C →
+  rest to 54–57°C", "breast …" and "leg …" where they differ), the out-at
+  part bold in a darkened cerulean, so no note under a group heading: *"every
+  line now says what its numbers mean."* Then, small, "start checking at …
+  · about … in all".
 - **2026-12-17 — duck legs have their own figure, not the whole bird's.**
   Helen: *"74–75°C is safe but tough."* `poultry.duck_leg` is tender at
   79–82°C; a confit or a casserole takes none, being a braise.
