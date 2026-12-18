@@ -65,4 +65,7 @@ method_groups:
       - "Untie the beef, slice away the rib bones, and carve. Serve with the stuffing and vegetables."
 method_short:
   - ""
+notes:
+  - label: "Safety advisory"
+    text: "For rare or medium rare temperatures, the raw egg yolk in the stuffing won't cook through. You could cook the stuffing separately if this is worrying."
 ---

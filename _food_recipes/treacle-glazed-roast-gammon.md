@@ -10,7 +10,7 @@ source: "Adapted from Gordon Ramsay's Ultimate Cookery Course, Gordon Ramsay"
 source_type: book
 serves: "8"
 prep_time: "10 mins"
-cook_time: "soaking overnight, 2½ hrs poaching, then 25–30 mins roasting"
+cook_time: "soaking overnight, 1¾–2½ hrs poaching, then 25–30 mins roasting"
 internal_temp_ref: ham.gammon.steamed_or_simmered
 main_ingredients: ["gammon", "stout", "dark brown treacle", "Dijon mustard", "light brown soft sugar", "whole cloves", "cinnamon stick", "bay leaves"]
 star_ingredient: "pork"

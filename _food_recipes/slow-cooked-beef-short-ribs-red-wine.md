@@ -5,7 +5,7 @@ source: "Adapted from Gordon Ramsay's Ultimate Cookery Course"
 source_type: book
 serves: "4"
 prep_time: "20 mins"
-cook_time: "3 hrs 30 mins"
+cook_time: "3 hrs 30 mins – 5 hrs"
 main_ingredients: ["beef short ribs", "red wine", "beef stock", "garlic cloves", "tomato purée"]
 star_ingredient: "beef"
 tags: ["make-ahead", "one-handed food", "main"]
