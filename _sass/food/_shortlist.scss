@@ -232,41 +232,19 @@
   &[aria-expanded="true"] { color: $color-recipe-link-hover; }
 }
 
-// --- The drafts switch (#1358), a local build only ---------------------------------
-// The pill the shortlisted-only button wore, on a line of its own under the
-// count. Capitals: a view switch is an action (#1005).
-.btn-drafts-toggle {
-  font-family: $font-headings;
-  font-size: 0.8rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  background: $color-surface;
-  border: 1.5px solid $color-border;
-  border-radius: 0;
-  padding: 0.25rem 0.65rem;
-  cursor: pointer;
-  white-space: nowrap;
-  -webkit-text-stroke: 0;
-  text-shadow: none;
-  color: $color-clear-text;
-  transition: color 0.12s ease-in-out, border-color 0.12s ease-in-out;
-
-  &:hover,
-  &:focus-visible {
-    color: $color-recipe-link-hover;
-    border-color: $color-recipe-link-hover;
-  }
-
-  // 700: Courier Prime ships 400 and 700 only (#1386).
-  &.is-on {
-    color: $color-recipe-link;
-    border-color: $color-recipe-link;
-    font-weight: 700;
-  }
-}
-
-.drafts-toggle-row {
+// The local-only switches (#1358), drafts and untried: the recipe page's
+// switch (_ingredient-switches.scss), one per line, under the shortlists
+// link. Only a local build shows them (food/index.html); paper cannot press them.
+.index-switches {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-xs;
   margin: (-$space-sm) 0 $space-lg;
+
+  @media print { display: none; }
+
+  // `.ingredient-switch` sets a display, which beats the browser's [hidden].
+  .ingredient-switch[hidden] { display: none; }
 }
 
