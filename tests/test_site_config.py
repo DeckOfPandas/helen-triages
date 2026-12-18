@@ -2281,6 +2281,13 @@ def test_no_element_can_force_horizontal_scroll():
 # nothing static can compute. Each row here is a declared exception with the
 # claim it makes. An entry for a row that has a narrow variant fails the test.
 MULTI_TRACK_ROWS_WITHOUT_A_NARROW_VARIANT = {
+    ".tc-lines": (
+        "A chart's lines: word, bar, figure. Every `1fr` is `minmax(0, 1fr)`, "
+        "which has no content floor, and at 600px and under the row is the "
+        "word beside an `auto` figure, `out at 42–44°C` or `not advised`, "
+        "about 110px, with the bar on its own line beneath; shot at phone "
+        "width with no overflow."
+    ),
     ".drink-count-block": (
         "`1fr auto` (#1412): the count or the shortlisted pill, beside the ship "
         "legend or `× clear ship`. The legend is `SHIP IT?` and the ship key's "

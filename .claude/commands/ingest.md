@@ -496,6 +496,16 @@ else has already done (MANUAL §9.1).
     on its highest setting"). A source step that only heats the oven keeps
     its `QQ original` and gets no `QQ Claude` line. Helen: *"I dislike
     "Preheat the oven", so please never write it."* DECISIONS §4.
+  - **A temperature to cook to** is written as `INGEST_ONE_RECIPE.md` §3
+    says: "until the middle reads 52°C for medium rare", the source's own
+    figure, no link and no "internal temperature of". Wiring is optional at
+    ingest. If you wire it (`internal_temp_ref`, `doneness` where the node
+    has levels, `cooking_methods`), the figure becomes the link,
+    `[46–48°C for medium rare](#doneness)`, but only where the node holds
+    that figure. One the data disagrees with stays as printed, unlinked, and
+    goes in your list for Helen. No step ever links to the methods page.
+    Drafts are not tested for this; published recipes are, by
+    `test_a_step_says_its_temperature_one_way`. MANUAL §14.
 
   None of this is a licence to write a `QQ Claude` line closer to her *voice*
   in the Tier 3 sense -- it's still her call when a step needs her own

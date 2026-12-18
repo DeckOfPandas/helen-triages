@@ -13,7 +13,6 @@ prep_time: "10 mins"
 cook_time: "3 mins"
 main_ingredients: ["mackerel", "beetroot", "fennel", "apple", "cucumber", "yoghurt", "dill", "lemon"]
 star_ingredient: "oily fish"
-internal_temp_ref: fish.general
 tags: ["salad", "starter", "virtuous", "main"]
 ingredient_groups:
   - items:

@@ -442,6 +442,30 @@ highest setting for 5 mins". The `QQ original` keeps the source's own step,
 preheat and all, and **a source step that only heats the oven gets no `QQ
 Claude` line at all**.
 
+### A temperature to cook to
+
+**Where the source gives a temperature to cook meat or fish to, the `QQ
+Claude` line says it one way: "until the middle reads 52°C".** Name the place
+the source names ("the thickest part", "the thigh"), give the figure as
+printed, and put the doneness straight after it where the source gives one:
+"until the middle reads 52°C for medium rare". Helen: *"the number and
+doneness are a pair."* Two parts are two clauses: "until the breast reads
+68°C and the thigh 75°C".
+
+- **Never add a link to a step**, to a chart or anywhere else. Her repository
+  links the figure to its chart when it wires the recipe to her temperature
+  data, and only then.
+- **Never "internal temperature of", "check the chart" or "use a meat
+  thermometer".** "Reads" already says how.
+- **Never a figure the source does not print**, from a safety table or from
+  general knowledge. A source that goes by "until the juices run clear" keeps
+  exactly that, and your list says it gives no temperature.
+- **A figure that is not safe on its own keeps the source's hold beside it**
+  ("rest until it has held 65°C for 10 mins"). If the source gives none, say
+  so in your list; never supply one.
+- **Leave out `internal_temp_ref`, `doneness` and `cooking_methods`.** They
+  point into data you do not have, and her repository fills them in.
+
 ### One `QQ original` per source step; split the rewrite where it is dense
 
 **A source step is one `QQ original` line, however many actions it holds, and
@@ -906,6 +930,8 @@ agonising over.** Get it right where it is easy; do not let it slow down section
 - **Never reconstruct a truncated method**, even when the pattern is obvious.
 - **Never convert a baking recipe's ounces to grams**, or a source's
   temperature to a different scale.
+- **Never link a step**, to a temperature chart or anything else, and never
+  add `internal_temp_ref`, `doneness` or `cooking_methods` (§3).
 
 ---
 
