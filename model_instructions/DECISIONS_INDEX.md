@@ -943,6 +943,8 @@ argument and the rules each field is read by.
 - 2026-08-15 · §14 · #213 #218 #272 · the reference pages are reached from the footer: no nav link and no index page.
 - 2026-12-17 · §14 · #246 · overturning #246 — the methods page has doneness buttons.
 - 2026-12-17 · §14 · one red-meat scale, and out-at depends on how it is cooked.
+- 2026-12-18 · §14 · one chart, one cut; the bars are always ways of cooking it.
+- 2026-12-18 · §14 · the methods page's what, weight and doneness are one control panel, with the link to that animal's charts in it.
 - 2026-12-17 · §14 · duck legs have their own figure, not the whole bird's.
 - 2026-12-17 · §14 · the temperatures page prints its sources.
 - 2026-08-19 · §14 · #382 · there is no methods tables page and no steak table; fish and shellfish live on the calculator page.
@@ -959,7 +961,7 @@ argument and the rules each field is read by.
 - 2026-11-12 · §14 · #1500 · a bar sits right under its own label, with all the air below it.
 - 2026-11-12 · §14 · #1501 · each row of the ALL chart links up to its own section; the whole row is the link, and hovering anywhere on it turns the label hot pink.
 - 2026-10-30 · §14 · #1450 · a section's cross-links each take their own line, left-aligned, at every width.
-- 2026-10-09 · §14 · on the methods page the weight sits under the dropdown, the four birds read "(whole)", and times are compact (4h50m – 5h30m).
+- 2026-10-09 · §14 · on the methods page the four birds read "(whole)", and times are compact (4h50m – 5h30m).
 - 2026-10-09 · §14 · the slow-cooked cuts are one chart section of their own.
 - 2026-10-09 · §14 · a chart row's words belong to the bar directly under them: label and figure share a baseline, the bar sits tight below, and all the row's air is under the bar.
 - 2026-10-09 · §14 · cut-group and fish names on the methods page wear the heading-tier lettering with the single violet rule.

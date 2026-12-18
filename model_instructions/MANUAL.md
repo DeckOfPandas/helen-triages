@@ -5251,15 +5251,26 @@ the two sites, which is why the footer links are the only way in.
 **The charts page.** Every chart is drawn from the data by
 `_includes/food/temp_node.html`, one node at a time.
 
-- A doneness is a head line (its name, and "rests to" its figure), then one
-  line per way of cooking: the way's word (`hot`, `low`, `Wellington`), its
-  out-at bar, and "out at" its figure. One open **rests-to box** spans the
-  lines, because every way of cooking rests to the same figure. A dotted
-  line runs from a bar to the box where they do not touch.
+- **One chart, one cut; its bars are always ways of cooking it.** Each
+  animal has one chip and one h2; a cut with its own chart (steak,
+  Wellington, rack, loin, tenderloin, fresh ham, gammon, tuna, and poultry's
+  two) has an h3 in the methods page's group-heading style (`.ct-group-name`),
+  so one heading style means one thing on both pages. A cut's own chart id is
+  its node's `chart_anchors`, and a recipe's "more temperatures" link goes
+  there.
+- A doneness is a head line (its name alone), then one line per way of
+  cooking: the way's word (`hot`, `low`), its out-at bar, and its figure as
+  **"out-at → rests-to"**, the figure you act on first. A chart of one way
+  leaves the word out (its h3 names it). One open **rests-to box** spans the
+  lines, because every way of cooking rests to the same figure. A dotted line
+  runs from a bar to the box where they do not touch.
 - **The bars are told apart without colour**: first way solid, second
-  striped, third pale with an edge (`.tc-k1` to `.tc-k3`), and the word
-  beside each says it too. Each chart has its own key (`temp_key.html`).
-- A single figure (`tender`, or `at_least` / `best`) is a head and one bar.
+  striped (`.tc-k1`, `.tc-k2`; `.tc-k3`, pale with an edge, is unused while no
+  chart has three), and the word beside each says it too. Each chart has its
+  own key (`temp_key.html`).
+- Poultry has no doneness levels, so its two charts (chicken and turkey; duck
+  and goose) have a row per cut. A single figure (`tender`, or `at_least` /
+  `best`) is a head and one bar.
 - Every mark measures from one plot column, inset by `--tc-l` (the words) and
   `--tc-r` (the figures) on `.tc`; below 600px both are zero, the word and
   figure share a line and the bar runs full width beneath. Bars, box,
@@ -5269,10 +5280,12 @@ the two sites, which is why the footer links are the only way in.
   `official`: `all` is the FSA 70°C line with everything below it hatched;
   `rolled` is the line and its label alone (whole joints may be pink;
   rolled ones should not); `us_fish` is "US 63°C", hatched. The UK has no
-  fish figure, so nothing calls that line FSA. A recipe page draws `all` and
-  `us_fish`, never `rolled`.
-- The ALL chart (`temp_all.html`) is computed from the nodes, a row each,
-  each row a link up to its section (#1501).
+  fish figure, so nothing calls that line FSA. `rolled` goes only on joints
+  that can be rolled (beef roasting joints, lamb leg, venison haunch). A
+  recipe page draws `all` and `us_fish`, never `rolled`.
+- The ALL chart (`temp_all.html`, `mode="both"`) is computed from the nodes,
+  a row each: the out-at span over every way of cooking as a bar, the rests-to
+  span as a box, and each row a link up to its section (#1501).
 - There is no hover text, no note under a chart and no asterisk.
 - The contents list is a row of one-word chips that wraps and sticks.
 - Each protein section links into the calculator with `?protein=`; fish's is
@@ -5284,10 +5297,14 @@ the two sites, which is why the footer links are the only way in.
 **The methods page.** `assets/js/cook-schedule.js` is the pure maths and
 temperature lines, `assets/js/cook-timer.js` the page wiring.
 
-- The WHAT dropdown, the weight box and the **doneness buttons**: only the
-  levels the chosen animal's methods reach, none for an animal with none.
-  The choice survives a change of animal where the new one has the level.
-- Each method block leads with its temperature, then "rests to" (or
+- **One control panel**: WHAT, WEIGHT and DONENESS, and a link to that
+  animal's charts ("beef temperature charts →"). No heading above the
+  methods. The doneness buttons are only the levels the chosen animal's
+  methods reach, none for an animal with none; the choice survives a change
+  of animal where the new one has the level.
+- Each method block names the chosen doneness small, then leads with its
+  temperature ("Not advised" where the row has no figure for that level),
+  then "rests to" (or
   "finishes at" after a blast), then **"start checking at"**, then the full
   estimated time small. Start checking is three quarters of the shortest main
   cook, unless the row sets `check_from` or `check_from_per_kg`; a row's
@@ -5295,8 +5312,6 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   rate for uses the nearest lower level it has, so a check comes early.
 - A `slow_cooked` row says "Tender at 90–95°C"; a row with no `temp_ref`
   says "Until fork-tender".
-- The protein heading's text is rewritten by `cook-timer.js`, so it carries
-  `data-last-line-rule="skip"` (§13.1).
 - The fish and shellfish are definition lists, hand-written in the page.
 
 **Trap:** a method block's vertical padding is declared on the `.ct-methods

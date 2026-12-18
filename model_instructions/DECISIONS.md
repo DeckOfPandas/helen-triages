@@ -6183,9 +6183,25 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   cooked.** Rare to well done rest to the same figures for beef, steak, lamb
   and venison; the out-at differs by way of cooking, *"the whole reason for
   this job"*. So a chart draws one bar per way of cooking sharing one
-  "rests to" box, and Wellington is on the beef chart, *"so nobody has to
-  notice that it's different"*. The figures are argued in
-  `model_instructions/RECORD.md`, and the data files win over it.
+  "rests to" box. The figures are argued in `model_instructions/RECORD.md`,
+  and the data files win over it.
+- **2026-12-18 — one chart, one cut; the bars are always ways of cooking
+  it.** Helen: *"Bars must never mix oven types with cuts."* Overturning
+  Wellington on the beef chart: beef is roasting joints and Wellington; lamb,
+  leg and rack; venison, haunch, loin and rack; pork, joints and tenderloin.
+  Each animal keeps one chip and one h2; the sub-charts' h3s wear the methods
+  page's group-heading style, *"so one heading style means one thing on both
+  pages"*. Poultry is two charts with a row per cut (chicken and turkey; duck
+  and goose), no note under either. The rolled line goes only on joints that
+  can be rolled. A bar's figure reads "out-at → rests-to" and the doneness
+  name sits alone: *"The figure you act on comes first everywhere."* The ALL
+  chart is the out-at span as a bar and the rests-to span as a box.
+- **2026-12-18 — the methods page's what, weight and doneness are one control
+  panel, with the link to that animal's charts in it.** No protein heading
+  and no "Cooking methods" heading. Each row names the chosen doneness small
+  above "Out at", and a row with no figure for it says "not advised" rather
+  than dropping. The full estimated time stays, small, after "start checking
+  at".
 - **2026-12-17 — duck legs have their own figure, not the whole bird's.**
   Helen: *"74–75°C is safe but tough."* `poultry.duck_leg` is tender at
   79–82°C; a confit or a casserole takes none, being a braise.
@@ -6234,9 +6250,7 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **2026-10-08, #1327 — the temperature charts stay one scroll, with the
   contents as sticky chips; no per-protein picker.** Helen, asked: *"Honestly
   I don't know. Immediate reaction is 1, with good nav."* Then, from the
-  candidates: *"Internal temp: one line sticky jump bar."* A row is its label
-  and figure on one line with the bar under them at full width, at every
-  width. The chips wrap rather than scroll sideways (2026-10-09: *"Option A
+  candidates: *"Internal temp: one line sticky jump bar."* The chips wrap rather than scroll sideways (2026-10-09: *"Option A
   please, perfect."*). The thermometer treatment lost; its candidates script
   is in git history. Not re-opened, on purpose: the split
   pages, no cards, one axis for the whole page.
@@ -6279,13 +6293,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **2026-10-30, #1450 — a section's cross-links each take their own line,
   left-aligned, at every width.** Helen: *"I don't see why we shouldn't do
   each on its own line at all screen widths."*
-- **2026-10-09 — on the methods page the weight sits under the dropdown, the
-  four birds read "(whole)", and times are compact (`4h50m – 5h30m`).** Helen:
+- **2026-10-09 — on the methods page the four birds read "(whole)", and times are compact (`4h50m – 5h30m`).** Helen:
   *"So the user is saying 'I have chicken, 3 kg'."* Of the times: *"Collapse
   timing display to e.g. '2h - 3h', '4h - 4h50m', '10m - 15 m'. En dashes."*
-  (`hhmm` and `span` in `cook-schedule.js`). The two inputs are one stacked
-  form above the protein heading, and the weight hides when the dropdown says
-  fish. The compact time is for this column of figures only: the house rule
+  (`hhmm` and `span` in `cook-schedule.js`). The weight hides when the
+  dropdown says fish. The compact time is for this column of figures only: the house rule
   "mins, never min" is about recipe pages' time lines and is not re-opened.
 - **2026-10-09 — the slow-cooked cuts are one chart section of their own.**
   Asked whether pulling them out of the roasting charts would read as
