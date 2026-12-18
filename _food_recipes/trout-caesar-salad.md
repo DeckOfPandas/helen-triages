@@ -22,7 +22,6 @@ ingredient_groups:
     items:
     - amount: "2 tbsp"
       item: "salted butter, melted"
-      note: "the source gave \"butter\""
     - amount: "125 g"
       item: "rye bread, in 1.5-cm slices"
     - amount: "2 x 110 g"
