@@ -2302,6 +2302,38 @@ def _shopping_blob(site, page="index.html"):
     return json.loads(match.group(1))
 
 
+# --- a name is filed by the thing bought, not a word that describes it ---------
+# beetroot-cured salmon is fish, not beetroot; bread flour is cupboard, not bread.
+MODIFIER_AISLES = {
+    "beetroot-cured salmon": "fish",
+    "strong white bread flour": "cupboard",
+    "sugar snap peas": "produce",
+    "lemon curd": "cupboard",
+    "celery salt": "spices",
+    "crispy chilli oil": "cupboard",
+    "stem ginger syrup": "cupboard",
+    "pomegranate molasses": "cupboard",
+    "duck eggs": "dairy",
+    "dry ginger ale": "drinks",
+}
+_in_the_fixture_build({"_food_recipes/zzz-modifier-aisles.md": (
+    '---\ntitle: "zzz-modifier-aisles"\ntagline: "Temporary fixture, deleted by the test."\n'
+    'source: "test"\nsource_type: unknown\nserves: "2"\nmain_ingredients: ["salt"]\ntags: []\n'
+    'ingredient_groups:\n  - items:\n'
+    + "".join(f'    - amount: "1"\n      item: "{name}"\n' for name in MODIFIER_AISLES)
+    + 'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
+    '  awaiting_fix: false\n  proofread: true\n---\n')})
+
+
+def test_a_name_is_filed_by_the_thing_bought_not_its_modifier(fixture_site):
+    blob = _shopping_blob(fixture_site)
+    recipe = next(v for k, v in blob.items() if k.rstrip("/").endswith("zzz-modifier-aisles"))
+    got = {i["n"]: i.get("s") for i in recipe["i"]}
+    wrong = [f"{name!r} is in {got.get(name)!r}, not {aisle!r}"
+             for name, aisle in MODIFIER_AISLES.items() if got.get(name) != aisle]
+    assert not wrong, "\n".join(wrong)
+
+
 # --- star_also: a pod-bean greens dish answers the legumes filter too ---------
 # Two fixtures, so a build that stamps every greens row, or none, fails.
 STAR_ALSO_FIXTURE = (

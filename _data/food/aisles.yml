@@ -163,6 +163,7 @@ keywords:
     - spinach
     - spring onions
     - strawberries
+    - sugar snap peas
     - sweet potatoes
     - tarragon
     - thyme
@@ -233,6 +234,7 @@ keywords:
     - cod
     - crab
     - crabmeat
+    - cured salmon
     - fish fillet
     - fish fillets
     - haddock
@@ -264,6 +266,7 @@ keywords:
     - buttermilk
     - cheddar
     - cheese
+    - coconut milk yoghurt
     - comte
     - comté
     - cream
@@ -273,9 +276,11 @@ keywords:
     - curd
     - custard
     - double cream
+    - duck eggs
     - egg
     - eggs
     - feta
+    - garlic butter
     - goat's cheese
     - gruyere
     - gruyère
@@ -354,6 +359,7 @@ keywords:
     - balsamic vinegar
     - bicarbonate of soda
     - black tea
+    - bread flour
     - breadcrumbs
     - brown rice
     - bulgur wheat
@@ -364,8 +370,10 @@ keywords:
     - cashew butter
     - cashews
     - caster sugar
+    - cherries in syrup
     - chestnuts
     - chickpeas
+    - chilli oil
     - chocolate
     - chocolate chips
     - chocolate syrup
@@ -394,8 +402,12 @@ keywords:
     - extract
     - fish sauce
     - flour
+    - galangal paste
     - gelatine
     - ghee
+    - ginger jam
+    - ginger nuts
+    - ginger syrup
     - glace cherries
     - glacé cherries
     - glycerine
@@ -412,6 +424,7 @@ keywords:
     - ketchup
     - lasagne
     - lasagne sheets
+    - lemon curd
     - lentils
     - macadamia nuts
     - mango chutney
@@ -434,6 +447,7 @@ keywords:
     - oil
     - olive oil
     - olives
+    - orange curd
     - orzo
     - oyster sauce
     - panko
@@ -450,6 +464,7 @@ keywords:
     - pistachios
     - plum jam
     - polenta
+    - pomegranate molasses
     - poppy seeds
     - pumpkin seeds
     - quinoa
@@ -462,6 +477,7 @@ keywords:
     - sesame seeds
     - sherry vinegar
     - soy sauce
+    - stem ginger
     - stock
     - sugar
     - sultanas
@@ -471,6 +487,7 @@ keywords:
     - tahini
     - tamari
     - tamarind paste
+    - tarragon vinegar
     - teriyaki sauce
     - tinned tomatoes
     - tomato paste
@@ -526,6 +543,7 @@ keywords:
     - cardamom
     - cardamom pods
     - cayenne
+    - celery salt
     - chilli flakes
     - chilli powder
     - cinnamon
@@ -547,6 +565,7 @@ keywords:
     - flavouring
     - flavourings
     - garam masala
+    - garlic salt
     - ground black pepper
     - ground cinnamon
     - ground coriander
@@ -596,6 +615,7 @@ keywords:
     - cider
     - cognac
     - gin
+    - ginger ale
     - kirsch
     - madeira
     - marsala
