@@ -271,7 +271,7 @@ Rest a duck 10-20 minutes and a goose at least 30.
 Keep the rules, show that following them is optional, and keep the charts simple enough to use.
 
 - **Shading up to a labelled line** where official advice covers everything on the chart: pork, fresh ham, poultry, duck breast. Salmon keeps its shading, relabelled as the US figure.
-- **A labelled line with no shading** where it only applies to some joints: beef, lamb and venison, labelled "FSA, if rolled".
+- **A labelled line with no shading** where it only applies to some joints: beef, lamb and venison, labelled "Rolled joints: FSA 70°C".
 - **One short section, "The official line"**, above the references. It says who she wouldn't serve pink meat to.
 - Nothing else: no notes under charts, no tooltips, no asterisks.
 

@@ -6192,8 +6192,9 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   Each animal keeps one chip and one h2; the sub-charts' h3s wear the methods
   page's group-heading style, *"so one heading style means one thing on both
   pages"*. Poultry is two charts with a row per cut (chicken and turkey; duck
-  and goose), no note under either. The rolled line goes only on joints that
-  can be rolled. A bar's figure reads "out-at → rests-to" and the doneness
+  and goose), no note under either. The rolled line, "Rolled joints: FSA 70°C",
+  goes only on joints that can be rolled. A chart's two ways of cooking are
+  one violet, solid then striped (her pick of three candidates). A bar's figure reads "out-at → rests-to" and the doneness
   name sits alone: *"The figure you act on comes first everywhere."* The ALL
   chart is the out-at span as a bar and the rests-to span as a box.
 - **2026-12-18 — the methods page's what, weight and doneness are one control

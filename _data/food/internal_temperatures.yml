@@ -36,7 +36,7 @@ official_line:
     sources: [S1, S2]
   rolled:
     temp: 70
-    label: "FSA, if rolled"
+    label: "Rolled joints: FSA 70°C"
     shaded: false
     meaning: "Official advice is to cook rolled joints right through, including beef and lamb. Whole joints can be pink if seared outside."
     sources: [S1, S2, S3]
