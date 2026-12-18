@@ -89,5 +89,29 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 ---
+
+<h2 class="recipe-section-heading"><span class="section-heading-text">Cooking Wellingtons to temperature</span></h2>
+
+1. **Cook from fridge-cold, spaced well apart,** at 180°C fan. The cook time above is Mr Ramsay being optimistic: allow 25–35 mins, but watch the probe from 15.
+2. **Probe the slimmest one,** in through one end and along the middle. Go by the lowest sensor.
+3. **At 35°C, check the pastry.** If it's still pale, turn the oven up to 220°C fan.
+4. **At 38°C, take it out for rare**, and [see other doneness levels in the Wellington section of the temperature chart](#doneness). Check the others with an instant-read thermometer and pull each at 38°C.
+5. **Rest with the probe in, and slice at 50°C,** probably after 10–15 mins. Slicing stops carryover almost completely.
+
+<h2 class="recipe-section-heading"><span class="section-heading-text">In pursuit of crispy bottoms</span></h2>
+<p class="recipe-section-subtitle">a.k.a. I've been watching GBBO</p>
+
+1. **Dry the filling and chill everything.**
+    * Cook the duxelles bone-dry, and blot with kitchen paper at the end.
+    * After searing, wrap the fillet firmly and chill it straight away.
+    * Chill the ham-wrapped fillet before the pastry goes on, and again after, so the butter in the pastry is cold enough to puff.
+2. **Add a moisture barrier.**
+    * The Parma ham in this recipe already does the job.
+    * Adding a thin layer of pâté, or crêpes as per the French version, gives any moisture somewhere to go before it reaches the pastry.
+3. **Bake from underneath like you mean it.**
+    * Trim the pastry so the seam underneath isn't a double layer.
+    * Heat a heavy tray while the oven preheats, and slide the Wellingtons on using a sheet of baking paper, to spare the fingertips.
+    * Blind-baking the base is an option in theory. But let's be realistic.
+4. **Rest them on a rack, not a board,** so the base doesn't steam itself soggy.
