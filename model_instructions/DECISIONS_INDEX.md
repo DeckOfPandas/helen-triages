@@ -942,13 +942,19 @@ argument and the rules each field is read by.
 - 2026-08-13 · §14 · the temperature data and charts say "Out at", never "pull at".
 - 2026-08-14 · §14 · a recipe's internal temperature never appears in its metadata grid.
 - 2026-08-15 · §14 · #213 #218 #272 · the reference pages are reached from the footer: no nav link and no index page.
-- 2026-08-16 · §14 · #246 · the timings calculator has no rare/medium control.
+- 2026-12-17 · §14 · #246 · overturning #246 — the methods page has doneness buttons.
+- 2026-12-17 · §14 · one red-meat scale, and out-at depends on how it is cooked.
+- 2026-12-18 · §14 · one chart, one cut; the bars are always ways of cooking it.
+- 2026-12-18 · §14 · a recipe step says its temperature one way, and never links to the methods page.
+- 2026-12-18 · §14 · the methods page's what, weight and doneness are one control panel, with the link to that animal's charts in it.
+- 2026-12-17 · §14 · duck legs have their own figure, not the whole bird's.
+- 2026-12-17 · §14 · the temperatures page prints its sources.
 - 2026-08-19 · §14 · #382 · there is no methods tables page and no steak table; fish and shellfish live on the calculator page.
 - 2026-08-21 · §14 · #400 · the sourcing prose cut from cooking_methods.yml is kept in cooking-methods-prose-archive.html, committed and unpublished.
 - 2026-08-21 · §14 · youvetsi carries no internal temperature.
 - 2026-11-03 · §14 · chicken served whole takes poultry.chicken; cut-up chicken does not.
 - 2026-11-03 · §14 · a braise takes no temperature, whatever the meat.
-- undated · §14 · Undated (August 2026) — pork "medium" and fresh ham's "hint of pink" stay as they are.
+- 2026-12-17 · §14 · pink pork, pink duck and pink rolled joints stay; the official rule is shown, and following it is optional.
 - 2026-10-08 · §14 · #1326 · the reference pages have no tooltips, and nothing that lived in one was rehomed.
 - 2026-10-08 · §14 · #1327 · the temperature charts stay one scroll, with the contents as sticky chips; no per-protein picker.
 - 2026-10-08 · §14 · #1329 #1330 · the methods page is stacked blocks grouped by cut, each with its oven setting; fish and shellfish are lists with no notes.
@@ -957,7 +963,7 @@ argument and the rules each field is read by.
 - 2026-11-12 · §14 · #1500 · a bar sits right under its own label, with all the air below it.
 - 2026-11-12 · §14 · #1501 · each row of the ALL chart links up to its own section; the whole row is the link, and hovering anywhere on it turns the label hot pink.
 - 2026-10-30 · §14 · #1450 · a section's cross-links each take their own line, left-aligned, at every width.
-- 2026-10-09 · §14 · on the methods page the weight sits under the dropdown, the four birds read "(whole)", and times are compact (4h50m – 5h30m).
+- 2026-10-09 · §14 · on the methods page the four birds read "(whole)", and times are compact (4h50m – 5h30m).
 - 2026-10-09 · §14 · the slow-cooked cuts are one chart section of their own.
 - 2026-10-09 · §14 · a chart row's words belong to the bar directly under them: label and figure share a baseline, the bar sits tight below, and all the row's air is under the bar.
 - 2026-10-09 · §14 · cut-group and fish names on the methods page wear the heading-tier lettering with the single violet rule.
@@ -973,7 +979,7 @@ argument and the rules each field is read by.
 - undated · §14 · Undated — the temperature axis starts at 35°C, not 40.
 - undated · §14 · #240 · Undated, #240 — a chart's crosslink sits in a paragraph of its own directly under the heading, not on the heading's line.
 - undated · §14 · #333 · Undated, #333 — the doneness chart's "more" link on a recipe page is right-aligned.
-- 2026-08-16 · §14 · #243 · on the methods page the finishing temperature sits directly under the protein heading.
+- 2026-12-17 · §14 · #243 · overturning #243 — the finishing temperature moves from under the protein heading into each method.
 - 2026-10-10 · §14 · a method's two-line time does not push the left column's content down.
 - 2026-08-13 · §14 · the notes in the cooking-methods data keep safety and sources and drop correction history.
 - 2026-08-14 · §14 · the beef closed-oven-off method is not in the cooking methods.

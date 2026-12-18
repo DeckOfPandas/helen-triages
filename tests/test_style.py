@@ -1256,11 +1256,14 @@ _OVEN_WORD_RE = re.compile(r"\b(?:bake|roast|blast|oven)\w*\b", re.I)
 _OVEN_TEMP_RE = re.compile(r"\d{2,3}(?:[–-]\d{2,3})?\s*°C(\s*fan)?\b", re.I)
 # The phrasings that mark a °C figure as an INTERNAL temperature, so the fan
 # rule does not demand "fan" on a thermometer reading. "out at" is the site's
-# own wording for it (never "pull at"), so it has to be on this list.
+# own wording for it (never "pull at"), so it has to be on this list. So is
+# the second figure of "reads 42–44°C for rare or 46–48°C for medium rare",
+# and a hold ("held 65°C or above").
 _INTERNAL_TEMP_RE = re.compile(
     r"(?:(?:internal|thigh|breast|core|centre|center)\s+temp(?:erature)?\s+of"
     r"|(?:take\s+(?:it|them)\s+)?out\s+at"
-    r"|reads?|reach(?:es)?)"
+    r"|°C(?:\s+for\s+[a-z ]+?)?\s+or"
+    r"|reads?|reach(?:es)?|held|(?:the\s+)?(?:thigh|breast|leg))"
     r"(?:\s+(?:at least|about|around))?\s*$",
     re.I,
 )

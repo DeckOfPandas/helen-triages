@@ -5,7 +5,7 @@ source: "Adapted from Gordon Ramsay's Ultimate Cookery Course"
 source_type: book
 serves: "4–6"
 prep_time: "1 hr 30 mins, plus overnight chilling"
-cook_time: "15–20 mins"
+cook_time: "25–35 mins"
 main_ingredients: ["beef fillets", "puff pastry", "wild mushrooms", "Parma ham", "Dijon mustard", "egg yolks", "red wine", "shallots", "beef stock", "thyme"]
 star_ingredient: "beef"
 tags: ["showstopper", "make-ahead", "fiddly and fun", "main", "knife and fork"]
@@ -13,7 +13,8 @@ tags: ["showstopper", "make-ahead", "fiddly and fun", "main", "knife and fork"]
 # centre (see the "Internal temperature" note below), but you know what
 # you've actually served here. Change the doneness key if it's not right;
 # see _data/food/internal_temperatures.yml for the other levels available.
-internal_temp_ref: beef.tender_roast
+internal_temp_ref: beef.joint.wellington
+cooking_methods: beef
 doneness: medium_rare
 ingredient_groups:
   - name: "wellington"
@@ -75,7 +76,7 @@ method_groups:
   - name: "Cook and serve"
     steps:
       - "Score the pastry lightly, making sure not to cut through, and brush again with egg wash."
-      - "Bake at 180°C fan for 15–20 mins until the pastry is golden brown (check [internal temperatures chart](#doneness)). Rest for 10 mins before carving."
+      - "Bake at 180°C fan until the pastry is golden brown and the middle reads [42–44°C for medium rare](#doneness). Start checking at 15 mins and allow 25–35. Rest until it reads 54–57°C, about 10–15 mins, then carve."
       - step: "Reheat the sauce and serve alongside the sliced Wellington. Slice across the middle (across the grain) on a slight angle for maximal prettiness."
 method_short:
   - "Wrap and chill, sear, duxelle, assemble, sauce, cook."

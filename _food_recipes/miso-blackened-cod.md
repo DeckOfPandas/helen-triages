@@ -13,7 +13,8 @@ prep_time: "10 mins plus marinating for 48–72 hrs"
 cook_time: "10–15 mins"
 main_ingredients: ["cod", "mirin", "white miso paste", "sake", "dark soy sauce", "dark brown muscovado sugar"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.general
+internal_temp_ref: fish.white_fish
+cooking_methods: fish-shellfish
 tags: ["fakeaway", "make-ahead", "virtuous", "main", "knife and fork"]
 ingredient_groups:
   - name: "marinade"
