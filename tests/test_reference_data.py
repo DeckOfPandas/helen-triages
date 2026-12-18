@@ -894,11 +894,23 @@ def test_chart_anchors_point_at_sections_that_exist(internal_temperatures):
 
     broken = []
     for path, node in _walk(internal_temperatures):
-        anchor = node.get("chart_anchor")
-        if anchor and anchor not in ids:
-            broken.append(f"{'.'.join(path)}: chart_anchor {anchor!r} — "
-                          f"the page has {sorted(i for i in ids if i != 'top')}")
+        anchors = [node.get("chart_anchor")] + list((node.get("chart_anchors") or {}).values())
+        for anchor in filter(None, anchors):
+            if anchor not in ids:
+                broken.append(f"{'.'.join(path)}: chart anchor {anchor!r} — "
+                              f"the page has {sorted(i for i in ids if i != 'top')}")
     assert not broken, "\n  ".join(broken)
+
+
+def test_a_cut_with_its_own_chart_is_a_way_of_cooking_its_node_has(internal_temperatures):
+    """`chart_anchors` maps a way of cooking to its own chart's id; a key the
+    node does not cook that way is a link no recipe can reach."""
+    stray = []
+    for path, node in _walk(internal_temperatures):
+        for cooking in node.get("chart_anchors") or {}:
+            if cooking not in (node.get("out_at") or {}):
+                stray.append(f"{'.'.join(path)}: chart_anchors names {cooking!r}")
+    assert not stray, "\n  ".join(stray)
 
 
 def test_every_figure_a_recipe_can_point_at_has_a_chart_anchor(internal_temperatures):

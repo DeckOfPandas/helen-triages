@@ -263,7 +263,9 @@ $tc-gridlines: ();
 .tc-allrow .tc-track { isolation: isolate; }
 
 // A single figure: one bar, no words beside it, so no gap above the next head.
-.tc-lines--solo { row-gap: 0; }
+// A single figure's two-line readout ("at least 75°C, / best 79–82°C") keeps
+// its bar level with the first line.
+.tc-lines--solo { row-gap: 0; align-items: start; }
 
 // A doneness with a rests-to figure and no way of cooking: one row, so the box
 // starts on it at every width.

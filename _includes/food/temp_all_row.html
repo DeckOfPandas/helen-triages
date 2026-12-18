@@ -3,7 +3,8 @@
    node     a node, or a `breast` / `leg` / `thigh` part of one
    label, anchor   the row's name, and its section, which the row links up to
    mode     "rests": one bar over everything it rests to; "both": the out-at
-            span in every way of cooking as a bar, and the rests-to span as a box
+            span in every way of cooking as a bar, and the rests-to span as a
+            box, its figure "out-at → rests-to" like every other chart's
    Variables are prefixed `ta_`: an include writes to the page's scope.
 {% endcomment %}
 {% assign ta = include.node %}
@@ -29,15 +30,20 @@
 {% endfor %}
 {% if ta_open %}{% assign ta_shownhi = ta_hi | minus: 2 | append: "°C+" %}{% else %}{% assign ta_shownhi = ta_hi | append: "°C" %}{% endif %}
 <div class="tc-allrow">
-<div class="tc-head"><span class="tc-row-label"><a class="tc-row-link" href="#{{ include.anchor }}">{{ include.label }}</a></span><span class="tc-value">{% if include.mode == "both" and ta_ohi > 0 %}out at {{ ta_olo }}–{{ ta_ohi }}°C, {% endif %}{% if ta.tender %}tender at {% elsif ta.best %}best at {% else %}rests to {% endif %}{% if ta_lo == ta_hi %}{{ ta_shownhi }}{% else %}{{ ta_lo }}–{{ ta_shownhi }}{% endif %}</span></div>
+{% if ta.tender %}{% assign ta_word = "tender at " %}{% elsif ta.best %}{% capture ta_word %}at least {{ ta.at_least }}°C, best {% endcapture %}{% elsif include.mode == "both" and ta_ohi > 0 %}{% assign ta_word = "" %}{% else %}{% assign ta_word = "rests to " %}{% endif %}
+{% if ta_lo == ta_hi %}{% assign ta_rtfig = ta_shownhi %}{% else %}{% assign ta_rtfig = ta_lo | append: "–" | append: ta_shownhi %}{% endif %}
+<div class="tc-head"><span class="tc-row-label"><a class="tc-row-link" href="#{{ include.anchor }}">{{ include.label }}</a></span></div>
+
 <div class="tc-lines tc-lines--solo" style="--n:1; --n2:1;">
-  <div class="tc-line tc-k1"><div class="tc-track">
+  <div class="tc-line tc-k1"><span class="tc-word"></span><div class="tc-track">
     {% if include.mode == "both" and ta_ohi > 0 %}
       <div class="tc-out-at" style="--a:{{ ta_olo }}; --b:{{ ta_ohi }};"></div>
+      <div class="tc-rested tc-rested--inline" style="--a:{{ ta_lo }}; --b:{{ ta_hi }};"></div>
+    {% elsif include.mode == "both" and ta.rests_to %}
       <div class="tc-rested tc-rested--inline" style="--a:{{ ta_lo }}; --b:{{ ta_hi }};"></div>
     {% else %}
       <div class="tc-out-at" style="--a:{{ ta_lo }}; --b:{{ ta_hi }};"></div>
     {% endif %}
-  </div></div>
+  </div><span class="tc-fig">{% if include.mode == "both" and ta_ohi > 0 %}{% if ta_olo == ta_ohi %}{{ ta_olo }}°C{% else %}{{ ta_olo }}–{{ ta_ohi }}°C{% endif %} → {% endif %}{{ ta_word }}{{ ta_rtfig }}</span></div>
 </div>
 </div>

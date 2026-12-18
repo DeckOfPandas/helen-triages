@@ -525,8 +525,8 @@ RETIRED_SITE_KEYS = {
 
 
 def test_chart_anchor_fragments_exist_on_the_temperatures_page():
-    """Every `chart_anchor:` value in _data/food/internal_temperatures.yml
-    is an id on the temperatures page.
+    """Every `chart_anchor:` value in _data/food/internal_temperatures.yml,
+    and every cut's own in `chart_anchors:`, is an id on the temperatures page.
 
     _includes/food/doneness_chart.html links a recipe to
     /food/reference/internal-temperatures/#<chart_anchor>, a fragment that is
@@ -534,7 +534,11 @@ def test_chart_anchor_fragments_exist_on_the_temperatures_page():
     declared values are checked directly, not through a recipe.
     """
     path = ROOT / "_data" / "food" / "internal_temperatures.yml"
-    anchors = sorted(set(re.findall(r"chart_anchor:\s*(\S+)", path.read_text(encoding="utf-8"))))
+    text = path.read_text(encoding="utf-8")
+    anchors = set(re.findall(r"chart_anchor:\s*(\S+)", text))
+    for per_cut in re.findall(r"chart_anchors:\s*\{([^}]*)\}", text):
+        anchors |= {pair.split(":")[1].strip() for pair in per_cut.split(",")}
+    anchors = sorted(anchors)
     assert anchors, f"No chart_anchor: values found in {path} -- has the field been renamed?"
 
     temps_page = PAGES.get("/food/reference/internal-temperatures/")

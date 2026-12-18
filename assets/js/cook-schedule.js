@@ -133,7 +133,15 @@
     return { node: node, cooking: cooking };
   }
 
-  /* What a method leads with, and the line under it. */
+  /* "medium_rare" as a reader sees it: "Medium rare". */
+  function levelName(level) {
+    var s = level.replace(/_/g, " ");
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  /* What a method leads with, the line under it, and on a doneness
+     spectrum the level it is for, which a row names even where it has no
+     figure for it. */
   function tempLines(temps, ref, doneness) {
     if (!ref) return { head: "Until fork-tender", sub: "" };
     var hit = lookup(temps, ref);
@@ -153,8 +161,9 @@
       return { head: "Out at " + degrees(n.out_at[c]), sub: "rests to " + degrees(n.rests_to) };
     }
     var out = n.out_at[c] && n.out_at[c][doneness];
-    if (!out) return { head: "Not advised " + doneness.replace(/_/g, " "), sub: "" };
+    if (!out) return { level: levelName(doneness), head: "Not advised", sub: "" };
     return {
+      level: levelName(doneness),
       head: "Out at " + degrees(out),
       sub: (c === "low_then_blast" ? "finishes at " : "rests to ") + degrees(n.rests_to[doneness])
     };
@@ -191,6 +200,7 @@
     checkFrom: checkFrom,
     orderMethods: orderMethods,
     lookup: lookup,
+    levelName: levelName,
     tempLines: tempLines,
     levelsFor: levelsFor,
     proteinOrder: proteinOrder

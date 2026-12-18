@@ -6,6 +6,8 @@
 #   carryover  the rise per way of cooking; the suite holds it to the two above
 #   tender / at_least / best   a single figure, not a doneness spectrum
 #   official   the line its chart draws: all | rolled | us_fish | none
+#   chart_anchor   its chart's id on the charts page; chart_anchors, the id of
+#              a cut's own chart (wellington, rack, loin, tenderloin)
 # A ref is a dot-path to a node, optionally ending in a way of cooking:
 # `beef.joint.hot_oven`. `confidence` and `sources` (references.yml ids) are
 # for the maintainer; no page prints them.
@@ -48,6 +50,7 @@ official_line:
 beef:
   joint:
     chart_anchor: beef-tender-roasting-cuts
+    chart_anchors: {wellington: beef-wellington}
     official: rolled
     rests_to: {rare: [50, 52], medium_rare: [54, 57], medium: [60, 63], well_done: [70, null]}
     out_at:
@@ -75,6 +78,7 @@ steak:
 lamb:
   joint:
     chart_anchor: lamb
+    chart_anchors: {rack: lamb-rack}
     official: rolled
     rests_to: {rare: [50, 52], medium_rare: [54, 57], medium: [60, 63], well_done: [70, null]}
     out_at:
@@ -91,6 +95,7 @@ lamb:
 venison:
   joint:
     chart_anchor: venison-tender-roasting-cuts
+    chart_anchors: {loin: venison-loin, rack: venison-rack}
     official: rolled
     rests_to: {rare: [50, 52], medium_rare: [54, 57], medium: [60, 63]}
     out_at:
@@ -108,6 +113,7 @@ venison:
 pork:
   joint:
     chart_anchor: pork
+    chart_anchors: {tenderloin: pork-tenderloin}
     official: all
     rests_to: {medium: [63, 65], well_done: [73, 75]}
     out_at:
@@ -122,7 +128,7 @@ pork:
 
 ham:
   gammon:
-    chart_anchor: ham
+    chart_anchor: ham-gammon
     official: none
     rests_to: [70, 75]
     out_at:
@@ -134,7 +140,7 @@ ham:
 
 poultry:
   whole:                      # chicken and turkey: BOTH readings must pass
-    chart_anchor: poultry
+    chart_anchor: chicken-and-turkey
     official: all
     breast:
       rests_to: [72, 74]
@@ -148,7 +154,7 @@ poultry:
     confidence: {chicken_breast_reading: high, turkey_breast_reading: medium, leg_floor: high, leg_best: medium}
     sources: [S1, T14, T21, T22]
   crown:                      # chicken, cockerel or turkey, legs off
-    chart_anchor: poultry
+    chart_anchor: chicken-and-turkey
     official: all
     rests_to: [72, 74]
     out_at: {hot_oven: [68, 68], low_oven: [70, 70]}
@@ -157,20 +163,20 @@ poultry:
     confidence: medium
     sources: [S1, T14, M12]
   chicken_breast:             # a breast on its own
-    chart_anchor: poultry
+    chart_anchor: chicken-and-turkey
     official: all
     rests_to: [72, 72]
     out_at: {hot_oven: [67, 67], low_oven: [69, 69]}
     confidence: medium
     sources: [T1]
   chicken_leg:                # thighs, drumsticks, whole legs
-    chart_anchor: poultry
+    chart_anchor: chicken-and-turkey
     official: all
     tender: [80, 90]
     confidence: medium
     sources: [T22]
   whole_duck_or_goose:
-    chart_anchor: poultry
+    chart_anchor: duck-and-goose
     official: all
     thigh:
       at_least: 75
@@ -180,7 +186,7 @@ poultry:
     confidence: {floor: high, best: medium}
     sources: [S1, T23, T24, M7, M8]
   duck_leg:                   # roast or crispy. Confit and casserole: no temperature
-    chart_anchor: poultry
+    chart_anchor: duck-and-goose
     official: all
     tender: [79, 82]
     confidence: medium
@@ -240,7 +246,7 @@ fish:
     confidence: low
     sources: [T17]
   tuna:                       # no out-at on purpose: RECORD.md, section 2
-    chart_anchor: fish-other
+    chart_anchor: fish-tuna
     official: none
     rests_to: {rare: [40, 45], medium_rare: [49, 52], medium: [54, 57]}
     out_at: {}

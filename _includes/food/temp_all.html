@@ -3,7 +3,7 @@
 {% assign tA = site.data.food.internal_temperatures %}
 <div class="tc">
   <div class="tc-plot">
-    {% include food/temp_all_row.html node=tA.fish.tuna label="Tuna" anchor="fish-other" mode=include.mode %}
+    {% include food/temp_all_row.html node=tA.fish.tuna label="Tuna" anchor="fish-tuna" mode=include.mode %}
     {% include food/temp_all_row.html node=tA.fish.salmon label="Salmon" anchor="fish-salmon" mode=include.mode %}
     {% include food/temp_all_row.html node=tA.steak label="Steak" anchor="beef-steak" mode=include.mode %}
     {% include food/temp_all_row.html node=tA.beef.joint label="Beef" anchor="beef-tender-roasting-cuts" mode=include.mode %}
@@ -13,9 +13,9 @@
     {% include food/temp_all_row.html node=tA.fish.white_fish label="White fish" anchor="fish-other" mode=include.mode %}
     {% include food/temp_all_row.html node=tA.pork.joint label="Pork" anchor="pork" mode=include.mode %}
     {% include food/temp_all_row.html node=tA.ham.gammon label="Gammon" anchor="ham" mode=include.mode %}
-    {% include food/temp_all_row.html node=tA.poultry.whole.breast label="Chicken or turkey breast" anchor="poultry" mode=include.mode %}
-    {% include food/temp_all_row.html node=tA.poultry.whole.leg label="Chicken or turkey leg" anchor="poultry" mode=include.mode %}
-    {% include food/temp_all_row.html node=tA.poultry.whole_duck_or_goose.thigh label="Duck or goose thigh" anchor="poultry" mode=include.mode %}
+    {% include food/temp_all_row.html node=tA.poultry.whole.breast label="Chicken or turkey breast" anchor="chicken-and-turkey" mode=include.mode %}
+    {% include food/temp_all_row.html node=tA.poultry.whole.leg label="Chicken or turkey leg" anchor="chicken-and-turkey" mode=include.mode %}
+    {% include food/temp_all_row.html node=tA.poultry.whole_duck_or_goose.thigh label="Duck or goose thigh" anchor="duck-and-goose" mode=include.mode %}
     {% include food/temp_all_row.html node=tA.slow_cooked label="Slow-cooked" anchor="slow-cooked-cuts" mode=include.mode %}
   </div>
   {% include food/temp_axis.html %}

@@ -13,7 +13,7 @@
 # maintainer. Steak, fish and shellfish carry no timings.
 chicken:
   label: Chicken (whole)
-  chart_anchor: poultry
+  chart_anchor: chicken-and-turkey
   methods:
   - id: standard_constant_roast
     name: Standard constant roast
@@ -137,7 +137,7 @@ chicken:
     confidence: low
 turkey:
   label: Turkey (whole)
-  chart_anchor: poultry
+  chart_anchor: chicken-and-turkey
   methods:
   - id: standard_constant_roast
     name: Standard constant roast
@@ -301,7 +301,7 @@ turkey:
     sources: [M12]
 goose:
   label: Goose (whole)
-  chart_anchor: poultry
+  chart_anchor: duck-and-goose
   methods:
   - id: high_heat_start_then_reduce
     name: High-heat start, then reduce
@@ -389,7 +389,7 @@ goose:
     confidence: low
 duck:
   label: Duck (whole)
-  chart_anchor: poultry
+  chart_anchor: duck-and-goose
   methods:
   - id: standard_constant_roast
     name: Standard constant roast

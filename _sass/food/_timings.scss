@@ -20,12 +20,31 @@
   margin: $space-xl 0 0 0;
 }
 
-// The two inputs, stacked: what, then how heavy. Each field is a small grid of
-// its own, label over control.
-.ct-form {
+// The control panel: what and how heavy side by side, the doneness buttons
+// and the link to the charts each a row across it. Each field is a small grid
+// of its own, label over control. One column on a phone.
+.ct-inputs {
   display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
   justify-items: start;
-  gap: $space-md;
+  align-items: end;
+  gap: $space-lg;
+  margin: $spacing-block-gap 0 $space-xl 0;
+  padding: $space-lg;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+}
+
+@media (max-width: 600px) {
+  .ct-inputs { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ct-field--doneness,
+.ct-chart-line {
+  grid-column: 1 / -1;
+}
+
+.ct-chart-line {
   margin: 0;
 }
 
@@ -70,17 +89,13 @@
   }
 }
 
-// The doneness buttons, under the weight: one per level the protein has, and
-// none where it has none, so the row is hidden then (cook-timer.js). The
-// pressed one is filled; the rest are outlined, so the choice reads without
-// colour.
+// The doneness buttons: one per level the protein has, and none where it has
+// none, so the field is hidden then (cook-timer.js). The pressed one is
+// filled; the rest are outlined, so the choice reads without colour.
 .ct-doneness {
   display: flex;
   flex-wrap: wrap;
   gap: $space-sm;
-  margin: $space-lg 0 0 0;
-
-  &[hidden] { display: none; }
 }
 
 .ct-level {
@@ -104,14 +119,6 @@
     outline: 2px solid $color-blinging-blackberry;
     outline-offset: 2px;
   }
-}
-
-// The inputs, above the heading they retitle (#253). No bottom margin: the
-// heading below brings its own top margin. The top margin is needed because
-// .ct-strapline's margin is top-only, so without it the strapline and the
-// first box sit flush (#254).
-.ct-inputs {
-  margin: $spacing-block-gap 0 0 0;
 }
 
 .ct-summary {
@@ -294,14 +301,22 @@ article.recipe .recipe-body-content .ct-methods {
   }
 }
 
-// The right-hand column, one line each: the temperature to act on, what it
-// rests to, when to start checking, and the whole estimated time, each a step
-// quieter than the one above.
+// The right-hand column, one line each: the doneness it is for, the
+// temperature to act on, what it rests to, when to start checking, and the
+// whole estimated time.
+.ct-temp-level,
 .ct-temp,
 .ct-temp-sub,
 .ct-check,
 .ct-total {
   display: block;
+}
+
+.ct-temp-level {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: $color-clear-text;
+  margin-bottom: $space-xxs;
 }
 
 .ct-temp {

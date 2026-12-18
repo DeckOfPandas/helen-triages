@@ -150,9 +150,9 @@ test('lookup splits a ref into node and way of cooking', () => {
   assert.strictEqual(CS.lookup(TEMPS, 'beef.nope'), null);
 });
 
-test('a method leads with its out-at, then what it rests to', () => {
+test('a method names its doneness, then leads with its out-at and what it rests to', () => {
   assert.deepStrictEqual(CS.tempLines(TEMPS, 'beef.joint.hot_oven', 'medium_rare'),
-    { head: 'Out at 46–48°C', sub: 'rests to 54–57°C' });
+    { level: 'Medium rare', head: 'Out at 46–48°C', sub: 'rests to 54–57°C' });
   assert.deepStrictEqual(CS.tempLines(TEMPS, 'ham.gammon.roasted', 'rare'),
     { head: 'Out at 67–69°C', sub: 'rests to 70–75°C' });
 });
@@ -161,8 +161,9 @@ test('a blast finishes rather than rests', () => {
   assert.strictEqual(CS.tempLines(TEMPS, 'beef.joint.low_then_blast', 'rare').sub, 'finishes at 50–52°C');
 });
 
-test('a level a way of cooking does not reach says so', () => {
-  assert.strictEqual(CS.tempLines(TEMPS, 'beef.joint.wellington', 'well_done').head, 'Not advised well done');
+test('a level a way of cooking does not reach says so, and names the level', () => {
+  assert.deepStrictEqual(CS.tempLines(TEMPS, 'beef.joint.wellington', 'well_done'),
+    { level: 'Well done', head: 'Not advised', sub: '' });
 });
 
 test('birds, slow cooks and fork tests have their own lines', () => {

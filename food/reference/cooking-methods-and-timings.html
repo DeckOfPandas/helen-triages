@@ -25,57 +25,38 @@ permalink: /food/reference/cooking-methods-and-timings/
 
     <p class="ct-strapline">Cooking methods and timings for proteins, by weight.</p>
 
-    {% comment %} No <hr> here: a section heading, with the double rule under its
-       lettering (.section-heading-text--reference), is already the boundary. The
-       heading below is the selected protein, filled by cook-timer.js; it is empty
-       in the served HTML because the protein list comes from the JSON above. {% endcomment %}
-    {% comment %} The "what" selector sits above the heading it changes (#253), the
-       weight directly under it. The weight is outside #ct-calculator, and
-       cook-timer.js hides that one field for fish, which is not cooked by
-       weight. The dropdown is never hidden: it is how you get back. {% endcomment %}
+    {% comment %} One control panel: what, weight and doneness, and the link to that
+       animal's charts. The weight sits outside #ct-calculator because
+       cook-timer.js hides that field, and the doneness one, for fish, which is
+       not cooked by weight. The dropdown is never hidden: it is how you get
+       back. Doneness has one button per level the protein's methods reach
+       (DECISIONS §14); cook-timer.js fills it and the link. {% endcomment %}
     <div class="ct-inputs">
-      <div class="ct-form">
-        <label class="ct-field">
-          <span>What</span>
-          <select id="ct-protein"></select>
-        </label>
-        <label class="ct-field" id="ct-weight-field">
-          <span>Weight (kg)</span>
-          <input id="ct-weight" type="number" min="0.3" max="15" step="0.1" value="2.4" inputmode="decimal">
-        </label>
+      <label class="ct-field">
+        <span>What</span>
+        <select id="ct-protein"></select>
+      </label>
+      <label class="ct-field" id="ct-weight-field">
+        <span>Weight (kg)</span>
+        <input id="ct-weight" type="number" min="0.3" max="15" step="0.1" value="2.4" inputmode="decimal">
+      </label>
+      <div class="ct-field ct-field--doneness" id="ct-doneness-field" hidden>
+        <span id="ct-doneness-label">Doneness</span>
+        <div class="ct-doneness" id="ct-doneness" role="group" aria-labelledby="ct-doneness-label"></div>
       </div>
-      {% comment %} Doneness: one button per level the protein's methods reach, none where
-         there are none (DECISIONS §14, replacing #246). Filled by cook-timer.js. {% endcomment %}
-      <div class="ct-doneness" id="ct-doneness" role="group" aria-label="Doneness" hidden></div>
+      <p class="ct-chart-line"><a class="tc-crosslink" id="ct-chart-link" href="{{ '/food/reference/internal-temperatures/' | relative_url }}">temperature charts &rarr;</a></p>
     </div>
 
     {% comment %} Everything inside #ct-calculator is the instrument's answer, wrapped so the
        dropdown can put it away: picking fish and shellfish (#412) swaps this block
-       for the section below. {% endcomment %}
-    <div id="ct-calculator">
-    {% comment %} `data-last-line-rule="skip"` because this heading's text is cook-timer.js's,
-       rewritten every time the dropdown changes: assets/js/last-line-rule.js
-       rebuilds a heading out of its own text, and the next protein pick would
-       overwrite the spans it inserted. {% endcomment %}
-    <h2 class="recipe-section-heading"><span class="section-heading-text section-heading-text--reference" id="ct-protein-name" data-last-line-rule="skip"></span></h2>
-
-    {% comment %} Each method carries its own temperature now, so the heading has only the
-       link to the charts (DECISIONS §14, replacing #243). cook-timer.js sets the href. {% endcomment %}
-    <p class="tc-crosslink-line"><a class="tc-crosslink" id="ct-chart-link" href="{{ '/food/reference/internal-temperatures/' | relative_url }}">internal temperatures &rarr;</a></p>
-
-    {% comment %} The weight box is under the dropdown, above the heading, not here. {% endcomment %}
-
-    {% comment %} One heading over the methods (#253). cook-timer.js writes one section per
-       cut group, each a list of method blocks carrying the oven setting (#1329);
+       for the section below. cook-timer.js writes one section per cut group, each
+       a list of method blocks carrying the oven setting (#1329);
        _sass/food/_timings.scss has the shape. #ct-summary carries only the prompt
-       shown when there is no usable weight, which the empty list cannot say for
-       itself; role="status" so a recalculation is announced. {% endcomment %}
-    <h2 class="recipe-section-heading"><span class="section-heading-text section-heading-text--reference">Cooking Methods</span></h2>
-
+       shown when there is no usable weight; role="status" so a recalculation is
+       announced. {% endcomment %}
+    <div id="ct-calculator">
     <p class="ct-summary" id="ct-summary" role="status"></p>
 
-    {% comment %} The methods, by cut: which method, at what oven setting,
-       for how long. Populated by cook-timer.js. {% endcomment %}
     {% comment %} ct-method-groups, not ct-methods: the JSON block at the top of this file
        already carries id="ct-methods", and a duplicate id works only by accident. {% endcomment %}
     <div id="ct-method-groups"></div>

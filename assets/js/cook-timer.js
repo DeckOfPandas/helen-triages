@@ -22,7 +22,7 @@
     // Outside #ct-calculator, so each is hidden on its own for fish.
     weightField: root.querySelector("#ct-weight-field"),
     doneness: root.querySelector("#ct-doneness"),
-    heading: root.querySelector("#ct-protein-name"),
+    donenessField: root.querySelector("#ct-doneness-field"),
     chartLink: root.querySelector("#ct-chart-link"),
     methods: root.querySelector("#ct-method-groups"),
     summary: root.querySelector("#ct-summary"),
@@ -34,11 +34,6 @@
      has it, so beef rare to lamb stays rare. */
   var chosen = null;
 
-  function label(level) {
-    var s = level.replace(/_/g, " ");
-    return s.charAt(0).toUpperCase() + s.slice(1);
-  }
-
   /* A range may break only at its dash. */
   function spanHtml(lo, hi) {
     return CS.span(lo, hi).split(" – ").map(function (half) {
@@ -47,8 +42,8 @@
   }
 
   /* One method as a block: outcome, name and oven stages on the left; on the
-     right the temperature, the line under it, when to start checking, and the
-     estimated time. */
+     right the doneness it is for, the temperature, the line under it, when to
+     start checking, and the estimated time. */
   function methodHtml(method, kg, doneness, all) {
     var oven = [].concat(method.oven).map(function (line) {
       return "<span class='ct-oven-line'>" + line + "</span>";
@@ -63,6 +58,7 @@
     return "<li class='ct-method'>" +
       "<span class='ct-method-outcome'>" + method.outcome + "</span>" +
       "<span class='ct-method-time'>" +
+        (t.level ? "<span class='ct-temp-level'>" + t.level + "</span>" : "") +
         "<span class='ct-temp'>" + t.head + "</span>" +
         (t.sub ? "<span class='ct-temp-sub'>" + t.sub + "</span>" : "") +
         when +
@@ -83,10 +79,10 @@
   /* One button per level the protein has, and none where it has none. */
   function drawDoneness(levels) {
     if (levels.indexOf(chosen) < 0) chosen = levels[0] || null;
-    els.doneness.hidden = !levels.length;
+    els.donenessField.hidden = !levels.length;
     els.doneness.innerHTML = levels.map(function (l) {
       return "<button type='button' class='ct-level' data-level='" + l + "' aria-pressed='" +
-        (l === chosen) + "'>" + label(l) + "</button>";
+        (l === chosen) + "'>" + CS.levelName(l) + "</button>";
     }).join("");
   }
 
@@ -96,14 +92,21 @@
     els.calculator.hidden = showingFish;
     els.weightField.hidden = showingFish;
     els.fish.hidden = !showingFish;
-    if (showingFish) { els.doneness.hidden = true; return; }
+    if (showingFish) {
+      els.donenessField.hidden = true;
+      els.chartLink.href = "../internal-temperatures/#fish-salmon";
+      els.chartLink.textContent = "fish temperature charts \u2192";
+      return;
+    }
 
     var protein = METHODS[els.protein.value];
     var kg = parseFloat(els.weight.value);
 
-    els.heading.textContent = protein.label;
-    /* Relative, not root-relative: JS has no `relative_url`. */
+    /* Relative, not root-relative: JS has no `relative_url`. "Chicken (whole)"
+       names its charts "chicken". */
     els.chartLink.href = "../internal-temperatures/#" + protein.chart_anchor;
+    els.chartLink.textContent = protein.label.replace(/ \(.*\)$/, "").toLowerCase() +
+      " temperature charts \u2192";
     drawDoneness(CS.levelsFor(TEMPS, protein.methods));
     els.methods.innerHTML = "";
 

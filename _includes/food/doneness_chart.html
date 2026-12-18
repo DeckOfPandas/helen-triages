@@ -38,7 +38,11 @@
     {% include food/temp_key.html cookings=dc_cks %}
   {% endif %}
 
-  {% if dc.chart_anchor %}
-    <p class="doneness-more"><a href="{{ '/food/reference/internal-temperatures/' | relative_url }}#{{ dc.chart_anchor }}">more {% if dc.chart_anchor contains "fish" %}fish{% else %}meat{% endif %} temperatures &rarr;</a></p>
+  {% comment %} A cut with its own chart (Wellington, rack, loin, tenderloin) links to
+     that chart, not the joint's. {% endcomment %}
+  {% assign dc_c = include.cooking %}
+  {% assign dc_anchor = dc.chart_anchors[dc_c] | default: dc.chart_anchor %}
+  {% if dc_anchor %}
+    <p class="doneness-more"><a href="{{ '/food/reference/internal-temperatures/' | relative_url }}#{{ dc_anchor }}">more {% if dc_anchor contains "fish" %}fish{% else %}meat{% endif %} temperatures &rarr;</a></p>
   {% endif %}
 </div>

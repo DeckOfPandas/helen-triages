@@ -181,12 +181,25 @@ def chart_of(html: str) -> str:
     return html[html.index('id="doneness"'):]
 
 
-def rows(fragment: str) -> list[tuple[str, str]]:
-    """(label, value) for each chart head line, in order."""
-    text = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
-    heads = re.findall(r'class="tc-row-label">(.*?)</span><span class="tc-value">(.*?)</span>',
-                       fragment, re.S)
-    return [(text(l.split('<span class="tc-suggested"')[0]), text(v)) for l, v in heads]
+def _text(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
+
+
+def rows(fragment: str) -> list[tuple[str, list[str]]]:
+    """(label, the figures beside its bars) for each chart head, in order. The
+    head carries the name alone; each figure reads "out-at → rests-to"."""
+    out = []
+    for block in fragment.split('class="tc-head')[1:]:
+        label = re.search(r'class="tc-row-label">(.*?)</span>', block, re.S).group(1)
+        figs = re.findall(r'class="tc-fig">(.*?)</span>', block, re.S)
+        out.append((_text(label.split('<span class="tc-suggested"')[0]), [_text(f) for f in figs]))
+    return out
+
+
+def chart_lines(fragment: str) -> list[tuple[str, str]]:
+    """(the line's markup before its figure, the figure) for each bar line."""
+    return [(track, _text(fig)) for track, fig in
+            re.findall(r'class="tc-line[ "](.*?)<span class="tc-fig">(.*?)</span>', fragment, re.S)]
 
 
 # --- the leak ----------------------------------------------------------------
@@ -197,9 +210,9 @@ def test_only_tough_cuts_are_labelled_tender_at(site):
     a `tender` figure may say "tender at".
     """
     html = page(site, "/food/reference/internal-temperatures/")
-    labelled = sorted(l for l, v in rows(html) if v.startswith("tender at"))
-    assert labelled == ["Beef, lamb, pork, venison", "Chicken legs and thighs",
-                        "Duck legs", "Slow-cooked"], labelled
+    labelled = sorted(l for l, figs in rows(html) if any(f.startswith("tender at") for f in figs))
+    assert labelled == ["Beef, lamb, pork, venison", "Legs and thighs, on their own",
+                        "Legs, on their own", "Slow-cooked"], labelled
 
 
 # --- the official line ---------------------------------------------------------
@@ -212,14 +225,20 @@ def official_lines(fragment: str) -> list[tuple[str, str]]:
 
 def test_the_official_line_renders_where_the_data_says(site):
     """The lines are drawn from the data's `official_line`, not written into
-    the markup: shaded for pork and salmon, a bare line for a rolled joint."""
+    the markup: shaded for pork and salmon, a bare line on a joint that can
+    be rolled, and none on a cut that cannot (Wellington, rack, loin)."""
     lines = temps()["official_line"]
     ref = page(site, "/food/reference/internal-temperatures/")
-    pork = ref[ref.index('id="pork"'):ref.index('id="ham"')]
-    beef = ref[ref.index('id="beef-tender-roasting-cuts"'):ref.index('id="lamb"')]
+    between = lambda a, b: ref[ref.index(f'id="{a}"'):ref.index(f'id="{b}"')]
     salmon = chart_of(page(site, "/food/recipes/teriyaki-salmon/"))
-    assert official_lines(pork) == [(str(lines["all"]["temp"]), "shaded")]
-    assert official_lines(beef) == [(str(lines["rolled"]["temp"]), "line")]
+    shaded, rolled = (str(lines["all"]["temp"]), "shaded"), (str(lines["rolled"]["temp"]), "line")
+    assert official_lines(between("pork", "ham")) == [shaded, shaded]
+    assert official_lines(between("beef-tender-roasting-cuts", "beef-wellington")) == [rolled]
+    assert official_lines(between("beef-wellington", "lamb")) == []
+    assert official_lines(between("lamb", "lamb-rack")) == [rolled]
+    assert official_lines(between("lamb-rack", "venison-tender-roasting-cuts")) == []
+    assert official_lines(between("venison-tender-roasting-cuts", "venison-loin")) == [rolled]
+    assert official_lines(between("venison-loin", "pork")) == []
     assert official_lines(salmon) == [(str(lines["us_fish"]["temp"]), "shaded")]
     assert lines["us_fish"]["label"] in salmon
 
@@ -238,10 +257,16 @@ def test_a_recipe_chart_draws_every_level_once(site):
     fragment = chart_of(page(site, "/food/recipes/roast-beef-fillet/"))
     drawn = rows(fragment)
     assert [l.lower() for l, _ in drawn] == [k.replace("_", " ") for k in data["rests_to"]]
-    for (_, value), pair in zip(drawn, data["rests_to"].values()):
-        assert value.startswith(f"rests to {pair[0]}"), value
-    out = data["out_at"]["hot_oven"]["medium_rare"]
-    assert f"out at {out[0]}–{out[1]}°C" in fragment
+    deg = lambda p: f"{p[0]}°C+" if p[1] is None else f"{p[0]}–{p[1]}°C"
+    for (_, figs), (level, rests) in zip(drawn, data["rests_to"].items()):
+        assert figs == [f"{deg(data['out_at']['hot_oven'][level])} → {deg(rests)}"], figs
+
+
+def test_a_cut_with_its_own_chart_links_to_it(site):
+    """Wellington has its own chart, so its recipe's "more temperatures" goes
+    there and not to the roasting joints' chart above it."""
+    html = page(site, "/food/recipes/beef-wellington/")
+    assert "internal-temperatures/#beef-wellington" in chart_of(html)
 
 
 def test_exactly_one_level_is_marked_as_the_recipes_own(site):
@@ -452,19 +477,19 @@ def test_every_icon_partial_class_has_a_styled_base(site):
 
 
 def test_every_chart_line_draws_its_bar(site):
-    """Every line with an out-at figure draws its bar, and every head is
-    followed by a block that draws something. The salmon recipe's ref names
-    no way of cooking, so its chart draws every way the node has."""
+    """Every line with a figure to act on draws its bar ("not advised" and a
+    bare "rests to" draw none), and every head is followed by a block that
+    draws something. The salmon recipe's ref names no way of cooking, so its
+    chart draws every way the node has."""
     for url in ("/food/reference/internal-temperatures/", "/food/recipes/roast-beef-fillet/",
                 "/food/recipes/teriyaki-salmon/"):
         html = page(site, url)
         fragment = chart_of(html) if "recipes" in url else html
-        figures = len(re.findall(r'class="tc-fig">out at', fragment))
-        solos = len(re.findall(r'class="tc-lines tc-lines--solo"', fragment))
-        bars = len(re.findall(r'class="tc-out-at"', fragment))
-        assert figures and bars == figures + solos, (
-            f"{url}: {figures} out-at figures and {solos} single figures, "
-            f"but {bars} bars")
+        lines = chart_lines(fragment)
+        assert lines, f"{url}: no chart lines"
+        barless = [fig for track, fig in lines
+                   if not fig.startswith(("not advised", "rests to")) and 'class="tc-out-at"' not in track]
+        assert not barless, f"{url}: these figures have no bar: {barless}"
         heads = len(re.findall(r'class="tc-head', fragment))
         blocks = len(re.findall(r'class="tc-lines', fragment))
         assert heads == blocks, f"{url}: {heads} heads, {blocks} blocks"
