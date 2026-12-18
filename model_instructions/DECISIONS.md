@@ -686,6 +686,16 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   before a matching one. Call order within a group (#68) is the rule too, but
   it is not reliably automatable and has no test, so a green suite says
   nothing about it.
+- **2026-12-16, #1548 — a seasoning line stays in an ingredients list only if
+  it tells the cook something the method can't.** Helen: *"I mostly don't
+  actually want seasoning in the ingredients list. Sometimes salt is
+  requested in specific quantities, for example as a % of the weight of some
+  protein, in which case it needs to be there."* Kept: a line with an amount,
+  a particular salt doing a job (coarse to cure, flaked to finish), a warning
+  ("more than one might think"), and pepper that is part of the spicing.
+  Gone: plain "salt and pepper", "to taste" and "to season". In baking, salt
+  is `1 pinch`-or-more of `salt, to taste`: *"we trust the cook to add
+  enough."* `test_no_bare_seasoning_line` holds it, with a short kept list.
 
 ### §4.0 The gate flags
 
@@ -1110,12 +1120,15 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   closed lists for the families where synonyms creep plus the audit for the
   long tail; yoghurt joined the closed lists. Her grant covered nine
   published lines.
-- **2026-11-21 — unsalted butter with no salt: a bake gets a pinch of salt, a
-  savoury dish a note.** Thirteen drafts had unsalted butter and neither salt
-  nor a note (`test_unsalted_butter_has_salt_or_a_note`). Helen: *"Bakes salt,
-  savoury note"*: a bake lists `a pinch` of `salt` beside the butter and the
-  method uses it; a savoury dish is already seasoned to taste, so a note says
-  so.
+- **2026-11-21, revised 2026-12-16 (#1548) — unsalted butter with no salt: a
+  bake gets a pinch of salt; a savoury dish salts in its method or prose.**
+  Helen: *"Bakes salt, savoury note"*; then, once seasoning left the
+  ingredients lists, of a front-matter note that only repeats the method: *"I
+  don't see why a front matter note helps, other than as a hack"* and *"I need
+  to be able to say "salt helps" and similar in the prose."* A bake lists
+  `a pinch` of `salt, to taste` and the method uses it.
+  `test_unsalted_butter_has_salt_or_a_note` accepts salt in the method, the
+  prose or a note.
 
 ## §6 `main_ingredients`
 

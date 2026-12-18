@@ -20,7 +20,8 @@ ingredient_groups:
       item: baking powder
     - amount: "1 tsp"
       item: bicarbonate of soda
-    - item: a good pinch of salt
+    - amount: "a good pinch"
+      item: "salt, to taste"
       note: "don't be shy with the salt because it brings chocolate out amazingly"
     - amount: "200 ml"
       item: semi-skimmed milk

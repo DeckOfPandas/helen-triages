@@ -20,7 +20,8 @@ ingredient_groups:
       item: plain flour
     - amount: "6 tbsp"
       item: parmesan
-    - item: salt
+    - amount: "1 pinch"
+      item: "salt, to taste"
     - item: pinch of paprika, unless feeding Helen
       note: fine to skip
     - amount: "150 g"

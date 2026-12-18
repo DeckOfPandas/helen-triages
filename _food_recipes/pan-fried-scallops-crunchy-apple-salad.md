@@ -29,7 +29,6 @@ ingredient_groups:
       item: "sharp apple, such as Granny Smith, peeled, cored and cut into matchsticks"
     - amount: "2 handfuls"
       item: "lamb's lettuce"
-    - item: "sea salt and freshly ground black pepper"
     - amount: "½"
       item: "lemon, zested and juiced"
     - item: "olive oil"

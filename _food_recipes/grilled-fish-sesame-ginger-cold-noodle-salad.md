@@ -22,7 +22,7 @@ ingredient_groups:
       item: "white fish fillets, preferably thick"
       note: "any white fish is fine"
     - item: "sesame oil"
-    - item: "garlic powder and salt, to season"
+    - item: "garlic powder, to season"
     - amount: "150 g"
       item: "dried noodles of choice"
     - amount: "2"

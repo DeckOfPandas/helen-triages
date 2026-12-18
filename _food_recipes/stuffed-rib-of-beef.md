@@ -27,7 +27,6 @@ ingredient_groups:
     - amount: "6"
       item: "parsnips, peeled and halved lengthways"
     - item: olive oil
-    - item: sea salt and freshly ground black pepper
   - name: "stuffing"
     items:
     - amount: "1"

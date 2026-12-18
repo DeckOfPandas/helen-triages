@@ -31,7 +31,6 @@ ingredient_groups:
       item: Parma ham
     - amount: "2"
       item: "egg yolks, beaten with 1 tbsp water and a pinch of salt"
-    - item: sea salt and freshly ground black pepper
   - name: "red wine sauce"
     items:
     - amount: "200 g"

@@ -18,7 +18,7 @@ ingredient_groups:
       item: "golden caster sugar"
       note: "or 2 oz, but the pastry will be less crisp"
     - amount: "1 pinch"
-      item: salt
+      item: "salt, to taste"
     - amount: "4 oz"
       item: unsalted butter
     - amount: "1 large"

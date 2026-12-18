@@ -80,7 +80,6 @@ ingredient_groups:
       item: "onions, quartered"
     - amount: "8 small"
       item: "tomatoes, quartered"
-    - item: "salt, to adjust if needed"
     - amount: "50 ml"
       item: ghee
 method_groups:
