@@ -1,5 +1,5 @@
 ---
-title: "Beef Wellington"
+title: "Gordon Ramsay's Two Half-Wellingtons"
 tagline: "The ultimate showstopper. Two days of love for ten minutes of glory."
 source: "Adapted from Gordon Ramsay's Ultimate Cookery Course"
 source_type: book
