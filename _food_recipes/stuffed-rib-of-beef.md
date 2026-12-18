@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Gordon Ramsay calls this “spectacular”. Good enough for me."
 source: "Adapted from Gordon Ramsay"
 source_type: author

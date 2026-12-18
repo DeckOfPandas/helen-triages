@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Marinated for days, if you can wait that long."
 source: "Adapted from Nobu Matsuhisa"
 source_type: author

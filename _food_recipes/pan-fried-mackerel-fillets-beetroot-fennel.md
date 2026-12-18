@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Quick, tasty and virtuous."
 source: "Adapted from Good Food, December 2017"
 source_type: publication

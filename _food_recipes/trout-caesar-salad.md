@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Trout > chicken."
 source: "Adapted from Good Food"
 source_type: website

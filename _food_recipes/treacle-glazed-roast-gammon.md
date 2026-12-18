@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "A whole gammon joint poached in stout, then toasted with a sticky treacle glaze."
 source: "Adapted from Gordon Ramsay's Ultimate Cookery Course, Gordon Ramsay"
 source_type: book

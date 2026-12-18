@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Minimum 3 hours, better 24–48 hours."
 source: "Henry"
 source_type: person

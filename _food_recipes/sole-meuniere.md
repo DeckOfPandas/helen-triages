@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Simple but not easy. Some small effort can make execution reliably great."
 source: "Adapted from French Provincial Cooking, Elizabeth David"
 source_type: book

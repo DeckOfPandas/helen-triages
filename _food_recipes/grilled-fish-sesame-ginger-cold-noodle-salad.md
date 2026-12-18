@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Any white fish is fine — it's just cold noodles, julienned veg and a soy-ginger-lime dressing."
 source: "Henry"
 source_type: person
