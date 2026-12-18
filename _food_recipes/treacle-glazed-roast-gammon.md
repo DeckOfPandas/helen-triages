@@ -12,6 +12,7 @@ serves: "8"
 prep_time: "10 mins"
 cook_time: "soaking overnight, 1¾–2½ hrs poaching, then 25–30 mins roasting"
 internal_temp_ref: ham.gammon.steamed_or_simmered
+cooking_methods: ham
 main_ingredients: ["gammon", "stout", "dark brown treacle", "Dijon mustard", "light brown soft sugar", "whole cloves", "cinnamon stick", "bay leaves"]
 star_ingredient: "pork"
 tags: ["festive", "make-ahead", "showstopper", "main", "knife and fork"]
@@ -52,7 +53,7 @@ method_groups:
     steps:
       - "Drain the gammon and place in a stockpot or large saucepan. Cover with cold water, and bring slowly to the boil, skimming off any froth and scum. Then lower the heat and simmer for a few mins before carefully pouring off the water along with any more froth and scum."
       - "Add the onion, carrot, leek, cinnamon stick, bay leaves and peppercorns to the pot, then pour in the stout and top up with cold water until the gammon is fully submerged."
-      - "Simmer, partially covered, over a gentle heat until the centre reads 70°C, about 1¾–2½ hrs (check from 1½), skimming off any scum as it cooks and topping up with boiling water if needed."
+      - "Simmer, partially covered, over a gentle heat until the centre reads [70°C](#doneness), about 1¾–2½ hrs (check from 1½), skimming off any scum as it cooks and topping up with boiling water if needed."
       - "Remove the gammon from the pot and rest until cool enough to handle."
       - "Peel the skin off, leaving an even 5 mm layer of fat, then score the fat in a criss-cross diamond pattern at 1.5-cm intervals, studding each diamond with a clove."
       - "Transfer to a roasting tray."

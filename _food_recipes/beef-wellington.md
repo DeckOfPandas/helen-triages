@@ -14,6 +14,7 @@ tags: ["showstopper", "make-ahead", "fiddly and fun", "main", "knife and fork"]
 # you've actually served here. Change the doneness key if it's not right;
 # see _data/food/internal_temperatures.yml for the other levels available.
 internal_temp_ref: beef.joint.wellington
+cooking_methods: beef
 doneness: medium_rare
 ingredient_groups:
   - name: "wellington"
@@ -75,7 +76,7 @@ method_groups:
   - name: "Cook and serve"
     steps:
       - "Score the pastry lightly, making sure not to cut through, and brush again with egg wash."
-      - "Bake at 180°C fan until the pastry is golden brown and the middle reads 42–44°C for medium rare ([more donenesses](#doneness)). Start checking at 15 mins and allow 25–35. Rest until it reads 54–57°C, about 10–15 mins, then carve."
+      - "Bake at 180°C fan until the pastry is golden brown and the middle reads [42–44°C for medium rare](#doneness). Start checking at 15 mins and allow 25–35. Rest until it reads 54–57°C, about 10–15 mins, then carve."
       - step: "Reheat the sauce and serve alongside the sliced Wellington. Slice across the middle (across the grain) on a slight angle for maximal prettiness."
 method_short:
   - "Wrap and chill, sear, duxelle, assemble, sauce, cook."

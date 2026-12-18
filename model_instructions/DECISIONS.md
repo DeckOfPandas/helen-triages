@@ -6210,6 +6210,13 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   one violet, solid then striped (her pick of three candidates). A bar's figure reads "out-at → rests-to" and the doneness
   name sits alone: *"The figure you act on comes first everywhere."* The ALL
   chart is the out-at span as a bar and the rests-to span as a box.
+- **2026-12-18 — a recipe step says its temperature one way, and never links
+  to the methods page.** "until the middle reads [42–44°C for medium rare]":
+  the figure is the link, and the level sits inside it where there is one,
+  because *"the number and doneness are a pair"*. Another way to cook it is
+  a "cook it another way →" link under the recipe's chart: a step's link to
+  one of our methods *"doesn't make sense"* when the recipe's own method
+  matches none of them.
 - **2026-12-18 — the methods page's what, weight and doneness are one control
   panel, with the link to that animal's charts in it.** No protein heading
   and no "Cooking methods" heading. Each row's title is its outcome, in

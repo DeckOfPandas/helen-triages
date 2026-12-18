@@ -5362,7 +5362,16 @@ opens with its `# GENERATED` header, which it no longer does.
 picks a level where the node has levels. Without a way of cooking in the
 ref, the recipe's chart draws every way the node has. The chart renders
 **below Notes, at `#doneness`**, never in the metadata grid, and the Cook
-line links to it, with the recipe's level marked "this recipe". **A live
+line links to it, with the recipe's level marked "this recipe". Under the
+chart, "more … temperatures →" goes to the node's chart and "cook it another
+way →" to the methods page at the recipe's `cooking_methods:` entry (a key in
+`cooking_methods.yml`, or `fish-shellfish`), which every wired recipe has.
+
+**A step says its temperature one way**: "until the middle reads [42–44°C for
+medium rare]", the figure itself the link to `#doneness`, the level inside
+the link where the node has levels ("[at least 75°C]", "[70°C]" where it has
+none). No "check the chart", no "internal temperature of", and no link to the
+methods page in a step: `test_a_step_says_its_temperature_one_way`. **A live
 number can only render somewhere the layout controls**: front matter is
 never Liquid-templated, so a figure typed into a step is checked against
 its node by `test_temperatures_written_into_method_text_match_the_data`.

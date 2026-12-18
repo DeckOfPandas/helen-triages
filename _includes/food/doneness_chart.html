@@ -3,6 +3,7 @@
    node       the node its internal_temp_ref resolves to
    cooking    the way of cooking the ref ends in, or blank for every one
    suggested  the level the recipe recommends (its `doneness:`), or blank
+   methods    the methods page's entry for this animal (its `cooking_methods:`)
 
    Doneness is the eater's choice, so every level is drawn and the
    suggestion is marked in place. The official line is drawn where it covers
@@ -42,7 +43,13 @@
      that chart, not the joint's. {% endcomment %}
   {% assign dc_c = include.cooking %}
   {% assign dc_anchor = dc.chart_anchors[dc_c] | default: dc.chart_anchor %}
-  {% if dc_anchor %}
-    <p class="doneness-more"><a href="{{ '/food/reference/internal-temperatures/' | relative_url }}#{{ dc_anchor }}">more {% if dc_anchor contains "fish" %}fish{% else %}meat{% endif %} temperatures &rarr;</a></p>
+  {% comment %} Another way to cook it is the methods page, never a link in a step:
+     a recipe's own method seldom matches one of ours (DECISIONS §14). {% endcomment %}
+  {% if dc_anchor or include.methods %}
+    <p class="doneness-more">
+      {%- if dc_anchor %}<a href="{{ '/food/reference/internal-temperatures/' | relative_url }}#{{ dc_anchor }}">more {% if dc_anchor contains "fish" %}fish{% else %}meat{% endif %} temperatures &rarr;</a>{% endif -%}
+      {%- if dc_anchor and include.methods %} · {% endif -%}
+      {%- if include.methods %}<a href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein={{ include.methods }}">cook it another way &rarr;</a>{% endif -%}
+    </p>
   {% endif %}
 </div>

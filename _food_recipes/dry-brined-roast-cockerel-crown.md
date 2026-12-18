@@ -14,6 +14,7 @@ cook_time: "1½ hrs, plus 30 mins resting"
 main_ingredients: ["cockerel crown", "fine salt", "salted butter", "lemon", "thyme", "onions", "carrots", "dry white wine", "chicken stock"]
 star_ingredient: "poultry"
 internal_temp_ref: poultry.crown
+cooking_methods: chicken
 tags: ["main", "knife and fork"]
 ingredient_groups:
   - name: "crown"

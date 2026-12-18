@@ -315,7 +315,7 @@ layout: default
         <span class="section-heading-text">{% if _temp_node.rests_to and _temp_node.rests_to[0] == nil %}Doneness{% else %}Internal temp{% endif %}</span>
       </h2>
     </div>
-    {% include food/doneness_chart.html node=_temp_node cooking=_temp_cooking suggested=page.doneness %}
+    {% include food/doneness_chart.html node=_temp_node cooking=_temp_cooking suggested=page.doneness methods=page.cooking_methods %}
   {% endif %}
 
   {% comment %} What it costs (#1458), on a local build only: `site.show_costs` is

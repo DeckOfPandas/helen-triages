@@ -14,6 +14,7 @@ cook_time: "15 mins"
 main_ingredients: ["cod", "white miso paste", "soba noodles", "pak choi", "vegetable stock", "light soy sauce", "oyster sauce", "fish sauce", "mirin", "fresh ginger", "sesame oil", "spring onions", "menma"]
 star_ingredient: "white fish"
 internal_temp_ref: fish.white_fish
+cooking_methods: fish-shellfish
 tags: ["fakeaway", "soup", "main"]
 ingredient_groups:
   - name: "ramen"

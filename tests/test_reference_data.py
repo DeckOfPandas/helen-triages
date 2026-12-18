@@ -651,62 +651,73 @@ def test_the_data_file_is_not_empty(cooking_methods):
     )
 
 
-def test_a_method_step_naming_an_internal_temperature_is_wired_to_the_data():
-    """If a method step says "internal temperature", the recipe must have an
-    internal_temp_ref, and the step must actually state a figure.
+def _recipe_steps(fm):
+    """Every method step's text, from `method:` and `method_groups:` alike."""
+    steps = []
+    for step in fm.get("method") or []:
+        steps.append(step.get("step") if isinstance(step, dict) else step)
+    for group in fm.get("method_groups") or []:
+        for step in group.get("steps") or []:
+            steps.append(step.get("step") if isinstance(step, dict) else step)
+    return [str(t) for t in steps if t]
 
-    An unfinished "an internal temperature of X" publishes as written. The
-    test below sees only steps carrying a `#doneness` link, and
-    NO_TEMPERATURE_BECAUSE cannot notice a recipe contradicting it in prose.
 
-    Fires only on the literal phrase "internal temp", not on any °C figure:
-    sugar work, custard and tempering figures are not protein doneness.
-    """
-    import re as _re
+def _published_recipes():
     import yaml as _yaml
-
-    problems = []
-    checked = 0
     for path in sorted(pathlib.Path("_food_recipes").glob("*.md")):
         raw = path.read_text(encoding="utf-8")
-        fm = _yaml.safe_load(raw.split("---")[1]) or {}
+        yield path, (_yaml.safe_load(raw.split("---")[1]) or {})
 
-        steps = []
-        for step in fm.get("method") or []:
-            steps.append(step.get("step") if isinstance(step, dict) else step)
-        for group in fm.get("method_groups") or []:
-            for step in group.get("steps") or []:
-                steps.append(step.get("step") if isinstance(step, dict) else step)
 
-        for text in [s for s in steps if s]:
-            # The chart link is a signpost, not a claim: its text contains
-            # "internal temp" (#352) on steps that state no figure. It is
-            # removed first, so a step that signposts the chart and also
-            # names a figure is still checked.
-            probe = _re.sub(r"\[internal temperatures chart\]\(#doneness\)", "", text)
-            if not _re.search(r"internal temp", probe, _re.I):
-                continue
-            checked += 1
-            if not fm.get("internal_temp_ref"):
-                problems.append(
-                    f"{path.name}: a method step says 'internal temperature' but the "
-                    f"recipe has no internal_temp_ref, so the figure in that sentence "
-                    f"is answerable to nothing. Wire it to a node in "
-                    f"internal_temperatures.yml, or reword the step."
-                )
-            if not _re.search(r"\d+\s*(?:[–-]\s*\d+)?\s*°C", text):
-                problems.append(
-                    f"{path.name}: a method step says 'internal temperature' but states "
-                    f"no °C figure -- {text.strip()[:90]!r}. An unfinished sentence like "
-                    f"'an internal temperature of X' publishes as written."
-                )
+DONENESS_LINK = re.compile(r"\[([^\]]*)\]\(#doneness\)")
+# "[42–44°C for medium rare]", "[at least 75°C]", "[70°C]": the figure is the
+# link, and a level travels inside it because the two are a pair (DECISIONS §14).
+LINK_TEXT = re.compile(r"^(?:at least )?\d+(?:–\d+)?°C(?: for ([a-z ]+))?$")
 
-    assert checked, (
-        "No method step anywhere says 'internal temperature'. That is possible "
-        "-- it was true of all but three recipes when this was written -- but "
-        "it means this test is checking nothing, so confirm it is real before "
-        "trusting the green."
-    )
+
+def test_a_step_says_its_temperature_one_way(internal_temperatures):
+    """A step names the temperature to cook to as "reads [figure]", the
+    figure itself the link to the chart, with "for <level>" inside the link
+    where the node has levels and never where it has none. No signposts
+    ("check the chart"), no "internal temperature of", and no link to the
+    methods page, which the chart under the recipe carries instead."""
+    problems, links = [], 0
+    for path, fm in _published_recipes():
+        node, _ = resolve_ref(internal_temperatures, fm.get("internal_temp_ref") or "")
+        levels = node.get("rests_to") if isinstance(node, dict) else None
+        levels = {k.replace("_", " ") for k in levels} if isinstance(levels, dict) else set()
+        for text in _recipe_steps(fm):
+            if re.search(r"internal temp", text, re.I):
+                problems.append(f"{path.name}: says 'internal temperature'; write 'reads [figure]' -- {text[:80]!r}")
+            if "cooking-methods-and-timings" in text:
+                problems.append(f"{path.name}: a step links to the methods page; `cooking_methods:` puts it under the chart")
+            for label in DONENESS_LINK.findall(text):
+                links += 1
+                m = LINK_TEXT.match(label)
+                if not m:
+                    problems.append(f"{path.name}: [{label}](#doneness) is not a figure")
+                elif levels and m.group(1) not in levels:
+                    problems.append(f"{path.name}: [{label}] needs 'for <level>', one of {sorted(levels)}")
+                elif not levels and m.group(1):
+                    problems.append(f"{path.name}: [{label}] names a level its node does not have")
+    assert links, "no step links a figure to #doneness: this test checked nothing"
+    assert not problems, "\n  ".join(problems)
+
+
+def test_a_wired_recipe_names_its_methods_page_entry(cooking_methods):
+    """`cooking_methods:` gives the chart's "cook it another way" link its
+    animal; poultry and slow cooks cannot be told apart from the ref."""
+    valid = set(cooking_methods) | {"fish-shellfish"}
+    problems, wired = [], 0
+    for path, fm in _published_recipes():
+        if not fm.get("internal_temp_ref"):
+            if fm.get("cooking_methods"):
+                problems.append(f"{path.name}: `cooking_methods:` with no internal_temp_ref")
+            continue
+        wired += 1
+        if fm.get("cooking_methods") not in valid:
+            problems.append(f"{path.name}: `cooking_methods: {fm.get('cooking_methods')}` is not one of {sorted(valid)}")
+    assert wired, "no recipe has an internal_temp_ref: this test checked nothing"
     assert not problems, "\n  ".join(problems)
 
 
@@ -745,8 +756,7 @@ def test_temperatures_written_into_method_text_match_the_data(internal_temperatu
         for _, pair in _pairs(node):
             allowed.add((pair[0], pair[1] if pair[1] is not None else pair[0]))
 
-        for step in fm.get("method") or []:
-            text = step.get("step") if isinstance(step, dict) else str(step)
+        for text in _recipe_steps(fm):
             if "#doneness" not in text:
                 continue
             # A linked step carries both kinds of temperature ("roast at

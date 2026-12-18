@@ -153,9 +153,10 @@
   fish.textContent = "Fish and shellfish";
   els.protein.appendChild(fish);
 
-  /* ?protein=beef from the charts; ?protein=fish is the fish entry. */
-  var wanted = (location.search.match(/[?&]protein=([a-z]+)/) || [])[1];
-  if (wanted === "fish") els.protein.value = FISH_KEY;
+  /* ?protein=beef from the charts; ?protein=fish or fish-shellfish (a
+     recipe's `cooking_methods:`) is the fish entry. */
+  var wanted = (location.search.match(/[?&]protein=([a-z-]+)/) || [])[1];
+  if (wanted === "fish" || wanted === FISH_KEY) els.protein.value = FISH_KEY;
   else if (wanted && METHODS[wanted]) els.protein.value = wanted;
 
   els.doneness.addEventListener("click", function (e) {

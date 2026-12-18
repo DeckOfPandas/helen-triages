@@ -9,6 +9,7 @@ cook_time: "About 3 hrs"
 main_ingredients: ["mutton leg", "plain curd", "mustard oil", "ghee", "onions", "tomatoes", "garam masala powder", "black cardamom pod", "green cardamom pods", "star anise", "cinnamon sticks", "crispy fried onions"]
 star_ingredient: "lamb"
 internal_temp_ref: slow_cooked
+cooking_methods: lamb
 tags: ["showstopper", "fiddly and fun", "main", "knife and fork"]
 ingredient_groups:
   - name: "mutton"
@@ -103,7 +104,7 @@ method_groups:
     steps:
       - step: "Place in a roasting tin. Fill the sides with the quartered onions and tomatoes, pour over the remaining marinade, then pour over the melted ghee."
       - "Cover tightly with foil and roast at 140°C fan for 2½ hours."
-      - "Remove the foil and continue roasting at 140°C fan for a further 30 mins, or until the thickest part reaches 90–95°C ([see chart](#doneness)) and a skewer twists freely in the meat."
+      - "Remove the foil and continue roasting at 140°C fan for a further 30 mins, or until the thickest part reads [90–95°C](#doneness) and a skewer twists freely in the meat."
       - "Leave to rest in the cooling oven for 15 mins before carving."
 method_short:
   - ""
