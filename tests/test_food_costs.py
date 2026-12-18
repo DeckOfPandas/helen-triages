@@ -221,6 +221,28 @@ def test_the_matcher_prices_each_name_by_its_longest_keyword():
     assert not wrong, "\n".join(wrong)
 
 
+# A name a modifier would claim, and the product it is priced as: beetroot-
+# cured salmon is salmon, not beetroot; bread flour is flour, not bread.
+PRICED_AS = {
+    "beetroot-cured salmon": "smoked salmon",
+    "strong white bread flour": "strong flour",
+    "duck eggs": "eggs",
+    "orange curd": "lemon curd",
+    "pomegranate molasses": "date molasses",
+    "ginger jam": "jam",
+    "tarragon vinegar": "white wine vinegar",
+    "ginger nuts": "digestive biscuits",
+    "sugar snap peas": "sugar snap peas",
+}
+
+
+def test_a_name_is_priced_as_the_thing_bought_not_its_modifier():
+    answers = _ask(sorted(set(PRICED_AS) | set(PRICED_AS.values())))
+    wrong = [f"{name!r} got {answers[name]!r}, not {as_!r}'s {answers[as_]!r}"
+             for name, as_ in PRICED_AS.items() if answers[name] != answers[as_] or answers[as_] is None]
+    assert not wrong, "\n".join(wrong)
+
+
 def test_prices_reach_the_page_only_behind_show_costs():
     """A production build must carry no rate and no unit table (DECISIONS
     §8.2): `site.show_costs` is declared in _config_local.yml alone."""
