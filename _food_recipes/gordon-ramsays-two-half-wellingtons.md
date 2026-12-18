@@ -1,6 +1,6 @@
 ---
 title: "Gordon Ramsay's Two Half-Wellingtons"
-tagline: "The ultimate showstopper. Two days of love for ten minutes of glory."
+tagline: "The ultimate showstopper. Two days of love for ten minutes of glory. Increase the chance of glory by reading [the advice below](#cooking-wellingtons-to-temperature)."
 source: "Adapted from Gordon Ramsay's Ultimate Cookery Course"
 source_type: book
 serves: "4–6"
@@ -92,7 +92,7 @@ meta:
   proofread: false
 ---
 
-<h2 class="recipe-section-heading"><span class="section-heading-text">Cooking Wellingtons to temperature</span></h2>
+<h2 class="recipe-section-heading" id="cooking-wellingtons-to-temperature"><span class="section-heading-text">Cooking Wellingtons to temperature</span></h2>
 
 - **Cook from fridge-cold, spaced well apart.** Bake at 180°C fan. The cook time above is Mr Ramsay being optimistic: allow 25–35 mins, but watch the probe from 15.
 - **Probe the slimmest one.** Push the probe in through one end, along the middle. Go by the lowest sensor.
