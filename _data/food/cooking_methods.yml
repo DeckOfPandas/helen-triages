@@ -55,8 +55,8 @@ chicken:
     sources: [M10]
   - id: low_and_slow_high_heat_blast_at_end
     name: Low and slow, high-heat blast at end
-    shape: disputed
-    timing: No reliable rate; go by the probe
+    shape: rate
+    timing: ~38–50 min/kg (T14, 60–90 min for 1.6–1.8 kg at about 157°C fan)
     group: Whole bird, roasting methods
     covering: Uncovered until final blast
     temp_change: One step up near the end
@@ -65,8 +65,11 @@ chicken:
     - 150–160°C fan for most of cook
     - 220°C fan for last 15–20 min
     oven_basis: inferred
-    notes: Very juicy meat; skin crisps at the very end rather than throughout
-    temp_ref: poultry.whole.low_oven
+    rate_min: 38
+    rate_max: 50
+    check_from: 60
+    notes: Very juicy meat; skin crisps at the very end rather than throughout. T14's oven was preheated much hotter, so a cold start may run longer.
+    temp_ref: poultry.whole.low_then_blast
     confidence: low
     sources: [T14]
   - id: foil_tented_roast
@@ -257,7 +260,7 @@ turkey:
     rate_min: 38
     rate_max: 50
     notes: Very tender, but a long commitment
-    temp_ref: poultry.whole.low_oven
+    temp_ref: poultry.whole.low_then_blast
     confidence: medium
   - id: spatchcocked
     name: Spatchcocked

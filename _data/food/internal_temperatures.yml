@@ -144,8 +144,9 @@ poultry:
     official: all
     breast:
       rests_to: [72, 74]
-      out_at: {hot_oven: [68, 68], low_oven: [70, 70]}
-      carryover: {hot_oven: 5, low_oven: 3}
+      out_at: {hot_oven: [68, 68], low_oven: [70, 70], low_then_blast: [68, 70]}
+      # The blast ends the cook, so the rise is nearer the hot oven's: 3–5.
+      carryover: {hot_oven: 5, low_oven: 3, low_then_blast: 4}
     leg:
       at_least: 75
       best: [79, 82]

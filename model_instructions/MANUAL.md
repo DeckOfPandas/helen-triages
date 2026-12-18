@@ -5326,7 +5326,9 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   Turkey's jointed row is timed by its crown: `check_part` makes it "start
   checking the crown at …", and `instead_of_total` ("legs go in first")
   replaces "about … in all", since nothing times the legs. A `disputed` row,
-  with no figure at all, says "cook to target temperature".
+  with no figure at all, says "cook to target temperature" (lamb breast is
+  the one today). Both low-and-slow-then-blast birds point at
+  `poultry.whole.low_then_blast`, a breast figure the charts page does not draw.
 - A row's `kitchen_note` names an entry on Kitchen Notes, and its name links
   there only where that page builds (§2.5);
   `test_a_kitchen_note_names_an_entry_on_the_page` checks the anchor.
