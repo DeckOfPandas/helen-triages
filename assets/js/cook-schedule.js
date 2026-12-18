@@ -139,10 +139,27 @@
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
+  /* A row's refs as a list: one ref, or a map of parts cooked apart
+     ({breast: ref, leg: ref}). */
+  function refsOf(ref) {
+    if (!ref || typeof ref === "string") return [ref];
+    return Object.keys(ref).map(function (k) { return ref[k]; });
+  }
+
   /* A method's temperature lines, each a whole instruction in three parts:
      who it is for ("breast"), what to act on ("out at 68°C", drawn bold),
-     and the rest of the sentence, which carries its own leading separator. */
+     and the rest of the sentence, which carries its own leading separator.
+     A map of parts gives each part's lines, named by its key. */
   function tempLines(temps, ref, doneness) {
+    if (ref && typeof ref === "object") {
+      var parts = [];
+      Object.keys(ref).forEach(function (part) {
+        (tempLines(temps, ref[part], doneness) || []).forEach(function (l) {
+          parts.push({ who: l.who || part, act: l.act, rest: l.rest });
+        });
+      });
+      return parts;
+    }
     if (!ref) return [{ who: "", act: "", rest: "until fork-tender" }];
     var hit = lookup(temps, ref);
     if (!hit) return null;
@@ -179,10 +196,12 @@
   function levelsFor(temps, methods) {
     var seen = [];
     methods.forEach(function (m) {
-      var hit = lookup(temps, m.temp_ref);
-      var rt = hit && hit.node.rests_to;
-      if (!rt || Array.isArray(rt)) return;
-      Object.keys(rt).forEach(function (l) { if (seen.indexOf(l) < 0) seen.push(l); });
+      refsOf(m.temp_ref).forEach(function (ref) {
+        var hit = lookup(temps, ref);
+        var rt = hit && hit.node.rests_to;
+        if (!rt || Array.isArray(rt)) return;
+        Object.keys(rt).forEach(function (l) { if (seen.indexOf(l) < 0) seen.push(l); });
+      });
     });
     return seen;
   }

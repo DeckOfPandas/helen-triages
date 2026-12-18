@@ -8,7 +8,9 @@
 # check_from     minutes, or check_from_per_kg: overrides "start checking at",
 #                which is otherwise three quarters of the shortest time
 # temp_ref       a ref into internal_temperatures.yml (its header says how);
-#                null for a fork test
+#                null for a fork test; a map ({breast: ref, leg: ref}) where
+#                the parts are cooked apart
+# kitchen_note   the row's Kitchen Notes anchor, linked only where that page builds
 # `oven` is one short line per stage; `confidence` and `sources` are for the
 # maintainer. Steak, fish and shellfish carry no timings.
 chicken:
@@ -143,7 +145,7 @@ turkey:
     name: Standard constant roast
     shape: rate
     timing: ~30–40 min/kg unstuffed
-    group: Whole bird, roasting methods
+    group: Roasting methods
     covering: Uncovered
     temp_change: None
     outcome: Reliable default
@@ -162,7 +164,7 @@ turkey:
     name: High-heat start, then reduce
     shape: rate
     timing: ~30–44 min/kg, including the blast
-    group: Whole bird, roasting methods
+    group: Roasting methods
     covering: Uncovered
     temp_change: One step down
     outcome: Browned skin, gentle finish
@@ -183,7 +185,7 @@ turkey:
     name: Foil-tented throughout, removed at end
     shape: rate
     timing: ~35–44 min/kg
-    group: Whole bird, roasting methods
+    group: Roasting methods
     covering: Loosely tented whole time, foil off for last 30–45 min
     temp_change: None
     outcome: For the biggest birds
@@ -203,7 +205,7 @@ turkey:
     name: Fully wrapped/steam-roast
     shape: rate
     timing: ~30–40 min/kg, unwrapped for last 30–40 min
-    group: Whole bird, roasting methods
+    group: Roasting methods
     covering: Fully wrapped, opened at end
     temp_change: None
     outcome: Very moist, pale skin
@@ -222,7 +224,7 @@ turkey:
     name: Roasting bag
     shape: rate
     timing: ~20–24 min/kg
-    group: Whole bird, roasting methods
+    group: Roasting methods
     covering: Sealed, slit open last 20–30 min for colour
     temp_change: None
     outcome: Fastest enclosed method
@@ -242,7 +244,7 @@ turkey:
     name: Low and slow, blast at end
     shape: rate
     timing: ~38–50 min/kg total, unstuffed
-    group: Whole bird, roasting methods
+    group: Roasting methods
     covering: Uncovered
     temp_change: One step up at the end
     outcome: Most tender, long haul
@@ -262,7 +264,7 @@ turkey:
     name: Spatchcocked
     shape: rate
     timing: ~13–16 min/kg
-    group: Whole bird, roasting methods
+    group: Roasting methods
     covering: Uncovered
     temp_change: None
     outcome: Fastest overall
@@ -281,7 +283,7 @@ turkey:
     name: Crown (legs off)
     shape: rate
     timing: ~20 min/kg + 70 min
-    group: Whole bird, roasting methods
+    group: Roasting methods
     covering: Foil over the breast if it browns too fast
     temp_change: One small step up at the end
     outcome: Breast only, easiest carving
@@ -299,6 +301,23 @@ turkey:
     temp_ref: poultry.crown.hot_oven
     confidence: medium
     sources: [M12]
+  - id: jointed_crown_and_legs
+    name: "Jointed: crown and legs separately"
+    shape: disputed
+    timing: Crown as crown_roast, by the crown's own weight; legs QQ
+    group: Roasting methods
+    outcome: Separate breast and legs
+    oven:
+    - "Crown: 170°C fan, 180°C fan for the last 30 min"
+    - "Legs: QQ"
+    oven_basis: inferred
+    notes: No leg timing in this data yet (QQ). The crown's is crown_roast's, by the crown's weight, which the page's whole-bird weight cannot give.
+    temp_ref:
+      breast: poultry.crown.hot_oven
+      leg: poultry.chicken_leg
+    kitchen_note: jointing-poultry
+    confidence: low
+
 goose:
   label: Goose (whole)
   chart_anchor: duck-and-goose

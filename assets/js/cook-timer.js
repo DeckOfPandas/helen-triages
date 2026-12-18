@@ -34,6 +34,15 @@
      has it, so beef rare to lamb stays rare. */
   var chosen = null;
 
+  /* Kitchen Notes builds only locally, so the page names its URL only there
+     (MANUAL §2.5); without it a row's name stays plain text. */
+  var notesUrl = root.getAttribute("data-kitchen-notes");
+
+  function nameHtml(method) {
+    if (!notesUrl || !method.kitchen_note) return method.name;
+    return "<a href='" + notesUrl + "#" + method.kitchen_note + "'>" + method.name + "</a>";
+  }
+
   /* A range may break only at its dash. */
   function spanHtml(lo, hi) {
     return CS.span(lo, hi).split(" – ").map(function (half) {
@@ -57,7 +66,7 @@
     var r = CS.resolve(method, kg, doneness, all);
     var check = CS.checkFrom(method, kg, doneness, all);
     var when = check === null
-      ? "go by the probe"
+      ? "cook to target temperature"
       : "start checking at <span class='ct-t'>" + CS.hhmm(check) + "</span>" +
         (r.ok ? " · <span class='ct-t'>about " + spanHtml(r.lo, r.hi) + " in all</span>" : "");
     return "<li class='ct-method'>" +
@@ -65,7 +74,7 @@
       "<span class='ct-method-time'>" + temps +
         "<span class='ct-check'>" + when + "</span>" +
       "</span>" +
-      "<span class='ct-method-name'>" + method.name + "</span>" +
+      "<span class='ct-method-name'>" + nameHtml(method) + "</span>" +
       "<span class='ct-method-oven'>" + oven + "</span>" +
     "</li>";
   }

@@ -51,7 +51,9 @@ const TEMPS = {
   ham: { gammon: { rests_to: [70, 75], out_at: { roasted: [67, 69] } } },
   poultry: {
     whole: { breast: { rests_to: [72, 74], out_at: { hot_oven: [68, 68] } }, leg: { at_least: 75, best: [79, 82] } },
-    whole_duck_or_goose: { thigh: { at_least: 75, best: [79, 82] } }
+    whole_duck_or_goose: { thigh: { at_least: 75, best: [79, 82] } },
+    crown: { rests_to: [72, 74], out_at: { hot_oven: [68, 68] } },
+    chicken_leg: { tender: [80, 90] }
   },
   slow_cooked: { tender: [90, 95] },
   pork: { joint: { rests_to: { medium: [63, 65], well_done: [73, 75] }, out_at: { hot_oven: { medium: [56, 58], well_done: [66, 68] } } } }
@@ -178,6 +180,13 @@ test('birds, slow cooks and fork tests have their own lines', () => {
     ['thigh out at 75°C or more, best 79–82°C']);
   assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'slow_cooked', 'rare')), ['tender at 90–95°C']);
   assert.deepStrictEqual(said(CS.tempLines(TEMPS, null, 'rare')), ['until fork-tender']);
+});
+
+test('a jointed bird gives each part its own line, named by its key', () => {
+  const ref = { breast: 'poultry.crown.hot_oven', leg: 'poultry.chicken_leg' };
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, ref, null)),
+    ['breast out at 68°C → rest to 72–74°C', 'leg tender at 80–90°C']);
+  assert.deepStrictEqual(CS.levelsFor(TEMPS, [{ temp_ref: ref }]), []);
 });
 
 test('the doneness buttons are only the levels the animal has', () => {

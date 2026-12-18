@@ -21,7 +21,7 @@ permalink: /food/reference/cooking-methods-and-timings/
   <div class="recipe-title">
     <h1 class="recipe-main-title"><span class="recipe-title-text">Cooking Methods and Timings</span></h1>
   </div>
-  <div class="recipe-body-content" data-cook-timer>
+  <div class="recipe-body-content" data-cook-timer{% if site.show_local_reference_links %} data-kitchen-notes="{{ '/food/reference/kitchen-notes/' | relative_url }}"{% endif %}>
 
     <p class="ct-strapline">Cooking methods and timings for proteins, by weight.</p>
 

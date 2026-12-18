@@ -348,10 +348,11 @@ def test_relative_methods_can_find_a_base(cooking_methods):
 
 
 def test_every_method_names_its_temperature(cooking_methods, internal_temperatures):
-    """Every row carries `temp_ref`, null only for a fork test. A ref that
-    does not resolve shows nothing rather than erroring, in Liquid and in JS,
-    so the row's lead line just disappears. A node drawn per way of cooking
-    needs the way named, or the row has no out-at to show."""
+    """Every row carries `temp_ref`, null only for a fork test, or a map of
+    parts cooked apart ({breast: ref, leg: ref}). A ref that does not resolve
+    shows nothing rather than erroring, in Liquid and in JS, so the row's lead
+    line just disappears. A node drawn per way of cooking needs the way named,
+    or the row has no out-at to show."""
     bad, nulls = [], 0
     for protein, m in _all_methods(cooking_methods):
         where = f"{protein}/{m['id']}"
@@ -361,11 +362,14 @@ def test_every_method_names_its_temperature(cooking_methods, internal_temperatur
         if m["temp_ref"] is None:
             nulls += 1
             continue
-        node, cooking = resolve_ref(internal_temperatures, m["temp_ref"])
-        if node is None:
-            bad.append(f"{where}: temp_ref {m['temp_ref']!r} doesn't resolve")
-        elif (node.get("out_at") or node.get("breast")) and cooking is None:
-            bad.append(f"{where}: {m['temp_ref']!r} names no way of cooking")
+        refs = m["temp_ref"]
+        refs = refs.items() if isinstance(refs, dict) else [("", refs)]
+        for part, ref in refs:
+            node, cooking = resolve_ref(internal_temperatures, ref or "")
+            if node is None:
+                bad.append(f"{where}: temp_ref {part or ''}{' ' if part else ''}{ref!r} doesn't resolve")
+            elif (node.get("out_at") or node.get("breast")) and cooking is None:
+                bad.append(f"{where}: {ref!r} names no way of cooking")
     assert not bad, "\n  ".join(bad)
     assert nulls <= 5, f"{nulls} rows say 'until fork-tender'; most should have a figure"
 
@@ -645,10 +649,46 @@ def test_the_data_file_is_not_empty(cooking_methods):
         f"{sorted(cooking_methods)}"
     )
     total = sum(len(node["methods"]) for node in cooking_methods.values())
-    assert total == 75, (
-        f"expected 75 methods, found {total}: the rows the temperature "
-        f"research settled (model_instructions/RECORD.md)"
+    assert total == 76, (
+        f"expected 76 methods, found {total}: the rows the temperature "
+        f"research settled (model_instructions/RECORD.md), and turkey's "
+        f"jointed row"
     )
+
+
+def test_no_method_takes_the_crown_off_a_roasting_bird(cooking_methods):
+    """Roasting a bird whole, then taking the crown off early to let the legs
+    catch up, is not a method here: a bird is jointed before it cooks, or
+    roasted whole (DECISIONS §14)."""
+    import re as _re
+    early = _re.compile(r"crown\b.{0,40}\b(off|out|remov\w*)\b.{0,20}\b(early|first|before)"
+                        r"|\b(early|first)\b.{0,30}\bcrown\b.{0,20}\b(off|out|remov\w*)", _re.I)
+    hits = []
+    for protein, m in _all_methods(cooking_methods):
+        text = " ".join(str(m.get(k) or "") for k in
+                        ("id", "name", "outcome", "timing", "covering", "notes", "oven"))
+        if _re.search(r"crown.?off|off.?early", m["id"]) or early.search(text):
+            hits.append(f"{protein}/{m['id']}: {m.get('name')!r}")
+    assert not hits, (
+        "these rows roast a bird whole and take the crown off early, which "
+        "Helen has ruled out; joint the bird first instead:\n  " + "\n  ".join(hits))
+
+
+def test_a_kitchen_note_names_an_entry_on_the_page(cooking_methods):
+    """A row's `kitchen_note` is an anchor on Kitchen Notes. A wrong one
+    links locally to the top of that page, and nothing notices."""
+    import re as _re
+    page = (pathlib.Path(__file__).resolve().parent.parent
+            / "food" / "reference" / "kitchen-notes.html").read_text(encoding="utf-8")
+    ids = set(_re.findall(r'id="([^"]+)"', page))
+    bad, named = [], 0
+    for protein, m in _all_methods(cooking_methods):
+        if m.get("kitchen_note"):
+            named += 1
+            if m["kitchen_note"] not in ids:
+                bad.append(f"{protein}/{m['id']}: kitchen_note {m['kitchen_note']!r} is not an id on kitchen-notes.html")
+    assert named, "no method names a kitchen_note: this test checked nothing"
+    assert not bad, "\n  ".join(bad)
 
 
 def _recipe_steps(fm):
