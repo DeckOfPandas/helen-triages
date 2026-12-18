@@ -193,6 +193,30 @@
   color: $color-clear-text;
 }
 
+// Opened from a list: the list page's "cook" box (_shortlists-page.scss) at
+// the end of the scaler's row, the list's name after it.
+.recipe-scale-controls { flex-wrap: wrap; }
+
+.recipe-cook {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  min-height: 44px;
+  margin-left: $space-lg;
+  cursor: pointer;
+
+  &[hidden] { display: none; }
+
+  // On a phone it wraps under the scaler, in line with the minus.
+  @media (max-width: 600px) { margin-left: 0; }
+}
+
+.recipe-cook-list {
+  font-size: 0.85rem;
+  color: $color-clear-text;
+  overflow-wrap: anywhere;
+}
+
 .recipe-lists-open {
   padding: 0;
   border: 0;

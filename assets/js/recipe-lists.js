@@ -1,9 +1,9 @@
 // recipe-lists.js: a recipe page and the lists it is on (#1521). MANUAL §8.9.
 //
 // - Opened from a list (`?list=<id>`, the shortlists page's links): a
-//   "← Christmas starters" link back to that list's page, "cook this" or
-//   "put back" for that list's cook list, and the scaler shows and saves
-//   that list's portions, so the two pages edit one number. A
+//   "← Christmas starters" link back to that list's page, the list page's
+//   "cook" box beside the scaler, and the scaler shows and saves that
+//   list's portions, so the two pages edit one number. A
 //   `makes:` recipe's list keeps batches and its scaler counts the things
 //   made: HTF.listsView converts.
 // - Opened any other way: the scaler changes this page only, and a note
@@ -42,51 +42,54 @@
     link.hidden = false;
   }
 
-  /* Built once and rewritten in place: the button may be what the picker is
-     open under. */
-  var saved = null;
-  var cook = null;
-  var open = null;
+  // Opened from a list: the list page's own "cook" box, with the list's
+  // name, at the end of the scaler's row.
+  var cookBox = null;
 
-  function buildNote() {
-    saved = document.createElement('span');
-    cook = document.createElement('button');
-    cook.type = 'button';
-    cook.className = 'recipe-lists-open';
-    cook.addEventListener('click', function () {
-      var list = fromList();
-      if (!list) return;
-      lists.setCooking(list.id, key, !lists.cooking(list.id, key));
-      paintNote();
-    });
-    open = document.createElement('button');
-    open.type = 'button';
-    open.className = 'recipe-lists-open';
-    open.setAttribute('aria-haspopup', 'dialog');
-    open.setAttribute('aria-expanded', 'false');
-    open.addEventListener('click', function () {
-      if (HTF.shortlistPicker) HTF.shortlistPicker.toggle(button, open);
-    });
-    note.appendChild(saved);
-    note.appendChild(cook);
-    note.appendChild(open);
+  function paintCook() {
+    var list = fromList();
+    var row = document.querySelector('.recipe-scale-controls');
+    if (!list || !row) {
+      if (cookBox) cookBox.hidden = true;
+      return;
+    }
+    if (!cookBox) {
+      cookBox = document.createElement('label');
+      cookBox.className = 'recipe-cook';
+      cookBox.innerHTML = '<input type="checkbox" class="shortlists-cook-input" data-recipe-cook>' +
+        '<span class="shortlists-cook-word">cook</span> <span class="recipe-cook-list"></span>';
+      cookBox.querySelector('input').addEventListener('change', function (ev) {
+        var on = fromList();
+        if (on) lists.setCooking(on.id, key, ev.target.checked);
+      });
+      row.appendChild(cookBox);
+    }
+    cookBox.hidden = false;
+    cookBox.querySelector('input').checked = lists.cooking(list.id, key);
+    cookBox.querySelector('.recipe-cook-list').textContent = list.name;
   }
 
+  /* Built once and rewritten in place: the button may be what the picker is
+     open under. Not from a list, "in 2 lists" opens the picker. */
+  var open = null;
+
   function paintNote() {
+    paintCook();
     if (!note) return;
-    if (!open) buildNote();
-    var list = fromList();
-    var cooking = !!list && lists.cooking(list.id, key);
-    saved.textContent = !list ? '' : cooking ? 'On ' + list.name + '\u2019s cook list \u00b7 ' : 'Saved on ' + list.name + ' \u00b7 ';
-    saved.hidden = !list;
-    cook.textContent = cooking ? 'put back' : 'cook this';
-    cook.setAttribute('aria-label', !list ? '' : cooking ? 'put back in the running on ' + list.name :
-      'put on ' + list.name + '\u2019s cook list');
-    cook.hidden = !list;
-    var text = list ? '' : V.inListsText(lists.listsWith(key).length);
+    if (!open) {
+      open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'recipe-lists-open';
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.setAttribute('aria-expanded', 'false');
+      open.addEventListener('click', function () {
+        if (HTF.shortlistPicker) HTF.shortlistPicker.toggle(button, open);
+      });
+      note.appendChild(open);
+    }
+    var text = fromList() ? '' : V.inListsText(lists.listsWith(key).length);
     open.textContent = text;
-    open.hidden = !text;
-    note.hidden = !list && !text;
+    note.hidden = !text;
   }
 
   // The list's number into the scaler, and every change back out to the list.
