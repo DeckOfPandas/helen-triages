@@ -5320,9 +5320,13 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   the check. A level a row has no rate for uses the nearest lower level it
   has, so a check comes early.
 - A part cooked apart has its own line: `temp_ref` may be a map,
-  `{breast: poultry.crown.hot_oven, leg: poultry.chicken_leg}`, and each part's
-  lines are named by its key (turkey's jointed row). A `disputed` row, with no
-  figure to time it by, says "cook to target temperature".
+  `{breast: poultry.crown.hot_oven, legs: poultry.chicken_leg}`, each part's
+  lines named by its key and every one opening "out at" ("legs out at
+  80–90°C", from the chart's own tender figure, so the pages cannot drift).
+  Turkey's jointed row is timed by its crown: `check_part` makes it "start
+  checking the crown at …", and `instead_of_total` ("legs go in first")
+  replaces "about … in all", since nothing times the legs. A `disputed` row,
+  with no figure at all, says "cook to target temperature".
 - A row's `kitchen_note` names an entry on Kitchen Notes, and its name links
   there only where that page builds (§2.5);
   `test_a_kitchen_note_names_an_entry_on_the_page` checks the anchor.

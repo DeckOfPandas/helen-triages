@@ -6214,9 +6214,14 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   jointed before it cooks, never roasted whole with the crown taken off
   early.** Kitchen Notes: *"The breast wants to come out at 68°C and the legs
   want 80–90°C. In one oven, they won't both get what they want."* Turkey's
-  methods gain "Jointed: crown and legs separately", whose name links to that
-  entry where Kitchen Notes builds. A row with no figure to time it by says
-  "cook to target temperature". `test_no_method_takes_the_crown_off_a_roasting_bird`.
+  methods gain "Jointed: crown and legs cooked separately", outcome "Breast and
+  legs both at their best": *"The outcome says what you get, not what you
+  do."* Its lines read "breast out at …" and "legs out at 80–90°C": *"Every
+  temperature line starts with the same verb."* It is timed by the crown and
+  says "legs go in first" in place of a total: there is no published per-kilo
+  rate for legs alone, and the sources (M20, M21) agree only on the order.
+  Its name links to Kitchen Notes where that page builds, in text colour.
+  `test_no_method_takes_the_crown_off_a_roasting_bird`.
 - **2026-12-18 — Kitchen Notes' equilibrium brine has a calculator, in half-gram
   steps.** Helen: *"I have good scales."* The formula and worked example stay
   in the page's text, so it works with JavaScript off.
@@ -6444,8 +6449,9 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   compared by what the cook gets.** Helen: *"summarising the cooking options
   by user need... the method name then the description of the chicken you
   get."* `outcome:` in `cooking_methods.yml`, held by
-  `test_every_method_has_a_short_outcome`. Since 2026-10-10 the page prints it
-  first in each block.
+  `test_every_method_has_a_short_outcome`, at seven words at most (Helen,
+  2026-12-18, for "Breast and legs both at their best"). Since 2026-10-10 the
+  page prints it first in each block.
 - **2026-08-14 — no test sums a method's timings against `cook_time`; the
   nudge to the temperature chart is the answer.** Helen: *"if a recipe
   contains complicated meat, a nudge to the temperature chart should catch

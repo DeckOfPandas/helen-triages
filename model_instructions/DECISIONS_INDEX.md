@@ -985,7 +985,7 @@ argument and the rules each field is read by.
 - 2026-10-10 · §14 · a method's two-line time does not push the left column's content down.
 - 2026-08-13 · §14 · the notes in the cooking-methods data keep safety and sources and drop correction history.
 - 2026-08-14 · §14 · the beef closed-oven-off method is not in the cooking methods.
-- 2026-10-10 · §14 · Undated — every cooking method carries a short outcome, so methods are compared by what the cook gets.
+- 2026-12-18 · §14 · Undated — every cooking method carries a short outcome, so methods are compared by what the cook gets.
 - 2026-08-14 · §14 · no test sums a method's timings against cook_time; the nudge to the temperature chart is the answer.
 - undated · §14 · Undated — every oven figure in cooking_methods.yml says "fan"; none is left bare and none names a conventional temperature.
 - 2026-09-06 · §14 · #529 #459 · a cocktails reference page must answer a question the cards stopped answering; a bare list does not pass #459.

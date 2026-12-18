@@ -543,7 +543,7 @@ def test_every_method_has_a_short_outcome(cooking_methods):
         outcome = m.get("outcome")
         if not outcome:
             problems.append(f"{protein}/{m['id']}: no outcome")
-        elif len(outcome.split()) > 5:
+        elif len(outcome.split()) > 7:     # Helen's cap, DECISIONS §14
             problems.append(f"{protein}/{m['id']}: {len(outcome.split())} words — {outcome!r}")
     assert not problems, "\n  ".join(problems)
 

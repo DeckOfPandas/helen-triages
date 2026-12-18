@@ -67,8 +67,10 @@
     var check = CS.checkFrom(method, kg, doneness, all);
     var when = check === null
       ? "cook to target temperature"
-      : "start checking at <span class='ct-t'>" + CS.hhmm(check) + "</span>" +
-        (r.ok ? " · <span class='ct-t'>about " + spanHtml(r.lo, r.hi) + " in all</span>" : "");
+      : "start checking " + (method.check_part ? method.check_part + " " : "") +
+        "at <span class='ct-t'>" + CS.hhmm(check) + "</span>" +
+        (method.instead_of_total ? " · " + method.instead_of_total
+          : r.ok ? " · <span class='ct-t'>about " + spanHtml(r.lo, r.hi) + " in all</span>" : "");
     return "<li class='ct-method'>" +
       "<span class='ct-method-outcome'>" + method.outcome + "</span>" +
       "<span class='ct-method-time'>" + temps +

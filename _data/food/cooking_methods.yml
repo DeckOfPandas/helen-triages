@@ -3,14 +3,13 @@
 # `shape`: rate (rate_min/max min per kg, plus flat_add, which includes any
 # hot start), total (fixed), by_doneness (a rate per level), relative (the
 # first `rate` row in its group, so that row leads it), disputed (no figure).
-# then_min/max   minutes after the main cook (a rest before a blast, a glaze):
-#                in the total, never in "start checking at"
+# then_min/max   minutes after the main cook: in the total, never the check
 # check_from     minutes, or check_from_per_kg: overrides "start checking at",
-#                which is otherwise three quarters of the shortest time
-# temp_ref       a ref into internal_temperatures.yml (its header says how);
-#                null for a fork test; a map ({breast: ref, leg: ref}) where
-#                the parts are cooked apart
-# kitchen_note   the row's Kitchen Notes anchor, linked only where that page builds
+#                otherwise three quarters of the shortest time; check_part
+#                names what it checks, instead_of_total replaces the total
+# temp_ref       a ref into internal_temperatures.yml, null for a fork test,
+#                or a map of parts cooked apart ({breast: ref, legs: ref})
+# kitchen_note   the row's Kitchen Notes anchor, linked only where that builds
 # `oven` is one short line per stage; `confidence` and `sources` are for the
 # maintainer. Steak, fish and shellfish carry no timings.
 chicken:
@@ -302,21 +301,30 @@ turkey:
     confidence: medium
     sources: [M12]
   - id: jointed_crown_and_legs
-    name: "Jointed: crown and legs separately"
-    shape: disputed
-    timing: Crown as crown_roast, by the crown's own weight; legs QQ
+    name: "Jointed: crown and legs cooked separately"
+    shape: rate
+    timing: ~20 min/kg + 70 min for the crown; the legs go in 30–45 min before it
     group: Roasting methods
-    outcome: Separate breast and legs
+    outcome: Breast and legs both at their best
     oven:
     - "Crown: 170°C fan, 180°C fan for the last 30 min"
-    - "Legs: QQ"
+    - "Legs: same oven, in 30–45 min before the crown"
     oven_basis: inferred
-    notes: No leg timing in this data yet (QQ). The crown's is crown_roast's, by the crown's weight, which the page's whole-bird weight cannot give.
+    weight_range: 1–4 kg
+    weight_min: 1
+    weight_max: 4
+    rate_min: 20
+    rate_max: 20
+    flat_add: 70
+    check_part: the crown
+    instead_of_total: legs go in first
+    notes: Timed by the crown, as crown_roast (M10). No published per-kilo rate for legs on their own; the sources agree only that they go in first (M20 to 60°C before the breast, M21 about 30 min ahead).
     temp_ref:
       breast: poultry.crown.hot_oven
-      leg: poultry.chicken_leg
+      legs: poultry.chicken_leg
     kitchen_note: jointing-poultry
     confidence: low
+    sources: [M10, T21, M20, M21]
 
 goose:
   label: Goose (whole)

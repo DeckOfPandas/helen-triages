@@ -182,10 +182,11 @@ test('birds, slow cooks and fork tests have their own lines', () => {
   assert.deepStrictEqual(said(CS.tempLines(TEMPS, null, 'rare')), ['until fork-tender']);
 });
 
-test('a jointed bird gives each part its own line, named by its key', () => {
-  const ref = { breast: 'poultry.crown.hot_oven', leg: 'poultry.chicken_leg' };
+test('a jointed bird gives each part its own out-at line, named by its key', () => {
+  const ref = { breast: 'poultry.crown.hot_oven', legs: 'poultry.chicken_leg' };
   assert.deepStrictEqual(said(CS.tempLines(TEMPS, ref, null)),
-    ['breast out at 68°C → rest to 72–74°C', 'leg tender at 80–90°C']);
+    ['breast out at 68°C → rest to 72–74°C', 'legs out at 80–90°C'],
+    'every line of a jointed row opens "out at", the legs\' tender figure included');
   assert.deepStrictEqual(CS.levelsFor(TEMPS, [{ temp_ref: ref }]), []);
 });
 

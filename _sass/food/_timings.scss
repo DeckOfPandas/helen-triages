@@ -247,6 +247,13 @@ article.recipe .recipe-body-content .ct-methods {
   line-height: 1.4;
 }
 
+// A name that links to Kitchen Notes (local builds only) looks like every
+// other row's name: the link's colour and weight are the body's, not the row's.
+article.recipe .recipe-body-content .ct-method-name a {
+  color: inherit;
+  font-weight: inherit;
+}
+
 .ct-method-time {
   grid-area: time;
   align-self: start;

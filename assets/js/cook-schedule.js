@@ -149,13 +149,14 @@
   /* A method's temperature lines, each a whole instruction in three parts:
      who it is for ("breast"), what to act on ("out at 68°C", drawn bold),
      and the rest of the sentence, which carries its own leading separator.
-     A map of parts gives each part's lines, named by its key. */
+     A map of parts gives each part's lines, named by its key, and every one
+     opens "out at": a part cooked on its own comes out at its figure. */
   function tempLines(temps, ref, doneness) {
     if (ref && typeof ref === "object") {
       var parts = [];
       Object.keys(ref).forEach(function (part) {
         (tempLines(temps, ref[part], doneness) || []).forEach(function (l) {
-          parts.push({ who: l.who || part, act: l.act, rest: l.rest });
+          parts.push({ who: l.who || part, act: l.act.replace(/^tender at /, "out at "), rest: l.rest });
         });
       });
       return parts;
