@@ -40,8 +40,20 @@
 }
 
 .ct-field--doneness,
-.ct-chart-line {
+.ct-chart-line,
+.brine-calc-result {
   grid-column: 1 / -1;
+}
+
+// Kitchen Notes' brine calculator wears the same panel. It stays hidden until
+// its script runs, and `display: grid` above would otherwise show it.
+.brine-calc[hidden] { display: none; }
+
+// The salt to weigh out: a figure you act on.
+.brine-calc-result {
+  margin: 0;
+  font-family: $font-label;
+  font-weight: 600;
 }
 
 .ct-chart-line {
