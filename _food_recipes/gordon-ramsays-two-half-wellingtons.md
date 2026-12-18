@@ -94,10 +94,10 @@ meta:
 
 <h2 class="recipe-section-heading"><span class="section-heading-text">Cooking Wellingtons to temperature</span></h2>
 
-- **Cook from fridge-cold, spaced well apart, at 180°C fan.** The cook time above is Mr Ramsay being optimistic: allow 25–35 mins, but watch the probe from 15.
-- **Probe the slimmest one.** Push it in through one end and along the middle. Go by the lowest sensor.
+- **Cook from fridge-cold, spaced well apart.** Bake at 180°C fan. The cook time above is Mr Ramsay being optimistic: allow 25–35 mins, but watch the probe from 15.
+- **Probe the slimmest one.** Push the probe in through one end, along the middle. Go by the lowest sensor.
 - **At 35°C, check the pastry.** If it's still pale, turn the oven up to 220°C fan.
-- **At 38°C, take it out for rare.** For other doneness levels, see the [Wellington section of the temperature chart](#doneness). Check the other Wellingtons with an instant-read thermometer, and pull each at the same temperature.
+- **At 38°C, take it out for rare.** Check the other Wellingtons with an instant-read thermometer, and pull each when they hit the target temperature. For other doneness levels, see [the Wellington section of the temperature chart](#doneness).
 - **Rest with the probe in, and slice at 50°C.** That's probably after 10–15 mins. Slicing stops carryover almost completely.
 
 <h2 class="recipe-section-heading"><span class="section-heading-text">In pursuit of crispy bottoms</span></h2>
