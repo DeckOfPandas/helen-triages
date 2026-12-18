@@ -120,15 +120,15 @@ test('in adding-to mode the button names the list and says whether the recipe is
 
 test('the link to the page counts lists, so the number matches the noun', () => {
   assert.strictEqual(view.linkText(0), 'shortlists');
-  assert.strictEqual(view.linkText(1), 'your 1 shortlist');
-  assert.strictEqual(view.linkText(6), 'your 6 shortlists');
+  assert.strictEqual(view.linkText(1), '1 shortlist');
+  assert.strictEqual(view.linkText(6), '6 shortlists');
 });
 
 function plainButton(b) { return { word: b.word, on: b.on }; }
 
 test('a refused name says why, naming the list it clashes with as that list spells it', () => {
   assert.strictEqual(view.nameProblemText('empty', '', LISTS), 'Give the list a name.');
-  assert.strictEqual(view.nameProblemText('clash', 'LEMONS', LISTS), 'You already have a list called “Lemons”.');
+  assert.strictEqual(view.nameProblemText('clash', 'LEMONS', LISTS), 'There is already a list called “Lemons”.');
 });
 
 // --- the recipe page's scaler and a list's portions ------------------------------
@@ -174,9 +174,9 @@ test('a link\'s missing recipes are counted in words, and none says nothing', ()
 
 test('a name in use offers keep both (under its free name), merge, or leave out', () => {
   const words = view.clashChoices('Lemons', 'Lemons (2)');
-  assert.strictEqual(words.question, 'You already have a list called “Lemons”.');
+  assert.strictEqual(words.question, 'There is already a list called “Lemons”.');
   assert.strictEqual(words.both, 'keep both, this one as “Lemons (2)”');
-  assert.match(words.merge, /your portions stay/);
+  assert.strictEqual(words.merge, 'add its recipes to “Lemons” (portions on “Lemons” stay)');
   assert.strictEqual(words.skip, 'leave it out');
 });
 

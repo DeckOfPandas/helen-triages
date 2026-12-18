@@ -108,12 +108,12 @@
     if (problem === 'empty') return 'Give the list a name.';
     var folded = String(name).toLowerCase();
     var clash = lists.filter(function (l) { return l.name.toLowerCase() === folded; })[0];
-    return 'You already have a list called “' + (clash ? clash.name : name) + '”.';
+    return 'There is already a list called “' + (clash ? clash.name : name) + '”.';
   }
 
   function linkText(lists) {
     if (!lists) return 'shortlists';
-    return 'your ' + lists + (lists === 1 ? ' shortlist' : ' shortlists');
+    return lists + (lists === 1 ? ' shortlist' : ' shortlists');
   }
 
   /* A list keeps portions, batches for a `makes:` recipe; the recipe page's
@@ -142,9 +142,9 @@
   // keeping both would give it.
   function clashChoices(name, free) {
     return {
-      question: 'You already have a list called “' + name + '”.',
+      question: 'There is already a list called “' + name + '”.',
       both: 'keep both, this one as “' + free + '”',
-      merge: 'add its recipes to yours (your portions stay)',
+      merge: 'add its recipes to “' + name + '” (portions on “' + name + '” stay)',
       skip: 'leave it out'
     };
   }

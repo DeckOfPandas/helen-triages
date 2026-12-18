@@ -9,17 +9,17 @@
     <ul class="shortlist-picker-lists"></ul>
     <button type="button" class="shortlist-picker-new" aria-expanded="false">+ new list</button>
     <form class="shortlist-picker-form" hidden>
-      <label class="shortlists-name-label" for="shortlist-picker-name">Name your new list</label>
+      <label class="shortlists-name-label" for="shortlist-picker-name">Name the new list</label>
       <span class="shortlist-picker-row">
         <input type="text" id="shortlist-picker-name" class="shortlist-picker-name" maxlength="40"
-               placeholder="name your list" autocomplete="off" spellcheck="false"
+               placeholder="list name" autocomplete="off" spellcheck="false"
                aria-describedby="shortlist-picker-problem">
         <button type="submit" class="shortlists-text-button">save</button>
         <button type="button" class="shortlists-text-button shortlist-picker-cancel">cancel</button>
       </span>
       <span class="shortlists-name-problem" id="shortlist-picker-problem" aria-live="polite"></span>
     </form>
-    <a class="shortlists-link shortlist-picker-see" href="{{ '/food/shortlists/' | relative_url }}">see your shortlists</a>
+    <a class="shortlists-link shortlist-picker-see" href="{{ '/food/shortlists/' | relative_url }}">all shortlists</a>
   </div>
 </template>
 <template id="shortlist-into-template">

@@ -192,9 +192,10 @@
 
   function slotHtml(r) {
     return '<li class="shortlists-ghost" data-ghost="' + esc(r.stored) + '" style="min-height:' + r.height + 'px">' +
-      '<span class="shortlists-ghost-text">' + esc(r.title) + ' removed from ' + esc(r.list) + '</span><span aria-hidden="true">·</span>' +
-      '<button type="button" class="shortlists-text-button" data-undo aria-label="' +
-      esc('undo: put ' + r.title + ' back on ' + r.list) + '">undo</button></li>';
+      '<span class="shortlists-ghost-text"><span class="shortlists-ghost-title">' + esc(r.title) +
+      '</span> removed from ' + esc(r.list) + '</span><span class="shortlists-ghost-undo">' +
+      '<span aria-hidden="true">·</span><button type="button" class="shortlists-text-button" data-undo aria-label="' +
+      esc('undo: put ' + r.title + ' back on ' + r.list) + '">undo</button></span></li>';
   }
 
   function entryKey(entry) {
@@ -249,7 +250,7 @@
       '<span class="shortlists-crumb-sep" aria-hidden="true">/</span>' +
       '<span class="shortlists-crumb-current">' + esc(current) + '</span>' +
       '<button type="button" class="shortlists-crumb-more" aria-expanded="false" aria-controls="shortlists-menu" ' +
-      'aria-label="your lists" data-crumb-more></button>' +
+      'aria-label="every list" data-crumb-more></button>' +
       '<ul class="shortlists-menu" id="shortlists-menu" hidden>' +
       lists.all().map(function (list) {
         return '<li><a href="' + esc(listHref(list.id)) + '"' +
@@ -310,9 +311,9 @@
   function newLineHtml() {
     return '<li class="shortlists-line shortlists-line--new"><span></span>' +
       '<span class="shortlists-line-name">' +
-      '<label class="visually-hidden" for="shortlists-new-name">Name your new list, then press Enter</label>' +
+      '<label class="visually-hidden" for="shortlists-new-name">Name the new list, then press Enter</label>' +
       '<input type="text" id="shortlists-new-name" class="shortlists-new-input" maxlength="' + lists.NAME_MAX +
-      '" placeholder="name your new list" autocomplete="off" spellcheck="false" enterkeyhint="done" ' +
+      '" placeholder="new list name" autocomplete="off" spellcheck="false" enterkeyhint="done" ' +
       'aria-describedby="shortlists-new-problem"></span><span></span></li>';
   }
 
@@ -409,7 +410,7 @@
     summaryEl.textContent = V.countText(shared.items.length);
     summaryEl.hidden = false;
     overviewEl.hidden = true;
-    body.innerHTML = '<p class="shortlists-shared-note">Sent to you as a link. Nothing here is kept until you keep it.</p>' +
+    body.innerHTML = '<p class="shortlists-shared-note">Sent as a link. Nothing is saved until “keep these”.</p>' +
       '<p class="shortlists-shared-actions">' +
       '<button type="button" class="shortlists-text-button" data-keep-shared>keep these</button>' +
       '<button type="button" class="shortlists-text-button" data-drop-shared>not now</button></p>' +
@@ -811,7 +812,7 @@
         var html = '<fieldset class="shortlists-preview-list"><legend>' + esc(name) + ' · ' +
           V.countText(list.items.length) + '</legend>' +
           (list.missing ? '<p class="shortlists-preview-note">' + esc(V.missingText(list.missing)) + '</p>' : '');
-        if (!clash) return html + '<p class="shortlists-preview-note">A new list, after yours.</p></fieldset>';
+        if (!clash) return html + '<p class="shortlists-preview-note">A new list, at the end.</p></fieldset>';
         var words = V.clashChoices(clash.name, lists.freeName(name));
         return html + '<p class="shortlists-preview-note">' + esc(words.question) + '</p>' +
           choiceHtml(i, 'new', words.both, true) + choiceHtml(i, 'merge', words.merge) +
@@ -848,7 +849,7 @@
     var read = share.readBlock(importEl.value).map(resolveLink);
     if (!read.length) {
       closePreview();
-      importProblem.textContent = 'There is no shortlist link in that. Paste what “Share or back up” gives you.';
+      importProblem.textContent = 'There is no shortlist link in that. Paste a link or a block from “share or back up”.';
       importEl.focus();
       return;
     }

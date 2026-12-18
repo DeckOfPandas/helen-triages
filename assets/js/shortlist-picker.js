@@ -77,6 +77,8 @@
     var word = document.createElement('span');
     word.className = 'btn-shortlist-word';
     word.textContent = words.word;
+    // A list's name is shown as written, not in the button's capitals.
+    word.classList.toggle('is-name', !!(only && words.word === only.name));
     btn.appendChild(word);
     btn.classList.toggle('is-on', words.on);
     var title = titleOf(btn);

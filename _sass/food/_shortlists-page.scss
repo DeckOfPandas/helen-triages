@@ -29,7 +29,8 @@
 
 // --- a list's page: where it is -------------------------------------------------
 // "shortlists / <name> ▾", in the small labels' Courier. The ▾ opens the lists
-// as a plain column of links under it.
+// as a plain column of links under it. The row runs the full width, so it
+// starts $page-search-room down to clear the search box at the top right.
 
 .shortlists-crumbs {
   position: relative;
@@ -37,7 +38,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: $space-xs;
-  margin: 0 0 $space-md;
+  margin: $page-search-room 0 $space-md;
   font-family: $font-headings;
   font-size: 0.85rem;
   font-weight: 700;
@@ -312,6 +313,8 @@
 
 // --- the small actions -------------------------------------------------------------
 
+// Focus wears the palette's ring, never the browser's blue, and only where
+// the browser judges it a keyboard's (:focus-visible).
 .shortlists-text-button {
   padding: $space-xxs 0;
   border: 0;
@@ -327,6 +330,13 @@
 
   &:hover,
   &:focus-visible { color: $color-recipe-link-hover; }
+
+  &:focus { outline: none; }
+
+  &:focus-visible {
+    outline: 2px solid $color-recipe-link;
+    outline-offset: 2px;
+  }
 }
 
 .shortlists-text-button--danger { color: $color-recipe-link; }
@@ -891,7 +901,8 @@
   box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
+  align-content: center;
   gap: $space-xs $space-sm;
   border: 1px dashed $color-border;
   border-radius: 4px;
@@ -899,7 +910,28 @@
   color: $color-clear-text;
 }
 
-.shortlists-ghost-text { text-transform: lowercase; }
+.shortlists-ghost-text {
+  line-height: $recipe-title-line-height;
+  text-transform: lowercase;
+}
+
+// "· undo" wraps as one.
+.shortlists-ghost-undo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: $space-sm;
+  white-space: nowrap;
+}
+
+// The recipe's name as the card's .recipe-title-link printed it.
+.shortlists-ghost-title {
+  font-family: $font-headings;
+  font-size: $recipe-title-size;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: $recipe-title-line-height;
+  color: $color-text;
+}
 
 .shortlists-absent {
   margin: 0;
@@ -958,4 +990,7 @@
   }
 
   .shortlists-portions { flex-direction: row; }
+
+  // At the far end of the row, away from the stepper's −.
+  .shortlists-remove-card { order: 2; }
 }

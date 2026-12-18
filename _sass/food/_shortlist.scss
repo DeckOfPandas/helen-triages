@@ -97,6 +97,15 @@
 // name of ordinary length.
 .page-actions .btn-shortlist-word { max-width: 18em; }
 
+// Naming its one list, the pill writes the name as written, a space after
+// the tick: "✓ christmas canapes".
+.page-actions .btn-shortlist-word.is-name {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.page-actions .btn-shortlist.is-on::before { margin-right: 0.5em; }
+
 // --- The chevron, filling one list ---------------------------------------------
 // Beside each button, opening the full picker the button no longer opens.
 .btn-shortlist-more {
