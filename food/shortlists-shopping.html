@@ -19,7 +19,7 @@ permalink: /food/shortlists/shopping/
   <div class="shortlists" data-shopping-page data-shortlists-url="{{ '/food/shortlists/' | relative_url }}" hidden>
     <nav class="shortlists-crumbs" aria-label="Shortlists" data-shopping-crumbs></nav>
     <div class="shortlists-head">
-      <h1 class="shortlists-heading" id="shortlists-heading" tabindex="-1">shopping list</h1>
+      <h1 class="shortlists-heading" id="shortlists-heading" tabindex="-1"><span class="shortlists-marked">shopping list</span></h1>
       <span class="shortlists-actions">
         <button type="button" class="shortlists-text-button" aria-label="copy a link to this shopping list" data-shopping-share hidden>share</button>
       </span>
@@ -43,7 +43,7 @@ permalink: /food/shortlists/shopping/
 </article>
 
 {% include food/recipe-data.html %}
-<script type="application/json" id="food-pantry">{{ site.data.food.pantry | jsonify }}</script>
+<script type="application/json" id="food-cupboard">{{ site.data.food.cupboard | jsonify }}</script>
 
 {% comment %} In this order: each shopping script reads the one before it as it parses
    (tests/test_site_config.py::test_the_food_shopping_scripts_load_in_dependency_order). {% endcomment %}

@@ -291,13 +291,13 @@ test('asked for, each row says how many recipes it is for, closed until that ope
   const both = aisles([['/food/recipes/a/', 4], ['/food/recipes/cake/', 1]]);
   const closed = r.aislesHtml(both, ticks([]), { open: () => false });
   const flour = closed.slice(closed.indexOf('data-from-toggle="plain flour'));
-  assert.match(flour, /^data-from-toggle="[^"]*" aria-expanded="false" aria-controls="(shopping-from-\d+)" aria-label="which recipes use plain flour">2 recipes<\/button>/);
+  assert.match(flour, /^data-from-toggle="[^"]*" aria-expanded="false" aria-controls="(shopping-from-\d+)" aria-label="which recipes use plain flour">2<span class="shopping-list-from-word"> recipes<\/span><\/button>/);
   const id = /aria-controls="(shopping-from-\d+)"/.exec(flour)[1];
   assert.ok(closed.includes('<ul class="shopping-list-from" id="' + id + '" hidden>' +
     '<li><a class="shopping-list-recipe-link" href="/food/recipes/a/">Aubergine thing</a></li>' +
     '<li><a class="shopping-list-recipe-link" href="/food/recipes/cake/">'), closed);
   assert.ok(closed.indexOf('</label><button') !== -1, 'the button is outside the label, so it never ticks the row');
-  assert.match(closed, />1 recipe<\/button>/, 'one recipe is singular');
+  assert.match(closed, />1<span class="shopping-list-from-word"> recipe<\/span><\/button>/, 'one recipe is singular');
   const open = r.aislesHtml(both, ticks([]), { open: (key) => key.indexOf('plain flour') === 0 });
   assert.ok(open.includes('id="' + id + '"><li>'), 'a row asked open starts open');
   assert.strictEqual(new Set(closed.match(/id="shopping-from-\d+"/g)).size, closed.match(/id="shopping-from-\d+"/g).length,
@@ -320,17 +320,27 @@ test('no amount reads "some", and an amount with a part that did not scale adds 
   assert.ok(!/Not scaled|shopping-list-unscaled|×/.test(html), 'no bracket, no note, no count of recipes');
 });
 
-test('the pantry\'s rows go last, in a group of their own', () => {
+test('the cupboard\'s rows go last, alphabetically, in a group of their own', () => {
   const r = rows();
-  const got = r.pantryLast(aisles([['/food/recipes/a/', 4]]), ['olive oil'], 'check the cupboard');
+  const isCupboard = r.cupboardMatcher({ terms: ['oil', 'onion'] });
+  const got = r.cupboardLast(aisles([['/food/recipes/a/', 4]]), isCupboard, 'check the cupboard');
   const last = got[got.length - 1];
   assert.strictEqual(last.label, 'check the cupboard');
-  assert.deepStrictEqual(last.items.map((row) => row.label), ['olive oil']);
-  const two = r.pantryLast(aisles([['/food/recipes/a/', 4]]), ['olive oil', 'onion'], 'x');
-  assert.deepStrictEqual(two[two.length - 1].items.map((row) => row.key), ['olive oil', 'onion'], 'alphabetical, across aisles');
-  assert.ok(got.slice(0, -1).every((aisle) => aisle.items.every((row) => row.label !== 'olive oil')), 'out of its aisle');
-  assert.strictEqual(r.pantryLast(aisles([['/food/recipes/a/', 4]]), ['saffron'], 'x').length,
-    aisles([['/food/recipes/a/', 4]]).length, 'no pantry rows, no group');
+  assert.deepStrictEqual(last.items.map((row) => row.key), ['olive oil', 'onion'], 'alphabetical, across aisles');
+  assert.ok(got.slice(0, -1).every((aisle) => aisle.items.every((row) => row.key !== 'olive oil')), 'out of its aisle');
+  assert.strictEqual(r.cupboardLast(aisles([['/food/recipes/a/', 4]]), () => false, 'x').length,
+    aisles([['/food/recipes/a/', 4]]).length, 'no cupboard rows, no group');
+});
+
+test('a cupboard term is whole words, plural allowed, and a "never" phrase wins', () => {
+  const is = rows().cupboardMatcher({ terms: ['oil', 'pepper', 'clove', 'stock cube', 'sugar'],
+    never: ['in oil', 'red pepper', 'garlic', 'sugar snap', 'fresh'] });
+  const yes = (label) => is({ label });
+  assert.ok(yes('olive oil') && yes('Black Pepper') && yes('whole cloves') && yes('chicken stock cubes') && yes('caster sugar'));
+  assert.ok(!yes('boiled eggs'), 'not inside another word');
+  assert.ok(!yes('artichokes in oil') && !yes('red peppers') && !yes('garlic cloves') && !yes('sugar snap peas'));
+  assert.ok(!yes('fresh chicken stock cubes'), '"fresh" rules it out');
+  assert.ok(!rows().cupboardMatcher({})({ label: 'oil' }), 'no list, no cupboard');
 });
 
 test('a line shows one price: the middle of its range, or "from" what is known', () => {
@@ -380,8 +390,10 @@ test('the total is one line: its middle, its range and how many lines are unpric
   assert.strictEqual(r.total([
     { label: 'flour', cost: { min: 1, max: 3 } },
     { label: 'kombu', cost: { unpriced: true } }
-  ]).text, 'about £2.00 (£1.00–£3.00), not counting 1 unpriced line');
-  assert.strictEqual(r.total([{ label: 'flour', cost: { min: 1, max: 1 } }]).text, 'about £1.00', 'no range to give');
+  ]).text, 'about £2 (£1–£3), not counting 1 unpriced line');
+  assert.strictEqual(r.total([{ label: 'flour', cost: { min: 1, max: 1.2 } }]).text, 'about £1', 'no range to give in whole pounds');
+  assert.strictEqual(r.total([{ label: 'all', cost: { min: 702.66, max: 1229.88 } }, { label: 'x', cost: { unpriced: true } }]).text,
+    'about £970 (£700–£1,230), not counting 1 unpriced line', 'tens from £100, with thousands commas');
 });
 
 // --- the shortlists page's columns (#1521) ------------------------------------

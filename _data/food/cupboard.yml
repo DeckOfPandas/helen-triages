@@ -1,0 +1,91 @@
+# The shopping list's "check the cupboard" group (#1521, Helen's list,
+# 2026-12-18): shelf-stable things a kitchen usually has, gathered last.
+# Not pantry.yml, which sinks staples on the index and includes fresh ones.
+# A line goes in the group when its name holds a `terms` entry as whole
+# words, an s or es allowed after it, and no `never` entry.
+# assets/js/food-shopping-rows.js reads it (cupboardMatcher).
+
+terms:
+  # Salt and pepper
+  - salt
+  - pepper
+  - peppercorn
+  - cayenne
+  # Spices
+  - cinnamon
+  - nutmeg
+  - clove
+  - star anise
+  - cardamom
+  - allspice
+  - mace
+  - paprika
+  - ground turmeric
+  - turmeric powder
+  - cumin
+  - coriander seed
+  - ground coriander
+  - fennel seed
+  - mustard seed
+  - caraway seed
+  - nigella seed
+  - fenugreek
+  - ground ginger
+  - chilli flakes
+  - chilli powder
+  - garam masala
+  - mixed spice
+  - curry powder
+  - sumac
+  - za'atar
+  - saffron
+  - juniper
+  # Dried herbs
+  - dried oregano
+  - dried mint
+  - dried thyme
+  - dried bay leaf
+  - dried bay leaves
+  # Oils, vinegars, flours, sugars
+  - oil
+  - vinegar
+  - flour
+  - cornflour
+  - semolina
+  - sugar
+  # Raising agents
+  - baking powder
+  - bicarbonate of soda
+  - cream of tartar
+  - dried yeast
+  - fast-action
+  - instant yeast
+  # Stock
+  - stock
+  - stock cube
+  - stock pot
+  - bouillon
+
+never:
+  - in oil
+  - in syrup
+  - sugar snap
+  - sugar-free
+  - spun sugar
+  - sugar flowers
+  - fresh
+  - garlic
+  - ground almonds
+  - honey
+  - syrup
+  - treacle
+  - vanilla
+  - chocolate
+  - green pepper
+  - red pepper
+  - yellow pepper
+  - orange pepper
+  - bell pepper
+  - romano pepper
+  - padron pepper
+  - sweet pepper

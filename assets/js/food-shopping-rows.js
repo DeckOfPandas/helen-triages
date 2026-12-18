@@ -335,13 +335,14 @@
       return written.length ? written.join(' + ') : 'some';
     }
 
-    // "2 recipes ▾": a row's breakdown opens from its own button, since a
-    // tap on the line ticks it (#1521).
+    // "2 recipes ▾", or "2 ▾" on a phone: a row's breakdown opens from its
+    // own button, since a tap on the line ticks it (#1521).
     function fromToggleHtml(row, id, open) {
+      var n = row.recipes.length;
       return '<button type="button" class="shopping-list-from-toggle" data-from-toggle="' + esc(row.key) +
         '" aria-expanded="' + open + '" aria-controls="' + id + '" aria-label="' +
-        esc('which recipes use ' + row.label) + '">' + esc(row.recipes.length +
-        (row.recipes.length === 1 ? ' recipe' : ' recipes')) + '</button>';
+        esc('which recipes use ' + row.label) + '">' + n +
+        '<span class="shopping-list-from-word">' + (n === 1 ? ' recipe' : ' recipes') + '</span></button>';
     }
 
     // `listsOf(url)`, if given, names the lists a recipe is cooked from.
@@ -354,20 +355,35 @@
         }).join('') + '</ul>';
     }
 
-    /* The pantry's rows (`names`, lowercase, _data/food/pantry.yml) taken
-       out of their aisles into one group at the end, `label`, in the
-       aisles' own alphabetical order. */
-    function pantryLast(aisles, names, label) {
-      var isPantry = function (row) {
-        return names.indexOf(row.key) !== -1 || names.indexOf(String(row.label).toLowerCase()) !== -1;
+    /* Whether a row belongs in "check the cupboard": `spec` is
+       _data/food/cupboard.yml, { terms, never }. A term counts as whole
+       words, with an s or es after it; any `never` phrase, likewise, rules a
+       row out. */
+    function cupboardMatcher(spec) {
+      var words = function (list) {
+        var parts = (list || []).map(function (t) {
+          return String(t).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        });
+        return parts.length ? new RegExp('(^|[^a-z])(' + parts.join('|') + ')(e?s)?(?![a-z])') : null;
       };
-      var pantry = [];
+      var yes = words(spec && spec.terms, true);
+      var no = words(spec && spec.never);
+      return function (row) {
+        var name = String(row.label).toLowerCase();
+        return !!yes && yes.test(name) && !(no && no.test(name));
+      };
+    }
+
+    /* The rows `isCupboard` picks, out of their aisles into one group at the
+       end, `label`, in the aisles' own alphabetical order. */
+    function cupboardLast(aisles, isCupboard, label) {
+      var cupboard = [];
       var out = aisles.map(function (aisle) {
-        pantry = pantry.concat(aisle.items.filter(isPantry));
-        return { key: aisle.key, label: aisle.label, items: aisle.items.filter(function (row) { return !isPantry(row); }) };
+        cupboard = cupboard.concat(aisle.items.filter(isCupboard));
+        return { key: aisle.key, label: aisle.label, items: aisle.items.filter(function (row) { return !isCupboard(row); }) };
       }).filter(function (aisle) { return aisle.items.length; });
-      pantry.sort(function (a, b) { return String(a.key).localeCompare(String(b.key)); });
-      return pantry.length ? out.concat([{ key: 'pantry', label: label, items: pantry }]) : out;
+      cupboard.sort(function (x, y) { return String(x.key).localeCompare(String(y.key)); });
+      return cupboard.length ? out.concat([{ key: 'cupboard-check', label: label, items: cupboard }]) : out;
     }
 
     /* The aisles as markup. `ticks` gives each row its box and class (#1457):
@@ -412,14 +428,21 @@
       return '<span class="shopping-list-price">' + esc(lineMoney(row.cost)) + '</span>';
     }
 
-    /* The shop's one total line: "about £352.40 (£301.10–£403.70)", and
-       ", not counting 9 unpriced lines" where any could not be priced. */
+    // A rough figure: whole pounds, or tens from £100, with thousands commas.
+    function roughPounds(value) {
+      var n = value < 100 ? Math.round(value) : Math.round(value / 10) * 10;
+      return '£' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    /* The shop's one total line: "about £970 (£700–£1,230)", and ", not
+       counting 74 unpriced lines" where any could not be priced. */
     function totalLine(sum) {
-      var mid = (sum.min + sum.max) / 2;
-      var range = Math.abs(sum.max - sum.min) < 0.005 ? '' :
-        ' (£' + sum.min.toFixed(2) + '\u2013£' + sum.max.toFixed(2) + ')';
+      var mid = roughPounds((sum.min + sum.max) / 2);
+      var lo = roughPounds(sum.min);
+      var hi = roughPounds(sum.max);
+      var range = lo === hi ? '' : ' (' + lo + '\u2013' + hi + ')';
       var n = sum.unpriced || 0;
-      return 'about £' + mid.toFixed(2) + range +
+      return 'about ' + mid + range +
         (n ? ', not counting ' + n + (n === 1 ? ' unpriced line' : ' unpriced lines') : '');
     }
 
@@ -443,7 +466,7 @@
       rowWords: rowWords, rowInner: rowInner, recipeLink: recipeLink,
       boxHtml: boxHtml, unscalableHtml: unscalableHtml, withCost: withCost,
       entries: entries, build: build, aislesHtml: aislesHtml, amountText: amountText,
-      pantryLast: pantryLast, total: total
+      cupboardMatcher: cupboardMatcher, cupboardLast: cupboardLast, total: total
     };
   }
 

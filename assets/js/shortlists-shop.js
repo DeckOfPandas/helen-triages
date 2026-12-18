@@ -84,7 +84,7 @@
 
     return {
       shop: shop, titles: titles, hrefs: hrefs, resolve: resolve, lineKeys: lineKeys, resolveLink: resolveLink,
-      pantry: readJson('food-pantry', []).map(function (name) { return String(name).toLowerCase(); }),
+      cupboard: shop.cupboardMatcher(readJson('food-cupboard', {})),
       title: function (url) {
         var site = resolve(url);
         return site ? titles[site] : String(url).replace(/\/$/, '').split('/').pop();
