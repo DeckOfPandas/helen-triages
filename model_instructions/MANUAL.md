@@ -1847,7 +1847,103 @@ parser), `food-index-startup.test.js` (the wiring and the batch rows, §10.2),
 reaching both pages), `tests/test_food_shopping.py` (the data),
 `tests/test_food_yield.py`, `tests/test_rendered_pages.py`.
 
-### 8.9 The shortlist view on both indexes
+### 8.9 Shortlists
+
+**Food has named shortlists; cocktails keep one list per browser.** Both
+live in `localStorage` in one browser, with no account (DECISIONS §8.3).
+
+#### Food: named lists, a cook list, a shopping list
+
+**The store is `HTF.lists`** (`assets/js/shortlists-store.js`), one key,
+`htf-lists-food-v1`. It deletes food's older keys by name on load and never
+touches cocktails'. Its `core` is pure, so `tests/js/shortlists-store.test.js`
+needs no browser. A list has an id (`l<n>`, never reused), a name unique
+regardless of case, its recipes in the order they were added, and its
+shopping ticks. Each recipe has its portions and a `cooking` flag: on the
+list's cook list, or still in the running. A `makes:` recipe stores
+batches, and `HTF.listsView` converts them for the scaler. A recipe is
+known by its address, then by its slug, so a draft that moves or is
+published stays on its lists.
+
+**Adding.** Every `.btn-shortlist` (index rows, recipe pages) is
+`shortlist-picker.js`'s:
+- The button reads "+ shortlist" or "✓ 2 lists"; on a recipe page on one
+  list, "✓ <list name>".
+- It opens a picker: one tick box per list, "+ new list", and "all
+  shortlists →".
+- With no lists, one tap makes "Shortlist" holding the recipe.
+- `?into=<id>` is the "adding to" mode: a bar names the list, and each
+  button ticks the recipe on or off it.
+
+The index has a "shortlists" link (`[data-shortlists-link]`) counting lists,
+and no shortlisted view.
+
+**The shortlists page** (`food/shortlists.html`, `shortlists-page.js`) is
+decided by its address:
+- **The overview** shows every list with its cook list. Lists can be
+  arranged here, and nowhere else.
+- **A list's page** (`?list=<id>`) shows its recipes as cards. A card has a
+  "cook" tick box, portions and remove. A tick changes the card in place, so
+  nothing moves. A removed recipe leaves a slot with "undo".
+- **A shared link** shows what it holds and keeps nothing until "keep
+  these".
+
+There are no list colours.
+
+**On a recipe page opened from a list** (`?list=<id>`, `recipe-lists.js`):
+- a "← <list>" link goes back to the list;
+- the scaler shows and saves that list's portions;
+- the list page's own "cook" box, labelled with the list's name, sits at
+  the end of the scaler's row.
+
+Opened any other way, a note under the scaler ("in 2 lists") opens the
+picker. **No string builds a possessive from a list name.**
+
+**The shopping list** (`food/shortlists-shopping.html`, `shopping-page.js`)
+is for the cook lists: every list's, one list's at `?list=<id>`, or a shared
+link's.
+- Its words and figures are `HTF.foodShoppingRows`'s. Each line is one tick
+  target: the amount, then the name. Totals that share a unit are added;
+  the rest are joined with " + ", and an amount with no figure reads "some".
+- "2 recipes ▾" ("2 ▾" on a phone) opens which recipes use the line, and
+  from which lists.
+- A line shows one price ("from £x" when partial). The total is rough:
+  whole pounds, tens from £100, thousands commas, then the count of unpriced
+  lines.
+- The last group, "check the cupboard", holds the shelf-stable things in
+  `_data/food/cupboard.yml` (whole-word `terms`, minus `never`), sorted
+  alphabetically. `_data/food/pantry.yml` is a different list, for the
+  index.
+- Ticks are kept per scope (each list, and everything). **Any change to a
+  recipe's portions or cook list, from any page, unticks its lines.** The
+  store notes the recipe in `changed`, and the shopping page's
+  `lists.settle()` unticks its line keys in every scope before drawing.
+  Only the shopping page knows which lines are a recipe's.
+- A shared link's ticks last the visit.
+
+**Links and backup** (`HTF.listsShare`, `shortlists-share.js`).
+- A link is the address of the page it was copied from, plus
+  `?shortlist=slug,…&portions=…&cook=0,1&list=Name`. Reading also accepts
+  the older `&cooking=`.
+- "share or back up" on the overview copies every list as a block, one
+  "Name: link" line per list. "show links" shows the block where there is
+  no clipboard.
+- "bring in" pastes a link or a block and shows what would be kept. When no
+  incoming name clashes, the preview says once "all new, added at the end".
+  A clashing list can be renamed, merged into the list it clashes with (that
+  list's portions win) or skipped.
+- On the shopping page, "keep these" opens the shortlists page with
+  `&keep=1`, which asks at once.
+- **A link from before the shortlists page** (`food/?shortlist=…`) opens the
+  shopping list with every recipe it names on the cook list.
+  `?shortlist=1` opens every cook list's.
+
+Tests: `tests/js/shortlists-store.test.js`, `shortlists-view.test.js`,
+`shortlists-share.test.js` and `food-shopping-rows.test.js`;
+`tests/test_shortlists.py` holds the slugs unique, the key in one place,
+the old keys removed by name, and the pages' labels and wiring.
+
+#### Cocktails: one list, a view on the index
 
 **`shortlisted (N)` is a view, not a facet.** Pressing it on clears every
 other filter and shows the whole shortlist. Setting any filter, or choosing a
@@ -1856,14 +1952,14 @@ whole collection; typing into a box without choosing keeps it. `clear all`
 turns it off. The rule is two functions in `assets/js/filter-state.js`,
 `enterShortlistView` and `reconcileShortlistView`, the second run at the top
 of every `update()`/`apply()`; `tests/js/shortlist-view.test.js` generates the
-cases from both field tables. Why it does not compose: DECISIONS §8.3.
+cases. Why it does not compose: DECISIONS §8.3.
 
-**`?shortlist=1` enters it on both indexes**, by calling the same
-`enterShortlistView()` the button calls, so the two doors land in one state.
-It runs after the other query blocks and replaces them, and drops the
-remembered scroll with the remembered list. The `see shortlist (N)` link
-beside a page's shortlist pill (`_includes/page-actions.html`) points there,
-ends `#results`, and is shown only while N is above zero.
+**`?shortlist=1` enters it**, by calling the same `enterShortlistView()` the
+button calls, so the two doors land in one state. It runs after the other
+query blocks and replaces them, and drops the remembered scroll with the
+remembered list. The `see shortlist (N)` link beside a drink's shortlist
+pill (`_includes/page-actions.html`) points there, ends `#results`, and is
+shown only while N is above zero.
 
 **`?shortlist=slug,slug` is a shortlist someone sent. The index shows it and
 saves none of it.**
@@ -1876,20 +1972,19 @@ saves none of it.**
   view goes.
 - The note `[data-shared-shortlist]` says how many and names any slug nothing
   answers to. `shortlisted (N)` is not lit; pressing it shows your own list.
-- The shopping list is open and totals the link's recipes as written. A number
-  typed into a box is saved, as that recipe's count.
+- The shopping list is open and totals the link's drinks as written.
 - **"keep these"** merges the list in (`HTF.shortlist.addAll`) and shows
   yours.
 
-**The link is the whole panel** at the foot of each index, "Share or save the
+**The link is the whole panel** at the foot of the index, "Share or save the
 shortlist" (`[data-shortlist-export-panel]`, shown only while something is
 shortlisted). `shortlist-export.js` builds `[data-shortlist-share]` from
 `shortlistQuery` and `slugOf`. There is no JSON export, no restore and no
-clear button, and a link carries no portions or glasses.
+clear button, and a link carries no glasses.
 
 Tests: `tests/js/shortlist-share.test.js` (the store),
-`filter-state.test.js` (the grammar), and both index startup harnesses (the
-wiring).
+`filter-state.test.js` (the grammar), and the cocktail index's startup
+harness (the wiring).
 
 ## 9. Cocktails
 
@@ -5099,33 +5194,35 @@ while the print button still is.
 
 #### The shortlist pair: `_includes/page-actions.html`
 
-`.page-actions`: a button that changes this page and a link to another, and
-they are deliberately not drawn alike.
+`.page-actions`: on a drink page a button that changes this page and a link
+to another, deliberately not drawn alike; on a recipe page the button alone.
 
 - **`.btn-shortlist`** is a pill, the index's `.btn-shortlist-only` shape,
   bordered in `$color-border` on `$color-surface`; hover and on take the
-  border to `currentColor`, so the site's own state colours drive it.
-- **`.btn-see-shortlist`** is a plain quiet-caps link in the same face as
-  print and pdf: "see shortlist (N)", word first, no arrow. It links to the
-  index with `?shortlist=1#results` (§8.9). N is the store's count
-  (`data-shortlist-total`, from `HTF.shortlist.count()`), not the page's.
-  **It stays hidden while N is 0**; `paintCounts()` in `shortlist.js`
-  decides on every change.
-- Both ship `hidden` and `shortlist.js` reveals them: a control that
-  silently fails is worse than no control.
+  border to `currentColor`, so the site's own state colours drive it. On
+  food it is `shortlist-picker.js`'s: "+ shortlist", "✓ <list name>" on one
+  list, "✓ 2 lists" on more, and it opens the picker (§8.9).
+- **`.btn-see-shortlist`**, cocktails only, is a plain quiet-caps link in
+  the same face as print and pdf: "see shortlist (N)", word first, no arrow.
+  It links to the index with `?shortlist=1#results` (§8.9). N is the
+  store's count (`data-shortlist-total`, from `HTF.shortlist.count()`), not
+  the page's. **It stays hidden while N is 0**; `paintCounts()` in
+  `shortlist.js` decides on every change.
+- Both ship `hidden` and a script reveals them: a control that silently
+  fails is worse than no control.
 
 **Where it sits** is "the first line under the rule that closes the head, at
 the right" on both sites. On a drink page that is the right-hand end of the
 READ IT / MAKE IT line (`.cocktail-controls`). On a recipe it is the
 right-hand end of the INGREDIENTS line (`.recipe-section-heading-row`; the
 head's hairline is `<hr class="recipe-head-rule">`). Below 600px both put
-the pair on a line of its own: the toggle then the pair on a drink page, the
-pair then INGREDIENTS on a recipe. The shape never depends on the width or
+the control on a line of its own: the toggle then the pair on a drink page,
+the pill then INGREDIENTS on a recipe. The shape never depends on the width or
 the count.
 
-**Trap:** SEE SHORTLIST and PDF are `<a>`s inside the article, so food's
-prose-link rule is `article.recipe a:not(.badge, .btn-see-shortlist,
-.btn-pdf)`. A new furniture link must join that exclusion or it takes the
+**Trap:** pdf and the picker's "all shortlists" link are `<a>`s inside the
+article, so food's prose-link rule is `article.recipe a:not(.badge, .shortlists-link,
+.btn-pdf, .tc-row-link)`. A new furniture link must join that exclusion or it takes the
 link colour. The same rule beats a chrome class borrowed into the article: a
 bare class loses to it silently, which is what `.not-found-ways` exists for.
 

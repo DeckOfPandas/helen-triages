@@ -254,5 +254,5 @@ permalink: /food/reference/cooking-methods-and-timings/
 
 {% comment %} cook-schedule.js first: cook-timer.js reads HTF.cookSchedule at startup.
    tests/test_site_config.py guards the order. {% endcomment %}
-<script src="{{ '/assets/js/cook-schedule.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/cook-timer.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/cook-schedule.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/cook-timer.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
