@@ -24,7 +24,6 @@ ingredient_groups:
       item: "salted butter"
     - amount: "1 tbsp"
       item: "groundnut oil"
-    - item: "salt and white pepper"
   - name: "braise"
     items:
     - amount: "4 (about 200 g)"

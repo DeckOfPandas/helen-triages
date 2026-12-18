@@ -17,8 +17,6 @@ ingredient_groups:
       item: double cream, with a good pinch of salt
     - amount: "1 tbsp"
       item: unsalted butter
-    - item: extra salt, to taste
-      note: to bring out the chocolate flavour
     - item: other flavourings, to taste
     - amount: "2 tbsp"
       item: icing sugar, optional

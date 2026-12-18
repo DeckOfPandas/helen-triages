@@ -13,13 +13,11 @@ prep_time: "2 mins"
 cook_time: "5 mins"
 main_ingredients: ["sole", "salted butter", "lemon", "flat-leaf parsley", "capers"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.general
 tags: ["main", "knife and fork"]
 ingredient_groups:
   - items:
     - amount: "2"
       item: "Dover or lemon sole"
-    - item: "salt"
     - item: "plain flour, to dust"
       incidental: true
     - amount: "2 tbsp"

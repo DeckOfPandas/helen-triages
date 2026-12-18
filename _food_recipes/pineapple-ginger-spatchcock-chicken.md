@@ -8,7 +8,8 @@ prep_time: "40 mins"
 cook_time: "45 mins"
 main_ingredients: ["whole chicken", "pineapple", "fresh ginger"]
 star_ingredient: "poultry"
-internal_temp_ref: poultry.chicken
+internal_temp_ref: poultry.whole
+cooking_methods: chicken
 tags: ["showstopper", "main", "knife and fork"]
 ingredient_groups:
   - name: "chicken"
@@ -44,7 +45,7 @@ method_groups:
   - name: "Sear and roast"
     steps:
       - "Sear the chicken, breast-side-down, for about 5 mins until golden and crisp."
-      - "Put the half-mooned pineapple, ginger matchsticks, and the rest of the galangal in a roasting tin with 50 ml water. Sit the chicken on top, breast-side-up, and roast for 40–45 mins, until the thickest part of the thigh reads [74–75°C](#doneness) on a thermometer or the juices run clear. Rest for 5 mins."
+      - "Put the half-mooned pineapple, ginger matchsticks, and the rest of the galangal in a roasting tin with 50 ml water. Sit the chicken on top, breast-side-up, and roast at 220°C fan for 40–45 mins, until the thickest part of the thigh reads [at least 75°C](#doneness) on a thermometer. Rest for 5 mins."
   - name: "Make the sauce and serve"
     steps:
       - "Bubble the used marinade in a pan for a few minutes, then stir in the chicken stock. Simmer gently for about 5 mins, then add the chicken's resting juices."

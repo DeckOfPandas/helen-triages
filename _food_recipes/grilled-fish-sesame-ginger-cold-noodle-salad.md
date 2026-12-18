@@ -13,7 +13,8 @@ prep_time: "15 mins"
 cook_time: "10 mins"
 main_ingredients: ["white fish", "noodles", "fresh ginger", "sesame oil", "light soy sauce", "lime", "carrots", "cucumber", "rice vinegar", "sesame seeds"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.general
+internal_temp_ref: fish.white_fish
+cooking_methods: fish-shellfish
 tags: ["salad", "main"]
 ingredient_groups:
   - name: "salad"
@@ -22,7 +23,7 @@ ingredient_groups:
       item: "white fish fillets, preferably thick"
       note: "any white fish is fine"
     - item: "sesame oil"
-    - item: "garlic powder and salt, to season"
+    - item: "garlic powder, to season"
     - amount: "150 g"
       item: "dried noodles of choice"
     - amount: "2"

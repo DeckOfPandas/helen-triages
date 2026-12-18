@@ -1075,7 +1075,7 @@ def test_homemade_pastry_has_salt(recipe):
         )
 
 
-# --- unsalted butter needs salt somewhere, or an explicit note --------------
+# --- unsalted butter needs salt: listed, or said in the method, prose or a note
 # #138. The method need not say "salt" where a catch-all step covers every
 # ingredient ("Blend everything together"). A bare "all" is not one: "mix all
 # the flour in" names one ingredient, and would excuse any method.
@@ -1097,11 +1097,15 @@ def test_unsalted_butter_has_salt_or_a_note(recipe):
             f"single catch-all step that already covers every ingredient)."
         )
         return
+    # Seasoning lives in the method (#1548), so a method step or the prose that
+    # salts counts as much as a note does.
     notes = recipe.fm.get("notes") or []
     note_text = " ".join((n.get("text", "") if isinstance(n, dict) else str(n)) for n in notes)
-    assert _SALT_WORD.search(note_text), (
-        f"{where(recipe)} uses unsalted butter with no salt ingredient and "
-        f"no note explaining it doesn't need one -- add salt, or a note."
+    said = " ".join([note_text, " ".join(recipe.method_steps), recipe.body])
+    assert _SALT_WORD.search(said), (
+        f"{where(recipe)} uses unsalted butter with no salt ingredient, and "
+        f"neither the method, a note nor the prose mentions salt -- season "
+        f"in the method, or say in a note why it needs none."
     )
 
 
@@ -1252,11 +1256,14 @@ _OVEN_WORD_RE = re.compile(r"\b(?:bake|roast|blast|oven)\w*\b", re.I)
 _OVEN_TEMP_RE = re.compile(r"\d{2,3}(?:[–-]\d{2,3})?\s*°C(\s*fan)?\b", re.I)
 # The phrasings that mark a °C figure as an INTERNAL temperature, so the fan
 # rule does not demand "fan" on a thermometer reading. "out at" is the site's
-# own wording for it (never "pull at"), so it has to be on this list.
+# own wording for it (never "pull at"), so it has to be on this list. So is
+# the second figure of "reads 42–44°C for rare or 46–48°C for medium rare",
+# and a hold ("held 65°C or above").
 _INTERNAL_TEMP_RE = re.compile(
     r"(?:(?:internal|thigh|breast|core|centre|center)\s+temp(?:erature)?\s+of"
     r"|(?:take\s+(?:it|them)\s+)?out\s+at"
-    r"|reads?|reach(?:es)?)"
+    r"|°C(?:\s+for\s+[a-z ]+?)?\s+or"
+    r"|reads?|reach(?:es)?|held|(?:the\s+)?(?:thigh|breast|leg))"
     r"(?:\s+(?:at least|about|around))?\s*$",
     re.I,
 )

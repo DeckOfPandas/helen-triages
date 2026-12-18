@@ -17,7 +17,6 @@ ingredient_groups:
       item: cream cheese
     - amount: "45 ml"
       item: "freshly squeezed lemon juice"
-    - item: plenty of salt and pepper
 method:
   - Just whizz it all until blended.
   - Season to taste. Some people add paprika.

@@ -1,0 +1,279 @@
+# The reference list at the foot of food/reference/internal-temperatures.html,
+# grouped by `section` in the order the sections first appear. The ids are the
+# `sources` in internal_temperatures.yml and cooking_methods.yml. check_title:
+# the title is the handoff's and still wants reading off the live page.
+
+references:
+- id: S1
+  section: Safety
+  author: Food Standards Agency
+  title: Cooking your food
+  url: https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food
+- id: S2
+  section: Safety
+  author: GOV.UK
+  title: 'Food hygiene for businesses: Cooking food safely'
+  url: https://www.gov.uk/food-hygiene-businesses/cooking
+  check_title: true
+- id: S3
+  section: Safety
+  author: NHS
+  title: Foods to avoid in pregnancy
+  url: https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/
+- id: S4
+  section: Safety
+  author: Food Standards Agency
+  title: Hepatitis E
+  url: https://www.gov.uk/government/publications/hepatitis-e/hepatitis-e
+  check_title: true
+- id: S5
+  section: Safety
+  author: FoodSafety.gov (US government)
+  title: Cook to a Safe Minimum Internal Temperature
+  url: https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
+- id: S6
+  section: Safety
+  author: Food Standards Agency
+  title: Freezing fish, fishery products and treatment for parasites
+  url: https://www.gov.uk/government/publications/freezing-fish-fishery-products-and-treatment-for-parasites/freezing-fish-fishery-products-and-treatment-for-parasites
+- id: S7
+  section: Safety
+  author: European Food Safety Authority
+  title: EFSA evaluates parasites in fish
+  year: 2010
+  url: https://www.efsa.europa.eu/en/press/news/biohaz100414
+- id: T1
+  section: Temperatures and carryover
+  author: Martin Earl, ThermoWorks
+  title: 'Carryover Cooking: the Hot science Behind Your Food''s Finish'
+  url: https://blog.thermoworks.com/beef/carryover-cooking/
+- id: T2
+  section: Temperatures and carryover
+  author: Thermapen UK
+  title: Why Meat Keeps Cooking as It Rests (And What to Do About It)
+  url: https://thermapen.co.uk/recipes/post/carryover-cooking-guide
+- id: T3
+  section: Temperatures and carryover
+  author: Thermapen UK
+  title: The Science of Resting Lamb
+  year: 2024
+  url: https://thermapen.co.uk/blogs/lamb/the-science-of-resting-lamb
+- id: T4
+  section: Temperatures and carryover
+  author: Thermapen UK
+  title: Lamb Cooking Temperature Guide
+  url: https://thermapen.co.uk/pages/lamb-temperature-guide
+- id: T5
+  section: Temperatures and carryover
+  author: Gordon Ramsay Restaurants
+  title: Beef Wellington for Two with Truffle
+  url: https://www.gordonramsayrestaurants.com/recipes/beef-wellington-for-two/
+  check_title: true
+- id: T6
+  section: Temperatures and carryover
+  author: ThermoWorks
+  title: Beef Wellington Recipe with Thermal Tips
+  url: https://thermoworks.com/blogs/thermoblog/beef-wellington-recipe-with-thermal-tips
+- id: T7
+  section: Temperatures and carryover
+  author: RecipeTin Eats
+  title: Standing Rib Roast
+  url: https://www.recipetineats.com/standing-rib-roast/
+  check_title: true
+- id: T8
+  section: Temperatures and carryover
+  author: Greg Blonder
+  title: Thermal carry over in cooking
+  year: 2013
+  url: https://genuineideas.com/ArticlesIndex/carryover.html
+- id: T9
+  section: Temperatures and carryover
+  author: ThermoWorks
+  title: 'Steak Temperature Guide: How to Nail Perfect Doneness Every Time'
+  url: https://thermoworks.com/blogs/thermoblog/steak-temperature-guide
+- id: T10
+  section: Temperatures and carryover
+  author: Martin Earl, ThermoWorks
+  title: 'Reverse-seared Leg of Lamb: Temps and Technique'
+  year: 2025
+  url: https://blog.thermoworks.com/reverse-seared-leg-of-lamb/
+- id: T11
+  section: Temperatures and carryover
+  author: ThermoWorks
+  title: Simple, Perfect Roast Beef Tenderloin
+  url: https://blog.thermoworks.com/simple-perfect-roast-beef-tenderloin/
+- id: T12
+  section: Temperatures and carryover
+  author: Wild Meat Company
+  title: How to cook game
+  url: https://www.wildmeat.co.uk/pages/cooking-guidance
+- id: T13
+  section: Temperatures and carryover
+  author: Martin Earl, ThermoWorks
+  title: 'How to Roast a Rack of Lamb: Thermometry for Perfect Doneness'
+  url: https://blog.thermoworks.com/how-to-roast-a-rack-of-lamb/
+- id: T14
+  section: Temperatures and carryover
+  author: ThermoWorks
+  title: 'Simple Roasted Chicken: Thermal Tips for Crispy Skin & Juicy Meat'
+  url: https://www.thermoworks.com/blogs/thermoblog/thermal-tips-simple-roasted-chicken
+- id: T15
+  section: Temperatures and carryover
+  author: ThermoWorks
+  title: 'Oven-Roasted Salmon: The Little-Known Secret to Flavorful, Tender Results'
+  url: https://blog.thermoworks.com/secret-to-moist-oven-roasted-salmon/
+- id: T16
+  section: Temperatures and carryover
+  author: Thermapen UK
+  title: Steak Cooking Chart
+  url: https://thermapen.co.uk/pages/steak-temperature-guide
+- id: T17
+  section: Temperatures and carryover
+  author: Thermapen UK
+  title: Fish Temperature Guide
+  url: https://thermapen.co.uk/pages/fish-temperature-guide
+- id: T18
+  section: Temperatures and carryover
+  author: America's Test Kitchen
+  title: Pan-Seared Swordfish Steaks
+  url: https://www.americastestkitchen.com/recipes/11174-pan-seared-swordfish-steaks
+- id: T19
+  section: Temperatures and carryover
+  author: America's Test Kitchen
+  title: Roast Salmon Gently for the Silkiest Texture
+  url: https://www.americastestkitchen.com/articles/7551-how-to-roast-salmon-gently-for-the-silkiest-texture
+  check_title: true
+- id: T20
+  section: Temperatures and carryover
+  author: ThermoWorks
+  title: 'How To Cook Tuna Steak: Thermal Principles For the Other Red Meat'
+  url: https://blog.thermoworks.com/how-to-cook-tuna-steak-thermal-principles-for-the-other-red-meat/
+- id: T21
+  section: Temperatures and carryover
+  author: ThermoWorks
+  title: 'How to Cook a Turkey: Temperature Tips for the Perfect Turkey'
+  url: https://www.thermoworks.com/blogs/thermoblog/turkey-temps
+- id: T22
+  section: Temperatures and carryover
+  author: Martin Earl, ThermoWorks
+  title: When are Chicken Thighs Done?
+  url: https://blog.thermoworks.com/when-are-chicken-thighs-done/
+- id: T23
+  section: Temperatures and carryover
+  author: ThermoWorks
+  title: 'Roast Duck: Thermal Tricks for a Better Bird'
+  url: https://www.thermoworks.com/blogs/thermoblog/holiday-roast-duck
+- id: T24
+  section: Temperatures and carryover
+  author: Hank Shaw, The Splendid Table
+  title: Roasting a Perfect Duck or Goose
+  year: 2013
+  url: https://www.splendidtable.org/story/2013/12/20/roasting-a-perfect-duck-or-goose
+- id: T25
+  section: Temperatures and carryover
+  author: Dominguez-Hernandez, Salaseviciene and Ertbjerg
+  title: 'Low-temperature long-time cooking of meat: Eating quality and underlying mechanisms'
+  year: 2018
+  url: https://core.ac.uk/download/224641154.pdf
+- id: T26
+  section: Temperatures and carryover
+  author: ThermoWorks
+  title: 'Meat Cooking 101: When (and Why) to Cook Low and Slow'
+  url: https://thermoworks.com/blogs/thermoblog/meat-cooking-101-when-to-cook-low-and-slow
+- id: M1
+  section: Methods and timings
+  author: Waitrose
+  title: Roast pork guide
+  url: https://www.waitrose.com/ecom/content/inspiration/guides/roast-guide/roast-pork
+  check_title: true
+- id: M2
+  section: Methods and timings
+  author: Waitrose
+  title: How to Cook Roast Gammon
+  url: https://waitrose.com/ecom/content/inspiration/guides/roast-guide/roast-gammon
+- id: M3
+  section: Methods and timings
+  author: USDA FSIS
+  title: Roasting Those "Other" Holiday Meats
+  url: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat/roasting-those-other-holiday-meats
+- id: M4
+  section: Methods and timings
+  author: DukesHill
+  title: How To Cook Gammon
+  url: https://www.dukeshill.co.uk/blogs/news/how-to-cook-the-perfect-ham
+- id: M5
+  section: Methods and timings
+  author: Miele
+  title: Festive Ham with Maple and Mustard glaze
+  url: https://derkern.miele.co.uk/glazed-ham-recipe-miele
+- id: M6
+  section: Methods and timings
+  author: The Ginger Pig
+  title: How to cook gammon
+  url: https://thegingerpig.co.uk/blogs/recipes/how-to-cook-a-gammon/
+- id: M7
+  section: Methods and timings
+  author: Gressingham
+  title: Whole Duck
+  url: https://gressinghamduck.co.uk/products/whole-duck
+- id: M8
+  section: Methods and timings
+  author: British Goose
+  title: How to Roast Your Goose
+  url: https://britishgoose.org.uk/how-to-roast-your-goose/
+- id: M9
+  section: Methods and timings
+  author: Great British Chefs
+  title: How to roast a goose
+  url: https://greatbritishchefs.com/how-to-cook/how-to-roast-a-goose
+- id: M10
+  section: Methods and timings
+  author: delicious. magazine
+  title: How to roast poultry
+  url: https://www.deliciousmagazine.co.uk/how-to-roast-poultry/
+- id: M11
+  section: Methods and timings
+  author: Jamie Oliver
+  title: Tips & timings for perfect turkey
+  url: https://www.jamieoliver.com/features/tips-and-timings-for-perfect-turkey
+- id: M12
+  section: Methods and timings
+  author: Which?
+  title: How to cook a turkey crown
+  url: https://www.which.co.uk/reviews/food-and-drink/article/complete-christmas-dinner-menu/how-to-cook-a-turkey-crown-aTuzi7S468QX
+- id: M13
+  section: Methods and timings
+  author: Reynolds
+  title: Oven Bags Cooking Chart & Guide
+  url: https://reynoldsbrands.com/tips/oven-bag-cooking-guide
+- id: M14
+  section: Methods and timings
+  author: The Ginger Pig
+  title: Slow Roast Shoulder of Lamb
+  url: https://thegingerpig.co.uk/blogs/recipes/slow-roast-shoulder-of-lamb/
+- id: M15
+  section: Methods and timings
+  author: Martin Earl, ThermoWorks
+  title: 'Roast Leg of Lamb: A Festive Roast With Perfect Temps'
+  url: https://blog.thermoworks.com/roast-leg-of-lamb-a-festive-roast-with-perfect-temps/
+- id: M16
+  section: Methods and timings
+  author: Q Guild
+  title: Recommended Cooking Times for Meat Cuts
+  url: https://qguild.co.uk/assets/memberpdfs/Q_Guild_Recommended_Cooking_Times_Flier.pdf
+- id: M17
+  section: Methods and timings
+  author: River Cottage
+  title: Slow-Roast Beef Brisket
+  url: https://rivercottage.net/recipes/slow-roast-beef-brisket-with-potatoes-and-onions/
+- id: M18
+  section: Methods and timings
+  author: Knepp
+  title: Venison Haunch Roast with Juniper & Orange Sauce
+  url: https://knepp.co.uk/recipes/venison-haunch-roast-with-juniper-orange-sauce/
+- id: M19
+  section: Methods and timings
+  author: Monahan's Seafood
+  title: '"The Canadian Rule," Explained'
+  year: 2010
+  url: https://monahansseafood.com/the-canadian-rule-explained/

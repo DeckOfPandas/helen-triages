@@ -16,7 +16,8 @@ ingredient_groups:
       note: "like sweetmeal digestives or ginger nuts"
     - amount: "75 g"
       item: "salted butter, melted"
-    - pinch of salt
+    - amount: "1 pinch"
+      item: "salt, to taste"
   - name: "filling"
     items:
     - item: "salted butter, for greasing"

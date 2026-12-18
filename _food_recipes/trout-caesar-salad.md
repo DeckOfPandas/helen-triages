@@ -13,14 +13,15 @@ prep_time: "5 mins"
 cook_time: "20 mins"
 main_ingredients: ["trout", "romaine lettuce", "parmesan", "anchovies", "rye bread", "mayonnaise", "garlic clove", "red wine vinegar"]
 star_ingredient: "oily fish"
-internal_temp_ref: fish.general
+internal_temp_ref: fish.salmon
+cooking_methods: fish-shellfish
+doneness: medium
 tags: ["salad", "main"]
 ingredient_groups:
   - name: "salad"
     items:
     - amount: "2 tbsp"
       item: "salted butter, melted"
-      note: "the source gave \"butter\""
     - amount: "125 g"
       item: "rye bread, in 1.5-cm slices"
     - amount: "2 x 110 g"

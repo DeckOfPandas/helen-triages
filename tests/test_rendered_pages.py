@@ -181,75 +181,101 @@ def chart_of(html: str) -> str:
     return html[html.index('id="doneness"'):]
 
 
-def rows(fragment: str) -> list[tuple[str, str]]:
-    """(label, value) for each chart row, in order."""
-    labels = [re.sub(r"<[^>]+>", "", l).strip()
-              for l in re.findall(r'class="tc-row-label">(.*?)</div>', fragment, re.S)]
-    values = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", v)).strip()
-              for v in re.findall(r'class="tc-value"[^>]*>(.*?)</div>', fragment, re.S)]
-    return list(zip(labels, values))
+def _text(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
+
+
+def rows(fragment: str) -> list[tuple[str, list[str]]]:
+    """(label, the figures beside its bars) for each chart head, in order. The
+    head carries the name alone; each figure reads "out-at → rests-to"."""
+    out = []
+    for block in fragment.split('class="tc-head')[1:]:
+        label = re.search(r'class="tc-row-label">(.*?)</span>', block, re.S).group(1)
+        figs = re.findall(r'class="tc-fig">(.*?)</span>', block, re.S)
+        out.append((_text(label.split('<span class="tc-suggested"')[0]), [_text(f) for f in figs]))
+    return out
+
+
+def chart_lines(fragment: str) -> list[tuple[str, str]]:
+    """(the line's markup before its figure, the figure) for each bar line."""
+    return [(track, _text(fig)) for track, fig in
+            re.findall(r'class="tc-line[ "](.*?)<span class="tc-fig">(.*?)</span>', fragment, re.S)]
 
 
 # --- the leak ----------------------------------------------------------------
 
 def test_only_tough_cuts_are_labelled_tender_at(site):
     """`{% assign %}` in an include writes to the including PAGE's scope, so a
-    `prefix` set on one row is still set on the next. Only the tough cuts and
-    the All summary may say "tender at".
+    prefix set on one head is still set on the next. Only the nodes that hold
+    a `tender` figure may say "tender at".
     """
     html = page(site, "/food/reference/internal-temperatures/")
-    labelled = [(l, v) for l, v in rows(html) if v.startswith("tender at")]
-    assert len(labelled) == 5, (
-        f"expected exactly 5 rows to say 'tender at' (beef's tough cuts, pork's, "
-        f"lamb's and venison's slow-cooked, and the All summary), found "
-        f"{len(labelled)}: {labelled}"
-    )
+    labelled = sorted(l for l, figs in rows(html) if any(f.startswith("tender at") for f in figs))
+    assert labelled == ["Beef, lamb, pork, venison", "Legs and thighs, on their own",
+                        "Legs, on their own", "Slow-cooked"], labelled
 
 
-# --- the safety zone ---------------------------------------------------------
+# --- the official line ---------------------------------------------------------
 
-def test_the_safety_zone_renders_where_the_data_says(site):
-    """The shaded zone is present, at the node's `safety_min` rather than a
-    number written into the markup."""
-    data = temps()
-    for url, node in (
-        ("/food/recipes/teriyaki-salmon/", data["fish"]["salmon"]),
-        ("/food/reference/internal-temperatures/", data["pork"]["roasting"]),
-    ):
-        html = page(site, url)
-        fragment = chart_of(html) if "recipes" in url else html
-        found = re.findall(r'class="tc-unsafe" style="--t:(\d+);', fragment)
-        assert str(node["safety_min"]) in found, (
-            f"{url}: expected a shaded zone at {node['safety_min']}°C, found {found or 'none'}"
-        )
+def official_lines(fragment: str) -> list[tuple[str, str]]:
+    """(temp, "shaded" or "line") for each official line drawn."""
+    return [(t, "shaded" if s else "line") for s, t in
+            re.findall(r'class="tc-official( tc-official--shaded)?" style="--t:(\d+);', fragment)]
 
 
-def test_a_protein_with_no_threshold_shades_nothing(site):
-    """The inverse, and it matters as much: UK guidance treats pink beef as fine,
-    so a beef page implying otherwise would be its own kind of wrong."""
+def test_the_official_line_renders_where_the_data_says(site):
+    """The lines are drawn from the data's `official_line`, not written into
+    the markup: shaded for pork and salmon, a bare line on a joint that can
+    be rolled, and none on a cut that cannot (Wellington, rack, loin)."""
+    lines = temps()["official_line"]
+    ref = page(site, "/food/reference/internal-temperatures/")
+    between = lambda a, b: ref[ref.index(f'id="{a}"'):ref.index(f'id="{b}"')]
+    salmon = chart_of(page(site, "/food/recipes/teriyaki-salmon/"))
+    shaded, rolled = (str(lines["all"]["temp"]), "shaded"), (str(lines["rolled"]["temp"]), "line")
+    assert official_lines(between("pork", "ham")) == [shaded, shaded]
+    assert official_lines(between("beef-tender-roasting-cuts", "beef-wellington")) == [rolled]
+    assert official_lines(between("beef-wellington", "lamb")) == []
+    assert official_lines(between("lamb", "lamb-rack")) == [rolled]
+    assert official_lines(between("lamb-rack", "venison-tender-roasting-cuts")) == []
+    assert official_lines(between("venison-tender-roasting-cuts", "venison-loin")) == [rolled]
+    assert official_lines(between("venison-loin", "pork")) == []
+    assert official_lines(salmon) == [(str(lines["us_fish"]["temp"]), "shaded")]
+    assert lines["us_fish"]["label"] in salmon
+
+
+def test_a_recipe_draws_no_rolled_line(site):
+    """A recipe page draws `all` and `us_fish` but not `rolled`: none of the
+    wired roasts is rolled, and pink beef is fine by the UK advice."""
     fragment = chart_of(page(site, "/food/recipes/roast-beef-fillet/"))
-    assert "tc-unsafe" not in fragment, "beef has no safety threshold and must not shade"
+    assert official_lines(fragment) == [], "a beef recipe must not draw a line"
 
 
 # --- the chart says what the data says ---------------------------------------
 
 def test_a_recipe_chart_draws_every_level_once(site):
-    data = temps()
+    data = temps()["beef"]["joint"]
     fragment = chart_of(page(site, "/food/recipes/roast-beef-fillet/"))
     drawn = rows(fragment)
-    levels = data["beef"]["tender_roast"]["doneness"]
-    assert len(drawn) == len(levels), f"{len(levels)} levels in the data, {len(drawn)} drawn"
-    for (_, value), spec in zip(drawn, levels.values()):
-        assert spec["out_at"] in value, f"row {value!r} doesn't show its own out-at figure"
+    assert [l.lower() for l, _ in drawn] == [k.replace("_", " ") for k in data["rests_to"]]
+    deg = lambda p: f"{p[0]}°C+" if p[1] is None else f"{p[0]}–{p[1]}°C"
+    for (_, figs), (level, rests) in zip(drawn, data["rests_to"].items()):
+        assert figs == [f"{deg(data['out_at']['hot_oven'][level])} → {deg(rests)}"], figs
+
+
+def test_a_cut_with_its_own_chart_links_to_it(site):
+    """Wellington has its own chart, so its recipe's "more temperatures" goes
+    there and not to the roasting joints' chart above it."""
+    html = page(site, "/food/recipes/beef-wellington/")
+    assert "internal-temperatures/#beef-wellington" in chart_of(html)
 
 
 def test_exactly_one_level_is_marked_as_the_recipes_own(site):
-    """`doneness:` in front matter decides which row is marked. A typo resolves
-    to nothing and the chart recommends nothing, silently — which is why
-    test_doneness_names_a_real_level exists, and this is the other half of it."""
+    """`doneness:` in front matter decides which head is marked. A typo
+    resolves to nothing and the chart recommends nothing, silently, which is
+    why test_doneness_names_a_real_level exists; this is the other half."""
     fragment = chart_of(page(site, "/food/recipes/roast-beef-fillet/"))
-    marked = re.findall(r'class="tc-row tc-row--suggested"', fragment)
-    assert len(marked) == 1, f"expected 1 suggested row, found {len(marked)}"
+    marked = re.findall(r'class="tc-head tc-head--suggested"', fragment)
+    assert len(marked) == 1, f"expected 1 suggested head, found {len(marked)}"
     assert "this recipe" in fragment
 
 
@@ -450,18 +476,23 @@ def test_every_icon_partial_class_has_a_styled_base(site):
     )
 
 
-def test_every_chart_row_draws_its_filled_bar(site):
-    """Every chart row draws the filled bar that carries its figure; the tests
-    above assert on the label, value and zone around it, never on the mark."""
-    for url in ("/food/reference/internal-temperatures/", "/food/recipes/roast-beef-fillet/"):
+def test_every_chart_line_draws_its_bar(site):
+    """Every line with a figure to act on draws its bar ("not advised" and a
+    bare "rests to" draw none), and every head is followed by a block that
+    draws something. The salmon recipe's ref names no way of cooking, so its
+    chart draws every way the node has."""
+    for url in ("/food/reference/internal-temperatures/", "/food/recipes/roast-beef-fillet/",
+                "/food/recipes/teriyaki-salmon/"):
         html = page(site, url)
         fragment = chart_of(html) if "recipes" in url else html
-        row_count = len(re.findall(r'class="tc-row[ "]', fragment))
-        bars = len(re.findall(r'class="tc-out-at"', fragment))
-        assert row_count and bars == row_count, (
-            f"{url}: {row_count} chart rows but {bars} filled bars — "
-            f"every row must draw the figure it is about"
-        )
+        lines = chart_lines(fragment)
+        assert lines, f"{url}: no chart lines"
+        barless = [fig for track, fig in lines
+                   if not fig.startswith(("not advised", "rests to")) and 'class="tc-out-at"' not in track]
+        assert not barless, f"{url}: these figures have no bar: {barless}"
+        heads = len(re.findall(r'class="tc-head', fragment))
+        blocks = len(re.findall(r'class="tc-lines', fragment))
+        assert heads == blocks, f"{url}: {heads} heads, {blocks} blocks"
 
 
 # --- every text control has a piece of state behind it (#274) ----------------

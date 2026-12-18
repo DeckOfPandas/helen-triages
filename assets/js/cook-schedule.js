@@ -1,8 +1,8 @@
 // cook-schedule.js
-// The arithmetic behind the cook timer, no DOM. Nothing here reads the clock,
-// the page or the data files: every impure thing is a parameter, which is what
-// lets tests/js/cook-schedule.test.js call it directly. cook-timer.js owns
-// everything DOM-shaped.
+// The arithmetic behind the methods page, no DOM. Nothing here reads the
+// clock, the page or the data files: every impure thing is a parameter, which
+// is what lets tests/js/cook-schedule.test.js call it directly. cook-timer.js
+// owns everything DOM-shaped.
 //
 // One file, two loaders: a plain <script> before cook-timer.js (attaching to
 // window.HTF), and require() in Node.
@@ -11,16 +11,12 @@
 
   /* --- formatting ---------------------------------------------------------
      Minutes are the working unit throughout and only become a figure at the
-     edge. */
-  /* Five-minute granularity. The underlying rates are ranges and estimates;
-     finer figures would claim a precision they have not got. */
+     edge. Five-minute granularity: the rates are estimates. */
   function round5(mins) {
     return Math.round(mins / 5) * 5;
   }
 
-  /* Compact on purpose: "4h50m", "2h", "10m". These are a column of figures
-     read against each other, so MANUAL §5's "mins" register, which governs a
-     recipe's Prep and Cook lines, does not apply here. */
+  /* Compact on purpose: "4h50m", "2h", "10m" (DECISIONS §14). */
   function hhmm(mins) {
     mins = round5(mins);
     var h = Math.floor(mins / 60), m = mins % 60;
@@ -29,115 +25,88 @@
     return h + "h" + m + "m";
   }
 
+  /* Compared AFTER rounding: 95 and 97 minutes are one answer. An en dash
+     with a space each side, which is the string cook-timer.js splits on. */
   function span(lo, hi) {
-    /* Compared AFTER rounding: 95 and 97 minutes are one answer. An en dash
-       with a space each side, which is the string cook-timer.js splits a
-       range on. */
     return round5(lo) === round5(hi)
       ? hhmm(lo) : hhmm(lo) + " – " + hhmm(hi);
   }
 
+  /* "42–44°C", "68°C", "70°C+": a pair from internal_temperatures.yml. */
+  function degrees(pair) {
+    if (pair[1] === null || pair[1] === undefined) return pair[0] + "°C+";
+    if (pair[0] === pair[1]) return pair[0] + "°C";
+    return pair[0] + "–" + pair[1] + "°C";
+  }
+
   /* --- resolving a method to minutes -------------------------------------- */
 
+  var LEVELS = ["blue", "rare", "medium_rare", "medium", "medium_well", "well_done"];
+
+  /* A by_doneness row's rate for this level, or the nearest lower level it
+     has, so a check comes early rather than late; its first level if none
+     is lower. */
+  function levelRate(method, doneness) {
+    var bd = method.by_doneness, at = LEVELS.indexOf(doneness), best = null;
+    Object.keys(bd).forEach(function (name) {
+      var i = LEVELS.indexOf(name);
+      if (i <= at && (best === null || i > LEVELS.indexOf(best))) best = name;
+    });
+    return bd[best || Object.keys(bd)[0]];
+  }
+
+  /* The first `rate` row in the same group: what a `relative` row borrows. */
   function baseFor(method, all) {
-    /* A `relative` row borrows another row's timing: the first `rate` row in
-       the same group. Returned, not applied silently, so the caller can name
-       it in the output. */
     for (var i = 0; i < all.length; i++) {
       if (all[i].group === method.group && all[i].shape === "rate") return all[i];
     }
     return null;
   }
 
-  /* Each shape on its own terms. Two REFUSE: `disputed` and `unparsed` return
-     { ok: false } with a reason, because a confident number from a row whose
-     own sources disagree is worse than no answer. See the header of
-     _data/food/cooking_methods.yml. */
+  /* { ok, lo, hi } for the whole cook, then_ minutes included, and
+     mainLo, the shortest time before the then_ minutes. `disputed` and any
+     unknown shape decline: no confident number from a row with none. */
   function resolve(method, kg, doneness, all) {
-    var s = method.shape;
+    var s = method.shape, lo, hi;
 
-    if (s === "rate") {
-      var lo = method.rate_min * kg + (method.flat_add || 0);
-      var hi = method.rate_max * kg + (method.flat_add_max || method.flat_add || 0);
-      return { ok: true, lo: lo, hi: hi };
-    }
-
-    if (s === "total") {
-      return {
-        ok: true, lo: method.total_min, hi: method.total_max,
-        aside: "Timed by the piece, not by weight — the weight box doesn't change this one."
-      };
-    }
-
-    if (s === "by_doneness") {
-      /* Keep the flat_add fallback chain in agreement with the `rate` branch
-         above (#245): flat_add_max if the level states one, else flat_add,
-         else nothing. Dropping flat_add_max loses an asymmetric upper bound
-         with no error. */
-      var d = method.by_doneness[doneness] || method.by_doneness.rare;
-
-      /* Every level, not just the one asked for (#246): the page has no
-         doneness control, so `levels` is the only way the other rates are
-         shown. Additive: lo/hi and the aside still describe the requested
-         level, so orderMethods sorts on one consistent figure. In data order
-         (rare before medium), not alphabetical. */
-      var levels = Object.keys(method.by_doneness).map(function (name) {
-        var lv = method.by_doneness[name];
-        return {
-          name: name,
-          label: name.replace(/_/g, " "),
-          lo: lv.rate_min * kg + (lv.flat_add || 0),
-          hi: lv.rate_max * kg + (lv.flat_add_max || lv.flat_add || 0)
-        };
-      });
-
-      return {
-        ok: true,
-        lo: d.rate_min * kg + (d.flat_add || 0),
-        hi: d.rate_max * kg + (d.flat_add_max || d.flat_add || 0),
-        levels: levels,
-        aside: "Rate depends on doneness; showing " + doneness.replace(/_/g, " ") + "."
-      };
-    }
-
-    if (s === "staged") {
-      var stages = method.stages.map(function (st) {
-        return { name: st.name, lo: st.rate_min * kg, hi: st.rate_max * kg };
-      });
-      return {
-        ok: true,
-        lo: stages.reduce(function (a, b) { return a + b.lo; }, 0),
-        hi: stages.reduce(function (a, b) { return a + b.hi; }, 0),
-        stages: stages
-      };
-    }
-
-    if (s === "relative") {
+    if (s === "rate" || s === "by_doneness") {
+      var r = s === "rate" ? method : levelRate(method, doneness);
+      lo = r.rate_min * kg + (r.flat_add || 0);
+      hi = r.rate_max * kg + (r.flat_add_max || r.flat_add || 0);
+    } else if (s === "total") {
+      lo = method.total_min;
+      hi = method.total_max;
+    } else if (s === "relative") {
       var base = baseFor(method, all);
-      if (!base) return { ok: false, why: method.relative_to };
-      var pct = /add ~?(\d+)%/i.exec(method.relative_to);
+      if (!base) return { ok: false };
+      var pct = /add ~?(\d+)%/i.exec(method.relative_to || "");
       var mult = pct ? 1 + parseInt(pct[1], 10) / 100 : 1;
       var b = resolve(base, kg, doneness, all);
-      return {
-        ok: true, lo: b.lo * mult, hi: b.hi * mult,
-        aside: "Borrowed from “" + base.name + "”" +
-               (pct ? ", plus " + pct[1] + "%" : "") + " — this row has no timing of its own."
-      };
+      return { ok: true, lo: b.lo * mult, hi: b.hi * mult, mainLo: b.mainLo * mult };
+    } else {
+      return { ok: false };
     }
 
-    /* disputed / unparsed: the two that decline. */
     return {
-      ok: false,
-      why: s === "disputed"
-        ? "Sources genuinely disagree on this one (" + method.timing + "), by enough " +
-          "that any single number would be invented. Use a thermometer."
-        : "No formula in the data — the timing is “" + method.timing + "”."
+      ok: true,
+      mainLo: lo,
+      lo: lo + (method.then_min || 0),
+      hi: hi + (method.then_max || method.then_min || 0)
     };
   }
 
-  /* Shortest first, by lower bound. Rows that decline to be timed sort last:
-     an unanswerable row at the top of a table of times would read as the
-     fastest. Returns a new array; the caller's list is never reordered. */
+  /* Minutes to start checking at: the row's own check_from or
+     check_from_per_kg, else three quarters of the shortest main cook. Null
+     where the row declines. */
+  function checkFrom(method, kg, doneness, all) {
+    if (method.check_from) return method.check_from;
+    if (method.check_from_per_kg) return method.check_from_per_kg * kg;
+    var r = resolve(method, kg, doneness, all);
+    return r.ok ? r.mainLo * 0.75 : null;
+  }
+
+  /* Shortest first, by lower bound; rows that decline sort last. Returns a
+     new array. */
   function orderMethods(methods, kg, doneness) {
     return methods.slice().sort(function (a, b) {
       var ra = resolve(a, kg, doneness, methods);
@@ -148,31 +117,77 @@
     });
   }
 
-  /* --- the temperature table ----------------------------------------------
-     `temps` is the parsed internal_temperatures.yml, passed in, never read
-     here. */
+  /* --- temperatures --------------------------------------------------------
+     `temps` is the parsed internal_temperatures.yml, passed in. A ref is a
+     dot-path to a node, optionally ending in a way of cooking. */
   function lookup(temps, ref) {
     if (!ref) return null;
-    var node = temps;
-    ref.split(".").forEach(function (k) { node = node && node[k]; });
-    return node || null;
-  }
-
-  /* The figure to actually check, from the protein's internal_temp_ref. */
-  function finishingTemp(temps, ref) {
-    var node = lookup(temps, ref);
-    if (!node) return null;
-    if (node.endpoint) return node.endpoint;
-    if (node.target) return node.target;
-    if (node.doneness) {
-      var first = Object.keys(node.doneness)[0];
-      return node.doneness[first].out_at + " (" + first.replace(/_/g, " ") + ")";
+    var node = temps, cooking = null, keys = ref.split(".");
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (node && node[k] !== undefined && k !== "out_at") { node = node[k]; continue; }
+      var outAt = node && (node.out_at || (node.breast && node.breast.out_at));
+      if (i === keys.length - 1 && outAt && outAt[k] !== undefined) { cooking = k; break; }
+      return null;
     }
-    return null;
+    return { node: node, cooking: cooking };
   }
 
-  /* Alphabetical by the label you read, sorted here so the data file can keep
-     its own sequence. */
+  /* "medium_rare" as a reader sees it: "Medium rare". */
+  function levelName(level) {
+    var s = level.replace(/_/g, " ");
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  /* A method's temperature lines, each a whole instruction in three parts:
+     who it is for ("breast"), what to act on ("out at 68°C", drawn bold),
+     and the rest of the sentence, which carries its own leading separator. */
+  function tempLines(temps, ref, doneness) {
+    if (!ref) return [{ who: "", act: "", rest: "until fork-tender" }];
+    var hit = lookup(temps, ref);
+    if (!hit) return null;
+    var n = hit.node, c = hit.cooking;
+    if (n.tender) return [{ who: "", act: "tender at " + degrees(n.tender), rest: "" }];
+    if (n.thigh) {
+      return [{ who: "thigh", act: "out at " + n.thigh.at_least + "°C or more",
+                rest: ", best " + degrees(n.thigh.best) }];
+    }
+    if (n.breast) {
+      return [
+        { who: "breast", act: "out at " + degrees(n.breast.out_at[c]),
+          rest: " → rest to " + degrees(n.breast.rests_to) },
+        { who: "leg", act: "out at " + n.leg.at_least + "°C or more", rest: "" }
+      ];
+    }
+    if (Array.isArray(n.rests_to)) {
+      return [{ who: "", act: "out at " + degrees(n.out_at[c]),
+                rest: " → rest to " + degrees(n.rests_to) }];
+    }
+    var out = n.out_at[c] && n.out_at[c][doneness];
+    if (!out) {
+      return [{ who: "", act: "", rest: "not advised for " + levelName(doneness).toLowerCase() }];
+    }
+    return [{
+      who: "", act: "out at " + degrees(out),
+      rest: (c === "low_then_blast" ? " → finishes at " : " → rest to ") + degrees(n.rests_to[doneness])
+    }];
+  }
+
+  /* The doneness levels a protein's methods offer, in the data's order:
+     the union of every level map its refs reach. Empty for a protein with
+     none, which then shows no buttons. */
+  function levelsFor(temps, methods) {
+    var seen = [];
+    methods.forEach(function (m) {
+      var hit = lookup(temps, m.temp_ref);
+      var rt = hit && hit.node.rests_to;
+      if (!rt || Array.isArray(rt)) return;
+      Object.keys(rt).forEach(function (l) { if (seen.indexOf(l) < 0) seen.push(l); });
+    });
+    return seen;
+  }
+
+  /* Alphabetical by the label you read. */
   function proteinOrder(methodsByKey) {
     return Object.keys(methodsByKey).sort(function (a, b) {
       return methodsByKey[a].label.localeCompare(methodsByKey[b].label);
@@ -183,10 +198,15 @@
     round5: round5,
     hhmm: hhmm,
     span: span,
+    degrees: degrees,
     baseFor: baseFor,
     resolve: resolve,
+    checkFrom: checkFrom,
     orderMethods: orderMethods,
-    finishingTemp: finishingTemp,
+    lookup: lookup,
+    levelName: levelName,
+    tempLines: tempLines,
+    levelsFor: levelsFor,
     proteinOrder: proteinOrder
   };
 

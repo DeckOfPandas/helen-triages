@@ -41,8 +41,8 @@ ingredient_groups:
       item: "bicarbonate of soda"
     - amount: "1 tsp"
       item: baking powder
-    - amount: ½ tsp
-      item: salt
+    - amount: "½ tsp"
+      item: "salt, to taste"
   - name: "orange and cream cheese icing"
     items:
     - amount: "90 g"

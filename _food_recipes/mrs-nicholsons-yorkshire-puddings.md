@@ -17,7 +17,8 @@ ingredient_groups:
       item: eggs
     - amount: "8 oz"
       item: self-raising flour
-    - item: salt
+    - amount: "1 pinch"
+      item: "salt, to taste"
     - item: Groundnut oil (or other high smoke-point oil)
 method:
   - "Fill each hole of a Yorkshire pudding tray about ¼ full with oil, brushing it up the sides."
