@@ -251,9 +251,9 @@ milk will do.
 `golden granulated sugar` · `icing sugar` · `light brown muscovado sugar` ·
 `light brown soft sugar` · `palm sugar` · `white caster sugar`
 
-**Milk:** `almond milk` · `any kind` · `buttermilk` · `coconut milk` ·
-`condensed milk` · `evaporated milk` · `goat's milk` · `oat milk` ·
-`semi-skimmed milk` · `skimmed milk` · `soya milk` ·
+**Milk:** `almond milk` · `any kind` · `any plant-based milk` · `buttermilk` ·
+`coconut milk` · `condensed milk` · `evaporated milk` · `goat's milk` ·
+`oat milk` · `semi-skimmed milk` · `skimmed milk` · `soya milk` ·
 `sweetened condensed milk` · `whole milk`
 
 **Ginger:** `dried ginger` · `fresh ginger` · `ginger paste` · `ground ginger` ·

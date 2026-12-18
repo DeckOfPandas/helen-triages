@@ -55,6 +55,7 @@ canonical:
   citrus_cut:
     - "lime wedge"
     - "lime wedge on rim"
+    - "orange wedge"
     - "lime wheel"
     # Maker's choice, one string.
     - "lime wheel or wedge"
