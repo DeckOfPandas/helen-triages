@@ -701,7 +701,14 @@
   color: $color-clear-text;
 }
 
-.shortlists-share-out[hidden] { display: none; }
+.shortlists-share-out[hidden],
+.shortlists-links[hidden],
+.shortlists-shared[hidden] { display: none; }
+
+.shortlists-links { margin: 0 0 $space-lg; }
+
+// The shopping page's note over a shared link, as on the shortlists page.
+.shortlists-shared { margin: 0 0 $space-xs; }
 
 .shortlists-block {
   display: block;
@@ -733,7 +740,7 @@
 .shortlists-preview {
   margin: 0 0 $space-lg;
   padding: $space-md $space-lg;
-  border: 2px solid $color-text;
+  border: 1px solid $color-border;
   background: $color-surface;
 
   &:focus { outline: none; }

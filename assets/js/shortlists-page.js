@@ -5,8 +5,9 @@
 //
 // The address decides the page: the overview (every list and its cook
 // list), a list's own page at `?list=<id>` (ticking recipes onto its cook
-// list), or a shared link's `?shortlist=…`, which keeps nothing until asked.
-// The shopping list is its own page, food/shortlists-shopping.html.
+// list), or a shared link's `?shortlist=…`, which keeps nothing until asked
+// (`&keep=1`, from the shopping page's "keep these", asks at once). The
+// shopping list is its own page, food/shortlists-shopping.html.
 
 (function () {
   'use strict';
@@ -67,23 +68,8 @@
   // --- which page --------------------------------------------------------------
 
   var share = HTF.listsShare;
-  var bySlug = {};
-  Object.keys(data.titles).forEach(function (url) { bySlug[share.slugOf(url)] = url; });
-
-  // A read link's slugs as this site's recipes, at the link's portions or
-  // each recipe's own, on the cook list as the link says; `missing` counts
-  // the slugs the site lacks.
-  function resolveLink(read) {
-    var items = [];
-    var missing = 0;
-    read.items.forEach(function (item) {
-      var url = bySlug[item.slug];
-      if (!url) { missing += 1; return; }
-      items.push({ recipe: url, portions: item.portions || shop.defaultCount(url), cooking: item.cooking === true });
-    });
-    return { name: read.name, items: items, missing: missing };
-  }
-
+  var resolveLink = data.resolveLink;
+  var sharedQuery = location.search.replace(/[?&]keep=1(?=&|$)/, '').replace(/^&/, '?');
   var fromLink = share.read(location.search);
   var shared = fromLink ? resolveLink(fromLink) : null;
   var listId = shared ? '' : ((/[?&]list=([a-z0-9]+)/.exec(location.search) || [])[1] || '');
@@ -170,7 +156,13 @@
       if (old) old.remove();
     });
     card.setAttribute('data-stored', item.recipe);
-    card.classList.toggle('is-cook', !!(id && item.cooking));
+    card.classList.toggle('is-cook', !!item.cooking);
+    // From a list's page the recipe opens as that list's: its portions, its cook list.
+    var title = card.querySelector('.recipe-title-link');
+    if (title) {
+      if (!title.hasAttribute('data-href')) title.setAttribute('data-href', title.getAttribute('href'));
+      title.setAttribute('href', id ? V.listUrl(title.getAttribute('data-href'), id) : title.getAttribute('data-href'));
+    }
     if (id) {
       card.insertAdjacentHTML('afterbegin', cookBoxHtml(item, data.titles[site]));
       var div = document.createElement('div');
@@ -407,7 +399,8 @@
     crumbsEl.innerHTML = crumbsHtml('shared: ' + sharedName(), '');
     crumbsEl.hidden = false;
     headEl.innerHTML = headingHtml('', markedName(sharedName()));
-    summaryEl.textContent = V.countText(shared.items.length);
+    summaryEl.innerHTML = 'cook list: ' + esc(V.ofText(shared)) + ' · <a class="shortlists-shopping-link" href="' +
+      esc(shoppingUrl + sharedQuery) + '">shopping list →</a>';
     summaryEl.hidden = false;
     overviewEl.hidden = true;
     body.innerHTML = '<p class="shortlists-shared-note">Sent as a link. Nothing is saved until “keep these”.</p>' +
@@ -599,7 +592,7 @@
     }
     if (ev.target.closest('[data-delete]')) { openDelete(listId); return; }
     var shareBtn = ev.target.closest('[data-share-list]');
-    if (shareBtn) copyLink(shareBtn, share.link(location.origin + overviewUrl, lists.get(listId)));
+    if (shareBtn) HTF.listsShop.copy(shareBtn, share.link(location.origin + overviewUrl, lists.get(listId)), announce);
   });
 
   headEl.addEventListener('submit', function (ev) {
@@ -627,22 +620,6 @@
       headEl.querySelector('[data-rename]').focus();
     }
   });
-
-  // "share" copies the list's link, and says so; with no clipboard, the link
-  // is offered to copy by hand.
-  function copyLink(button, link) {
-    var said = button.textContent;
-    function done() {
-      button.textContent = 'copied ✓';
-      announce('Link copied.');
-      setTimeout(function () { button.textContent = said; }, 1500);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(link).then(done, function () { window.prompt('Copy this link:', link); });
-    } else {
-      window.prompt('Copy this link:', link);
-    }
-  }
 
   // --- moving lists ------------------------------------------------
   // A grip with focus moves its row with the up and down arrows, Home and End.
@@ -769,6 +746,9 @@
   var shareOut = root.querySelector('[data-shortlists-share-out]');
   var exportEl = root.querySelector('[data-shortlists-export]');
   var copyBtn = root.querySelector('[data-shortlists-copy]');
+  var linksBtn = root.querySelector('[data-shortlists-show-links]');
+  var linksEl = root.querySelector('[data-shortlists-links]');
+  var canCopy = !!(navigator.clipboard && navigator.clipboard.writeText);
   var importEl = root.querySelector('[data-shortlists-import]');
   var importProblem = root.querySelector('[data-shortlists-import-problem]');
   var previewEl = root.querySelector('[data-shortlists-preview-panel]');
@@ -776,20 +756,31 @@
   var incoming = null;
   var keeping = false;
 
+  // "copy all" copies the block; the links themselves are behind "show
+  // links", and shown from the start where nothing can be copied.
   function renderShare() {
     var all = lists.all();
     shareOut.hidden = !all.length;
     exportEl.value = share.block(pageBase, all);
-    copyBtn.hidden = !all.length || !(navigator.clipboard && navigator.clipboard.writeText);
+    copyBtn.hidden = !canCopy;
+    linksBtn.hidden = !canCopy;
+    if (!canCopy) linksEl.hidden = false;
   }
+
+  linksBtn.addEventListener('click', function () {
+    var open = linksEl.hidden;
+    linksEl.hidden = !open;
+    linksBtn.setAttribute('aria-expanded', String(open));
+    linksBtn.textContent = open ? 'hide links' : 'show links';
+  });
 
   exportEl.addEventListener('focus', function () { exportEl.select(); });
 
   copyBtn.addEventListener('click', function () {
     navigator.clipboard.writeText(exportEl.value).then(function () {
-      copyBtn.textContent = 'copied';
-      announce('Copied.');
-      setTimeout(function () { copyBtn.textContent = 'copy'; }, 1200);
+      copyBtn.textContent = 'copied \u2713';
+      announce('Every list copied.');
+      setTimeout(function () { copyBtn.textContent = 'copy all'; }, 1500);
     }, function () { /* the box is still there to select by hand */ });
   });
 
@@ -950,4 +941,8 @@
 
   render();
   root.hidden = false;
+  if (shared && sharedQuery !== location.search) {
+    if (window.history && history.replaceState) history.replaceState(null, '', overviewUrl + sharedQuery);
+    openPreview([shared], true);
+  }
 })();

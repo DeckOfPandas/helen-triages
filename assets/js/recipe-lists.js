@@ -1,8 +1,9 @@
 // recipe-lists.js: a recipe page and the lists it is on (#1521). MANUAL §8.9.
 //
 // - Opened from a list (`?list=<id>`, the shortlists page's links): a
-//   "← Christmas starters" link back to that list's page, and the scaler shows
-//   and saves that list's portions, so the two pages edit one number. A
+//   "← Christmas starters" link back to that list's page, "cook this" or
+//   "put back" for that list's cook list, and the scaler shows and saves
+//   that list's portions, so the two pages edit one number. A
 //   `makes:` recipe's list keeps batches and its scaler counts the things
 //   made: HTF.listsView converts.
 // - Opened any other way: the scaler changes this page only, and a note
@@ -44,10 +45,20 @@
   /* Built once and rewritten in place: the button may be what the picker is
      open under. */
   var saved = null;
+  var cook = null;
   var open = null;
 
   function buildNote() {
     saved = document.createElement('span');
+    cook = document.createElement('button');
+    cook.type = 'button';
+    cook.className = 'recipe-lists-open';
+    cook.addEventListener('click', function () {
+      var list = fromList();
+      if (!list) return;
+      lists.setCooking(list.id, key, !lists.cooking(list.id, key));
+      paintNote();
+    });
     open = document.createElement('button');
     open.type = 'button';
     open.className = 'recipe-lists-open';
@@ -57,6 +68,7 @@
       if (HTF.shortlistPicker) HTF.shortlistPicker.toggle(button, open);
     });
     note.appendChild(saved);
+    note.appendChild(cook);
     note.appendChild(open);
   }
 
@@ -64,8 +76,13 @@
     if (!note) return;
     if (!open) buildNote();
     var list = fromList();
-    saved.textContent = list ? 'Saved on ' + list.name + '.' : '';
+    var cooking = !!list && lists.cooking(list.id, key);
+    saved.textContent = !list ? '' : cooking ? 'On ' + list.name + '\u2019s cook list \u00b7 ' : 'Saved on ' + list.name + ' \u00b7 ';
     saved.hidden = !list;
+    cook.textContent = cooking ? 'put back' : 'cook this';
+    cook.setAttribute('aria-label', !list ? '' : cooking ? 'put back in the running on ' + list.name :
+      'put on ' + list.name + '\u2019s cook list');
+    cook.hidden = !list;
     var text = list ? '' : V.inListsText(lists.listsWith(key).length);
     open.textContent = text;
     open.hidden = !text;

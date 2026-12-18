@@ -1,7 +1,8 @@
 // shortlists-shop.js: what the shortlists and shopping pages both read from
 // the build (#1521), as HTF.listsShop(measuresEl). MANUAL §8.9. The recipe
 // blob, a shopping-rows instance over it, and a stored address resolved to
-// one the build has (HTF.lists.core.resolve).
+// one the build has (HTF.lists.core.resolve). HTF.listsShop.copy copies a
+// link for either page's "share".
 
 (function () {
   'use strict';
@@ -63,12 +64,47 @@
       return keys;
     }
 
+    // A link HTF.listsShare read, as this build's recipes at the link's
+    // portions or each recipe's own; `missing` counts the slugs it lacks.
+    var bySlug = null;
+    function resolveLink(read) {
+      if (!bySlug) {
+        bySlug = {};
+        known.forEach(function (url) { bySlug[HTF.listsShare.slugOf(url)] = url; });
+      }
+      var items = [];
+      var missing = 0;
+      read.items.forEach(function (item) {
+        var url = bySlug[item.slug];
+        if (!url) { missing += 1; return; }
+        items.push({ recipe: url, portions: item.portions || shop.defaultCount(url), cooking: item.cooking === true });
+      });
+      return { name: read.name, items: items, missing: missing };
+    }
+
     return {
-      shop: shop, titles: titles, hrefs: hrefs, resolve: resolve, lineKeys: lineKeys,
+      shop: shop, titles: titles, hrefs: hrefs, resolve: resolve, lineKeys: lineKeys, resolveLink: resolveLink,
+      pantry: readJson('food-pantry', []).map(function (name) { return String(name).toLowerCase(); }),
       title: function (url) {
         var site = resolve(url);
         return site ? titles[site] : String(url).replace(/\/$/, '').split('/').pop();
       }
     };
+  };
+
+  // "share": the link to the clipboard, and the button says so for a moment;
+  // with no clipboard, it is offered to copy by hand.
+  HTF.listsShop.copy = function (button, link, announce) {
+    var said = button.textContent;
+    function done() {
+      button.textContent = 'copied \u2713';
+      announce('Link copied.');
+      setTimeout(function () { button.textContent = said; }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { window.prompt('Copy this link:', link); });
+    } else {
+      window.prompt('Copy this link:', link);
+    }
   };
 })();

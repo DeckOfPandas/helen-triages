@@ -24,11 +24,16 @@
   var V = HTF.listsView;
   var FIRST_LIST = 'Shortlist';
 
-  // A shared link made before the shortlists page, `food/?shortlist=…`,
-  // opens there, where shared lists are shown.
+  // A link made before the shortlists page, `food/?shortlist=…`, opens the
+  // shopping list with every recipe it names on the cook list; the old
+  // `?shortlist=1`, this browser's own list, opens every cook list's.
   var shortlistsLink = document.querySelector('a[data-shortlists-link]');
-  if (shortlistsLink && /[?&]shortlist=/.test(location.search)) {
-    location.replace(shortlistsLink.href.split(/[?#]/)[0] + location.search + location.hash);
+  var oldSlugs = (/[?&]shortlist=([^&#]*)/.exec(location.search) || [])[1];
+  if (shortlistsLink && oldSlugs !== undefined) {
+    var cookAll = /[?&]cook(ing)?=/.test(location.search) ? '' :
+      '&cook=' + oldSlugs.split(',').map(function () { return '1'; }).join(',');
+    location.replace(shortlistsLink.href.split(/[?#]/)[0] + 'shopping/' +
+      (oldSlugs === '1' ? '' : location.search + cookAll));
     return;
   }
 
@@ -71,8 +76,6 @@
     var only = on.length === 1 && btn.closest('.page-actions') ? lists.get(on[0]) : null;
     var words = V.buttonWords(on.length, into && { name: into.name, on: on.indexOf(into.id) !== -1 },
       only && only.name);
-    // A list's own cards: a quiet way to move the recipe or take it off.
-    if (btn.hasAttribute('data-shortlist-quiet')) words = { word: 'lists', on: false };
     btn.textContent = '';
     var word = document.createElement('span');
     word.className = 'btn-shortlist-word';

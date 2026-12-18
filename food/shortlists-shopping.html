@@ -4,8 +4,9 @@ title: "Shopping list"
 permalink: /food/shortlists/shopping/
 ---
 
-{% comment %} The shopping list for the cook lists (#1521): every list's, or
-   one list's at `?list=<id>`. MANUAL §8.9. The lists are in localStorage, so
+{% comment %} The shopping list for the cook lists (#1521): every list's, one
+   list's at `?list=<id>`, or a shared link's at `?shortlist=…`, which keeps
+   nothing until asked. MANUAL §8.9. The lists are in localStorage, so
    assets/js/shopping-page.js draws it from what every recipe is made of. {% endcomment %}
 {% include food/published-recipes.html %}
 
@@ -19,6 +20,16 @@ permalink: /food/shortlists/shopping/
     <nav class="shortlists-crumbs" aria-label="Shortlists" data-shopping-crumbs></nav>
     <div class="shortlists-head">
       <h1 class="shortlists-heading" id="shortlists-heading" tabindex="-1">shopping list</h1>
+      <span class="shortlists-actions">
+        <button type="button" class="shortlists-text-button" aria-label="copy a link to this shopping list" data-shopping-share hidden>share</button>
+      </span>
+    </div>
+    <div class="shortlists-shared" data-shopping-shared hidden>
+      <p class="shortlists-shared-note">Sent as a link. Nothing is saved until “keep these”.</p>
+      <p class="shortlists-shared-actions">
+        <button type="button" class="shortlists-text-button" data-keep-shared>keep these</button>
+        <button type="button" class="shortlists-text-button" data-drop-shared>not now</button>
+      </p>
     </div>
     <p class="shortlists-summary" data-shopping-summary></p>
 
@@ -27,10 +38,12 @@ permalink: /food/shortlists/shopping/
       <p class="shopping-list-total" hidden></p>
       <p class="shopping-list-untick-row"><button type="button" class="shopping-list-untick" hidden>Untick all</button></p>
     </section>
+    <p class="shortlists-live visually-hidden" aria-live="polite" data-shopping-live></p>
   </div>
 </article>
 
 {% include food/recipe-data.html %}
+<script type="application/json" id="food-pantry">{{ site.data.food.pantry | jsonify }}</script>
 
 {% comment %} In this order: each shopping script reads the one before it as it parses
    (tests/test_site_config.py::test_the_food_shopping_scripts_load_in_dependency_order). {% endcomment %}
@@ -38,4 +51,5 @@ permalink: /food/shortlists/shopping/
 <script src="{{ '/assets/js/food-shopping-list.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/food-shopping-rows.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/shortlists-shop.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/shortlists-share.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/shopping-page.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

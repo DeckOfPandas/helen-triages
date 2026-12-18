@@ -73,6 +73,16 @@ test('an older link with no `cook` reads every recipe as in the running', () => 
     [true, false, false], 'only a 1 is cooking; a short or odd list leaves the rest in the running');
 });
 
+test('the shopping list\'s link is every cook-list row, a recipe on two lists added up', () => {
+  const list = share.cookList([
+    { recipe: '/food/a/', portions: 4 }, { recipe: '/food/b/', portions: 1.5 }, { recipe: '/food/a/', portions: 2 }
+  ], 'cook lists');
+  assert.strictEqual(list.name, 'cook lists');
+  assert.deepStrictEqual(list.items.map((item) => [item.recipe, item.portions, item.cooking]),
+    [['/food/a/', 6, true], ['/food/b/', 1.5, true]]);
+  assert.strictEqual(share.link('https://x/s/', list), 'https://x/s/?shortlist=a,b&portions=6,1.5&cook=1,1&list=cook%20lists');
+});
+
 test('a backup written with the older `cooking` still brings its cook list in', () => {
   assert.deepStrictEqual(share.read('?shortlist=a,b&cooking=0,1').items.map((item) => item.cooking), [false, true]);
 });

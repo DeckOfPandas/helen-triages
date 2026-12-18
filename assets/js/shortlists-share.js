@@ -2,7 +2,8 @@
 // HTF.listsShare. MANUAL §8.9. No DOM and no storage: loaded as a <script>,
 // and by require() in the tests.
 //
-// A list's link is the shortlists page with `?shortlist=slug,slug`, then
+// A list's link is a page's address (the shortlists page's or the shopping
+// list's: a link opens where it was copied) with `?shortlist=slug,slug`, then
 // `&portions=4,1.5` (what each is stored at, in the same order), `&cook=0,1`
 // when any is on the cook list, and `&list=Name`. Slugs, not keys: a slug survives a
 // folder move. A block is one "Name: link" line per list. Reading is lenient:
@@ -39,6 +40,21 @@
       (portions.length ? '&portions=' + portions.join(',') : '') +
       (cooking.indexOf('1') !== -1 ? '&cook=' + cooking.join(',') : '') +
       '&list=' + encodeURIComponent(list.name);
+  }
+
+  /* Rows ({ recipe, portions }) as one list called `name`, all on its cook
+     list, for the shopping list's link: a recipe on two cook lists is one
+     item at the two counts added. */
+  function cookList(rows, name) {
+    var items = [];
+    var at = {};
+    rows.forEach(function (row) {
+      var n = Number(row.portions) || 0;
+      if (Object.prototype.hasOwnProperty.call(at, row.recipe)) { items[at[row.recipe]].portions += n; return; }
+      at[row.recipe] = items.length;
+      items.push({ recipe: row.recipe, portions: n, cooking: true });
+    });
+    return { name: name, items: items };
   }
 
   function block(base, lists) {
@@ -97,5 +113,5 @@
     return out;
   }
 
-  return { slugOf: slugOf, link: link, block: block, read: read, readBlock: readBlock };
+  return { slugOf: slugOf, link: link, block: block, cookList: cookList, read: read, readBlock: readBlock };
 });
