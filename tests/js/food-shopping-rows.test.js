@@ -276,51 +276,71 @@ const ticks = (on) => ({
   rowClass: (key) => (on.includes(key) ? ' is-ticked' : '')
 });
 
-test('each row carries its tick box inside its label, and a ticked row is marked', () => {
+test('each row carries its box, amount and name inside one label, and a ticked row is marked', () => {
   const html = rows().aislesHtml(aisles([['/food/recipes/a/', 4]]), ticks(['onion']));
   assert.ok(html.includes(
     '<li class="shopping-list-row is-ticked"><label class="shopping-list-line">' +
     '<input type="checkbox" class="shopping-list-tick" data-key="onion" checked>' +
-    '<span class="shopping-list-amount">2</span>'), html);
+    '<span class="shopping-list-words"><span class="shopping-list-amount">2</span> ' +
+    '<span class="shopping-list-name">onions</span></span></label>'), html);
   assert.ok(html.indexOf('produce') < html.indexOf('store cupboard'), 'aisles in the declared order');
 });
 
-test('asked for, each row says which recipes it is for, closed until its own chevron opens it', () => {
+test('asked for, each row says how many recipes it is for, closed until that opens it', () => {
   const r = rows();
   const both = aisles([['/food/recipes/a/', 4], ['/food/recipes/cake/', 1]]);
   const closed = r.aislesHtml(both, ticks([]), { open: () => false });
   const flour = closed.slice(closed.indexOf('data-from-toggle="plain flour'));
-  assert.match(flour, /^data-from-toggle="[^"]*" aria-expanded="false" aria-controls="(shopping-from-\d+)" aria-label="which recipes use plain flour"><\/button>/);
+  assert.match(flour, /^data-from-toggle="[^"]*" aria-expanded="false" aria-controls="(shopping-from-\d+)" aria-label="which recipes use plain flour">2 recipes<\/button>/);
   const id = /aria-controls="(shopping-from-\d+)"/.exec(flour)[1];
   assert.ok(closed.includes('<ul class="shopping-list-from" id="' + id + '" hidden>' +
     '<li><a class="shopping-list-recipe-link" href="/food/recipes/a/">Aubergine thing</a></li>' +
     '<li><a class="shopping-list-recipe-link" href="/food/recipes/cake/">'), closed);
-  assert.ok(closed.indexOf('</label><button') !== -1, 'the chevron is outside the label, so it never ticks the row');
+  assert.ok(closed.indexOf('</label><button') !== -1, 'the button is outside the label, so it never ticks the row');
+  assert.match(closed, />1 recipe<\/button>/, 'one recipe is singular');
   const open = r.aislesHtml(both, ticks([]), { open: (key) => key.indexOf('plain flour') === 0 });
   assert.ok(open.includes('id="' + id + '"><li>'), 'a row asked open starts open');
   assert.strictEqual(new Set(closed.match(/id="shopping-from-\d+"/g)).size, closed.match(/id="shopping-from-\d+"/g).length,
     'every breakdown has its own id');
 });
 
-test('with a breakdown, a line has no not-scaled bracket: the breakdown names the recipe already', () => {
-  const html = rows().aislesHtml(aisles([['/food/recipes/a/', 4]]), ticks([]), { open: () => false });
-  assert.ok(!html.includes('shopping-list-unscaled'), html);
-  assert.ok(html.includes('<span class="shopping-list-name">olive oil</span></label><button'), html);
-});
-
-test('not asked for, a row has no breakdown and its markup is as before', () => {
+test('not asked for, a row has no breakdown', () => {
   const html = rows().aislesHtml(aisles([['/food/recipes/a/', 4]]), ticks([]));
   assert.ok(!html.includes('shopping-list-from'), html);
 });
 
-test('an item nobody scaled names its recipe as a link, outside the tick\'s label', () => {
-  const html = rows().aislesHtml(aisles([['/food/recipes/a/', 4]]), ticks([]));
-  assert.ok(html.includes(
-    '<span class="shopping-list-name">olive oil</span></label>' +
-    '<span class="shopping-list-unscaled">(' +
-    '<a class="shopping-list-recipe-link" href="/food/recipes/a/">Aubergine thing</a>)</span>'), html);
-  assert.strictEqual(rows().unscaledNote(aisles([['/food/recipes/a/', 4]])), '(Not scaled: olive oil)');
-  assert.strictEqual(rows().unscaledNote(aisles([['/food/recipes/cookies/', 1]])), '', 'nothing unscaled, no note');
+test('no amount reads "some", and an amount with a part that did not scale adds "+ some"', () => {
+  const r = rows();
+  assert.strictEqual(r.amountText({ totals: [], unquantified: [{ text: '', recipes: 2 }] }), 'some');
+  assert.strictEqual(r.amountText({ totals: [{ text: '125 g' }], unquantified: [{ text: 'a pinch', recipes: 1 }] }), '125 g + some');
+  assert.strictEqual(r.amountText({ totals: [], unquantified: [{ text: 'small bunch', recipes: 1 }, { text: '', recipes: 1 }] }),
+    'small bunch', 'words that are no amount are kept');
+  const html = r.aislesHtml(aisles([['/food/recipes/a/', 4]]), ticks([]));
+  assert.ok(html.includes('<span class="shopping-list-amount">some</span> <span class="shopping-list-name">olive oil</span>'), html);
+  assert.ok(!/Not scaled|shopping-list-unscaled|×/.test(html), 'no bracket, no note, no count of recipes');
+});
+
+test('the pantry\'s rows go last, in a group of their own', () => {
+  const r = rows();
+  const got = r.pantryLast(aisles([['/food/recipes/a/', 4]]), ['olive oil'], 'check the cupboard');
+  const last = got[got.length - 1];
+  assert.strictEqual(last.label, 'check the cupboard');
+  assert.deepStrictEqual(last.items.map((row) => row.label), ['olive oil']);
+  const two = r.pantryLast(aisles([['/food/recipes/a/', 4]]), ['olive oil', 'onion'], 'x');
+  assert.deepStrictEqual(two[two.length - 1].items.map((row) => row.key), ['olive oil', 'onion'], 'alphabetical, across aisles');
+  assert.ok(got.slice(0, -1).every((aisle) => aisle.items.every((row) => row.label !== 'olive oil')), 'out of its aisle');
+  assert.strictEqual(r.pantryLast(aisles([['/food/recipes/a/', 4]]), ['saffron'], 'x').length,
+    aisles([['/food/recipes/a/', 4]]).length, 'no pantry rows, no group');
+});
+
+test('a line shows one price: the middle of its range, or "from" what is known', () => {
+  const r = rows();
+  const html = r.aislesHtml([{ key: 'p', label: 'produce', items: [
+    { key: 'a', label: 'a', totals: [{ text: '1' }], unquantified: [], cost: { min: 1, max: 3, text: 'x' } },
+    { key: 'b', label: 'b', totals: [{ text: '1' }], unquantified: [], cost: { min: 2, max: 2, partial: true, text: 'x' } }
+  ] }], ticks([]));
+  assert.ok(html.includes('<span class="shopping-list-price">£2.00</span>'), html);
+  assert.ok(html.includes('<span class="shopping-list-price">from £2.00</span>'), html);
 });
 
 test('a by-eye measure is totalled to a whole one, from the options handed over', () => {
@@ -342,7 +362,7 @@ test('the juice and the zest of one lemon is one lemon, through the entries', ()
     titles: {}, escape: esc, buildOptions: { aisles: AISLES }
   });
   const html = r.aislesHtml(r.build(r.entries('/r/', 1)), ticks([]));
-  assert.match(html, /<span class="shopping-list-amount">1<\/span><span class="shopping-list-name">lemon<\/span>/);
+  assert.match(html, /<span class="shopping-list-amount">1<\/span> <span class="shopping-list-name">lemon<\/span>/);
   assert.ok(!html.includes('×'), 'the pointer line added a count to the oil');
 });
 
@@ -355,16 +375,13 @@ test('a per-person amount is that many people\'s worth', () => {
   assert.match(html, /1\.5 kg/);
 });
 
-test('a costed total hands back its figure and the sum that names what it left out', () => {
+test('the total is one line: its middle, its range and how many lines are unpriced', () => {
   const r = rows({ buildOptions: { aisles: AISLES, costUnits: {} } });
-  const got = r.total([
-    { label: 'flour', cost: { min: 1, max: 1 } },
+  assert.strictEqual(r.total([
+    { label: 'flour', cost: { min: 1, max: 3 } },
     { label: 'kombu', cost: { unpriced: true } }
-  ]);
-  assert.strictEqual(got.text, 'from £1.00',
-    'a total missing a line is "from" what is known, never "roughly"');
-  assert.deepStrictEqual(Array.from(got.sum.unpricedNames), ['kombu'],
-    'shoppingList.drawTotal names the unpriced lines from this (#1523)');
+  ]).text, 'about £2.00 (£1.00–£3.00), not counting 1 unpriced line');
+  assert.strictEqual(r.total([{ label: 'flour', cost: { min: 1, max: 1 } }]).text, 'about £1.00', 'no range to give');
 });
 
 // --- the shortlists page's columns (#1521) ------------------------------------

@@ -325,12 +325,23 @@
       return foodShoppingList.build(list, options);
     }
 
-    // A row's breakdown: a chevron beside it, and the recipes it is for under
-    // it. Its own button, since a tap on the line ticks it (#1521).
+    /* "125 g": a row's amount. Written words that are no amount, or none,
+       read "some"; a part that did not scale adds "+ some" to what did. */
+    function amountText(row) {
+      var scaled = (row.totals || []).map(function (t) { return t.text; });
+      var loose = row.unquantified || [];
+      if (scaled.length) return scaled.join(' + ') + (loose.length ? ' + some' : '');
+      var written = loose.map(function (u) { return u.text; }).filter(Boolean);
+      return written.length ? written.join(' + ') : 'some';
+    }
+
+    // "2 recipes ▾": a row's breakdown opens from its own button, since a
+    // tap on the line ticks it (#1521).
     function fromToggleHtml(row, id, open) {
       return '<button type="button" class="shopping-list-from-toggle" data-from-toggle="' + esc(row.key) +
         '" aria-expanded="' + open + '" aria-controls="' + id + '" aria-label="' +
-        esc('which recipes use ' + row.label) + '"></button>';
+        esc('which recipes use ' + row.label) + '">' + esc(row.recipes.length +
+        (row.recipes.length === 1 ? ' recipe' : ' recipes')) + '</button>';
     }
 
     // `listsOf(url)`, if given, names the lists a recipe is cooked from.
@@ -343,10 +354,27 @@
         }).join('') + '</ul>';
     }
 
+    /* The pantry's rows (`names`, lowercase, _data/food/pantry.yml) taken
+       out of their aisles into one group at the end, `label`, in the
+       aisles' own alphabetical order. */
+    function pantryLast(aisles, names, label) {
+      var isPantry = function (row) {
+        return names.indexOf(row.key) !== -1 || names.indexOf(String(row.label).toLowerCase()) !== -1;
+      };
+      var pantry = [];
+      var out = aisles.map(function (aisle) {
+        pantry = pantry.concat(aisle.items.filter(isPantry));
+        return { key: aisle.key, label: aisle.label, items: aisle.items.filter(function (row) { return !isPantry(row); }) };
+      }).filter(function (aisle) { return aisle.items.length; });
+      pantry.sort(function (a, b) { return String(a.key).localeCompare(String(b.key)); });
+      return pantry.length ? out.concat([{ key: 'pantry', label: label, items: pantry }]) : out;
+    }
+
     /* The aisles as markup. `ticks` gives each row its box and class (#1457):
        `box(key)` and `rowClass(key)`. `from`, if given, adds each row's
        breakdown: `open(key)` says whether it starts open, and `listsOf`, if
-       given, names each recipe's lists in it. */
+       given, names each recipe's lists in it. The label holds the box, the
+       amount and the name, so all three tick the row. */
     function aislesHtml(aisles, ticks, from) {
       var n = 0;
       return aisles.map(function (aisle) {
@@ -357,48 +385,42 @@
             var broken = from && row.recipes && row.recipes.length;
             var id = 'shopping-from-' + (n += 1);
             var open = !!(broken && from.open(row.key));
-            if (!broken) {
-              return '<li class="shopping-list-row' + ticks.rowClass(row.key) + '">' +
-                rowLineHtml(row, ticks, '') + unscaledHtml(row) + priceHtml(row) + '</li>';
-            }
-            // No not-scaled bracket: the breakdown names every recipe already.
-            return '<li class="shopping-list-row shopping-list-row--from' + ticks.rowClass(row.key) + '">' +
-              '<div class="shopping-list-row-main">' + rowLineHtml(row, ticks, fromToggleHtml(row, id, open)) +
-              priceHtml(row) + '</div>' + fromHtml(row, id, open, from.listsOf) + '</li>';
+            return '<li class="shopping-list-row' + ticks.rowClass(row.key) + '">' +
+              rowLineHtml(row, ticks) + (broken ? fromToggleHtml(row, id, open) : '') + priceHtml(row) +
+              (broken ? fromHtml(row, id, open, from.listsOf) : '') + '</li>';
           }).join('') +
           '</ul></section>';
       }).join('');
     }
 
-    function rowLineHtml(row, ticks, toggle) {
+    function rowLineHtml(row, ticks) {
       return '<label class="shopping-list-line">' + ticks.box(row.key) +
-        '<span class="shopping-list-amount">' + esc(row.text) + '</span>' +
+        '<span class="shopping-list-words"><span class="shopping-list-amount">' + esc(amountText(row)) + '</span> ' +
         '<span class="shopping-list-name">' + esc(row.label) + '</span>' +
-        (row.aside ? '<span class="shopping-list-aside">(' + esc(row.aside) + ')</span>' : '') +
-        '</label>' + toggle;
+        (row.aside ? ' <span class="shopping-list-aside">(' + esc(row.aside) + ')</span>' : '') +
+        '</span></label>';
     }
 
-    // Outside the label, so following a link never ticks the row.
-    function unscaledHtml(row) {
-      if (!row.unscaledRecipes || !row.unscaledRecipes.length) return '';
-      return '<span class="shopping-list-unscaled">(' +
-        row.unscaledRecipes.map(function (url) { return recipeLink(url); }).join(', ') + ')</span>';
+    // One price a line: the middle of its range, or "from" what is known.
+    function lineMoney(cost) {
+      if (cost.partial) return 'from £' + Number(cost.min).toFixed(2);
+      return '£' + ((Number(cost.min) + Number(cost.max)) / 2).toFixed(2);
     }
 
     function priceHtml(row) {
       if (!row.cost || !row.cost.text) return '';
-      return '<span class="shopping-list-price">' + shoppingList.moneyHtml(row.cost.text, esc) + '</span>';
+      return '<span class="shopping-list-price">' + esc(lineMoney(row.cost)) + '</span>';
     }
 
-    // "(Not scaled: salt, olive oil)", or '' where everything scaled.
-    function unscaledNote(aisles) {
-      var names = [];
-      aisles.forEach(function (aisle) {
-        aisle.items.forEach(function (row) {
-          if (row.unquantified.length) names.push(row.label);
-        });
-      });
-      return names.length ? '(Not scaled: ' + names.join(', ') + ')' : '';
+    /* The shop's one total line: "about £352.40 (£301.10–£403.70)", and
+       ", not counting 9 unpriced lines" where any could not be priced. */
+    function totalLine(sum) {
+      var mid = (sum.min + sum.max) / 2;
+      var range = Math.abs(sum.max - sum.min) < 0.005 ? '' :
+        ' (£' + sum.min.toFixed(2) + '\u2013£' + sum.max.toFixed(2) + ')';
+      var n = sum.unpriced || 0;
+      return 'about £' + mid.toFixed(2) + range +
+        (n ? ', not counting ' + n + (n === 1 ? ' unpriced line' : ' unpriced lines') : '');
     }
 
     /* What the shop comes to (#1458): `text`, and the `sum` that
@@ -407,7 +429,7 @@
     function total(rows) {
       var sum = options.costUnits ? foodShoppingList.costTotal(rows) : null;
       if (!sum) return null;
-      return { text: (sum.partial ? '' : 'roughly ') + sum.text, sum: sum };
+      return { text: totalLine(sum), sum: sum };
     }
 
     return {
@@ -420,8 +442,8 @@
       batchCount: batchCount, portionCount: portionCount,
       rowWords: rowWords, rowInner: rowInner, recipeLink: recipeLink,
       boxHtml: boxHtml, unscalableHtml: unscalableHtml, withCost: withCost,
-      entries: entries, build: build, aislesHtml: aislesHtml,
-      unscaledNote: unscaledNote, total: total
+      entries: entries, build: build, aislesHtml: aislesHtml, amountText: amountText,
+      pantryLast: pantryLast, total: total
     };
   }
 
