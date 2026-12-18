@@ -73,6 +73,10 @@ test('an older link with no `cook` reads every recipe as in the running', () => 
     [true, false, false], 'only a 1 is cooking; a short or odd list leaves the rest in the running');
 });
 
+test('a backup written with the older `cooking` still brings its cook list in', () => {
+  assert.deepStrictEqual(share.read('?shortlist=a,b&cooking=0,1').items.map((item) => item.cooking), [false, true]);
+});
+
 test('a slug is the last part of a recipe\'s address, whatever folder it sits in', () => {
   assert.strictEqual(share.slugOf('/helen-triages/food/recipes/a/b/gougeres/'), 'gougeres');
   assert.strictEqual(share.slugOf('/food/recipes/gougeres/?list=l1'), 'gougeres');
