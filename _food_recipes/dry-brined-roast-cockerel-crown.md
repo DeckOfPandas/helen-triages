@@ -54,7 +54,7 @@ method_groups:
       - "Don't rinse the crown; just pat it dry."
       - "Loosen the skin over each breast with fingers, push the butter underneath and smooth it out from the outside."
       - "Sit the crown skin up on the onions and carrots in a roasting tin, with the lemon halves and thyme alongside. Place an in-oven temperature probe."
-      - "Roast at 220°C fan for 20 mins, then the rest at 160°C fan, until the breast reads 63°C, about 1–1¼ hours more. If the skin colours too fast, tent loosely with foil."
+      - "Roast at 220°C fan for 20 mins, then the rest at 160°C fan, until the breast reads 63°C, about 1–1¼ hours more. That is not safe on its own: it is once it has held 65°C or above for 10 mins as it rests. If the skin colours too fast, tent loosely with foil."
       - "Rest on a board, under loosely tented foil, for 30 mins, to 66–68°C."
       - "Check that the lowest reading stays at 65°C or above for 10 mins; if it doesn't, put it back in."
   - name: "Gravy"
