@@ -85,12 +85,13 @@
   }
 
   /* Units that never take a plural: symbols (`ml`, `tbsp`), `each`, the bare
-     count, and the size adjectives standing in for a noun ("4 medium"). Words
-     that do pluralise are absent on purpose; unitLabel's rule handles them. */
+     count, and the size adjectives standing in for a noun ("4 medium", "4
+     thick" slices of brioche). Words that do pluralise are absent on purpose;
+     unitLabel's rule handles them. */
   var SYMBOL_UNITS = {
     ml: true, g: true, cl: true, l: true, oz: true, each: true, '': true,
     kg: true, tsp: true, tbsp: true, cm: true, mm: true,
-    large: true, small: true, medium: true
+    large: true, small: true, medium: true, thick: true, thin: true
   };
 
   /* Singular at one or less: "½ bunch", "¼ handful", "1 dash"; plural above

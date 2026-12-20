@@ -788,6 +788,7 @@ _QUALIFIED_MILK = {
     "whole milk", "semi-skimmed milk", "skimmed milk", "buttermilk",
     "oat milk", "almond milk", "soya milk", "coconut milk", "evaporated milk",
     "condensed milk", "sweetened condensed milk", "goat's milk", "any kind",
+    "any plant-based milk",
 }
 
 

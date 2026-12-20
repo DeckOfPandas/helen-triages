@@ -876,3 +876,11 @@ test('#1474: a rate is not pluralised', () => {
   assert.strictEqual(textOf([ing('2 slices per person', 'bread', 'bakery')], 'bread'),
     '2 slices per person');
 });
+
+test('"thick" and "thin" are sizes, like "large": never pluralised', () => {
+  const brioche = [ing('4 thick', 'slices of day-old brioche', 'other', 2)];
+  assert.strictEqual(textOf(brioche, 'slices of day-old brioche'), '8 thick', 'never "8 thicks"');
+  assert.strictEqual(textOf([ing('3 thin', 'slices of ham', 'other', 2)], 'slices of ham'), '6 thin');
+  assert.strictEqual(textOf([ing('4 thick slices', 'brioche', 'other', 2)], 'brioche'), '8 thick slices',
+    'a written noun still takes its plural');
+});

@@ -852,3 +852,8 @@ test('#1286: a reading the box cannot use gives no mode at all', () => {
   assert.strictEqual(yieldMode({ kind: 'count', base: 0, stem: 'x' }), null);
   assert.strictEqual(yieldMode({}), null);
 });
+
+test('the recipe page scales "4 thick" to "8 thick", a size and not a unit', () => {
+  assert.strictEqual(scaleAmount('4 thick', 2).text, '8 thick');
+  assert.strictEqual(scaleAmount('3 thin', 2).text, '6 thin');
+});

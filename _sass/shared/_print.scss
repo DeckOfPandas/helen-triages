@@ -42,10 +42,11 @@
     display: none;
   }
 
-  // The shortlist's controls cannot be pressed on paper (#546). All three
-  // classes exist on both sites, which is why the rule is here and not in a
-  // site's print partial. The drafts toggle is named, not reached by its
-  // @extend of .btn-shortlist-only, which cannot cross into shared/.
+  // The shortlist's controls cannot be pressed on paper (#546). .btn-shortlist
+  // is on both sites, which is why the rule is here and not in a site's print
+  // partial; the other two are cocktails' (food's drafts control is a switch).
+  // The drafts toggle is named, not reached by its @extend of
+  // .btn-shortlist-only, which cannot cross into shared/.
   .btn-shortlist,
   .btn-shortlist-only,
   .btn-drafts-toggle {

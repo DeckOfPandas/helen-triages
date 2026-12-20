@@ -75,10 +75,9 @@
      never share a class name they could fight over. There is no fallback: a
      page rendered through this layout with no site_key gets no stylesheet at
      all, silently (#204). {% endcomment %}
-  {% comment %} Cache-busted on the build time: without ?v= a browser reuses
-     its stored stylesheet across CSS changes, which looks exactly like a fix
-     that did not work (#333). A query string, not a hashed filename: there is
-     no asset pipeline. {% endcomment %}
+  {% comment %} The stylesheet, the shell's scripts and food's scripts carry ?v=
+     the build time, or a browser reuses a stored copy and a fix looks as if
+     it failed (#333). A query string: there is no asset pipeline. {% endcomment %}
   {% if this_site %}
   <link rel="stylesheet" href="{{ '/assets/css/' | append: this_site.css | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% endif %}
@@ -96,13 +95,21 @@
      tests/test_site_config.py::test_assets_js_loads_before_any_other_script
      guards the order.
   {% endcomment %}
-  <script src="{{ '/assets/js/assets.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/assets.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% comment %} ground-print.js puts the page ground's print on a site whose
      stylesheet declares one (#733). In the head so a kept picture is asked for
      as early as possible; it reads custom properties off the root element and
      touches nothing in the body. After assets.js, which it calls.
   {% endcomment %}
-  <script src="{{ '/assets/js/ground-print.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/ground-print.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% comment %} Food's named shortlists (#1521): the store and what to show for
+     it, in the head because food/shortlists.html's own script calls them as
+     it parses. Neither touches the page until asked. Cocktails keeps its one
+     list (HTF.shortlist in assets.js) until its own move. {% endcomment %}
+  {% if page.site_key == "food" %}
+  <script src="{{ '/assets/js/shortlists-store.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script src="{{ '/assets/js/shortlists-view.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% endif %}
 </head>
 <body>
 
@@ -267,7 +274,7 @@
      because it reads elements from all over the page; assets.js has already
      defined window.HTF in the head.
   {% endcomment %}
-  <script src="{{ '/assets/js/decorations.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/decorations.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
   {% comment %} last-line-rule.js puts the double rule under the last line of a
      wrapped title or heading. In the shared layout because it is
@@ -275,7 +282,7 @@
      none. It measures where lines break, so it runs after {{ content }}'s own
      scripts; cook-timer.js writes a heading's text, and that heading opts out
      with `data-last-line-rule="skip"`. {% endcomment %}
-  <script src="{{ '/assets/js/last-line-rule.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/last-line-rule.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
   {% comment %} card-name-fit.js steps a drink name down a size, or wraps it,
      when it does not fit its tape. Site-agnostic: a page with no
@@ -283,7 +290,7 @@
      HTF.fitCardNames() off that namespace. After {{ content }}'s own scripts,
      because cocktails/index.html loads universe.js, which deals a cloned card
      that this file's load pass must measure. {% endcomment %}
-  <script src="{{ '/assets/js/card-name-fit.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/card-name-fit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
   {% comment %} No chip measurement pass loads here: the dot between mood chips
      is a trailing `::after` on every chip but the last (#846), so nothing
@@ -295,21 +302,25 @@
      cocktail-index.js guards its call with `if (HTF.cardLineBudget)`, so a
      missing tag fails silently.
      {% endcomment %}
-  <script src="{{ '/assets/js/card-line-budget.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/card-line-budget.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
   {% comment %} card-tagline.js wires a drink card's `?`, the tagline mark for
      a device with no hover (#1292). HERE, in the shell, for card-name-fit.js's
      reason: the index card and a drink page's related card are the same card
      (#991), and a page with neither finds nothing. It measures nothing, so its
      place among the passes above does not matter. {% endcomment %}
-  <script src="{{ '/assets/js/card-tagline.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/card-tagline.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
-  {% comment %} shortlist.js wires every `.btn-shortlist` on the page (#546),
-     from the shell because the buttons are spread across layouts and index
-     pages. Below {{ content }} is safe for this script: nothing calls into it
-     at parse time, the store it needs (HTF.shortlist) is in assets.js in the
-     head, and its own wiring waits for DOMContentLoaded. {% endcomment %}
-  <script src="{{ '/assets/js/shortlist.js' | relative_url }}"></script>
+  {% comment %} Every `.btn-shortlist` on the page is wired from the shell, because the
+     buttons are spread across layouts and index pages: on food by
+     shortlist-picker.js and its template (#1521), elsewhere by shortlist.js
+     (#546). Nothing calls into either at parse time. {% endcomment %}
+  {% if page.site_key == "food" %}
+  {% include shortlist-picker.html %}
+  <script src="{{ '/assets/js/shortlist-picker.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% else %}
+  <script src="{{ '/assets/js/shortlist.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% endif %}
 
   {% comment %} The wordmark deliberately differs from page headings (#477);
      the reasoning is beside the values in _sass/shared/_layout.scss.

@@ -761,6 +761,8 @@ top_up_ml:
   champagne:  { ml_min: 75,  ml_max: 100 }
   prosecco:   { ml_min: 75,  ml_max: 100 }
   soda water: { ml_min: 100, ml_max: 150 }
+  # Estimated about 50 ml, not measured: a splash over a spritz.
+  ginger beer: { ml_min: 40,  ml_max: 60 }
 
 # --- which bottles a category is priced from ---
 # Helen's defaults: pricing inputs, never named on a recipe (DECISIONS
