@@ -5423,10 +5423,17 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   `{breast: poultry.crown.hot_oven, legs: poultry.chicken_leg}`, each part's
   lines named by its key and every one opening "out at" ("legs out at
   80–90°C", from the chart's own tender figure, so the pages cannot drift).
-  Turkey's jointed row gives each part its own time line
-  (`CS.partTimes`): the `check_part` (crown) by the row's rate at the entered
-  weight, and the `lead_part` (legs) the same plus its `lead_min`–`lead_max`
-  head start, so both move with the weight. A `disputed` row,
+  Each whole bird (chicken, turkey, duck, goose) has a "Jointed bird" group
+  under its "Whole bird, roasting methods", one `shape: parts` row whose
+  `parts` each get a time line (`CS.partTimes`): a rate at `weight_share` of
+  the bird's weight (turkey's crown, at `carcass_shares.yml`'s
+  `crown_share`, rounded to 0.1 kg), a fixed total, or `lead_min`–`lead_max`
+  on the part before. Each crown is its own WHAT choice (`chicken_crown` and
+  so on), where the weight box is the crown's: one row, group "Crown,
+  roasted", no method name. A row with `measured_on` adds "timing measured on
+  …" when the weight is outside `weight_min`–`weight_max`; a `weight_range`
+  without it is not a measured band and shows nothing. Every whole bird's leg
+  line is "leg out at 75°C or more, best 79–82°C". A `disputed` row,
   with no figure at all, says "cook to target temperature" (lamb breast is
   the one today). Both low-and-slow-then-blast birds point at
   `poultry.whole.low_then_blast`, a breast figure the charts page does not draw.

@@ -287,3 +287,77 @@ references:
   author: Food Network Kitchen
   title: Dry-Brined Turkey Breast with Slow-Roasted Legs
   url: https://www.foodnetwork.com/recipes/food-network-kitchen/dry-brined-turkey-breast-with-slow-roasted-legs-7526414
+- id: M22
+  section: Methods and timings
+  author: Swaledale
+  title: 'How to Cook a Chicken Crown'
+  url: https://journal.swaledale.co.uk/recipes/how-to-cook-a-chicken-crown/
+  check_title: true
+- id: M23
+  section: Methods and timings
+  author: delicious. magazine
+  title: 'Brioche and thyme butter-stuffed chicken crown'
+  url: https://www.deliciousmagazine.co.uk/recipes/brioche-dough/brioche
+  check_title: true
+- id: M24
+  section: Methods and timings
+  author: RecipeTin Eats
+  title: 'Herb Garlic Chicken Marylands'
+  url: https://www.recipetineats.com/herb-garlic-chicken-marylands/
+  check_title: true
+- id: M25
+  section: Methods and timings
+  author: BBC Good Food
+  title: 'Best ever roast duck'
+  url: https://bbcgoodfoodme.com/recipes/best-ever-roast-duck
+  check_title: true
+- id: M26
+  section: Methods and timings
+  author: Gressingham Foodservice
+  title: 'Duck crown'
+  url: https://foodservice.gressinghamduck.co.uk/product/duck-crown/
+  check_title: true
+- id: M27
+  section: Methods and timings
+  author: Raymond Blanc, BBC Good Food
+  title: 'Raymond''s roast goose'
+  url: https://www.bbcgoodfoodme.com/recipes/raymonds-roast-goose/
+  check_title: true
+- id: M28
+  section: Methods and timings
+  author: The Ginger Pig
+  title: 'Roast Goose Breast & Confit Legs'
+  url: https://thegingerpig.co.uk/blogs/recipes/roast-goose-breast-confit-legs/
+  check_title: true
+- id: M29
+  section: Methods and timings
+  author: delicious. magazine
+  title: 'Christmas roast goose'
+  url: https://www.deliciousmagazine.co.uk/recipes/christmas-roast-goose
+  check_title: true
+- id: M30
+  section: Methods and timings
+  author: Well Plated
+  title: 'How Long to Cook a Turkey'
+  url: https://www.wellplated.com/how-long-to-cook-a-turkey/
+  check_title: true
+- id: W1
+  section: Weights
+  author: Murawska & Bochno
+  title: 'Age-related changes in the percentage content of carcass parts in geese'
+  year: 2008
+  url: https://hrcak.srce.hr/file/39275
+  check_title: true
+- id: W2
+  section: Weights
+  author: University of Wisconsin Extension
+  title: 'Bird Breakdown: Exploring Yields and Cuts of Poultry'
+  url: https://livestock.extension.wisc.edu/articles/bird-breakdown-exploring-yields-and-cuts-of-poultry
+  check_title: true
+- id: W3
+  section: Weights
+  author: E3S Web of Conferences
+  title: 'Indicators of meat productivity of turkeys of various crosses'
+  year: 2021
+  url: https://www.e3s-conferences.org/articles/e3sconf/pdf/2021/49/e3sconf_interagromash2021_02019.pdf
+  check_title: true

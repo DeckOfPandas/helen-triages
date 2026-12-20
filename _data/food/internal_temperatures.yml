@@ -160,7 +160,7 @@ poultry:
     rests_to: [72, 74]
     out_at: {hot_oven: [68, 68], low_oven: [70, 70]}
     juicier_option: {out_at: 63, rests_to: [66, 68], condition: "lowest sensor stays at 65 or over for 10 minutes"}
-    rest_min: 20
+    rest_min: {chicken: 15, turkey: 20}
     confidence: medium
     sources: [S1, T14, M12]
   chicken_breast:             # a breast on its own
@@ -186,6 +186,15 @@ poultry:
     rest_min: {duck: 10, goose: 30}
     confidence: {floor: high, best: medium}
     sources: [S1, T23, T24, M7, M8]
+  duck_or_goose_crown:        # legs off, breast pink
+    chart_anchor: duck-and-goose
+    official: all
+    rests_to: [58, 60]
+    out_at: {hot_oven: [55, 55]}
+    carryover: {hot_oven: 4}  # 3–5; no measured figure
+    rest_min: {duck: 10, goose: 30}
+    confidence: {rests_to: medium, carryover: low}
+    sources: [M25, M26, M27]
   duck_leg:                   # roast or crispy. Confit and casserole: no temperature
     chart_anchor: duck-and-goose
     official: all

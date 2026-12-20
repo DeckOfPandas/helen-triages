@@ -175,9 +175,9 @@ test('a level a way of cooking does not reach says so, and names the level', () 
 
 test('birds, slow cooks and fork tests have their own lines', () => {
   assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'poultry.whole.hot_oven', 'rare')),
-    ['breast out at 68°C → rest to 72–74°C', 'leg out at 75°C or more']);
+    ['breast out at 68°C → rest to 72–74°C', 'leg out at 75°C or more, best 79–82°C']);
   assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'poultry.whole_duck_or_goose', 'rare')),
-    ['thigh out at 75°C or more, best 79–82°C']);
+    ['leg out at 75°C or more, best 79–82°C'], 'one leg line for all four birds, never "thigh"');
   assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'slow_cooked', 'rare')), ['tender at 90–95°C']);
   assert.deepStrictEqual(said(CS.tempLines(TEMPS, null, 'rare')), ['until fork-tender']);
 });
@@ -190,14 +190,40 @@ test('a jointed bird gives each part its own out-at line, named by its key', () 
   assert.deepStrictEqual(CS.levelsFor(TEMPS, [{ temp_ref: ref }]), []);
 });
 
-test('a jointed row times each part: the legs are the crown plus their head start', () => {
-  const row = { shape: 'rate', rate_min: 20, rate_max: 20, flat_add: 70,
-    check_part: 'crown', lead_part: 'legs', lead_min: 30, lead_max: 45 };
-  assert.deepStrictEqual(CS.partTimes(row, 2.4, null, [row]),
-    [{ part: 'crown', lo: 118, hi: 118 }, { part: 'legs', lo: 148, hi: 163 }]);
-  assert.deepStrictEqual(CS.partTimes(row, 4, null, [row])[1], { part: 'legs', lo: 180, hi: 195 },
-    'both parts move with the weight');
+const TURKEY_JOINTED = { shape: 'parts', parts: [
+  { part: 'crown', weight_share: 0.67, rate_min: 20, rate_max: 20, flat_add: 70,
+    flat_add_over_kg: 4, flat_add_over: 90 },
+  { part: 'legs', when: 'in first', lead_min: 30, lead_max: 45 }] };
+
+test('a jointed turkey times its crown at two thirds of the bird\'s weight', () => {
+  const [crown, legs] = CS.partTimes(TURKEY_JOINTED, 6, null, [TURKEY_JOINTED]);
+  assert.strictEqual(Math.round(crown.lo), 150, 'a 6 kg bird is a 4 kg crown: 20 × 4 + 70');
+  assert.deepStrictEqual([Math.round(legs.lo), Math.round(legs.hi)], [180, 195],
+    'the legs are the crown plus their 30–45 min head start');
+  assert.strictEqual(legs.check, null, 'only the crown has a check');
+  const big = CS.partTimes(TURKEY_JOINTED, 7.5, null, [TURKEY_JOINTED])[0];
+  assert.strictEqual(Math.round(big.lo), 20 * 5 + 90, 'past a 4 kg crown it adds 90');
+  assert.strictEqual(CS.resolve(TURKEY_JOINTED, 6, null, []).hi, legs.hi, 'the row lasts as long as its longest part');
+});
+
+test('a jointed row of fixed totals keeps its own times and words', () => {
+  const goose = { shape: 'parts', parts: [
+    { part: 'crown', when: 'in after 1h', check_from: 45, total_min: 60, total_max: 65, in_all: false },
+    { part: 'legs', when: 'in first', total_min: 150, total_max: 150, aside: 'they keep cooking while the crown rests' }] };
+  const [crown, legs] = CS.partTimes(goose, 5, null, [goose]);
+  assert.deepStrictEqual([crown.check, crown.lo, crown.hi, crown.inAll], [45, 60, 65, false]);
+  assert.deepStrictEqual([legs.when, legs.lo, legs.inAll, legs.aside],
+    ['in first', 150, true, 'they keep cooking while the crown rests']);
+  assert.strictEqual(CS.checkFrom(goose, 5, null, [goose]), 45);
   assert.strictEqual(CS.partTimes({ shape: 'rate', rate_min: 20, rate_max: 20 }, 2, null, []), null);
+});
+
+test('a weight outside the band a timing was measured on names the band', () => {
+  const row = { weight_min: 4.5, weight_max: 6.5, measured_on: '4.5–6.5 kg birds' };
+  assert.strictEqual(CS.bandNote(row, 2.4), 'timing measured on 4.5–6.5 kg birds');
+  assert.strictEqual(CS.bandNote(row, 7), 'timing measured on 4.5–6.5 kg birds');
+  assert.strictEqual(CS.bandNote(row, 5), null, 'inside the band, no note');
+  assert.strictEqual(CS.bandNote({ weight_min: 4, weight_max: 8 }, 2), null, 'no measured band, no note');
 });
 
 test('the doneness buttons are only the levels the animal has', () => {

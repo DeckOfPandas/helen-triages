@@ -10,6 +10,8 @@ import html
 import pathlib
 import re
 
+import yaml
+
 import pytest
 
 
@@ -286,7 +288,7 @@ import pytest as _pytest  # noqa: E402  (kept local to this appended section)
 
 pytestmark = pytest.mark.food
 
-SHAPES = {"rate", "total", "by_doneness", "relative", "disputed"}
+SHAPES = {"rate", "total", "by_doneness", "relative", "disputed", "parts"}
 
 
 @_pytest.fixture
@@ -597,8 +599,8 @@ def test_every_method_belongs_to_a_declared_group(cooking_methods):
     uses.
     """
     headings = _archive_group_headings()
-    assert len(headings) == 14, (
-        f"expected 14 group headings in the archive, found {len(headings)}"
+    assert len(headings) == 19, (
+        f"expected 19 group headings in the archive, found {len(headings)}"
     )
     declared = set(headings)
     orphans = []
@@ -644,16 +646,40 @@ def test_the_data_file_is_not_empty(cooking_methods):
     Almost every other test here is "for every method…", which is trivially
     true of an empty file, so the shape is asserted before anything about it.
     """
-    assert len(cooking_methods) == 9, (
-        f"expected 9 proteins with timings, found {len(cooking_methods)}: "
+    assert len(cooking_methods) == 13, (
+        f"expected 13 proteins with timings, found {len(cooking_methods)}: "
         f"{sorted(cooking_methods)}"
     )
     total = sum(len(node["methods"]) for node in cooking_methods.values())
-    assert total == 76, (
-        f"expected 76 methods, found {total}: the rows the temperature "
-        f"research settled (model_instructions/RECORD.md), and turkey's "
-        f"jointed row"
+    assert total == 82, (
+        f"expected 82 methods, found {total}: the rows the temperature "
+        f"research settled (model_instructions/RECORD.md), a jointed row per "
+        f"whole bird, and a row per crown"
     )
+
+
+def test_a_jointed_crown_is_timed_at_the_recorded_crown_share(cooking_methods):
+    """A part timed by weight takes its share of the bird from
+    carcass_shares.yml, the sourced figure, never a number of its own."""
+    shares = yaml.safe_load((ROOT / "_data" / "food" / "carcass_shares.yml").read_text(encoding="utf-8"))
+    used, wrong = 0, []
+    for protein, m in _all_methods(cooking_methods):
+        for part in m.get("parts") or []:
+            if "weight_share" in part:
+                used += 1
+                if part["weight_share"] != shares["crown_share"]:
+                    wrong.append(f"{protein}/{m['id']} {part['part']}: {part['weight_share']}")
+    assert used, "no jointed part is timed by weight; turkey's crown should be"
+    assert not wrong, f"not the crown_share {shares['crown_share']}: " + ", ".join(wrong)
+
+
+def test_a_measured_band_has_both_ends(cooking_methods):
+    """The page names a band only when the weight is outside it, so a band
+    with an end missing would never, or always, show."""
+    bad = [f"{p}/{m['id']}" for p, m in _all_methods(cooking_methods)
+           if m.get("measured_on") and not (m.get("weight_min") and m.get("weight_max")
+                                            and m["weight_min"] <= m["weight_max"])]
+    assert not bad, "measured_on without a weight_min–weight_max: " + ", ".join(bad)
 
 
 def test_no_method_takes_the_crown_off_a_roasting_bird(cooking_methods):

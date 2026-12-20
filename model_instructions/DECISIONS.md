@@ -6275,9 +6275,18 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   do."* Its lines read "breast out at …" and "legs out at 80–90°C": *"Every
   temperature line starts with the same verb."* Each part has its own
   approximate time, moving with the weight (Helen, 2026-12-20): the crown's by
-  its rate, and the legs' as the crown's plus their 30–45 min head start,
-  since there is no published per-kilo rate for legs alone (M20, M21).
-  Its name links to Kitchen Notes where that page builds, in text colour.
+  its rate at two thirds of the bird, and the legs' as the crown's plus their
+  30–45 min head start, since there is no published per-kilo rate for legs
+  alone (M20, M21). Chicken, duck and goose have a jointed row too, from
+  their own sources. Its name links to Kitchen Notes where that page builds,
+  in text colour.
+- **2026-12-20 — a crown is its own WHAT choice, where the weight is the
+  crown's; a whole bird's weight is the whole bird's.** Helen's brief: the
+  turkey crown read the box as the crown's weight beside rows reading it as
+  the bird's, *"which makes no sense."* Chicken, turkey, duck and goose crowns
+  each get one row. A jointed crown is two thirds of the bird
+  (`carcass_shares.yml`, W1–W3). A timing measured on a band of weights names
+  the band when the weight is outside it, and keeps its times.
   `test_no_method_takes_the_crown_off_a_roasting_bird`.
 - **2026-12-18 — Kitchen Notes' equilibrium brine has a calculator, in half-gram
   steps.** Helen: *"I have good scales."* The formula and worked example stay

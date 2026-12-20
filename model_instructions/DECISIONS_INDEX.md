@@ -954,6 +954,7 @@ argument and the rules each field is read by.
 - 2026-12-17 · §14 · one red-meat scale, and out-at depends on how it is cooked.
 - 2026-12-18 · §14 · one chart, one cut; the bars are always ways of cooking it.
 - 2026-12-18 · §14 · a bird whose breast and legs want different temperatures is jointed before it cooks, never roasted whole with the crown taken off early.
+- 2026-12-20 · §14 · a crown is its own WHAT choice, where the weight is the crown's; a whole bird's weight is the whole bird's.
 - 2026-12-18 · §14 · Kitchen Notes' equilibrium brine has a calculator, in half-gram steps.
 - 2026-12-18 · §14 · a recipe step says its temperature one way, and never links to the methods page.
 - 2026-12-18 · §14 · the methods page's what, weight and doneness are one control panel, with the link to that animal's charts in it.

@@ -63,16 +63,58 @@
     return null;
   }
 
+  /* A rate's minutes at a weight: per kg, plus flat_add, or flat_add_over
+     once the weight passes flat_add_over_kg. */
+  function rateMinutes(r, kg) {
+    var over = r.flat_add_over_kg && kg > r.flat_add_over_kg;
+    return {
+      lo: r.rate_min * kg + (over ? r.flat_add_over : (r.flat_add || 0)),
+      hi: r.rate_max * kg + (over ? r.flat_add_over : (r.flat_add_max || r.flat_add || 0))
+    };
+  }
+
+  /* A jointed row's times, one per part in its `parts` order: a rate at its
+     weight_share of the bird (to 0.1 kg, so a 6 kg turkey's crown is 4 kg,
+     not 4.02 and past the step), a fixed total, or lead_min–lead_max on top of
+     the part before it. Each carries its check (check_from, else three
+     quarters of a rate part's shortest time), `when` and `aside`. */
+  function partTimes(method, kg, doneness, all) {
+    if (method.shape !== "parts") return null;
+    var out = [];
+    method.parts.forEach(function (p) {
+      var lo, hi, check = p.check_from || null;
+      if (p.rate_min) {
+        var m = rateMinutes(p, Math.round(kg * (p.weight_share || 1) * 10) / 10);
+        lo = m.lo; hi = m.hi;
+        if (!check) check = lo * 0.75;
+      } else if (p.total_min) {
+        lo = p.total_min; hi = p.total_max || p.total_min;
+      } else {
+        var prev = out[out.length - 1];
+        lo = prev.lo + p.lead_min; hi = prev.hi + (p.lead_max || p.lead_min);
+      }
+      out.push({ part: p.part, when: p.when || "", lo: lo, hi: hi, check: check,
+                 inAll: p.in_all !== false, aside: p.aside || "" });
+    });
+    return out;
+  }
+
   /* { ok, lo, hi } for the whole cook, then_ minutes included, and
-     mainLo, the shortest time before the then_ minutes. `disputed` and any
-     unknown shape decline: no confident number from a row with none. */
+     mainLo, the shortest time before the then_ minutes. A jointed row's is
+     its longest part. `disputed` and any unknown shape decline: no
+     confident number from a row with none. */
   function resolve(method, kg, doneness, all) {
     var s = method.shape, lo, hi;
 
-    if (s === "rate" || s === "by_doneness") {
-      var r = s === "rate" ? method : levelRate(method, doneness);
-      lo = r.rate_min * kg + (r.flat_add || 0);
-      hi = r.rate_max * kg + (r.flat_add_max || r.flat_add || 0);
+    if (s === "parts") {
+      var ps = partTimes(method, kg, doneness, all);
+      lo = Math.max.apply(null, ps.map(function (p) { return p.lo; }));
+      hi = Math.max.apply(null, ps.map(function (p) { return p.hi; }));
+      return { ok: true, lo: lo, hi: hi, mainLo: lo };
+    } else if (s === "rate" || s === "by_doneness") {
+      var m = rateMinutes(s === "rate" ? method : levelRate(method, doneness), kg);
+      lo = m.lo;
+      hi = m.hi;
     } else if (s === "total") {
       lo = method.total_min;
       hi = method.total_max;
@@ -95,23 +137,11 @@
     };
   }
 
-  /* A jointed row's times, one per part: the timed part (check_part) takes
-     the row's own resolve(); the part that goes in first (lead_part) takes
-     the same plus its head start, lead_min to lead_max. Null otherwise. */
-  function partTimes(method, kg, doneness, all) {
-    if (!method.lead_part) return null;
-    var r = resolve(method, kg, doneness, all);
-    if (!r.ok) return null;
-    return [
-      { part: method.check_part, lo: r.lo, hi: r.hi },
-      { part: method.lead_part, lo: r.lo + method.lead_min, hi: r.hi + (method.lead_max || method.lead_min) }
-    ];
-  }
-
-  /* Minutes to start checking at: the row's own check_from or
-     check_from_per_kg, else three quarters of the shortest main cook. Null
-     where the row declines. */
+  /* Minutes to start checking at: a jointed row's first part's check, the
+     row's own check_from or check_from_per_kg, else three quarters of the
+     shortest main cook. Null where the row declines. */
   function checkFrom(method, kg, doneness, all) {
+    if (method.shape === "parts") return partTimes(method, kg, doneness, all)[0].check;
     if (method.check_from) return method.check_from;
     if (method.check_from_per_kg) return method.check_from_per_kg * kg;
     var r = resolve(method, kg, doneness, all);
@@ -179,17 +209,14 @@
     if (!hit) return null;
     var n = hit.node, c = hit.cooking;
     if (n.tender) return [{ who: "", act: "tender at " + degrees(n.tender), rest: "" }];
-    if (n.thigh) {
-      return [{ who: "thigh", act: "out at " + n.thigh.at_least + "°C or more",
-                rest: ", best " + degrees(n.thigh.best) }];
-    }
+    var leg = n.leg || n.thigh;
+    var legLine = leg && { who: "leg", act: "out at " + leg.at_least + "°C or more",
+                           rest: ", best " + degrees(leg.best) };
     if (n.breast) {
-      return [
-        { who: "breast", act: "out at " + degrees(n.breast.out_at[c]),
-          rest: " → rest to " + degrees(n.breast.rests_to) },
-        { who: "leg", act: "out at " + n.leg.at_least + "°C or more", rest: "" }
-      ];
+      return [{ who: "breast", act: "out at " + degrees(n.breast.out_at[c]),
+                rest: " → rest to " + degrees(n.breast.rests_to) }, legLine];
     }
+    if (leg) return [legLine];
     if (Array.isArray(n.rests_to)) {
       return [{ who: "", act: "out at " + degrees(n.out_at[c]),
                 rest: " → rest to " + degrees(n.rests_to) }];
@@ -220,6 +247,14 @@
     return seen;
   }
 
+  /* "timing measured on 4.5–6.5 kg birds" where the weight is outside the
+     band a row's timing was measured on; null inside it, or with no band. */
+  function bandNote(method, kg) {
+    if (!method.measured_on) return null;
+    if (kg >= method.weight_min && kg <= method.weight_max) return null;
+    return "timing measured on " + method.measured_on;
+  }
+
   /* Alphabetical by the label you read. */
   function proteinOrder(methodsByKey) {
     return Object.keys(methodsByKey).sort(function (a, b) {
@@ -240,6 +275,7 @@
     levelName: levelName,
     tempLines: tempLines,
     partTimes: partTimes,
+    bandNote: bandNote,
     levelsFor: levelsFor,
     proteinOrder: proteinOrder
   };

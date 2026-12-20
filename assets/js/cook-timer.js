@@ -39,6 +39,7 @@
   var notesUrl = root.getAttribute("data-kitchen-notes");
 
   function nameHtml(method) {
+    if (!method.name) return "";
     if (!notesUrl || !method.kitchen_note) return method.name;
     return "<a href='" + notesUrl + "#" + method.kitchen_note + "'>" + method.name + "</a>";
   }
@@ -67,23 +68,29 @@
     var r = CS.resolve(method, kg, doneness, all);
     var check = CS.checkFrom(method, kg, doneness, all);
     var parts = CS.partTimes(method, kg, doneness, all);
-    var total = function (lo, hi) {
-      return " · <span class='ct-t'>about " + spanHtml(lo, hi) + " in all</span>";
+    var checking = function (mins) {
+      return "start checking at <span class='ct-t'>" + CS.hhmm(mins) + "</span>";
     };
-    var when = check === null
-      ? "cook to target temperature"
-      : parts
-        ? parts[0].part + ": start checking at <span class='ct-t'>" + CS.hhmm(check) + "</span>" +
-          total(parts[0].lo, parts[0].hi) + "</span><span class='ct-check'>" +
-          parts[1].part + ": in first" + total(parts[1].lo, parts[1].hi)
-        : "start checking at <span class='ct-t'>" + CS.hhmm(check) + "</span>" +
-          (r.ok ? total(r.lo, r.hi) : "");
+    var about = function (lo, hi, inAll) {
+      return "<span class='ct-t'>about " + spanHtml(lo, hi) + (inAll ? " in all" : "") + "</span>";
+    };
+    var lines = parts
+      ? parts.map(function (p) {
+          return p.part + ": " + [p.when, p.check === null ? "" : checking(p.check),
+            about(p.lo, p.hi, p.inAll)].filter(Boolean).join(" · ") +
+            (p.aside ? " (" + p.aside + ")" : "");
+        })
+      : [check === null ? "cook to target temperature"
+          : checking(check) + (r.ok ? " · " + about(r.lo, r.hi, true) : "")];
+    var band = CS.bandNote(method, kg);
+    if (band) lines.push(band);
+    var when = lines.join("</span><span class='ct-check'>");
     return "<li class='ct-method'>" +
       "<span class='ct-method-outcome'>" + method.outcome + "</span>" +
       "<span class='ct-method-time'>" + temps +
         "<span class='ct-check'>" + when + "</span>" +
       "</span>" +
-      "<span class='ct-method-name'>" + nameHtml(method) + "</span>" +
+      (method.name ? "<span class='ct-method-name'>" + nameHtml(method) + "</span>" : "") +
       "<span class='ct-method-oven'>" + oven + "</span>" +
     "</li>";
   }
@@ -123,9 +130,9 @@
     var kg = parseFloat(els.weight.value);
 
     /* Relative, not root-relative: JS has no `relative_url`. "Chicken (whole)"
-       names its charts "chicken". */
+       and "Chicken crown" name their charts "chicken". */
     els.chartLink.href = "../internal-temperatures/#" + protein.chart_anchor;
-    els.chartLink.textContent = protein.label.replace(/ \(.*\)$/, "").toLowerCase() +
+    els.chartLink.textContent = protein.label.replace(/ \(.*\)$| crown$/, "").toLowerCase() +
       " temperature charts \u2192";
     drawDoneness(CS.levelsFor(TEMPS, protein.methods));
     els.methods.innerHTML = "";
@@ -173,7 +180,7 @@
 
   /* ?protein=beef from the charts; ?protein=fish or fish-shellfish (a
      recipe's `cooking_methods:`) is the fish entry. */
-  var wanted = (location.search.match(/[?&]protein=([a-z-]+)/) || [])[1];
+  var wanted = (location.search.match(/[?&]protein=([a-z_-]+)/) || [])[1];
   if (wanted === "fish" || wanted === FISH_KEY) els.protein.value = FISH_KEY;
   else if (wanted && METHODS[wanted]) els.protein.value = wanted;
 
