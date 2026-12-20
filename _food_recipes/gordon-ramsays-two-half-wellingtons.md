@@ -89,7 +89,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 ---
 
 <h2 class="recipe-section-heading" id="cooking-wellingtons-to-temperature"><span class="section-heading-text">Cooking Wellingtons to temperature</span></h2>
