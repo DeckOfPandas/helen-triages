@@ -77,8 +77,7 @@
 }
 
 // Which lines are still as written once the portions move. A paragraph of its
-// own, so its sentence cannot push the box along. `.shopping-list-note`
-// matches its type.
+// own, so its sentence cannot push the box along.
 .recipe-scale-note {
   margin: $space-sm 0 0;
   max-width: 65ch;

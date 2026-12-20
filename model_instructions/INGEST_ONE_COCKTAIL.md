@@ -566,7 +566,7 @@ lime twist (discarded) · flamed orange twist · lemon spiral ·
 lemon spiral or mint bouquet ·
 orange peel over the rim (cut to look like a beak)
 
-**Citrus cut:** lime wedge · lime wedge on rim · lime wheel ·
+**Citrus cut:** lime wedge · lime wedge on rim · orange wedge · lime wheel ·
 lime wheel or wedge · lemon wheel · lemon slice · orange slice ·
 orange slice or orange twist · orange wheel · grapefruit crescents ·
 citrus wheel · dehydrated lime slice wheel · half an empty lime shell ·

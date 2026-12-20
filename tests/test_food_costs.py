@@ -221,15 +221,43 @@ def test_the_matcher_prices_each_name_by_its_longest_keyword():
     assert not wrong, "\n".join(wrong)
 
 
+# A name a modifier would claim, and the product it is priced as: beetroot-
+# cured salmon is salmon, not beetroot; bread flour is flour, not bread.
+PRICED_AS = {
+    "beetroot-cured salmon": "smoked salmon",
+    "strong white bread flour": "strong flour",
+    "duck eggs": "eggs",
+    "orange curd": "lemon curd",
+    "pomegranate molasses": "date molasses",
+    "ginger jam": "jam",
+    "tarragon vinegar": "white wine vinegar",
+    "ginger nuts": "digestive biscuits",
+    "sugar snap peas": "sugar snap peas",
+}
+
+
+def test_a_name_is_priced_as_the_thing_bought_not_its_modifier():
+    answers = _ask(sorted(set(PRICED_AS) | set(PRICED_AS.values())))
+    wrong = [f"{name!r} got {answers[name]!r}, not {as_!r}'s {answers[as_]!r}"
+             for name, as_ in PRICED_AS.items() if answers[name] != answers[as_] or answers[as_] is None]
+    assert not wrong, "\n".join(wrong)
+
+
 def test_prices_reach_the_page_only_behind_show_costs():
     """A production build must carry no rate and no unit table (DECISIONS
     §8.2): `site.show_costs` is declared in _config_local.yml alone."""
     prod = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))
     assert not prod.get("show_costs"), "_config.yml must not set show_costs"
-    page = (ROOT / "food" / "index.html").read_text(encoding="utf-8")
-    assert '{% if site.show_costs and ing.rate %},"r":' in page, (
-        "food/index.html emits a rate without the show_costs gate")
-    _assert_gated(page, 'id="food-cost-units"', "food/index.html")
+    # The recipe data both food pages carry, from one include.
+    data = (ROOT / "_includes" / "food" / "recipe-data.html").read_text(encoding="utf-8")
+    assert '{% if site.show_costs and ing.rate %},"r":' in data, (
+        "_includes/food/recipe-data.html emits a rate without the show_costs gate")
+    _assert_gated(data, 'id="food-cost-units"', "_includes/food/recipe-data.html")
+    for name in ("index.html", "shortlists.html"):
+        page = (ROOT / "food" / name).read_text(encoding="utf-8")
+        assert "ing.rate" not in page and 'id="food-cost-units"' not in page, (
+            f"food/{name} emits costs itself: they belong behind the gate in "
+            "_includes/food/recipe-data.html")
 
     # The recipe page's cost line: the footer, its data and its script.
     layout = (ROOT / "_layouts" / "recipe.html").read_text(encoding="utf-8")
