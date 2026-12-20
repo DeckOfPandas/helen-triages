@@ -6284,9 +6284,12 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   crown's; a whole bird's weight is the whole bird's.** Helen's brief: the
   turkey crown read the box as the crown's weight beside rows reading it as
   the bird's, *"which makes no sense."* Chicken, turkey, duck and goose crowns
-  each get one row. A jointed crown is two thirds of the bird
-  (`carcass_shares.yml`, W1–W3). A timing measured on a band of weights names
-  the band when the weight is outside it, and keeps its times.
+  each get one row, reading "out at …" with no "breast". A jointed crown is
+  two thirds of the bird (`carcass_shares.yml`, W1–W3), rounded to 0.1 kg, so
+  a 6 kg turkey is a 4 kg crown and stays below the 4 kg step. The turkey
+  crown checks at three quarters of its time, not a fixed 90 min. A timing
+  measured on a band of weights names the band when the weight is outside
+  it, and keeps its times.
   `test_no_method_takes_the_crown_off_a_roasting_bird`.
 - **2026-12-18 — Kitchen Notes' equilibrium brine has a calculator, in half-gram
   steps.** Helen: *"I have good scales."* The formula and worked example stay
