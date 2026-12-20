@@ -338,7 +338,7 @@ GETS_A_HALF_STEP = {
     "ben-jerrys-sweet-cream-base-3", "bens-chocolate-ice-cream",
     # "1 batch": half a batch is offered where every line halves (#1089).
     "caramel", "cherry-glaze",
-    "chocolate-ganache", "delias-classic-pancakes", "five-spice-powder",
+    "chocolate-ganache", "christmas-chutney-dates-cranberries-clementines", "delias-classic-pancakes", "five-spice-powder",
     "florentines", "gluten-free-crumble-topping", "grandmas-fairy-cakes",
     "henrys-blackberry-gelato-sicilian-style", "henrys-dark-chocolate-almond-truffles",
     "jerrys-chocolate-ice-cream", "macarons", "mixed-spice-powder",
