@@ -595,19 +595,22 @@ def test_a_draft_slug_drops_and_and_with(draft):
 def test_a_draft_has_a_notes_slot_and_no_unlabelled_note(draft):
     """Every draft has a notes slot, and a note with text has a label (#1258).
 
-    `notes: []` is not allowed on a draft: it carries at least the empty pair,
-    which neither layout prints. Imported text is labelled `QQ`, so
+    `notes: []` is not allowed on a draft before 3-keep/: it carries at least
+    the empty pair, which neither layout prints. Imported text is labelled `QQ`, so
     `test_no_qq_placeholder` holds the recipe back until Helen has read it.
     `scripts/tidy_drafts.py --only notes` writes both.
     """
     notes = draft.fm.get("notes")
-    assert notes, (
+    # From 3-keep/ on the published rules hold, and they refuse the empty
+    # pair (test_note_dicts_have_label_and_text), so no notes is allowed there.
+    staged = {"3-keep", "4-promote"} & set(draft.path.parts)
+    assert notes or staged, (
         f"{where_draft(draft)} has `notes: {notes!r}`, so there is nowhere to "
         f"type a note without recalling the YAML shape. Write the empty pair "
         f'-- `- label: ""` / `text: ""` -- or run '
         f"`python3 scripts/tidy_drafts.py --only notes --apply`."
     )
-    for i, note in enumerate(notes, 1):
+    for i, note in enumerate(notes or [], 1):
         if not isinstance(note, dict):
             continue                    # the test above names this one
         assert not note.get("text") or note.get("label"), (
