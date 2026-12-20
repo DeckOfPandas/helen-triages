@@ -356,3 +356,7 @@ article.recipe .recipe-body-content .ct-method-name a {
   color: $color-clear-text;
   margin-top: $space-xs;
 }
+
+.ct-check + .ct-check {
+  margin-top: 0;
+}

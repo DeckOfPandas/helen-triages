@@ -190,6 +190,16 @@ test('a jointed bird gives each part its own out-at line, named by its key', () 
   assert.deepStrictEqual(CS.levelsFor(TEMPS, [{ temp_ref: ref }]), []);
 });
 
+test('a jointed row times each part: the legs are the crown plus their head start', () => {
+  const row = { shape: 'rate', rate_min: 20, rate_max: 20, flat_add: 70,
+    check_part: 'crown', lead_part: 'legs', lead_min: 30, lead_max: 45 };
+  assert.deepStrictEqual(CS.partTimes(row, 2.4, null, [row]),
+    [{ part: 'crown', lo: 118, hi: 118 }, { part: 'legs', lo: 148, hi: 163 }]);
+  assert.deepStrictEqual(CS.partTimes(row, 4, null, [row])[1], { part: 'legs', lo: 180, hi: 195 },
+    'both parts move with the weight');
+  assert.strictEqual(CS.partTimes({ shape: 'rate', rate_min: 20, rate_max: 20 }, 2, null, []), null);
+});
+
 test('the doneness buttons are only the levels the animal has', () => {
   const beef = [{ temp_ref: 'beef.joint.hot_oven' }, { temp_ref: 'slow_cooked' }, { temp_ref: null }];
   assert.deepStrictEqual(CS.levelsFor(TEMPS, beef), ['rare', 'medium_rare', 'well_done']);

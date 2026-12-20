@@ -95,6 +95,19 @@
     };
   }
 
+  /* A jointed row's times, one per part: the timed part (check_part) takes
+     the row's own resolve(); the part that goes in first (lead_part) takes
+     the same plus its head start, lead_min to lead_max. Null otherwise. */
+  function partTimes(method, kg, doneness, all) {
+    if (!method.lead_part) return null;
+    var r = resolve(method, kg, doneness, all);
+    if (!r.ok) return null;
+    return [
+      { part: method.check_part, lo: r.lo, hi: r.hi },
+      { part: method.lead_part, lo: r.lo + method.lead_min, hi: r.hi + (method.lead_max || method.lead_min) }
+    ];
+  }
+
   /* Minutes to start checking at: the row's own check_from or
      check_from_per_kg, else three quarters of the shortest main cook. Null
      where the row declines. */
@@ -226,6 +239,7 @@
     lookup: lookup,
     levelName: levelName,
     tempLines: tempLines,
+    partTimes: partTimes,
     levelsFor: levelsFor,
     proteinOrder: proteinOrder
   };

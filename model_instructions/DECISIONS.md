@@ -6273,9 +6273,10 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   methods gain "Jointed: crown and legs cooked separately", outcome "Breast and
   legs both at their best": *"The outcome says what you get, not what you
   do."* Its lines read "breast out at …" and "legs out at 80–90°C": *"Every
-  temperature line starts with the same verb."* It is timed by the crown and
-  says "legs go in first" in place of a total: there is no published per-kilo
-  rate for legs alone, and the sources (M20, M21) agree only on the order.
+  temperature line starts with the same verb."* Each part has its own
+  approximate time, moving with the weight (Helen, 2026-12-20): the crown's by
+  its rate, and the legs' as the crown's plus their 30–45 min head start,
+  since there is no published per-kilo rate for legs alone (M20, M21).
   Its name links to Kitchen Notes where that page builds, in text colour.
   `test_no_method_takes_the_crown_off_a_roasting_bird`.
 - **2026-12-18 — Kitchen Notes' equilibrium brine has a calculator, in half-gram

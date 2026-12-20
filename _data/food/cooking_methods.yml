@@ -5,8 +5,9 @@
 # first `rate` row in its group, so that row leads it), disputed (no figure).
 # then_min/max   minutes after the main cook: in the total, never the check
 # check_from     minutes, or check_from_per_kg: overrides "start checking at",
-#                otherwise three quarters of the shortest time; check_part
-#                names what it checks, instead_of_total replaces the total
+#                otherwise three quarters of the shortest time
+# check_part, lead_part, lead_min/max   a jointed row: the timed part, and
+#                the part that goes in lead_ minutes before it
 # temp_ref       a ref into internal_temperatures.yml, null for a fork test,
 #                or a map of parts cooked apart ({breast: ref, legs: ref})
 # kitchen_note   the row's Kitchen Notes anchor, linked only where that builds
@@ -319,8 +320,10 @@ turkey:
     rate_min: 20
     rate_max: 20
     flat_add: 70
-    check_part: the crown
-    instead_of_total: legs go in first
+    check_part: crown
+    lead_part: legs
+    lead_min: 30
+    lead_max: 45
     notes: Timed by the crown, as crown_roast (M10). No published per-kilo rate for legs on their own; the sources agree only that they go in first (M20 to 60°C before the breast, M21 about 30 min ahead).
     temp_ref:
       breast: poultry.crown.hot_oven

@@ -52,7 +52,8 @@
 
   /* One method as a block: outcome, name and oven stages on the left; on the
      right one line per temperature instruction, then when to start checking
-     and the estimated time on one small line. */
+     and the estimated time on one small line, or one per part for a jointed
+     row (CS.partTimes). */
   function methodHtml(method, kg, doneness, all) {
     var oven = [].concat(method.oven).map(function (line) {
       return "<span class='ct-oven-line'>" + line + "</span>";
@@ -65,12 +66,18 @@
     }).join("");
     var r = CS.resolve(method, kg, doneness, all);
     var check = CS.checkFrom(method, kg, doneness, all);
+    var parts = CS.partTimes(method, kg, doneness, all);
+    var total = function (lo, hi) {
+      return " · <span class='ct-t'>about " + spanHtml(lo, hi) + " in all</span>";
+    };
     var when = check === null
       ? "cook to target temperature"
-      : "start checking " + (method.check_part ? method.check_part + " " : "") +
-        "at <span class='ct-t'>" + CS.hhmm(check) + "</span>" +
-        (method.instead_of_total ? " · " + method.instead_of_total
-          : r.ok ? " · <span class='ct-t'>about " + spanHtml(r.lo, r.hi) + " in all</span>" : "");
+      : parts
+        ? parts[0].part + ": start checking at <span class='ct-t'>" + CS.hhmm(check) + "</span>" +
+          total(parts[0].lo, parts[0].hi) + "</span><span class='ct-check'>" +
+          parts[1].part + ": in first" + total(parts[1].lo, parts[1].hi)
+        : "start checking at <span class='ct-t'>" + CS.hhmm(check) + "</span>" +
+          (r.ok ? total(r.lo, r.hi) : "");
     return "<li class='ct-method'>" +
       "<span class='ct-method-outcome'>" + method.outcome + "</span>" +
       "<span class='ct-method-time'>" + temps +

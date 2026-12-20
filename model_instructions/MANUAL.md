@@ -5423,9 +5423,10 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   `{breast: poultry.crown.hot_oven, legs: poultry.chicken_leg}`, each part's
   lines named by its key and every one opening "out at" ("legs out at
   80–90°C", from the chart's own tender figure, so the pages cannot drift).
-  Turkey's jointed row is timed by its crown: `check_part` makes it "start
-  checking the crown at …", and `instead_of_total` ("legs go in first")
-  replaces "about … in all", since nothing times the legs. A `disputed` row,
+  Turkey's jointed row gives each part its own time line
+  (`CS.partTimes`): the `check_part` (crown) by the row's rate at the entered
+  weight, and the `lead_part` (legs) the same plus its `lead_min`–`lead_max`
+  head start, so both move with the weight. A `disputed` row,
   with no figure at all, says "cook to target temperature" (lamb breast is
   the one today). Both low-and-slow-then-blast birds point at
   `poultry.whole.low_then_blast`, a breast figure the charts page does not draw.
