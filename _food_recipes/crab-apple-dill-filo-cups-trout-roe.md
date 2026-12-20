@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Little bites of lovely."
 source: "Henry, after Waitrose's crab and avocado croustades"
 source_type: person
@@ -24,7 +24,7 @@ ingredient_groups:
   - name: "filling"
     items:
     - amount: "3 tbsp"
-      item: "thick, full-fat crème fraîche"
+      item: "crème fraîche, thick and full-fat"
     - amount: "2"
       item: "spring onions, finely chopped"
     - amount: "2 tsp"
