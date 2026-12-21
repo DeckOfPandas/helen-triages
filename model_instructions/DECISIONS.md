@@ -986,13 +986,18 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   Helen, of the mackerel's dill halved: *"half a bunch"*. It was "½ bunches".
   Above one is plural ("1½ bunches"). One rule for every unit on both sites:
   `unitLabel` in `assets/js/shopping-list.js`.
-- **2026-11-05 — a weight goes in the amount's bracket, never the item.**
-  Asked whether "fresh dill (approx 25 g)" should scale by the scaler reading
-  item text or by moving the weight, Helen chose *"Move into the amount"*:
-  amount `"1 bunch (about 25 g)"`, item `"fresh dill"`. "approx", "around"
-  and "roughly" become "about". A bracket that says more ("about 150 g
-  each", "or 400 g frozen", "about 60 ml juice") stays in the item.
-  `test_weight_is_in_the_amount_not_the_item` (`tests/test_style.py`).
+- **2026-12-21 — a second measure goes in the amount's bracket, spoon first.**
+  Helen chose *"Move into the amount"* for "fresh dill (approx 25 g)" on
+  2026-11-05, and on 2026-12-21, shown that "6 g fine sea salt, about 1 tsp"
+  scales to "12 g …, about 1 tsp": *"Please make that the rule, and correct
+  at ingestion"*, and of the order, *"Spoon first. And enforce please."* So
+  amount `"1 bunch (about 25 g)"`, item `"fresh dill"`; amount `"1 tsp (6 g)"`,
+  never `"6 g (1 tsp)"`; a cup leads its grams as a spoon does. Neither a
+  bracket nor a comma clause in the item may be only a quantity. "approx",
+  "around" and "roughly" become "about". A measure that says more ("about
+  150 g each", "or 400 g frozen", "about 60 ml juice") stays in the item.
+  `test_weight_is_in_the_amount_not_the_item` and
+  `test_spoon_leads_its_metric_bracket`, on recipes and drafts.
 - **2026-11-11 — numbers in prose: words up to ten, numerals from 11.**
   Helen: *"numbers up to ten in prose are written out, and numbers 11 and
   above are numerals. When numbers are behaving like "2 cm" or "5 g" then

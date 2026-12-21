@@ -288,9 +288,10 @@ else has already done (MANUAL §9.1).
   Where the house name means what the source said -- "light brown sugar" to
   `light brown soft sugar`, "cider vinegar" to `apple cider vinegar` -- write
   the house name and no note.
-- **A weight goes in the amount's bracket, never the item**: amount
-  `"1 bunch (about 25 g)"`, item `"fresh dill"`, so the scaler moves it.
-  "approx" is "about". DECISIONS §5.
+- **A second measure goes in the amount's bracket, never the item**, so the
+  scaler moves it: amount `"1 bunch (about 25 g)"`, item `"fresh dill"`. A
+  spoon or cup leads its metric figure: `"1 tsp (6 g)"`, never `"6 g (1
+  tsp)"` or `"fine sea salt, about 1 tsp"`. "approx" is "about". DECISIONS §5.
 - **A spoon amount takes no "of"**: "2 tbsp oil", never "2 tbsp of the
   oil", in every line but a `QQ original`. DECISIONS §5.
 - **The fan oven temperature**, from the printed pair. Check WHICH is the fan

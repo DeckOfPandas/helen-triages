@@ -156,7 +156,7 @@ argument and the rules each field is read by.
 - 2026-09-06 · §5 · #711 · every note starts with a capital letter and ends with a full stop, on both sites.
 - 2026-11-05 · §5 · a spoon amount takes no "of" — Helen: "Never "2 tbsp of" something.
 - 2026-11-05 · §5 · a scaled amount of one or less is singular: "½ bunch".
-- 2026-11-05 · §5 · a weight goes in the amount's bracket, never the item.
+- 2026-12-21 · §5 · a second measure goes in the amount's bracket, spoon first.
 - 2026-11-11 · §5 · numbers in prose: words up to ten, numerals from 11.
 - 2026-11-11 · §5 · a time straight after its verb takes "for".
 - undated · §5 · Undated — "180°C fan" is correct and is not a conversion; what is banned is a second, conventional-oven temperature beside it, and gas marks always.
