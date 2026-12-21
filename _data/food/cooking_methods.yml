@@ -8,7 +8,8 @@
 #                otherwise three quarters of the shortest time
 # parts          shape parts, a jointed row: one time per part (a rate at
 #                weight_share of the bird, a total, or lead_ minutes on the last)
-# measured_on    the band the timing was measured on, named outside it
+# measured_on    the band the timing was measured on, named outside it;
+#                total_for, the only level the total is sourced for
 # temp_ref       a ref into internal_temperatures.yml, null for a fork test,
 #                or a map of parts cooked apart; kitchen_note, a Kitchen Notes
 #                anchor, linked only where that page builds
@@ -73,7 +74,7 @@ chicken:
     weight_max: 1.8
     measured_on: 1.6–1.8 kg birds
     notes: Very juicy meat; skin crisps at the very end rather than throughout. T14's oven was preheated much hotter, so a cold start may run longer.
-    temp_ref: poultry.whole.low_then_blast
+    temp_ref: poultry.whole.low_blast_end
     confidence: low
     sources: [T14]
   - id: foil_tented_roast
@@ -298,7 +299,7 @@ turkey:
     rate_min: 38
     rate_max: 50
     notes: Very tender, but a long commitment
-    temp_ref: poultry.whole.low_then_blast
+    temp_ref: poultry.whole.low_blast_end
     confidence: medium
   - id: spatchcocked
     name: Spatchcocked
@@ -428,7 +429,7 @@ goose:
     group: Whole bird, roasting methods
     covering: Uncovered during roast
     temp_change: None
-    outcome: Traditional, crispest skin
+    outcome: Crispest skin
     oven:
     - Steam or simmer briefly first
     - 180–200°C fan
@@ -460,12 +461,11 @@ goose:
       check_from: 45
       total_min: 60
       total_max: 65
-      in_all: false
     - part: legs
       when: in first
       total_min: 150
       total_max: 150
-      aside: they keep cooking while the crown rests
+      aside: finishing as the crown rests
     notes: M27 for the method. M29 cross-checks the legs (140°C fan, covered, 2 hours); its crown goes to 75°C, well done, not pink.
     temp_ref:
       breast: poultry.duck_or_goose_crown.hot_oven
@@ -505,7 +505,7 @@ duck:
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: One step down
-    outcome: Fast crisp skin
+    outcome: Crisp skin, moist meat
     oven:
     - 220°C fan for 15–20 min
     - 180°C fan for the rest
@@ -607,11 +607,10 @@ duck:
     oven_basis: stated
     parts:
     - part: crown
-      when: goes in when the legs are tender
+      when: in when the legs are tender
       check_from: 20
       total_min: 25
       total_max: 35
-      in_all: false
     - part: legs
       when: in first
       total_min: 130
@@ -723,7 +722,7 @@ beef:
     name: Standard constant roast
     shape: by_doneness
     timing: ~40 min/kg + 20 min for rare, ~50 min/kg + 25 min for medium
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: None
     outcome: Reliable default
@@ -750,7 +749,7 @@ beef:
     name: High-heat sear, then reduce
     shape: by_doneness
     timing: ~33 min/kg (rare) to 44 min/kg (medium), after a 20 min sear
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: One step down
     outcome: Crusted outside
@@ -779,7 +778,7 @@ beef:
     name: Low-temp roast (reverse method)
     shape: rate
     timing: ~55–75 min/kg (moderate confidence — see note)
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: None
     outcome: Evenest colour throughout
@@ -795,7 +794,7 @@ beef:
     name: Low-temp roast, rest, then hot blast
     shape: rate
     timing: ~55–75 min/kg, then rest and blast
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: One step up at the end
     outcome: Even, with a crust
@@ -815,7 +814,10 @@ beef:
     name: Beef Wellington, 400 g
     shape: total
     timing: ~25–35 min total, per 400 g Wellington
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    weight_min: 0.4
+    weight_max: 0.4
+    measured_on: one 400 g Wellington
+    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
     covering: In its pastry
     temp_change: None
     outcome: Pink fillet, crisp pastry
@@ -969,6 +971,7 @@ pork:
     rate_max: 70
     notes: A bone-in leg with crackling runs much slower than lean loin. Published rates are for well done; medium gets there sooner
     flat_add: 30
+    total_for: well_done
     check_from_per_kg: 40
     temp_ref: pork.joint.hot_oven
     confidence: medium
@@ -1324,6 +1327,7 @@ ham:
     rate_max: 70
     notes: Crisps skin/crackling early if scored
     flat_add: 30
+    total_for: well_done
     check_from_per_kg: 40
     temp_ref: pork.joint.hot_oven
     confidence: medium
@@ -1343,6 +1347,7 @@ ham:
     oven_basis: inferred
     rate_min: 60
     rate_max: 80
+    total_for: well_done
     notes: Very even, tender result
     then_min: 30
     then_max: 35

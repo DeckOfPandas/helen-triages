@@ -11,9 +11,11 @@
 
   /* --- formatting ---------------------------------------------------------
      Minutes are the working unit throughout and only become a figure at the
-     edge. Five-minute granularity: the rates are estimates. */
+     edge: to the minute under 30, where 5 minutes is a large share of the
+     cook (a venison loin's 7–10), and to 5 minutes above, where the rates
+     are estimates. */
   function round5(mins) {
-    return Math.round(mins / 5) * 5;
+    return mins < 30 ? Math.round(mins) : Math.round(mins / 5) * 5;
   }
 
   /* Compact on purpose: "4h50m", "2h", "10m" (DECISIONS §14). */
@@ -43,16 +45,40 @@
 
   var LEVELS = ["blue", "rare", "medium_rare", "medium", "medium_well", "well_done"];
 
-  /* A by_doneness row's rate for this level, or the nearest lower level it
-     has, so a check comes early rather than late; its first level if none
-     is lower. */
-  function levelRate(method, doneness) {
+  /* The level a by_doneness row times this doneness by: the level itself,
+     or the nearest lower level it has, so a check comes early rather than
+     late; its first level if none is lower. */
+  function levelUsed(method, doneness) {
     var bd = method.by_doneness, at = LEVELS.indexOf(doneness), best = null;
     Object.keys(bd).forEach(function (name) {
       var i = LEVELS.indexOf(name);
       if (i <= at && (best === null || i > LEVELS.indexOf(best))) best = name;
     });
-    return bd[best || Object.keys(bd)[0]];
+    return best || Object.keys(bd)[0];
+  }
+
+  function levelRate(method, doneness) {
+    return method.by_doneness[levelUsed(method, doneness)];
+  }
+
+  /* A relative row's multiplier on its base: "Add ~10%" is 1.1. */
+  function relativeMult(method) {
+    var pct = /add ~?(\d+)%/i.exec(method.relative_to || "");
+    return pct ? 1 + parseInt(pct[1], 10) / 100 : 1;
+  }
+
+  /* The level a row's total is for, where that is not the level chosen: a
+     by_doneness row borrowing a lower level's rate, or a row whose only
+     sourced total is `total_for` (pork leg, fresh ham: well done). Null
+     where the total is the chosen level's. */
+  function totalFor(method, doneness, all) {
+    if (!doneness) return null;
+    if (method.shape === "relative") {
+      var base = baseFor(method, all);
+      return base ? totalFor(base, doneness, all) : null;
+    }
+    var level = method.shape === "by_doneness" ? levelUsed(method, doneness) : method.total_for;
+    return level && level !== doneness ? level : null;
   }
 
   /* The first `rate` row in the same group: what a `relative` row borrows. */
@@ -77,7 +103,8 @@
      weight_share of the bird (to 0.1 kg, so a 6 kg turkey's crown is 4 kg,
      not 4.02 and past the step), a fixed total, or lead_min–lead_max on top of
      the part before it. Each carries its check (check_from, else three
-     quarters of a rate part's shortest time), `when` and `aside`. */
+     quarters of a rate part's shortest time), `when`, `aside` and whether
+     its own confidence is low. */
   function partTimes(method, kg, doneness, all) {
     if (method.shape !== "parts") return null;
     var out = [];
@@ -94,7 +121,7 @@
         lo = prev.lo + p.lead_min; hi = prev.hi + (p.lead_max || p.lead_min);
       }
       out.push({ part: p.part, when: p.when || "", lo: lo, hi: hi, check: check,
-                 inAll: p.in_all !== false, aside: p.aside || "" });
+                 aside: p.aside || "", rough: p.confidence === "low" });
     });
     return out;
   }
@@ -121,8 +148,7 @@
     } else if (s === "relative") {
       var base = baseFor(method, all);
       if (!base) return { ok: false };
-      var pct = /add ~?(\d+)%/i.exec(method.relative_to || "");
-      var mult = pct ? 1 + parseInt(pct[1], 10) / 100 : 1;
+      var mult = relativeMult(method);
       var b = resolve(base, kg, doneness, all);
       return { ok: true, lo: b.lo * mult, hi: b.hi * mult, mainLo: b.mainLo * mult };
     } else {
@@ -138,12 +164,19 @@
   }
 
   /* Minutes to start checking at: a jointed row's first part's check, the
-     row's own check_from or check_from_per_kg, else three quarters of the
-     shortest main cook. Null where the row declines. */
+     row's own check_from or check_from_per_kg, a relative row's base's own
+     check times its multiplier, else three quarters of the shortest main
+     cook. Null where the row declines. */
   function checkFrom(method, kg, doneness, all) {
     if (method.shape === "parts") return partTimes(method, kg, doneness, all)[0].check;
     if (method.check_from) return method.check_from;
     if (method.check_from_per_kg) return method.check_from_per_kg * kg;
+    if (method.shape === "relative") {
+      var base = baseFor(method, all);
+      if (base && (base.check_from || base.check_from_per_kg)) {
+        return checkFrom(base, kg, doneness, all) * relativeMult(method);
+      }
+    }
     var r = resolve(method, kg, doneness, all);
     return r.ok ? r.mainLo * 0.75 : null;
   }
@@ -247,6 +280,67 @@
     return seen;
   }
 
+  /* A row's rest in minutes, [lo, hi], from its temperature node's `rest`:
+     one figure or pair, or a map by way of cooking or by bird. A jointed
+     row's is its breast's. Null where nothing is sourced. */
+  function restFor(temps, ref, bird) {
+    if (ref && typeof ref === "object") ref = ref.breast;
+    var hit = lookup(temps, ref);
+    var r = hit && hit.node.rest;
+    if (r && !Array.isArray(r) && typeof r === "object") {
+      r = (hit.cooking && r[hit.cooking] !== undefined) ? r[hit.cooking] : r[bird];
+    }
+    if (r === undefined || r === null) return null;
+    return Array.isArray(r) ? r : [r, r];
+  }
+
+  /* "15–20m", "10m", "45–60m": a rest is short, so it reads in minutes. */
+  function restText(pair) {
+    return (pair[0] === pair[1] ? pair[0] : pair[0] + "–" + pair[1]) + "m";
+  }
+
+  /* A range as HTML that may break only at its dash. */
+  function spanHtml(lo, hi) {
+    return span(lo, hi).split(" – ").map(function (half) {
+      return "<span class='ct-t'>" + half + "</span>";
+    }).join(" – ");
+  }
+
+  /* A row's timing as HTML lines: when to start checking, the cooking time
+     ("in all", or "for well done" where that is the only total), the rest,
+     and "rough guide" where the timing's confidence is low; a jointed row a
+     line per part, the rest on its first; then any weight-band note. */
+  function timingLines(temps, method, kg, doneness, all, bird) {
+    var checking = function (mins) {
+      return "start checking at <span class='ct-t'>" + hhmm(mins) + "</span>";
+    };
+    var about = function (lo, hi, level) {
+      return "<span class='ct-t'>about " + spanHtml(lo, hi) +
+        (level ? " for " + levelName(level).toLowerCase() : " in all") + "</span>";
+    };
+    var rest = restFor(temps, method.temp_ref, bird);
+    var restBit = rest ? "rest " + restText(rest) : "";
+    var rough = method.confidence === "low" ? "rough guide" : "";
+    var parts = partTimes(method, kg, doneness, all);
+    var lines;
+    if (parts) {
+      lines = parts.map(function (p, i) {
+        return p.part + ": " + [p.when, p.check === null ? "" : checking(p.check),
+          about(p.lo, p.hi) + (p.aside ? ", " + p.aside : ""),
+          i === 0 ? restBit : "", (p.rough || rough) ? "rough guide" : ""].filter(Boolean).join(" · ");
+      });
+    } else {
+      var check = checkFrom(method, kg, doneness, all);
+      var r = resolve(method, kg, doneness, all);
+      lines = [check === null ? "no reliable time yet · go by the probe"
+        : [checking(check), r.ok ? about(r.lo, r.hi, totalFor(method, doneness, all)) : "",
+           restBit, rough].filter(Boolean).join(" · ")];
+    }
+    var band = bandNote(method, kg);
+    if (band) lines.push(band);
+    return lines;
+  }
+
   /* "timing measured on 4.5–6.5 kg birds" where the weight is outside the
      band a row's timing was measured on; null inside it, or with no band. */
   function bandNote(method, kg) {
@@ -276,6 +370,10 @@
     tempLines: tempLines,
     partTimes: partTimes,
     bandNote: bandNote,
+    totalFor: totalFor,
+    restFor: restFor,
+    restText: restText,
+    timingLines: timingLines,
     levelsFor: levelsFor,
     proteinOrder: proteinOrder
   };

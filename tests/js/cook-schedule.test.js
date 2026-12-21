@@ -61,10 +61,16 @@ const TEMPS = {
 
 // --- formatting -------------------------------------------------------------
 
-test('hhmm rounds to five minutes and stays compact', () => {
+test('hhmm rounds to five minutes from 30 and stays compact', () => {
   assert.strictEqual(CS.hhmm(99.2), '1h40m');
   assert.strictEqual(CS.hhmm(120), '2h');
-  assert.strictEqual(CS.hhmm(12), '10m');
+  assert.strictEqual(CS.hhmm(32), '30m');
+});
+
+test('under 30 minutes a time rounds to the minute, not to 5', () => {
+  assert.strictEqual(CS.hhmm(12), '12m', 'lamb rack checks at 12 min');
+  assert.strictEqual(CS.span(7, 10), '7m – 10m', 'a venison loin is 7–10 min, as the data says');
+  assert.strictEqual(CS.hhmm(29.4), '29m');
 });
 
 test('span collapses when both ends round alike', () => {
@@ -208,12 +214,13 @@ test('a jointed turkey times its crown at two thirds of the bird\'s weight', () 
 
 test('a jointed row of fixed totals keeps its own times and words', () => {
   const goose = { shape: 'parts', parts: [
-    { part: 'crown', when: 'in after 1h', check_from: 45, total_min: 60, total_max: 65, in_all: false },
-    { part: 'legs', when: 'in first', total_min: 150, total_max: 150, aside: 'they keep cooking while the crown rests' }] };
+    { part: 'crown', when: 'in after 1h', check_from: 45, total_min: 60, total_max: 65 },
+    { part: 'legs', when: 'in first', total_min: 150, total_max: 150, aside: 'finishing as the crown rests',
+      confidence: 'low' }] };
   const [crown, legs] = CS.partTimes(goose, 5, null, [goose]);
-  assert.deepStrictEqual([crown.check, crown.lo, crown.hi, crown.inAll], [45, 60, 65, false]);
-  assert.deepStrictEqual([legs.when, legs.lo, legs.inAll, legs.aside],
-    ['in first', 150, true, 'they keep cooking while the crown rests']);
+  assert.deepStrictEqual([crown.check, crown.lo, crown.hi, crown.rough], [45, 60, 65, false]);
+  assert.deepStrictEqual([legs.when, legs.lo, legs.aside, legs.rough],
+    ['in first', 150, 'finishing as the crown rests', true]);
   assert.strictEqual(CS.checkFrom(goose, 5, null, [goose]), 45);
   assert.strictEqual(CS.partTimes({ shape: 'rate', rate_min: 20, rate_max: 20 }, 2, null, []), null);
 });
@@ -224,6 +231,85 @@ test('a weight outside the band a timing was measured on names the band', () => 
   assert.strictEqual(CS.bandNote(row, 7), 'timing measured on 4.5–6.5 kg birds');
   assert.strictEqual(CS.bandNote(row, 5), null, 'inside the band, no note');
   assert.strictEqual(CS.bandNote({ weight_min: 4, weight_max: 8 }, 2), null, 'no measured band, no note');
+});
+
+test('a relative row starts checking where its base does, not three quarters of the way', () => {
+  const plain = { shape: 'rate', group: 'g', rate_min: 60, rate_max: 70, flat_add: 30, check_from_per_kg: 40 };
+  const glazed = { shape: 'relative', group: 'g', relative_to: 'Same as plain equivalent' };
+  const boneless = { shape: 'relative', group: 'g', relative_to: 'Add ~10% to time vs. same-weight bone-in' };
+  const all = [plain, glazed, boneless];
+  assert.strictEqual(CS.checkFrom(glazed, 2.4, 'medium', all), 96, '40 min/kg, as the plain row');
+  assert.ok(Math.abs(CS.checkFrom(boneless, 2.4, 'medium', all) - 105.6) < 1e-9, 'and 10% more where its time is');
+  const noCheck = { shape: 'rate', group: 'h', rate_min: 60, rate_max: 60, flat_add: 30 };
+  const rel = { shape: 'relative', group: 'h', relative_to: 'Base method + final glazing stage' };
+  assert.strictEqual(CS.checkFrom(rel, 2, null, [noCheck, rel]), 112.5, 'a base with no check: three quarters');
+});
+
+test('a total sourced only for well done says so when another level is chosen', () => {
+  const leg = { shape: 'rate', group: 'g', rate_min: 60, rate_max: 70, total_for: 'well_done' };
+  const glazed = { shape: 'relative', group: 'g', relative_to: 'Same as plain equivalent' };
+  assert.strictEqual(CS.totalFor(leg, 'medium', [leg]), 'well_done');
+  assert.strictEqual(CS.totalFor(leg, 'well_done', [leg]), null, 'well done chosen: the total is in all');
+  assert.strictEqual(CS.totalFor(glazed, 'medium', [leg, glazed]), 'well_done', 'a relative row inherits it');
+  const beef = { shape: 'by_doneness', by_doneness: { rare: {}, medium: {} } };
+  assert.strictEqual(CS.totalFor(beef, 'well_done', [beef]), 'medium', 'well done borrows medium\'s rate');
+  assert.strictEqual(CS.totalFor(beef, 'rare', [beef]), null);
+});
+
+test('a row\'s rest comes from its temperature node, by way of cooking or by bird', () => {
+  const temps = {
+    beef: { joint: { out_at: { hot_oven: {}, low_then_blast: {} }, rest: { hot_oven: [15, 20] } } },
+    poultry: { whole: { breast: { out_at: { hot_oven: [68, 68] } }, rest: { chicken: 15, turkey: [30, 45] } },
+               crown: { out_at: { hot_oven: [68, 68] }, rest: { chicken: 15, turkey: 20 } } },
+    ham: { gammon: { out_at: { roasted: [67, 69] } } }
+  };
+  assert.deepStrictEqual(CS.restFor(temps, 'beef.joint.hot_oven', 'beef'), [15, 20]);
+  assert.strictEqual(CS.restText([15, 20]), '15–20m');
+  assert.strictEqual(CS.restFor(temps, 'beef.joint.low_then_blast', 'beef'), null, 'carved straight after the blast');
+  assert.deepStrictEqual(CS.restFor(temps, 'poultry.whole.hot_oven', 'turkey'), [30, 45]);
+  assert.strictEqual(CS.restText(CS.restFor(temps, 'poultry.crown.hot_oven', 'chicken')), '15m');
+  assert.deepStrictEqual(CS.restFor(temps, { breast: 'poultry.crown.hot_oven', legs: 'x' }, 'turkey'), [20, 20],
+    'a jointed row rests as its crown');
+  assert.strictEqual(CS.restFor(temps, 'ham.gammon.roasted', 'ham'), null, 'nothing sourced, nothing shown');
+});
+
+const text = (html) => html.replace(/<[^>]+>/g, '');
+const LINE_TEMPS = {
+  beef: { joint: { out_at: { hot_oven: {} }, rest: { hot_oven: [15, 20] } } },
+  pork: { joint: { out_at: { hot_oven: {} }, rest: { hot_oven: 15 } } }
+};
+
+test('the timing line ends with the rest, then "rough guide" only where confidence is low', () => {
+  const row = { shape: 'rate', rate_min: 40, rate_max: 40, flat_add: 20, temp_ref: 'beef.joint.hot_oven' };
+  const line = (confidence) => text(CS.timingLines(LINE_TEMPS, { ...row, confidence }, 2, null, [row], 'beef')[0]);
+  assert.strictEqual(line('medium'), 'start checking at 1h15m · about 1h40m in all · rest 15–20m');
+  assert.strictEqual(line('high'), 'start checking at 1h15m · about 1h40m in all · rest 15–20m');
+  assert.strictEqual(line('low'), 'start checking at 1h15m · about 1h40m in all · rest 15–20m · rough guide');
+  const bare = { ...row, temp_ref: 'ham.gammon.roasted', confidence: 'low' };
+  assert.strictEqual(text(CS.timingLines(LINE_TEMPS, bare, 2, null, [bare], 'ham')[0]),
+    'start checking at 1h15m · about 1h40m in all · rough guide', 'no sourced rest, none shown');
+});
+
+test('a well-done-only total names its level, and an untimed row says go by the probe', () => {
+  const leg = { shape: 'rate', rate_min: 60, rate_max: 70, flat_add: 30, check_from_per_kg: 40,
+                total_for: 'well_done', temp_ref: 'pork.joint.hot_oven', confidence: 'medium' };
+  assert.strictEqual(text(CS.timingLines(LINE_TEMPS, leg, 2.4, 'medium', [leg], 'pork')[0]),
+    'start checking at 1h35m · about 2h55m – 3h20m for well done · rest 15m');
+  const breast = { shape: 'disputed', temp_ref: null, confidence: 'low' };
+  assert.strictEqual(text(CS.timingLines(LINE_TEMPS, breast, 2, null, [breast], 'lamb')[0]),
+    'no reliable time yet · go by the probe');
+});
+
+test('a jointed row puts the rest on its crown line', () => {
+  const temps = { poultry: { crown: { out_at: { hot_oven: [68, 68] }, rest: { chicken: 15 } } } };
+  const row = { shape: 'parts', confidence: 'medium',
+    temp_ref: { breast: 'poultry.crown.hot_oven', legs: 'x' },
+    parts: [{ part: 'crown', check_from: 30, total_min: 40, total_max: 50 },
+            { part: 'legs', when: 'in with the crown', total_min: 50, total_max: 55, confidence: 'low' }] };
+  const lines = CS.timingLines(temps, row, 1.8, null, [row], 'chicken').map(text);
+  assert.deepStrictEqual(lines, [
+    'crown: start checking at 30m · about 40m – 50m in all · rest 15m',
+    'legs: in with the crown · about 50m – 55m in all · rough guide']);
 });
 
 test('the doneness buttons are only the levels the animal has', () => {

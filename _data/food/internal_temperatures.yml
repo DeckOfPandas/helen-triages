@@ -20,6 +20,7 @@ cookings:
   low_oven:            {word: low, key: "Low oven (100–140°C fan)"}
   gentle_oven:         {word: gentle, key: "Gentle oven"}
   low_then_blast:      {word: "low, then blast", key: "Low oven, rest, then a hot blast"}
+  low_blast_end:       {word: "low, then blast", key: "Low oven, hot blast at end"}
   wellington:          {word: Wellington, key: "Wellington"}
   rack:                {word: rack, key: "Rack"}
   loin:                {word: loin, key: "Loin, seared then oven"}
@@ -42,10 +43,10 @@ official_line:
     sources: [S1, S2, S3]
   us_fish:
     temp: 63
-    label: "US 63°C"
+    label: "USDA 63°C"
     shaded: true
-    meaning: "The UK gives no temperature for fish, only opaque flesh that flakes easily. 63 is the US figure."
-    sources: [S1, S5]
+    meaning: "The UK gives no temperature for fish, only opaque flesh that flakes easily. 63 is the USDA's figure."
+    sources: [S1, S5, S8]
 
 beef:
   joint:
@@ -60,7 +61,7 @@ beef:
       wellington:     {rare: [38, 40], medium_rare: [42, 44], medium: [48, 50]}
     carryover: {hot_oven: 8, low_oven: 3, low_then_blast: 5, wellington: 12}
     carryover_note: "A big joint resting 45 minutes or more in a hot-oven roast climbs about 10, not 8."
-    rest_min: {hot_oven: 15, low_oven: 15, wellington: 10}
+    rest: {hot_oven: [15, 20], low_oven: [15, 20], wellington: [10, 15]}
     confidence: {rests_to: high, out_at: medium, wellington: medium}
     sources: [T1, T2, T5, T6, T7, T11, T16]
 
@@ -88,7 +89,7 @@ lamb:
       rack:           {rare: [37, 39], medium_rare: [41, 44], medium: [47, 50]}
     carryover: {hot_oven: 10, low_oven: 4, low_then_blast: 5, rack: 13}
     carryover_note: "The leg needs 45–60 minutes of rest to climb the full 10. Carved at 15–20 minutes it has climbed about 6. Well done climbs less, about 8."
-    rest_min: {hot_oven: 45, low_oven: 30, rack: 10}
+    rest: {hot_oven: [45, 60], low_oven: 30, rack: [10, 15]}
     confidence: {rests_to: high, out_at: medium, hot_oven: high, low_oven: low}
     sources: [T3, T4, T10, T13, M15]
 
@@ -105,7 +106,7 @@ venison:
       rack:     {rare: [37, 39], medium_rare: [41, 44], medium: [47, 50]}
     carryover: {hot_oven: 8, low_oven: 3, loin: 5, rack: 13}
     carryover_note: "No well done: venison is too lean. No measured venison figure exists; haunch follows beef, rack follows lamb rack."
-    rest_min: {hot_oven: 20, low_oven: 20, loin: 10, rack: 10}
+    rest: {hot_oven: [15, 20], low_oven: 20, loin: 10, rack: 10}
     confidence: {rests_to: medium, out_at: medium, low_oven: low, rack: low}
     sources: [T12, T4]
 
@@ -122,7 +123,7 @@ pork:
       low_then_blast: {medium: [58, 60], well_done: [68, 70]}
       tenderloin:     {medium: [57, 59], well_done: [67, 69]}
     carryover: {hot_oven: 7, low_oven: 3, low_then_blast: 5, tenderloin: 6}
-    rest_min: {hot_oven: 15, low_oven: 15, tenderloin: 10}
+    rest: {hot_oven: 15, low_oven: 15, tenderloin: 10}
     confidence: {rests_to: high, out_at: medium, low_then_blast: low}
     sources: [T1, M3, S1, S4]
 
@@ -144,14 +145,14 @@ poultry:
     official: all
     breast:
       rests_to: [72, 74]
-      out_at: {hot_oven: [68, 68], low_oven: [70, 70], low_then_blast: [68, 70]}
+      out_at: {hot_oven: [68, 68], low_oven: [70, 70], low_blast_end: [68, 70]}
       # The blast ends the cook, so the rise is nearer the hot oven's: 3–5.
-      carryover: {hot_oven: 5, low_oven: 3, low_then_blast: 4}
+      carryover: {hot_oven: 5, low_oven: 3, low_blast_end: 4}
     leg:
       at_least: 75
       best: [79, 82]
       note: "Take it out AT the figure; no rise to count on."
-    rest_min: {chicken: 15, turkey: 30}
+    rest: {chicken: 15, turkey: [30, 45]}
     confidence: {chicken_breast_reading: high, turkey_breast_reading: medium, leg_floor: high, leg_best: medium}
     sources: [S1, T14, T21, T22]
   crown:                      # chicken, cockerel or turkey, legs off
@@ -159,10 +160,19 @@ poultry:
     official: all
     rests_to: [72, 74]
     out_at: {hot_oven: [68, 68], low_oven: [70, 70]}
-    juicier_option: {out_at: 63, rests_to: [66, 68], condition: "lowest sensor stays at 65 or over for 10 minutes"}
-    rest_min: {chicken: 15, turkey: 20}
+    chart_label: Breast
+    rest: {chicken: 15, turkey: 20}
     confidence: medium
     sources: [S1, T14, M12]
+  breast_held_65:             # chicken or turkey breast, on the bird or a crown
+    chart_anchor: chicken-and-turkey
+    official: all
+    rests_to: [66, 68]
+    out_at: {hot_oven: [63, 63]}
+    carryover: {hot_oven: 4}  # 3–5
+    held: "held 65°C+ for 10 min"
+    confidence: {safety: high, carryover: medium}
+    sources: [S1, S2]
   chicken_breast:             # a breast on its own
     chart_anchor: chicken-and-turkey
     official: all
@@ -183,7 +193,7 @@ poultry:
       at_least: 75
       best: [79, 82]
       note: "Take it out AT the figure; no rise to count on. The breast will be well done."
-    rest_min: {duck: 10, goose: 30}
+    rest: {duck: [10, 20], goose: 30}
     confidence: {floor: high, best: medium}
     sources: [S1, T23, T24, M7, M8]
   duck_or_goose_crown:        # legs off, breast pink
@@ -192,7 +202,7 @@ poultry:
     rests_to: [58, 60]
     out_at: {hot_oven: [55, 55]}
     carryover: {hot_oven: 4}  # 3–5; no measured figure
-    rest_min: {duck: 10, goose: 30}
+    rest: {duck: 10, goose: 30}
     confidence: {rests_to: medium, carryover: low}
     sources: [M25, M26, M27]
   duck_leg:                   # roast or crispy. Confit and casserole: no temperature
@@ -216,7 +226,7 @@ slow_cooked:                  # beef, lamb, pork and venison: one range
   official: none
   tender: [90, 95]
   still_tough: [60, 80]
-  rest_min: 20
+  rest: 20
   note: "Whole joints only. Small pieces (stew, oxtail, belly chunks) take no temperature."
   confidence: high
   sources: [T12, T25, T26]

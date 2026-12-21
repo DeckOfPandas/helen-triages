@@ -42,6 +42,12 @@ references:
   title: EFSA evaluates parasites in fish
   year: 2010
   url: https://www.efsa.europa.eu/en/press/news/biohaz100414
+- id: S8
+  section: Safety
+  author: USDA Food Safety and Inspection Service
+  title: Safe Minimum Internal Temperature Chart
+  url: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart
+  check_title: true
 - id: T1
   section: Temperatures and carryover
   author: Martin Earl, ThermoWorks

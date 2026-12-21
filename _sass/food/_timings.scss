@@ -206,19 +206,22 @@ article.recipe .recipe-body-content .ct-methods {
 // and the method's name (labels), Plex Mono for the temperatures, times and
 // oven stages (figures you act on).
 //
-// The right column spans all three rows, so its four lines cannot push the
-// name and the oven stages down. Below 600px it cannot have a column to
-// itself, so it takes a row of its own under the outcome.
+// The right column spans all three rows, so its lines cannot push the name
+// and the oven stages down, and it has a fixed share of the width, so a long
+// timing line wraps inside it rather than reaching into the left column.
+// Below 600px the block reads as the desktop does, left column then right:
+// outcome, name, oven, then the temperatures and timing.
 .ct-method {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   grid-template-areas: "outcome time" "name time" "oven time";
   column-gap: $space-lg;
   row-gap: $space-xs;
   border-bottom: 1px solid $color-border;
 
   @media (max-width: 600px) {
-    grid-template-areas: "outcome outcome" "time time" "name name" "oven oven";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "outcome" "name" "oven" "time";
   }
 }
 
@@ -264,7 +267,7 @@ article.recipe .recipe-body-content .ct-method-name a {
   @media (max-width: 600px) {
     justify-self: start;
     text-align: left;
-    margin-bottom: $space-sm;
+    margin-top: $space-xs;
   }
 }
 

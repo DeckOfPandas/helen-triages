@@ -44,18 +44,11 @@
     return "<a href='" + notesUrl + "#" + method.kitchen_note + "'>" + method.name + "</a>";
   }
 
-  /* A range may break only at its dash. */
-  function spanHtml(lo, hi) {
-    return CS.span(lo, hi).split(" – ").map(function (half) {
-      return "<span class='ct-t'>" + half + "</span>";
-    }).join(" – ");
-  }
-
   /* One method as a block: outcome, name and oven stages on the left; on the
-     right one line per temperature instruction, then when to start checking
-     and the estimated time on one small line, or one per part for a jointed
-     row (CS.partTimes). */
-  function methodHtml(method, kg, doneness, all) {
+     right one line per temperature instruction, then the timing lines
+     (CS.timingLines). `bird` is the protein key's first word, for a rest
+     kept by bird. */
+  function methodHtml(method, kg, doneness, all, bird) {
     var oven = [].concat(method.oven).map(function (line) {
       return "<span class='ct-oven-line'>" + line + "</span>";
     }).join("");
@@ -65,25 +58,7 @@
         (l.act ? "<b class='ct-temp-act'>" + l.act + "</b>" : "") + l.rest +
       "</span>";
     }).join("");
-    var r = CS.resolve(method, kg, doneness, all);
-    var check = CS.checkFrom(method, kg, doneness, all);
-    var parts = CS.partTimes(method, kg, doneness, all);
-    var checking = function (mins) {
-      return "start checking at <span class='ct-t'>" + CS.hhmm(mins) + "</span>";
-    };
-    var about = function (lo, hi, inAll) {
-      return "<span class='ct-t'>about " + spanHtml(lo, hi) + (inAll ? " in all" : "") + "</span>";
-    };
-    var lines = parts
-      ? parts.map(function (p) {
-          return p.part + ": " + [p.when, p.check === null ? "" : checking(p.check),
-            about(p.lo, p.hi, p.inAll)].filter(Boolean).join(" · ") +
-            (p.aside ? " (" + p.aside + ")" : "");
-        })
-      : [check === null ? "cook to target temperature"
-          : checking(check) + (r.ok ? " · " + about(r.lo, r.hi, true) : "")];
-    var band = CS.bandNote(method, kg);
-    if (band) lines.push(band);
+    var lines = CS.timingLines(TEMPS, method, kg, doneness, all, bird);
     var when = lines.join("</span><span class='ct-check'>");
     return "<li class='ct-method'>" +
       "<span class='ct-method-outcome'>" + method.outcome + "</span>" +
@@ -127,6 +102,7 @@
     }
 
     var protein = METHODS[els.protein.value];
+    var bird = els.protein.value.split("_")[0];
     var kg = parseFloat(els.weight.value);
 
     /* Relative, not root-relative: JS has no `relative_url`. "Chicken (whole)"
@@ -157,7 +133,7 @@
     });
     els.methods.innerHTML = groups.map(function (group) {
       var items = ordered.filter(function (m) { return m.group === group; })
-        .map(function (m) { return methodHtml(m, kg, chosen, protein.methods); }).join("");
+        .map(function (m) { return methodHtml(m, kg, chosen, protein.methods, bird); }).join("");
       return "<section class='ct-group'>" + groupHtml(group) +
         "<ul class='ct-methods'>" + items + "</ul></section>";
     }).join("");
