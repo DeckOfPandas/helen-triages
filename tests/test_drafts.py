@@ -675,6 +675,14 @@ def test_citrus_is_measured_not_squeezed(draft):
     _st.test_citrus_is_measured_not_squeezed(draft)
 
 
+def test_weight_is_in_the_amount_not_the_item(draft):
+    _st.test_weight_is_in_the_amount_not_the_item(draft)
+
+
+def test_spoon_leads_its_metric_bracket(draft):
+    _st.test_spoon_leads_its_metric_bracket(draft)
+
+
 def test_citrus_juice_is_freshly_squeezed(draft):
     _st.test_citrus_juice_is_freshly_squeezed(draft)
 

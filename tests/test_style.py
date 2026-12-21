@@ -1028,25 +1028,46 @@ def test_size_word_is_with_the_count_not_the_item(recipe):
     )
 
 
-# --- a weight belongs in the amount -------------------------------------------
-# DECISIONS §5. The scaler reads only the amount, so a bracket in the item
-# that is nothing but a quantity never moves. "(about 150 g each)", "(or
-# 400 g frozen)" and "(about 60 ml juice)" say something else and stay.
+# --- a second measure belongs in the amount -----------------------------------
+# DECISIONS §5. The scaler reads only the amount, so a quantity in the item,
+# bracketed or a comma clause of its own, never moves. "about 150 g each",
+# "(or 400 g frozen)" and "(about 60 ml juice)" say something else and stay.
 _NUM = r"(?:\d+(?:\.\d+)?[½¼¾⅓⅔]?|[½¼¾⅓⅔])"
-_QTY = rf"{_NUM}(?:\s*[–-]\s*{_NUM})?\s*(?:g|kg|ml|l|litres?|oz|lb|fl oz)"
-_ITEM_WEIGHT = re.compile(
-    rf"\(\s*(?:about|approx\.?|around|roughly|weighing)?\s*{_QTY}"
-    rf"(?:\s+\d+\s*oz)?(?:\s*/\s*{_QTY}(?:\s+\d+\s*oz)?)?(?:\s+in total)?\s*\)")
+_RANGE = rf"{_NUM}(?:\s*[–-]\s*{_NUM})?"
+_QTY = rf"{_RANGE}\s*(?:g|kg|ml|l|litres?|oz|lb|fl oz|tsp|tbsp|cups?)\b"
+_ABOUT = r"(?:about|approx\.?|around|roughly|weighing)?\s*"
+_ITEM_MEASURE = re.compile(
+    rf"\(\s*{_ABOUT}{_QTY}(?:\s+\d+\s*oz)?(?:\s*/\s*{_QTY}(?:\s+\d+\s*oz)?)?"
+    rf"(?:\s+in total)?\s*\)"
+    rf"|(?:^|,)\s*{_ABOUT}{_QTY}(?:\s+in total)?\s*(?=,|$)")
 
 
 def test_weight_is_in_the_amount_not_the_item(recipe):
     bad = [str(item.get("item")) for group in recipe.fm.get("ingredient_groups") or []
            for item in (group.get("items") or [])
-           if isinstance(item, dict) and _ITEM_WEIGHT.search(str(item.get("item", "")))]
+           if isinstance(item, dict) and _ITEM_MEASURE.search(str(item.get("item", "")))]
     assert not bad, (
-        f"{where(recipe)} writes a weight in the item, where the scaler never "
+        f"{where(recipe)} writes a measure in the item, where the scaler never "
         f"moves it: {bad!r}. Put it in the amount's bracket: amount: \"1 bunch "
-        f"(about 25 g)\", item: \"fresh dill\"."
+        f"(about 25 g)\", item: \"fresh dill\"; amount: \"1 tsp (6 g)\", item: "
+        f"\"fine sea salt\"."
+    )
+
+
+# A spoon or cup leads and the metric figure is its bracket (DECISIONS §5).
+_METRIC_BEFORE_SPOON = re.compile(
+    rf"^(?:about\s+)?{_RANGE}\s*(?:g|kg|ml|l)\s*"
+    rf"\(\s*(?:about\s+)?{_RANGE}\s*(?:tsp|tbsp|cups?)\s*\)$")
+
+
+def test_spoon_leads_its_metric_bracket(recipe):
+    bad = [str(item.get("amount")) for group in recipe.fm.get("ingredient_groups") or []
+           for item in (group.get("items") or [])
+           if isinstance(item, dict)
+           and _METRIC_BEFORE_SPOON.match(str(item.get("amount", "")).strip())]
+    assert not bad, (
+        f"{where(recipe)} puts the metric figure before the spoon: {bad!r}. "
+        f"The spoon leads: amount: \"1 tsp (6 g)\", not \"6 g (1 tsp)\"."
     )
 
 
