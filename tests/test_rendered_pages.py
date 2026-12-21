@@ -212,7 +212,7 @@ def test_only_tough_cuts_are_labelled_tender_at(site):
     html = page(site, "/food/reference/internal-temperatures/")
     labelled = sorted(l for l, figs in rows(html) if any(f.startswith("tender at") for f in figs))
     assert labelled == ["Beef, lamb, pork, venison", "Legs and thighs, on their own",
-                        "Legs, on their own", "Slow-cooked"], labelled
+                        "Legs on their own", "Legs, on their own", "Slow-cooked"], labelled
 
 
 # --- the official line ---------------------------------------------------------
@@ -477,8 +477,8 @@ def test_every_icon_partial_class_has_a_styled_base(site):
 
 
 def test_every_chart_line_draws_its_bar(site):
-    """Every line with a figure to act on draws its bar ("not advised" and a
-    bare "rests to" draw none), and every head is followed by a block that
+    """Every line with a figure to act on draws its bar ("not advised", a
+    bare "rests to" and venison's "braise it instead" draw none), and every head is followed by a block that
     draws something. The salmon recipe's ref names no way of cooking, so its
     chart draws every way the node has."""
     for url in ("/food/reference/internal-temperatures/", "/food/recipes/roast-beef-fillet/",
@@ -488,7 +488,7 @@ def test_every_chart_line_draws_its_bar(site):
         lines = chart_lines(fragment)
         assert lines, f"{url}: no chart lines"
         barless = [fig for track, fig in lines
-                   if not fig.startswith(("not advised", "rests to")) and 'class="tc-out-at"' not in track]
+                   if not fig.startswith(("not advised", "rests to", "braise it instead")) and 'class="tc-out-at"' not in track]
         assert not barless, f"{url}: these figures have no bar: {barless}"
         heads = len(re.findall(r'class="tc-head', fragment))
         blocks = len(re.findall(r'class="tc-lines', fragment))

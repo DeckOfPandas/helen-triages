@@ -246,28 +246,28 @@ fish:
     sources: [T1, T15, T17, T19]
   white_fish:                 # the chefs' range
     chart_anchor: fish-other
-    official: none
+    official: us_fish
     rests_to: [54, 60]
     out_at: {hot_oven_or_pan: [49, 55], gentle_oven: [51, 57]}
     confidence: medium
     sources: [T17]
   swordfish:
     chart_anchor: fish-other
-    official: none
+    official: us_fish
     rests_to: [60, 60]
     out_at: {hot_oven_or_pan: [54, 54]}
     confidence: high
     sources: [T18]
   monkfish:
     chart_anchor: fish-other
-    official: none
+    official: us_fish
     rests_to: [60, 60]
     out_at: {hot_oven_or_pan: [55, 55]}
     confidence: low
     sources: [T17]
   tuna:                       # no out-at on purpose: RECORD.md, section 2
     chart_anchor: fish-tuna
-    official: none
+    official: us_fish
     rests_to: {rare: [40, 45], medium_rare: [49, 52], medium: [54, 57]}
     out_at: {}
     confidence: medium

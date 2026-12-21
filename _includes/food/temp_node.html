@@ -7,7 +7,9 @@
    cookings   comma list, in bar order; default every one the node has
    label      the head for a node with one rests-to pair, or one figure
    rename_from / rename_to   a level's name on this chart only
-   suggested  the level a recipe recommends, marked in place
+   suggested  the level a recipe recommends, marked in place ("single" for a
+              node with one rests-to pair)
+   this_cooking   a way of cooking whose line is the recipe's, marked in place
    Variables are prefixed `tn_`: an include writes to the page's scope.
 {% endcomment %}
 {% assign tn = include.node %}
@@ -68,10 +70,10 @@
     <div class="tc-lines" style="--n:{{ tn_n }}; --n2:{{ tn_n | times: 2 | minus: 1 }};">
       {% for tn_c in tn_cks %}
         {% if tn_key == "single" %}{% assign tn_o = tn.out_at[tn_c] %}{% else %}{% assign tn_o = tn.out_at[tn_c][tn_key] %}{% endif %}
-        <div class="tc-line tc-k{{ forloop.index }}">
+        <div class="tc-line tc-k{{ forloop.index }}{% if tn_c == include.this_cooking %} tc-line--this{% endif %}">
           {% comment %} One way of cooking: the heading already names it, so the word cell
              stays, empty, to hold the phone layout's rows. {% endcomment %}
-          <span class="tc-word">{% if tn_cks.size > 1 %}{{ tn_vocab[tn_c].word }}{% endif %}</span>
+          <span class="tc-word">{% if tn_cks.size > 1 %}{{ tn_vocab[tn_c].word }}{% endif %}{% if tn_c == include.this_cooking %}<span class="tc-suggested">this recipe</span>{% endif %}</span>
           <div class="tc-track">
             {% if tn_o %}
               {% if tn_o[1] == nil %}{% assign tn_ob = tn_o[0] %}{% else %}{% assign tn_ob = tn_o[1] %}{% endif %}
@@ -79,7 +81,7 @@
               {% if tn_rt[0] > tn_ob %}<div class="tc-carry" style="--a:{{ tn_ob }}; --b:{{ tn_rt[0] }};"></div>{% endif %}
             {% endif %}
           </div>
-          <span class="tc-fig">{% if tn_o %}{% include food/temp_deg.html p=tn_o %} → {{ tn_rtfig }}{% else %}not advised{% endif %}</span>
+          <span class="tc-fig">{% if tn_o %}{% include food/temp_deg.html p=tn_o %} → {{ tn_rtfig }}{% if tn.held %}, {{ tn.held }}{% endif %}{% else %}not advised{% endif %}</span>
         </div>
       {% endfor %}
       {% if tn_n > 0 %}<div class="tc-rested" style="--a:{{ tn_rt[0] }}; --b:{{ tn_rtb }};"></div>{% endif %}

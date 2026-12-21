@@ -62,7 +62,7 @@ layout: default
            measures the inside of the meat, not the oven. The metadata box keeps the
            "but check" hedge because it qualifies the cook time beside it; body copy
            uses the shorter "(check internal temperatures chart)". {% endcomment %}
-        <span>{{ page.cook_time | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if _temp_node %}, but check <a href="#doneness">internal temperatures chart</a>{% endif %}</span>
+        <span>{{ page.cook_time | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if _temp_node %}, but check the <a href="#doneness">internal temperatures chart</a>{% endif %}</span>
       </li>
     {% endif %}
     {% comment %} No internal-temp cell in this grid: it is read once, while deciding whether
@@ -318,10 +318,10 @@ layout: default
   {% if _temp_node %}
     <div id="doneness" class="recipe-section-temp">
       <h2 class="recipe-section-heading">
-        <span class="section-heading-text">{% if _temp_node.rests_to and _temp_node.rests_to[0] == nil %}Doneness{% else %}Internal temp{% endif %}</span>
+        <span class="section-heading-text">Doneness</span>
       </h2>
     </div>
-    {% include food/doneness_chart.html node=_temp_node cooking=_temp_cooking suggested=page.doneness methods=page.cooking_methods %}
+    {% include food/doneness_chart.html node=_temp_node cooking=_temp_cooking suggested=page.doneness methods=page.cooking_methods this=page.temp_this_recipe %}
   {% endif %}
 
   {% comment %} What it costs (#1458), on a local build only: `site.show_costs` is

@@ -118,6 +118,29 @@ def test_internal_temp_ref_resolves(recipe, internal_temperatures):
     )
 
 
+def test_temp_this_recipe_names_something_its_chart_draws(recipe, internal_temperatures):
+    """`temp_this_recipe` marks the recipe's way on a chart with no levels: a
+    way of cooking the node (or a whole bird's breast) has, or `held_65` on a
+    crown or a whole chicken or turkey. Anything else marks nothing, silently.
+    """
+    from test_reference_data import resolve_ref
+    this = recipe.fm.get("temp_this_recipe")
+    if this is None:
+        return
+    ref = recipe.fm.get("internal_temp_ref")
+    assert ref, f"{where(recipe)} sets `temp_this_recipe` with no `internal_temp_ref`."
+    node, _ = resolve_ref(internal_temperatures, ref)
+    assert node is not None, f"{where(recipe)}: `internal_temp_ref: {ref}` doesn't resolve."
+    if this == "held_65":
+        assert ref.startswith(("poultry.crown", "poultry.whole")) and "duck" not in ref, (
+            f"{where(recipe)}: `held_65` is chicken and turkey breast; {ref} is not.")
+        return
+    ways = (node.get("out_at") or {}) | ((node.get("breast") or {}).get("out_at") or {})
+    assert this in ways, (
+        f"{where(recipe)} sets `temp_this_recipe: {this}`, which {ref} doesn't draw. "
+        f"It has: {sorted(ways)} (or held_65).")
+
+
 # --- duplicate YAML keys are silent data loss ------------------------------
 
 class _StrictLoader(yaml.SafeLoader):

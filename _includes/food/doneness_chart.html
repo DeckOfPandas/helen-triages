@@ -4,6 +4,9 @@
    cooking    the way of cooking the ref ends in, or blank for every one
    suggested  the level the recipe recommends (its `doneness:`), or blank
    methods    the methods page's entry for this animal (its `cooking_methods:`)
+   this       the recipe's `temp_this_recipe`: a way of cooking, whose line is
+              marked "this recipe", or `held_65`, which adds the breast held
+              at 65°C as a row and marks it
 
    Doneness is the eater's choice, so every level is drawn and the
    suggestion is marked in place. The official line is drawn where it covers
@@ -16,12 +19,16 @@
     <div class="tc-plot">
       {% include food/temp_official.html kind=dc.official skip="rolled" %}
       {% if dc.breast %}
-        {% include food/temp_node.html node=dc.breast cookings=dc_cks label="Breast" %}
+        {% include food/temp_node.html node=dc.breast cookings=dc_cks label="Breast" this_cooking=include.this %}
         {% include food/temp_node.html node=dc.leg label="Leg" %}
       {% elsif dc.thigh %}
-        {% include food/temp_node.html node=dc.thigh label="Thigh" %}
+        {% include food/temp_node.html node=dc.thigh label="Leg" %}
       {% else %}
-        {% include food/temp_node.html node=dc cookings=dc_cks label=" " suggested=include.suggested %}
+        {% assign dc_label = dc.chart_label | default: " " %}
+        {% include food/temp_node.html node=dc cookings=dc_cks label=dc_label suggested=include.suggested this_cooking=include.this %}
+      {% endif %}
+      {% if include.this == "held_65" %}
+        {% include food/temp_node.html node=site.data.food.internal_temperatures.poultry.breast_held_65 label="Breast, held at 65°C" suggested="single" %}
       {% endif %}
     </div>
     {% include food/temp_axis.html %}
@@ -47,9 +54,9 @@
      a recipe's own method seldom matches one of ours (DECISIONS §14). {% endcomment %}
   {% if dc_anchor or include.methods %}
     <p class="doneness-more">
-      {%- if dc_anchor %}<a href="{{ '/food/reference/internal-temperatures/' | relative_url }}#{{ dc_anchor }}">more {% if dc_anchor contains "fish" %}fish{% else %}meat{% endif %} temperatures &rarr;</a>{% endif -%}
-      {%- if dc_anchor and include.methods %} · {% endif -%}
-      {%- if include.methods %}<a href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein={{ include.methods }}">cook it another way &rarr;</a>{% endif -%}
+      {%- if dc_anchor %}<a class="doneness-more-link" href="{{ '/food/reference/internal-temperatures/' | relative_url }}#{{ dc_anchor }}">more {% if dc_anchor contains "fish" %}fish{% else %}meat{% endif %} temperatures &rarr;</a>{% endif -%}
+      {%- if dc_anchor and include.methods %}<span class="doneness-more-dot"> · </span>{% endif -%}
+      {%- if include.methods %}<a class="doneness-more-link" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein={{ include.methods }}">cook it another way &rarr;</a>{% endif -%}
     </p>
   {% endif %}
 </div>

@@ -173,6 +173,24 @@ $tc-gridlines: ();
 // A line is its three cells laid straight into the grid above.
 .tc-line { display: contents; }
 
+// On a phone the words and figures sit on lines of their own across the plot,
+// so they carry the chart's ground: the gridlines, the hatching and the
+// official line show only in the bar lane. --tc-ground is the ground under
+// the chart, tinted inside a recipe's box.
+.tc { --tc-ground: #{$color-bg}; }
+
+@media (max-width: $tc-narrow) {
+  .tc-head,
+  .tc-word,
+  .tc-fig {
+    position: relative;
+    background: var(--tc-ground);
+  }
+
+  .tc-word,
+  .tc-fig { align-self: stretch; }
+}
+
 .tc-word {
   grid-column: 1;
   font-family: $font-headings;
@@ -397,6 +415,8 @@ $tc-gridlines: ();
   padding: $space-lg $space-xl $space-md $space-xl;
   background-color: rgba($color-box-tint, $box-tint-opacity);
   border-radius: $radius-sm;
+
+  .tc { --tc-ground: #{color.mix($color-box-tint, $color-bg, $box-tint-opacity * 100%)}; }
 }
 
 .doneness-label {
@@ -423,9 +443,20 @@ $tc-gridlines: ();
   text-align: right;
 }
 
+// Each link whole; on a phone each on its own line, without the dot.
+.doneness-more-link { white-space: nowrap; }
+
+@media (max-width: $tc-narrow) {
+  .doneness-more-dot { display: none; }
+  .doneness-more-link { display: block; }
+  .doneness-more-link + .doneness-more-link,
+  .doneness-more-dot + .doneness-more-link { margin-top: $space-xxs; }
+}
+
 // The recipe's own suggestion is marked in place on the scale, not pulled out
 // into its own box, so its distance from the other levels stays visible.
-.tc-head--suggested + .tc-lines .tc-out-at {
+.tc-head--suggested + .tc-lines .tc-out-at,
+.tc-line--this .tc-out-at {
   // A ring rather than a different hue: same quantity, same meaning.
   box-shadow: 0 0 0 2px $color-bg, 0 0 0 4px rgba($color-blinging-blackberry, 0.45);
 }

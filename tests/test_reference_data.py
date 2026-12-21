@@ -112,10 +112,13 @@ def test_every_pair_is_a_pair_the_right_way_round(internal_temperatures):
 def test_every_temperature_fits_on_the_chart_axis(internal_temperatures):
     """A figure off the axis draws its bar off the track, over the row's word.
     The bounds are read from the stylesheet. The lowest figure is lamb rack
-    rare, 37°C, so the axis can start at 35."""
+    rare, 37°C, so the axis can start at 35. A `rest` is minutes, not a
+    temperature."""
     lo, hi = _axis_bounds()
     outside = []
     for path, pair in _pairs(internal_temperatures):
+        if "rest" in path:
+            continue
         for value in pair:
             if value is not None and not (lo <= value <= hi):
                 outside.append(f"{'.'.join(path)} = {value:g}°C")
@@ -203,7 +206,8 @@ OFFICIAL = {
     "beef.joint": "rolled", "lamb.joint": "rolled", "venison.joint": "rolled",
     "pork.joint": "all", "poultry.whole": "all", "poultry.crown": "all",
     "poultry.duck_breast": "all", "poultry.whole_duck_or_goose": "all",
-    "fish.salmon": "us_fish", "steak": "none", "fish.tuna": "none",
+    "fish.salmon": "us_fish", "fish.white_fish": "us_fish", "fish.tuna": "us_fish",
+    "steak": "none", "poultry.breast_held_65": "all",
 }
 
 
@@ -224,7 +228,7 @@ def test_the_official_lines_say_what_the_advice_says(internal_temperatures):
     assert set(lines) == OFFICIAL_KINDS - {"none"}
     assert (lines["all"]["temp"], lines["all"]["shaded"]) == (70, True)
     assert (lines["rolled"]["temp"], lines["rolled"]["shaded"]) == (70, False)
-    assert lines["us_fish"] == {**lines["us_fish"], "temp": 63, "label": "US 63°C", "shaded": True}
+    assert lines["us_fish"] == {**lines["us_fish"], "temp": 63, "label": "USDA 63°C", "shaded": True}
 
 
 def test_no_page_calls_the_fish_line_FSA():
@@ -236,9 +240,14 @@ def test_no_page_calls_the_fish_line_FSA():
     assert not hits, hits
 
 
+# Every level under the line on purpose: tuna is served rare (DECISIONS §14).
+ALL_UNDER_THE_LINE = {"fish.tuna"}
+
+
 def test_a_shaded_line_on_a_spectrum_excludes_something(internal_temperatures):
     """Shading no level falls under is decoration, and implies a check that
-    found nothing; shading every level falls under is a wrong figure."""
+    found nothing; shading every level falls under is a wrong figure, unless
+    the node is named in ALL_UNDER_THE_LINE."""
     lines = internal_temperatures["official_line"]
     problems = []
     for path, node in _spectra(internal_temperatures):
@@ -248,7 +257,7 @@ def test_a_shaded_line_on_a_spectrum_excludes_something(internal_temperatures):
         tops = {lvl: pair[1] or pair[0] for lvl, pair in node["rests_to"].items()}
         if all(t >= line["temp"] for t in tops.values()):
             problems.append(f"{'.'.join(path)}: nothing rests under {line['temp']}")
-        if all(t < line["temp"] for t in tops.values()):
+        if all(t < line["temp"] for t in tops.values()) and ".".join(path) not in ALL_UNDER_THE_LINE:
             problems.append(f"{'.'.join(path)}: nothing clears {line['temp']}")
     assert not problems, "\n  ".join(problems)
 
