@@ -51,7 +51,7 @@ ingredient_groups:
       item: "coriander, roughly chopped"
 method:
   - "Cook the rinsed rice in a covered saucepan, with some salt, and leave to steam with the lid on."
-  - "Season the salmon. Simmer the soy, garlic, ginger, lime zest and juice, oyster sauce, and sugar into a glaze, then brush it over the salmon and bake at 200°C fan for 10–12 mins, checking from 8, until the thickest part reads [45–49°C for medium](#doneness)."
+  - "Season the salmon. Simmer the soy, garlic, ginger, lime zest and juice, oyster sauce, and sugar into a glaze, then brush it over the salmon and bake at 200°C fan for 10–12 mins, checking from 8, until the thickest part reads [45–49°C for medium](#doneness). Rest for 5 mins, until it reads 53–57°C, before flaking."
   - "Toast the sesame seeds, mix most into the yoghurt with the sesame oil and salt, then toss with the cucumber slices and scatter the rest over."
   - "Curl the spring onion strips in iced water, microwave the edamame and season, then drain the spring onions and toss with the coriander."
   - "Flake the salmon over the rice, then top with the greens, with the yoghurt dressing, edamame and lime wedges on the side."
@@ -61,6 +61,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

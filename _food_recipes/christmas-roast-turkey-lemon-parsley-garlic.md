@@ -9,6 +9,7 @@ cook_time: "2 hrs 30 mins for a 5-kg bird"
 main_ingredients: ["turkey", "salted butter", "lemon", "fresh parsley", "garlic cloves", "streaky bacon", "bay leaves"]
 star_ingredient: "poultry"
 internal_temp_ref: poultry.whole
+temp_this_recipe: hot_oven
 cooking_methods: turkey
 tags: ["festive", "showstopper", "main", "knife and fork"]
 ingredient_groups:
@@ -60,6 +61,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---
