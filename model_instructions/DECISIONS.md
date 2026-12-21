@@ -6260,8 +6260,9 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   leg and rack; venison, haunch, loin and rack; pork, joints and tenderloin.
   Each animal keeps one chip and one h2; the sub-charts' h3s wear the methods
   page's group-heading style, *"so one heading style means one thing on both
-  pages"*. Poultry is two charts with a row per cut (chicken and turkey; duck
-  and goose), no note under either. The rolled line, "Rolled joints: FSA 70°C",
+  pages"*. Poultry is three charts with a row per cut (chicken and turkey;
+  duck and goose; duck breast, which loses its own h2 so the POULTRY chip
+  covers it), no note under any. A leg is "leg", never "thigh" (2026-12-21). The rolled line, "Rolled joints: FSA 70°C",
   goes only on joints that can be rolled. A chart's two ways of cooking are
   one violet, solid then striped (her pick of three candidates). A bar's figure reads "out-at → rests-to" and the doneness
   name sits alone: *"The figure you act on comes first everywhere."* The ALL
@@ -6307,8 +6308,21 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   violet; its temperature lines are whole instructions ("out at 46–48°C →
   rest to 54–57°C", "breast …" and "leg …" where they differ), the out-at
   part bold in a darkened cerulean, so no note under a group heading: *"every
-  line now says what its numbers mean."* Then, small, "start checking at …
-  · about … in all".
+  line now says what its numbers mean."* Then, small, the timing, which
+  ends with the rest and, where the timing's confidence is low, "rough
+  guide" (2026-12-21): "start checking at 1h25m · about 1h55m in all · rest
+  15–20m". A rest is shown only where a source gives one. On a phone the
+  block reads outcome, method, oven, then temperatures and timing.
+- **2026-12-21 — chicken and turkey breast may be taken to 63°C and held at
+  65°C or above for 10 minutes.** It is the FSA's own alternative to 70°C for
+  2 minutes, so The official line says both, and the chart has a "Breast,
+  held at 65°C" row. The cockerel crown cooks that way, and its chart marks
+  that row "this recipe"; a recipe whose node has no levels marks its way
+  of cooking instead (`temp_this_recipe`).
+- **2026-12-21 — the 63°C fish line is the USDA's, labelled "USDA 63°C", on
+  every fish chart.** The official line: *"Fish has no UK temperature
+  advisory. The 63°C line is from the USDA."* Source S8, the USDA FSIS
+  chart.
 - **2026-12-17 — duck legs have their own figure, not the whole bird's.**
   Helen: *"74–75°C is safe but tough."* `poultry.duck_leg` is tender at
   79–82°C; a confit or a casserole takes none, being a braise.
@@ -6458,10 +6472,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   back, and its code is gone.** Helen: *"delete all please. That was all a poor
   idea on my part -- this site is not a friend!!!!"* The site says what to
   cook and how long it takes; it does not plan the cook's day.
-- **Undated — every cooking time on the timings page is rounded to the nearest
-  five minutes.** Helen: *"let's round cooking times to the nearest 5 mins to
-  preserve sanity."* `round5` in `cook-schedule.js`. A figure like "1h37m" is
-  false precision for a roast, and nobody sets a timer to it.
+- **2026-12-21 — a cooking time on the timings page rounds to five minutes,
+  and under 30 minutes to the minute.** Helen, earlier: *"let's round cooking
+  times to the nearest 5 mins to preserve sanity."* A figure like "1h37m" is
+  false precision for a roast; but a venison loin's 7–10 minutes rounded to
+  fives says nothing. `round5` in `cook-schedule.js`.
 - **Undated, #412 — fish and shellfish is an entry in the timings dropdown
   that replaces the calculator with a static section.** Helen: *"Not cooked by
   time."* It is not a protein with a rate per kilo, so picking it hides the

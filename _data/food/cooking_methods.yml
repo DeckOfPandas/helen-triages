@@ -11,9 +11,8 @@
 # measured_on    the band the timing was measured on, named outside it;
 #                total_for, the only level the total is sourced for
 # temp_ref       a ref into internal_temperatures.yml, null for a fork test,
-#                or a map of parts cooked apart; kitchen_note, a Kitchen Notes
-#                anchor, linked only where that page builds
-# `oven`: a line per stage; `confidence`, `sources`: for the maintainer.
+#                or a map of parts; kitchen_note, a Kitchen Notes anchor
+# `oven`: a line per stage; low `confidence` shows "rough guide".
 chicken:
   label: Chicken (whole)
   chart_anchor: chicken-and-turkey

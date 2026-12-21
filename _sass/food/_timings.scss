@@ -204,13 +204,10 @@ article.recipe .recipe-body-content .ct-methods {
 
 // One method, as a block. Two faces, one job each: Courier for the outcome
 // and the method's name (labels), Plex Mono for the temperatures, times and
-// oven stages (figures you act on).
-//
-// The right column spans all three rows, so its lines cannot push the name
-// and the oven stages down, and it has a fixed share of the width, so a long
-// timing line wraps inside it rather than reaching into the left column.
-// Below 600px the block reads as the desktop does, left column then right:
-// outcome, name, oven, then the temperatures and timing.
+// oven stages (figures you act on). The right column spans all three rows
+// and has a fixed share of the width, so a long timing line wraps inside it.
+// Below 600px it reads like the desktop: outcome, name, oven, then the
+// temperatures and timing.
 .ct-method {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
