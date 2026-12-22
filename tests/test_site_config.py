@@ -2737,6 +2737,38 @@ def test_the_deploy_workflow_runs_the_tests_and_gates_on_them():
     )
 
 
+def test_ci_is_the_whole_gate_for_the_live_site():
+    """CI runs everything that can judge the live site, browser included.
+
+    A full local run before a push is not the rule (DECISIONS §10), so CI is
+    the only place these run for certain: Chromium installed before pytest,
+    `HT_REQUIRE_BROWSER` on pytest so a failed install is red and not a skip,
+    and verify.py's two checks that read no drafts.
+    """
+    wf = ROOT / ".github" / "workflows" / "build-and-deploy.yml"
+    steps = (yaml.safe_load(wf.read_text(encoding="utf-8"))["jobs"]["test"]
+             .get("steps") or [])
+    runs = [str(s.get("run", "")) for s in steps]
+
+    def first(fragment):
+        hits = [i for i, run in enumerate(runs) if fragment in run]
+        assert hits, f"The test job never runs `{fragment}`."
+        return hits[0]
+
+    pytest_at = first("python3 -m pytest")
+    assert first("playwright install --with-deps chromium") < pytest_at, (
+        "Chromium is not installed before pytest runs, so the browser smoke "
+        "test has no browser in CI."
+    )
+    env = steps[pytest_at].get("env") or {}
+    assert str(env.get("HT_REQUIRE_BROWSER")) == "1", (
+        "The pytest step does not set HT_REQUIRE_BROWSER: \"1\", so a broken "
+        "browser install would skip the smoke test and the run would go green."
+    )
+    first("python3 scripts/check_glass_regen.py")
+    first("python3 scripts/build_ingest_vocab.py --check")
+
+
 # --- the shared chrome's own artwork (#374) -----------------------------------
 
 def test_tape_count_matches_the_tape_directory():
