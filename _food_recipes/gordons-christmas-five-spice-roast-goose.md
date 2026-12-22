@@ -3,7 +3,8 @@ title: "Gordon's Christmas Five-Spice Roast Goose"
 tagline: "Five-spice and citrus cut through goose fat beautifully."
 source: "Adapted from Gordon Ramsay"
 source_type: author
-serves: "6"
+makes: "1 goose"
+old_portions: 6
 prep_time: "35 mins"
 cook_time: "2 hrs 20 mins – 3 hrs 5 mins, plus 30 mins resting"
 main_ingredients: ["whole goose", "lemons", "limes", "five-spice powder", "honey", "fresh thyme", "fresh parsley", "sage"]
@@ -13,7 +14,7 @@ cooking_methods: goose
 tags: ["festive", "showstopper", "main", "knife and fork"]
 ingredient_groups:
   - items:
-    - amount: "4–5.5 kg"
+    - amount: "1 (about 4–5.5 kg)"
       item: fresh goose
     - amount: "4"
       item: "lemons, zested"

@@ -8,7 +8,8 @@ meta:
 tagline: "Minimum 3 hours, better 24–48 hours."
 source: "Henry"
 source_type: person
-serves: "6–8, with leftovers"
+makes: "1 cockerel crown"
+old_portions: 6
 prep_time: "20 mins, plus min 3 hrs dry brining"
 cook_time: "1½ hrs, plus 30 mins resting"
 main_ingredients: ["cockerel crown", "fine salt", "salted butter", "lemon", "thyme", "onions", "carrots", "dry white wine", "chicken stock"]
