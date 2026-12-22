@@ -993,9 +993,17 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   at ingestion"*, and of the order, *"Spoon first. And enforce please."* So
   amount `"1 bunch (about 25 g)"`, item `"fresh dill"`; amount `"1 tsp (6 g)"`,
   never `"6 g (1 tsp)"`; a cup leads its grams as a spoon does. Neither a
-  bracket nor a comma clause in the item may be only a quantity. "approx",
-  "around" and "roughly" become "about". A measure that says more ("about
-  150 g each", "or 400 g frozen", "about 60 ml juice") stays in the item.
+  bracket nor a comma clause in the item, nor a note, may be only a quantity.
+  "approx", "around" and "roughly" become "about". A measure that says more
+  ("or 400 g frozen", "about 60 ml juice") stays in the item. **A size per
+  item says "each" and never scales**: *"if you're cooking two turkeys you
+  want "2 x [weight]", not to add the weights together. This is different to
+  cucumbers."* So `"1 (about 2 kg each)"` doubles to "2 (about 2 kg each)",
+  and a plain bracket on a count is a total, which says so once there are
+  several: *"how about we say "2 large (about 800 g total) cucumber"?"*;
+  *"this version is more correct, so this is the new design"*. A spoon's
+  bracket is the same amount, never a total. On the shopping list "each"
+  sizes add up only with the same size.
   `test_weight_is_in_the_amount_not_the_item` and
   `test_spoon_leads_its_metric_bracket`, on recipes and drafts.
 - **2026-11-11 — numbers in prose: words up to ten, numerals from 11.**
