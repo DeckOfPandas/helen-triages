@@ -5374,7 +5374,9 @@ the two sites, which is why the footer links are the only way in.
 - Poultry has no doneness levels, so its charts have a row per cut; a leg
   is "leg", never "thigh". Chicken and turkey's breast row draws three ways
   (hot, low, `low_blast_end`), and "Breast, held at 65°C" is
-  `poultry.breast_held_65`, its figure ending in the node's `held`. A single
+  `poultry.breast_held_65`, its figure ending in the node's `held`; its
+  `held_line` draws the row's own dashed mark at 65°C, "FSA 65°C, 10 min",
+  across that row only (wherever the row is drawn; never on the All chart). A single
   figure (`tender`, or `at_least` / `best`) is a head and one bar. A level a
   cut is not cooked to is a word row (`temp_aside.html`): venison's "Well
   done: braise it instead".
@@ -5397,8 +5399,8 @@ the two sites, which is why the footer links are the only way in.
   a row each in the page's order: the out-at span over every way of cooking
   as a bar, the rests-to span as a box, and each row a link up to its
   section (#1501). A row may take in more nodes (`also`, `also2`): the
-  chicken or turkey breast spans the off-bird and held routes, "Legs on
-  their own" chicken's and duck's.
+  chicken or turkey breast spans the off-bird and held routes, "Poultry
+  legs, on their own" chicken's and duck's.
 - There is no hover text, no note under a chart and no asterisk.
 - The contents list is a row of one-word chips that wraps and sticks.
 - Each protein section links into the calculator with `?protein=`; fish's is
@@ -5425,9 +5427,12 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   90–95°C"; a row with no `temp_ref` "until fork-tender"; a level a row has
   no figure for, "not advised for well done". Under them, small, the timing
   (`CS.timingLines`): "start checking at 1h25m · about 1h55m in all · rest
-  15–20m", then "rough guide" where the row's `confidence` is low. The rest
-  is the temperature node's `rest` (minutes or a pair; a map by way of
-  cooking or by bird), and a node without one shows none. Start checking is
+  15–20m", then "rough guide" where the row's `confidence` is low (the page
+  ships `confidence` for it). The rest is the temperature node's `rest`
+  (minutes or a pair; a map by way of cooking or by bird); 0, the red-meat
+  low-then-blast joints, reads "carve straight away", and a node without
+  one shows none. The space before each "·" cannot break, so a wrapped
+  line never starts with a dot. Start checking is
   three quarters of the shortest main cook, unless the row sets
   `check_from` or `check_from_per_kg`; a relative row starts where its base
   does, times its percentage; a row's `then_` minutes are in the total,

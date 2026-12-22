@@ -10,6 +10,7 @@
    suggested  the level a recipe recommends, marked in place ("single" for a
               node with one rests-to pair)
    this_cooking   a way of cooking whose line is the recipe's, marked in place
+   A node's `held_line` draws its own official mark across its row only.
    Variables are prefixed `tn_`: an include writes to the page's scope.
 {% endcomment %}
 {% assign tn = include.node %}
@@ -85,6 +86,7 @@
         </div>
       {% endfor %}
       {% if tn_n > 0 %}<div class="tc-rested" style="--a:{{ tn_rt[0] }}; --b:{{ tn_rtb }};"></div>{% endif %}
+      {% if tn.held_line %}<div class="tc-row-official" style="--t:{{ tn.held_line.temp }};"><span class="tc-row-official-label">{{ tn.held_line.label }}</span></div>{% endif %}
     </div>
   {% endfor %}
 {% endif %}

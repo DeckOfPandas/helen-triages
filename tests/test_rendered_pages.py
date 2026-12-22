@@ -212,7 +212,7 @@ def test_only_tough_cuts_are_labelled_tender_at(site):
     html = page(site, "/food/reference/internal-temperatures/")
     labelled = sorted(l for l, figs in rows(html) if any(f.startswith("tender at") for f in figs))
     assert labelled == ["Beef, lamb, pork, venison", "Legs and thighs, on their own",
-                        "Legs on their own", "Legs, on their own", "Slow-cooked"], labelled
+                        "Legs, on their own", "Poultry legs, on their own", "Slow-cooked"], labelled
 
 
 # --- the official line ---------------------------------------------------------
