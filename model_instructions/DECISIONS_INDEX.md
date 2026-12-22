@@ -156,7 +156,8 @@ argument and the rules each field is read by.
 - 2026-09-06 · §5 · #711 · every note starts with a capital letter and ends with a full stop, on both sites.
 - 2026-11-05 · §5 · a spoon amount takes no "of" — Helen: "Never "2 tbsp of" something.
 - 2026-11-05 · §5 · a scaled amount of one or less is singular: "½ bunch".
-- 2026-11-05 · §5 · a weight goes in the amount's bracket, never the item.
+- 2026-12-21 · §5 · a second measure goes in the amount's bracket, spoon first.
+- 2026-12-22 · §5 · #1561 · a protein the calculator weighs links to it under the scaler.
 - 2026-11-11 · §5 · numbers in prose: words up to ten, numerals from 11.
 - 2026-11-11 · §5 · a time straight after its verb takes "for".
 - undated · §5 · Undated — "180°C fan" is correct and is not a conversion; what is banned is a second, conventional-oven temperature beside it, and gas marks always.
@@ -228,6 +229,7 @@ argument and the rules each field is read by.
 - 2026-08-16 · §8 · #281 · an "X or Y" ingredient splits into two picker entries only where both halves are already known ingredients; two joined by a method both count; a citrus fruit covers its juice and …
 - undated · §8 · Undated — gressingham is stripped as a modifier, "five-spice powder" is "five-spice", and to glaze is a trailing phrase.
 - 2026-11-21 · §8 · a qualifier that names no different product is one chip with the plain ingredient; a kind keeps its own.
+- 2026-12-22 · §8.2 · a recipe Helen says scales linearly steps by halves.
 - 2026-09-07 · §8.2 · #801 · the food index has cocktails' shopping list and scaler.
 - 2026-11-03 · §8.2 · #1458 · the food shortlist is costed, on a local build only, as the cocktail one is.
 - 2026-11-03 · §8.2 · #1458 · a recipe's line quotes one portion of a serves: recipe or one batch of a makes: one, and does not move with the box.

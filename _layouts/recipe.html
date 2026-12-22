@@ -175,7 +175,7 @@ layout: default
         {% if page.made.prefix != "" %}<span class="recipe-scale-prefix">{{ page.made.prefix }}</span>{% endif %}
         {% capture made_word %}{% if page.made.kind == "measure" %}{{ page.made.unit }}{% else %}{% if page.made.times %}× {% endif %}{{ page.made.stem }}{{ page.made.rest }}{% if page.made.also %}, {% if page.made.also.prefix != "" %}{{ page.made.also.prefix }} {% endif %}{{ page.made.also.base }} {{ page.made.also.unit }}{% endif %}{% endif %}{% endcapture %}
         {% assign made_prefix_head = page.made.prefix | downcase | slice: 0, 7 %}
-        <input type="text" value="{{ page.made.box }}" inputmode="numeric" class="recipe-scale-portions" data-made="{{ page.made | jsonify | escape }}"{% if page.half_recipe %} data-half-recipe{% endif %} aria-label="{% if made_prefix_head == 'enough ' %}{{ page.made.prefix | escape }} how many {{ made_word | escape }}{% else %}{{ made_word | remove: '× ' | escape }} to make{% endif %}">
+        <input type="text" value="{{ page.made.box }}" inputmode="numeric" class="recipe-scale-portions" data-made="{{ page.made | jsonify | escape }}"{% if page.half_recipe %} data-half-recipe{% endif %}{% if page.half_steps %} data-half-steps{% endif %} aria-label="{% if made_prefix_head == 'enough ' %}{{ page.made.prefix | escape }} how many {{ made_word | escape }}{% else %}{{ made_word | remove: '× ' | escape }} to make{% endif %}">
         <span class="recipe-scale-word">{{ made_word }}</span>
       </label>
       <button type="button" class="recipe-scale-step recipe-scale-plus" aria-label="make more">+</button>
@@ -193,6 +193,12 @@ layout: default
     </div>
     <p class="recipe-scale-note" hidden></p>
     <p class="recipe-lists-note" data-recipe-lists hidden></p>
+  {% endif %}
+
+  {% comment %} A protein the methods page works out by weight; never fish, whose entry
+     there has no weights (DECISIONS §5). {% endcomment %}
+  {% if page.cooking_methods and site.data.food.cooking_methods[page.cooking_methods] %}
+    <p class="recipe-scale-weight">See <a href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein={{ page.cooking_methods }}">cooking methods and timings</a> to cook a different weight.</p>
   {% endif %}
 
   {% comment %} short_method_enabled (_config.yml) turns off both the toggle and the print

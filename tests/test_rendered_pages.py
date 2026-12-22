@@ -269,6 +269,33 @@ def test_a_cut_with_its_own_chart_links_to_it(site):
     assert "internal-temperatures/#beef-wellington" in chart_of(html)
 
 
+_WEIGHT_LINE = re.compile(
+    r'class="recipe-scale-weight">See <a href="[^"]*/food/reference/cooking-methods-and-timings/'
+    r'\?protein=([a-z-]+)">cooking methods and timings</a> to cook a different weight\.')
+
+
+def test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler(site):
+    """Every recipe whose `cooking_methods:` is a calculator entry says where
+    to cook a different weight, at that entry; fish, which the page lists but
+    never weighs, and an unwired recipe say nothing (DECISIONS §5)."""
+    entries = yaml.safe_load(
+        (ROOT / "_data" / "food" / "cooking_methods.yml").read_text(encoding="utf-8"))
+    checked = {"with": 0, "without": 0}
+    for md in sorted((ROOT / "_food_recipes").glob("*.md")):
+        built = site / "food" / "recipes" / md.stem / "index.html"
+        if not built.exists():
+            continue
+        fm = yaml.safe_load(md.read_text(encoding="utf-8").split("---")[1]) or {}
+        found = _WEIGHT_LINE.findall(built.read_text(encoding="utf-8"))
+        if fm.get("cooking_methods") in entries:
+            assert found == [fm["cooking_methods"]], f"{md.stem}: {found}"
+            checked["with"] += 1
+        else:
+            assert not found, f"{md.stem} links a weight it cannot look up: {found}"
+            checked["without"] += 1
+    assert checked["with"] >= 10 and checked["without"] >= 10, checked
+
+
 def test_exactly_one_level_is_marked_as_the_recipes_own(site):
     """`doneness:` in front matter decides which head is marked. A typo
     resolves to nothing and the chart recommends nothing, silently, which is

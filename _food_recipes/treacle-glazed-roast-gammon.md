@@ -19,8 +19,8 @@ tags: ["festive", "make-ahead", "showstopper", "main", "knife and fork"]
 ingredient_groups:
   - name: "gammon"
     items:
-    - amount: "1"
-      item: "unsmoked, boneless gammon joint, about 2 kg, soaked overnight"
+    - amount: "1 (about 2 kg)"
+      item: "unsmoked, boneless gammon joint, soaked overnight"
     - amount: "1 large"
       item: "onion, peeled and roughly chopped"
     - amount: "1 large"

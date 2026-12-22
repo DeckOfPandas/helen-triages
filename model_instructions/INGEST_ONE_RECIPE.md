@@ -335,10 +335,21 @@ bottled, or carton, keeps its word. "1 lemon, juiced" is already fresh. Helen:
 recipe requires bottled for reasons like acidity predictability then it'll say
 so."* The tidy pass converts a draft.
 
-**A weight the source gives beside a count goes in the amount's bracket**,
-never the item, because the scaler reads only the amount: amount `"2 (about
-300 g)"`, item `"mackerel fillets"`. "approx" is "about". A bracket that
-says more ("about 150 g each", "or 400 g frozen") stays in the item.
+**A second measure goes in the amount's bracket**, never the item, because
+the scaler reads only the amount. That covers a weight beside a count, amount
+`"2 (about 300 g)"`, item `"mackerel fillets"`, and a spoon beside its grams
+or millilitres, where **the spoon leads**: amount `"1 tsp (6 g)"`, item `"fine
+sea salt"`, never `"6 g (1 tsp)"` or `"fine sea salt, about 1 tsp"`. A cup
+leads its grams the same way: `"1 cup (180 g)"`. A quantity is never in the
+item, in brackets or as a comma clause: "1 large cucumber, about 400 g" is
+amount `"1 large (about 400 g)"`, item `"cucumber"`, and neither is a note
+that is only a quantity. **The count says what the bracket is.** One thing's
+bracket is its size, with no "each": a whole bird or joint is amount `"1
+(about 2 kg)"`, and the page says "2 (about 2 kg each)" when scaled. Several
+things of a stated size say "each": "2 lemon soles, about 300 g each" is
+amount `"2 (about 300 g each)"`, item `"lemon soles"`. Several things'
+bracket without "each" is their total. "approx", "around" and "roughly" are "about". A measure
+that says more ("or 400 g frozen", "about 60 ml juice") stays in the item.
 
 **The ingredient list is the source's own list. Never add to it from the
 method.** Helen: *"We shouldn't list incidentals. We can trust the

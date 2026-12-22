@@ -78,7 +78,8 @@
 
 // Which lines are still as written once the portions move. A paragraph of its
 // own, so its sentence cannot push the box along.
-.recipe-scale-note {
+.recipe-scale-note,
+.recipe-scale-weight {
   margin: $space-sm 0 0;
   max-width: 65ch;
   font-size: 0.85rem;

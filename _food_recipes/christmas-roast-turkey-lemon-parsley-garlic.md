@@ -14,8 +14,8 @@ tags: ["festive", "showstopper", "main", "knife and fork"]
 ingredient_groups:
   - name: "turkey"
     items:
-    - amount: "1"
-      item: "free-range turkey (ideally Norfolk Black or Bronze), about 5–5.5 kg"
+    - amount: "1 (about 5–5.5 kg)"
+      item: "free-range turkey (ideally Norfolk Black or Bronze)"
     - amount: "2"
       item: "onions, peeled and halved"
     - amount: "1"

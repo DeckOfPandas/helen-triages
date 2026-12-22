@@ -1499,7 +1499,15 @@ recipe's scale: portions wanted over portions made, or the batch count.
   rounding: ⅔ prints only for exactly two thirds. Under ⅛ tsp is "a pinch",
   on the recipe page and the list alike (`totalText`).
 - **Ranges, tildes, brackets.** Both ends of `30–50 g` scale; `~` is kept; a
-  bracket that restates the quantity scales with it (`1 tbsp (6 g)`).
+  bracket that restates the quantity scales with it (`1 tbsp (6 g)`). On a
+  count, the written count says what the bracket is. One thing's bracket is
+  its size: scaled up it stays and says "each" (`1 (about 2 kg)` ×2 is "2
+  (about 2 kg each)"); scaled down it is a share (`1 large (about 400 g)` ×½
+  is "½ large (about 200 g)"). Several things' bracket is a total and says so
+  scaled (`2 (about 300 g)` ×2 is "4 (about 600 g total)"), unless it ends
+  "each", which never scales and is dropped at exactly one. A spoon's bracket
+  is never "each" or "total". On the list a size "each" adds up only with the
+  same size (`splitParenthetical`, `markTotal`, `isOne`).
 - **A line with no amount is counted, not summed**: `×3`, or `some (×2)`.
 
 **What the numbers did not reach is named under the rows**: `(Not scaled:
@@ -1708,6 +1716,7 @@ pie" names no thing and is not read.
 | `1 dozen mince pies` | `1` dozen mince pies | `2` dozen mince pies |
 | `enough marinade for 4 portions of fish` | enough marinade for `4` portions of fish | … for `8` portions of fish |
 | `950 ml`, `approx. 75 g` — a measure | `950` ml | `1900` ml |
+| `about 1.5 l` — a decimal measure | about `1.5` l | about `3` l |
 | `1 batch — <Helen's words>` | `1` batch | `2` batches; ×½ reads `½` batch |
 | `1 batch, about 100 g` — a measure after the thing (`also`) | `1` batch, about 100 g | `2` batches, about 200 g |
 | `Some`, `Plenty for two people`, `about 8`, `9 or 16` | not read: no box | |
@@ -1747,6 +1756,9 @@ a range of one (`yieldBox`: 5 is `2–3`, `125 ml` is `62–63 ml`, `64+` is
 - `halvable` is about ingredients: a yield of `1 jar` still does not halve.
 - A sprig, a bunch, and every `half_step_counts` word are counts to the judge.
 - A recipe loses its half step through a rule, never by being named.
+- **`half_steps: true`** in a `makes:` recipe's front matter is Helen's word
+  that it scales by halves throughout: no judge is asked, and the steps are
+  ½, 1, 1½, 2 … (`about 1.5 l` steps 0.75, 1.5, 2.25 l). It is hers to set.
 - `tests/test_food_yield.py` names the published recipes offered a half
   step, and fails a published `makes:` it cannot read.
 
@@ -5466,6 +5478,9 @@ line links to it, with the recipe's level marked "this recipe". Under the
 chart, "more … temperatures →" goes to the node's chart and "cook it another
 way →" to the methods page at the recipe's `cooking_methods:` entry (a key in
 `cooking_methods.yml`, or `fish-shellfish`), which every wired recipe has.
+Where that entry is a key in `cooking_methods.yml` (never fish, which the
+page lists but does not weigh), a line under the scaler says "See cooking
+methods and timings to cook a different weight", linking to the same entry.
 
 **A step says its temperature one way**: "until the middle reads [42–44°C for
 medium rare]", the figure itself the link to `#doneness`, the level inside

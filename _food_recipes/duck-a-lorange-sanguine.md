@@ -14,8 +14,8 @@ tags: ["showstopper", "main", "knife and fork"]
 ingredient_groups:
   - name: "duck"
     items:
-    - amount: "1"
-      item: "whole duck, with giblets, about 2 kg"
+    - amount: "1 (about 2 kg)"
+      item: "whole duck, with giblets"
   - name: "sauce"
     items:
     - amount: "1 tsp"
