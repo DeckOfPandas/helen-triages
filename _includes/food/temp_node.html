@@ -81,7 +81,7 @@
               {% if tn_rt[0] > tn_ob %}<div class="tc-carry" style="--a:{{ tn_ob }}; --b:{{ tn_rt[0] }};"></div>{% endif %}
             {% endif %}
           </div>
-          <span class="tc-fig">{% if tn_o %}{% include food/temp_deg.html p=tn_o %} → {{ tn_rtfig }}{% if tn.held %}, {{ tn.held }}{% endif %}{% else %}not advised{% endif %}</span>
+          <span class="tc-fig">{% if tn_o %}{% include food/temp_deg.html p=tn_o %} → {{ tn_rtfig }}{% if tn.held %},<span class="tc-held"><span>{{ tn.held }}</span></span>{% endif %}{% else %}not advised{% endif %}</span>
         </div>
       {% endfor %}
       {% if tn_n > 0 %}<div class="tc-rested" style="--a:{{ tn_rt[0] }}; --b:{{ tn_rtb }};"></div>{% endif %}

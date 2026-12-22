@@ -319,15 +319,15 @@
         (level ? " for " + levelName(level).toLowerCase() : " in all") + "</span>";
     };
     var rest = restFor(temps, method.temp_ref, bird);
-    var restBit = rest ? "rest " + restText(rest) : "";
-    var rough = method.confidence === "low" ? "rough guide" : "";
+    var restBit = rest ? "<span class='ct-t'>rest " + restText(rest) + "</span>" : "";
+    var rough = method.confidence === "low" ? "<span class='ct-t'>rough guide</span>" : "";
     var parts = partTimes(method, kg, doneness, all);
     var lines;
     if (parts) {
       lines = parts.map(function (p, i) {
         return p.part + ": " + [p.when, p.check === null ? "" : checking(p.check),
           about(p.lo, p.hi) + (p.aside ? ", " + p.aside : ""),
-          i === 0 ? restBit : "", (p.rough || rough) ? "rough guide" : ""].filter(Boolean).join(" · ");
+          i === 0 ? restBit : "", (p.rough || rough) ? "<span class='ct-t'>rough guide</span>" : ""].filter(Boolean).join(" · ");
       });
     } else {
       var check = checkFrom(method, kg, doneness, all);

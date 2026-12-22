@@ -128,6 +128,8 @@ $tc-gridlines: ();
 }
 
 .tc-row-label {
+  // Painted over the gridlines where a long label runs into the plot.
+  position: relative;
   font-family: $font-headings;
   font-size: 0.78rem;
   letter-spacing: 0.04em;
@@ -168,6 +170,15 @@ $tc-gridlines: ();
     grid-auto-flow: row dense;
     row-gap: 0.1rem;
   }
+}
+
+// A held route's note is a line of its own, kept whole: where the figure
+// column is narrow it runs left, over the empty top of the scale.
+.tc-held {
+  display: flex;
+  justify-content: flex-end;
+
+  > span { white-space: nowrap; }
 }
 
 // A line is its three cells laid straight into the grid above.
