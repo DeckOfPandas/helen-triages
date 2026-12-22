@@ -81,6 +81,9 @@ function usage(message) {
 
 (async () => {
   const opts = parse(process.argv.slice(2));
+  // DEV_TOOLS_PARSE_ONLY=1 prints the parsed arguments and stops, so the tests
+  // check what was accepted without launching a browser.
+  if (process.env.DEV_TOOLS_PARSE_ONLY === '1') { console.log(JSON.stringify(opts)); process.exit(0); }
   // Required after the arguments are checked, so a usage error needs no browser.
   const engine = require('playwright')[opts.engine];
   fs.mkdirSync(OUT_DIR, { recursive: true });

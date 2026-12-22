@@ -397,7 +397,11 @@ def test_every_guard_runs_on_every_bash_command_and_github_asks(kit_root):
     project = json.loads(project_file.read_text()) if project_file.exists() else {}
     bash = _bash_hooks(settings) + _bash_hooks(project)
     wired = {h["command"].split("/hooks/")[1].rstrip('"') for h in bash}
-    guards = {p.name for p in (kit_root / ".claude" / "hooks").glob("guard-*.py")}
+    # A hook the kit dropped stays as a placeholder until the next sync (tools/kit/sync.py).
+    lock_file = kit_root / ".claude" / "kit" / "kit.lock"
+    lock = json.loads(lock_file.read_text()) if lock_file.exists() else {}
+    placeholders = {Path(p).name for p in lock.get("placeholders", [])}
+    guards = {p.name for p in (kit_root / ".claude" / "hooks").glob("guard-*.py")} - placeholders
     assert guards == wired, "a guard is missing from settings, or settings name a missing one"
     assert not [h for h in bash if "if" in h], "an `if` would skip a guard on some commands"
     asked = set(settings["permissions"]["ask"])
