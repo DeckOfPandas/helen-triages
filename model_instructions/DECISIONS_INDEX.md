@@ -949,6 +949,7 @@ argument and the rules each field is read by.
 - 2026-10-06 · §13 · #733 · the site ships zero raster images; the device draws the leopard SVG once and keeps the picture.
 - 2026-10-08 · §13 · #733 · the fur is drawn at strength 1.5 on every device; a phone (600px and under) gets half the nap and nothing else differs.
 - 2026-10-08 · §13 · #733 #030304 #060607 · cocktails is "black on black": $color-paper #030304, $color-chrome-ground #060607, $color-surface #0d0d0f.
+- 2026-12-22 · §14 · a leg has two figures on purpose — Helen: "Leg on the bird (at least 75°C, best 79–82°C) is limited by the breast.
 - 2026-08-13 · §14 · the temperature data and charts say "Out at", never "pull at".
 - 2026-08-14 · §14 · a recipe's internal temperature never appears in its metadata grid.
 - 2026-08-15 · §14 · #213 #218 #272 · the reference pages are reached from the footer: no nav link and no index page.

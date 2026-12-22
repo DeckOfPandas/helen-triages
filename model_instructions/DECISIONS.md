@@ -6259,6 +6259,12 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 
 ## §14 Reference pages
 
+- **2026-12-22 — a leg has two figures on purpose.** Helen: *"Leg on the bird
+  (at least 75°C, best 79–82°C) is limited by the breast. Legs cooked on
+  their own (80–90°C) can go further for tenderness, which is why we joint.
+  Both are deliberate and both are on the charts as separate rows."*
+  `poultry.whole.leg` and `poultry.chicken_leg` are not a conflict; don't flag
+  them.
 - **2026-08-13 — the temperature data and charts say "Out at", never "pull
   at".** Pull is American. `tests/test_style.py` knows the phrase.
 - **2026-08-14 — a recipe's internal temperature never appears in its metadata
