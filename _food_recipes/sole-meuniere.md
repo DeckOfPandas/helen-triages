@@ -1,6 +1,7 @@
 ---
 title: "Sole Meunière"
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
@@ -12,13 +13,11 @@ prep_time: "2 mins"
 cook_time: "5 mins"
 main_ingredients: ["sole", "salted butter", "lemon", "flat-leaf parsley", "capers"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.general
 tags: ["main", "knife and fork"]
 ingredient_groups:
   - items:
     - amount: "2"
       item: "Dover or lemon sole"
-    - item: "salt"
     - item: "plain flour, to dust"
       incidental: true
     - amount: "2 tbsp"
@@ -28,10 +27,10 @@ ingredient_groups:
       item: "salted butter, cubed, unclarified, to finish"
     - amount: "1"
       item: "lemon, juiced"
-    - amount: "1 small bunch"
-      item: "flat-leaf parsley, chopped"
     - amount: "1 tsp"
       item: "nonpareille capers"
+    - amount: "1 small bunch"
+      item: "flat-leaf parsley, chopped"
 method:
   - "Cook sole meunière: season, dredge, fry in clarified butter, new pan for beurre noisette, lemon juice, optional capers, parsley, finish."
 method_short:

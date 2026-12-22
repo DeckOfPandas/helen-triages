@@ -8,13 +8,12 @@ prep_time: "30 mins"
 cook_time: "8 hrs"
 main_ingredients: ["Gressingham duck legs", "pearl barley", "red wine", "pancetta", "mushrooms", "carrots", "baby potatoes"]
 star_ingredient: "duck"
-internal_temp_ref: poultry.duck
 tags: ["freezable", "make-ahead", "one-handed food", "main"]
 ingredient_groups:
   - items:
     - amount: "12"
       item: "Gressingham duck legs, patted very dry"
-    - item: extra virgin olive oil
+    - item: extra-virgin olive oil
     - amount: "6 small"
       item: "onions, diced"
     - amount: "300 g"
@@ -42,14 +41,14 @@ ingredient_groups:
       item: "button mushrooms, larger ones cut in half"
 method:
   - "Salt the duck all over, rubbing the salt into every crevice and especially all skin folds."
-  - "Brown the duck legs on both sides in minimal extra virgin olive oil, then remove from the pan, reserving the rendered fat."
+  - "Brown the duck legs on both sides in minimal extra-virgin olive oil, then remove from the pan, reserving the rendered fat."
   - "Fry the diced onions in some of the duck fat until half done, adding more fat occasionally so they don't dry out."
   - "Add the cubed pancetta, then after a bit the garlic, then after a bit the carrots, then after a bit the quartered potatoes."
   - "Add the flour and cook for 1 min."
   - "Add the wine to deglaze, scrape the bottom of the pan thoroughly, and simmer until reduced by half."
   - "Add the stock and bouquet garni."
   - "Add the duck legs."
-  - "Cover and simmer for about 6 hours (check [internal temperatures chart](#doneness)), checking occasionally. Add more stock if needed."
+  - "Cover and simmer for about 6 hours, checking occasionally. Add more stock if needed."
   - "Check the seasoning."
   - "Add the pearl barley."
   - "Cover and simmer again for about 1 hour, to taste."
@@ -65,6 +64,7 @@ notes:
   - label: "Freezing"
     text: "Somehow even better after freezing."
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

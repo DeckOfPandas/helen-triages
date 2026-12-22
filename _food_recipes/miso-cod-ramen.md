@@ -1,6 +1,7 @@
 ---
 title: "Miso Cod Ramen"
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
@@ -12,7 +13,8 @@ prep_time: "10 mins, plus 30 mins marinating"
 cook_time: "15 mins"
 main_ingredients: ["cod", "white miso paste", "soba noodles", "pak choi", "vegetable stock", "light soy sauce", "oyster sauce", "fish sauce", "mirin", "fresh ginger", "sesame oil", "spring onions", "menma"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.general
+internal_temp_ref: fish.white_fish
+cooking_methods: fish-shellfish
 tags: ["fakeaway", "soup", "main"]
 ingredient_groups:
   - name: "ramen"

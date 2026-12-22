@@ -15,7 +15,8 @@ of its `fix_*` function.
 
 `--only` takes a comma-separated subset of RULE_NAMES: `notes`, `quoting`,
 `dashes`, `typography`, `units`, `accents` and `order` run on both collections,
-`meta`, `size` and `incidentals` on food alone, `titles` on cocktails alone.
+`meta`, `size`, `incidentals` and `citrus` on food alone, `titles` on cocktails
+alone.
 
 It reads every `.md` with front matter under the two drafts folders (a file
 without front matter, such as a README, is named and skipped),
@@ -48,7 +49,8 @@ group's `- name:`, the #429 `meta:` block (retired keys dropped, flags in
 `META_ORDER`), the #577 size word (`2` / `large onions` -> `2 large` /
 `onions`), and the #1356 tin-and-pan incidentals ("butter, for greasing" gains
 `incidental: true`; ", plus extra for the tin" is trimmed off a real line),
-and the `meta:` block moved whole to directly under `title:`.
+a measured citrus juice written "freshly squeezed lemon juice" unless the line
+says bottled, and the `meta:` block moved whole to directly under `title:`.
 
 On cocktails alone: Title Case for `title` (#1089: capitals only, nothing is
 lowered, a qualifier in brackets is left as written) and top-level keys in
@@ -140,8 +142,9 @@ from test_cocktails import (  # noqa: E402
     DRINK_SCALAR_FIELDS, TOP_LEVEL_KEYS_IN_ORDER, VERBATIM_KEYS,
     _checkable as drink_suite_scope, keys_out_of_page_order, title_cased,
 )
-# The size-word pattern is the recipe rule's own (#149, #577).
-from test_style import _LEADING_SIZE_WORD  # noqa: E402
+# The size-word pattern is the recipe rule's own (#149, #577), and so is the
+# freshly squeezed citrus juice wording.
+from test_style import CM_ADJECTIVE, CM_AMOUNT_LINE, _LEADING_SIZE_WORD, citrus_juice_house  # noqa: E402
 # The tin-and-pan incidentals predicate (#1356) and its word list in data.
 from test_taxonomy import incidental_verdict  # noqa: E402
 
@@ -485,6 +488,20 @@ def fix_unit_spacing(text, path, skip_qq=True):
     return "\n".join(out), changed
 
 
+def fix_cm_hyphen(text, path, skip_qq=True):
+    """`3 cm chunks` -> `3-cm chunks`; never a `QQ original` or an `amount:`."""
+    out, changed = [], []
+    for line in text.split("\n"):
+        if (skip_qq and is_qq(line)) or CM_AMOUNT_LINE.match(line):
+            out.append(line)
+            continue
+        if CM_ADJECTIVE.search(line):
+            changed.append(f"cm hyphen in: {line.strip()[:60]}")
+            line = CM_ADJECTIVE.sub(r"\1-cm ", line)
+        out.append(line)
+    return "\n".join(out), changed
+
+
 def _accent_map():
     """The curated unaccented->accented map, and the words that keep no accent.
 
@@ -520,8 +537,12 @@ def _accent_map():
     return words, no_accent
 
 
+LINK_TARGET = re.compile(r"\]\([^)]*\)")
+
+
 def fix_accents(text, path, skip_qq=True, _cache={}):
-    """Prose only. Never `source:` or a slug; QQ lines as `fix_en_dashes`."""
+    """Prose only. Never `source:`, a slug or a markdown link's target, whose
+    accented spelling is a different address; QQ lines as `fix_en_dashes`."""
     if "map" not in _cache:
         _cache["map"] = _accent_map()
     words, no_accent = _cache["map"]
@@ -531,15 +552,18 @@ def fix_accents(text, path, skip_qq=True, _cache={}):
         if (skip_qq and is_qq(line)) or re.match(r"^source(_url)?:", line):
             out.append(line)
             continue
+        targets = LINK_TARGET.findall(line)
+        prose = LINK_TARGET.split(line)
         for plain, accented in words.items():
             if plain in no_accent:
                 continue
             pattern = re.compile(rf"\b{re.escape(plain)}\b", re.I)
-            if pattern.search(line):
+            if any(pattern.search(part) for part in prose):
                 def keep_case(m):
                     return accented.capitalize() if m.group()[:1].isupper() else accented
-                line = pattern.sub(keep_case, line)
+                prose = [pattern.sub(keep_case, part) for part in prose]
                 changed.append(f"{plain} -> {accented}")
+        line = prose[0] + "".join(t + p for t, p in zip(targets, prose[1:]))
         out.append(line)
     return "\n".join(out), changed
 
@@ -548,8 +572,8 @@ def fix_meta_block(text, path):
     """The #429 migration: drop the retired keys, put the flags in order.
 
     The order is `test_front_matter.META_ORDER`, asserted by
-    test_meta_block_is_exactly_the_three_flags_in_order. An optional
-    `claude_rewritten` sits after the first flag.
+    test_meta_block_is_exactly_the_four_flags_in_order. An optional
+    `claude_rewritten` sits after `rewritten`.
 
     A missing flag is reported, never invented. `awaiting_fix` fails closed,
     so writing `false` in asserts the recipe is fit to publish, which is
@@ -595,8 +619,9 @@ def fix_meta_block(text, path):
             f"the docstring. The rest of the block was still tidied."
         )
 
-    order = [META_ORDER[0]] + [k for k in META_OPTIONAL if k in block] \
-            + META_ORDER[1:]
+    after = META_ORDER.index("rewritten") + 1
+    order = META_ORDER[:after] + [k for k in META_OPTIONAL if k in block] \
+            + META_ORDER[after:]
     rebuilt = [block[k] for k in order if k in block]
     if rebuilt != [block[k] for k in block]:
         changed.append("reordered to " + " -> ".join(META_ORDER))
@@ -811,6 +836,33 @@ def fix_incidentals(text, path):
             del lines[at]
         else:
             lines.insert(at, line)
+    if not changed:
+        return text, changed
+    return open_ + "\n".join(lines) + close + body, changed
+
+
+def fix_citrus_juice(text, path):
+    """A measured citrus juice reads "freshly squeezed lemon juice"
+    (DECISIONS §5), by `citrus_juice_house`: "lemon juice" and "fresh lime
+    juice" are rewritten, a bottled or carton line is left. Only an `item:`
+    value changes, never a `QQ` line or an item that cannot be rewrapped.
+    """
+    parts = split_front_matter(text)
+    if not parts:
+        return text, []
+    open_, fm, close, body = parts
+    lines = fm.split("\n")
+    changed = []
+    for item_i, _ in _ingredient_pairs(lines):
+        if is_qq(lines[item_i]):
+            continue
+        item_m = KEYED_LINE.match(lines[item_i])
+        item = _unwrap(item_m.group("value"))
+        new = citrus_juice_house(item[0]) if item else None
+        if new:
+            quote = item[1] or '"'
+            lines[item_i] = _rebuild(item_m, f"{quote}{new}{quote}")
+            changed.append(f"{item[0][:50]} -> {new[:60]}")
     if not changed:
         return text, changed
     return open_ + "\n".join(lines) + close + body, changed
@@ -1068,10 +1120,13 @@ FOOD_FIXERS = [
     ("dashes", partial(fix_en_dashes, skip_qq=False)),
     ("typography", partial(fix_typography, skip_qq=False)),
     ("units", partial(fix_unit_spacing, skip_qq=False)),
+    # After `units`, which turns "3cm" into "3 cm" for this to hyphenate.
+    ("cm", fix_cm_hyphen),
     ("accents", partial(fix_accents, skip_qq=False)),
     ("meta", fix_meta_block),
     ("size", fix_size_words),
     ("incidentals", fix_incidentals),
+    ("citrus", fix_citrus_juice),
     # LAST, for the reason the drinks table gives.
     ("order", fix_food_meta_first),
 ]

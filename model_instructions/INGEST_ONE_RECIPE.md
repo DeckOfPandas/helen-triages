@@ -98,6 +98,7 @@ assume recipes with lots of missing text are to be deliberately excluded."*
 ---
 title: "Lemony Cavolo Nero and Butter Bean Soup"
 meta:
+  made_before: false
   rewritten: false
   awaiting_fix: false
   proofread: false
@@ -147,8 +148,8 @@ name you give is a courtesy rather than a contract.
 | `source` / `source_type` | Section 5. Both required, and they must agree. |
 | `source_url` | Optional, section 5: the recipe's own web address, where it has one. Leave the key out otherwise. |
 | `serves` **xor** `makes` | Never both. `makes` for things you produce (bakes, sauces, a spice blend); `serves` for what you portion out. Free text is fine — `"6–8 as a side"`, `"Depends on appetite"`. **Anything made as a batch is `makes`, even where the source prints "Serves 12"** over a tin of brownies. **A `makes` that opens with a number NAMES THE THING, straight after it: `"12 muffins"`, `"16 large brownies or 32 bite-sized"`, `"one 8-inch cake"`, never a bare `"12"`.** The scaler and the shopping list print that word. |
-| the yield's number | **`serves:` opens with a number of people; `makes:` opens with a count of a named thing**: "one 20-cm cake (about 10 slices)", "2 loaf cakes", "950 ml", "1 batch" for a sauce or spice blend. The source's other words follow the figure: "4, depending on appetite". **One figure, not an alternative:** "9 large or 16 small biscuits" reads as nine of something called "large", so write the one the source leads with ("9 biscuits"). **`makes` is never read as people** however numeric it looks. **A dessert, cake or bake makes the thing, sized from its tin, with the source's slices in brackets**: `"one 20-cm cake (about 10 slices)"`, `"one 900-g loaf (8–10 slices)"`; with no slices given, `"one 23-cm cake"`. Never portions as the count. Helen: *"one 20-cm cake (about 10 slices). Let's always use that. If we don't know slices, then leave them out."* **The figure is a whole number**: `"About 2500 ml"`, never `"About 2.5 litres"` or `"2½ litres"`, which leave the scaler nothing to count. **Where the source prints no figure, write `"QQ"`** and put a suggested one in your list (for a bake, the thing its tin makes: "one 20-cm cake"); never a guessed number in the file. There is no `serves_estimate` field: it is retired, and the suite refuses it. |
-| `prep_time` / `cook_time` | `"20 mins"`, `"1 hr 30 mins"`, `"2 hrs"`. **Not in the source? Estimate it, as `"Estimated 20 mins"`, and say so in your list** — Helen: *"I would like "Estimated 10 mins" to be written, then our tidying scripts block promotion for recipes with estimated times."* Her repository refuses to promote a recipe whose time still says `Estimated`, so a guess never publishes. Write `"QQ"` only where you cannot estimate at all. `cook_time: "None"` for a genuinely uncooked dish. |
+| the yield's number | **`serves:` opens with a number of people; `makes:` opens with a count of a named thing**: "one 20-cm cake (about 10 slices)", "2 loaf cakes", "950 ml", "1 batch" for a sauce or spice blend. The source's other words follow the figure: "4, depending on appetite". **One figure, not an alternative:** "9 large or 16 small biscuits" reads as nine of something called "large", so write the one the source leads with ("9 biscuits"). **`makes` is never read as people** however numeric it looks. **A dessert, cake or bake makes the thing, sized from its tin, with the source's slices in brackets**: `"one 20-cm cake (about 10 slices)"`, `"one 900-g loaf (8–10 slices)"`; with no slices given, `"one 23-cm cake"`. A pudding or trifle is sized from its basin or bowl: `"one 1.1-litre pudding (serves 4–6)"`, `"one 20-cm trifle (serves 8–10)"`. Never portions as the count. Helen: *"one 20-cm cake (about 10 slices). Let's always use that. If we don't know slices, then leave them out."* **The figure is a whole number**: `"About 2500 ml"`, never `"About 2.5 litres"` or `"2½ litres"`, which leave the scaler nothing to count. **Where the source prints no figure, write `"QQ"`** and put a suggested one in your list (for a bake, the thing its tin makes: "one 20-cm cake"); never a guessed number in the file. There is no `serves_estimate` field: it is retired, and the suite refuses it. |
+| `prep_time` / `cook_time` | `"20 mins"`, `"1 hr 30 mins"`, `"2 hrs"`. **Not in the source? Estimate it, as `"Estimated 20 mins"`, and say so in your list** — Helen: *"I would like "Estimated 10 mins" to be written, then our tidying scripts block promotion for recipes with estimated times."* Her repository refuses to promote a recipe whose time still says `Estimated`, so a guess never publishes. Write `"QQ"` only where you cannot estimate at all. `cook_time: "None"` for a genuinely uncooked dish. **Cooling is never part of `cook_time`**: it follows the figure, `"20 mins, plus overnight cooling"`, or `"None, plus overnight cooling"` where the oven is off before cooking starts. |
 | `main_ingredients` | Section 4. Lowercase, a flat list. |
 | `star_ingredient` | Section 4. **Optional** — leave it out rather than force one. |
 | `tags` | Section 4. Only from the declared list. |
@@ -159,15 +160,19 @@ name you give is a courtesy rather than a contract.
 | a tip printed under the source's own label | **Transcribe the tip; drop the label.** Good Food runs its asides under a standing `gf tip` rubric, which on her page is an abbreviation nobody can expand, or one that reads as *gluten-free*: a false allergen claim. `source:` already carries the attribution. Keep the label only where it is doing work inside the sentence (*"the magazine likes Kallo"* stays). **Never carry an unexplained abbreviation across**: expand it while the source is in front of you, or drop it. |
 | a nutrition box, or badges | **Ignore them entirely**: kcal, fat, carbs, "per serving", and badges such as "gluten free", "iron", "2 of 5-a-day", "V". Not a note, not a line in your list. Helen: *"Drop them and add clear instructions for ingestion to ignore these."* |
 | a dietary claim — vegan, vegetarian, gluten-free, dairy-free | **Helen does not mark dietary restrictions.** Helen: *"I don't mark dietary restrictions."* Never add a tag, a note or a field for one, and never ask her to: there is no such filter and none is planned. A claim inside an intro you are quoting verbatim stays in that `QQ original`; it is not a question for your list. |
+| an allergy concern — an "Allergy check" section, a warning about chilli, nuts or a stock's label | **Never note one, anywhere**: not a note, not a body section, not an ingredient note, not a line in your list. Helen: *"never to note allergy concerns anywhere -- I will always sort that myself, and I only ever delete its lines."* Drop the source's allergy text entirely. |
 | a "you will need" list | **Ignore it.** Cake rings, thermometers, palette knives and foil are never an ingredient group or a note. Helen: *"the rule is "trust the cook"."* |
 | page furniture | **Drop anything that sells something**: a show appearance, a ticket line or phone number, a book plug, a TV listing, a "next month" teaser, a web pointer, a "what to drink" box with bottles and prices. **Keep writing about the dish**: an essay, a bio of the cook, a boxed aside, which go in the body below the front matter. Helen: *"Drop ads, keep essays."* |
 | a sidebar box with no list | A box such as "Kale crisps" or "Mastering perfect mash" becomes a file in the usual shape (quantities lifted from its text, per §2) and **has no body**: its words are already in the `QQ original` lines, and a body repeating them would publish the book's text unmarked. |
-| `meta` | Exactly these three keys, in this order, all `false`, **directly under `title:`**. See below. |
+| `meta` | Exactly these four keys, in this order, all `false`, **directly under `title:`**. See below. |
 
-**`meta:` is three flags, in that order, and on a new file all three are
+**`meta:` is four flags, in that order, and on a new file all four are
 `false`. It is the second key, straight after `title:`**, because Helen
-checks the flags first whenever she opens a file. `rewritten` and `proofread` are Helen's own claims about her own
-work — you never set either `true`. `awaiting_fix: false` is what lets a page
+checks the flags first whenever she opens a file. `made_before`, `rewritten`
+and `proofread` are Helen's own claims about her own work — you never set any
+of them `true`; `made_before: false` is what puts a recipe in the local
+`untried` view, and a food recipe publishes only once it is `true`.
+`awaiting_fix: false` is what lets a page
 publish once it is finished, and `false` is the only value that works: a missing
 key, or `"false"` in quotes, holds the page back silently. Write
 `awaiting_fix`, with an underscore, never a hyphen.
@@ -238,16 +243,17 @@ milk will do.
 **Butter:** `clarified butter` · `salted butter` · `unsalted butter`
 
 **Flour:** `dark rye flour` · `gluten-free flour` · `plain flour` ·
-`rice flour` · `self-raising flour` · `wholemeal flour`
+`rice flour` · `self-raising flour` · `semolina flour` · `spelt flour` ·
+`strong white bread flour` · `wholemeal flour`
 
 **Sugar:** `coconut palm sugar` · `dark brown muscovado sugar` ·
 `dark brown soft sugar` · `demerara sugar` · `golden caster sugar` ·
 `golden granulated sugar` · `icing sugar` · `light brown muscovado sugar` ·
 `light brown soft sugar` · `palm sugar` · `white caster sugar`
 
-**Milk:** `almond milk` · `any kind` · `buttermilk` · `coconut milk` ·
-`condensed milk` · `evaporated milk` · `goat's milk` · `oat milk` ·
-`semi-skimmed milk` · `skimmed milk` · `soya milk` ·
+**Milk:** `almond milk` · `any kind` · `any plant-based milk` · `buttermilk` ·
+`coconut milk` · `condensed milk` · `evaporated milk` · `goat's milk` ·
+`oat milk` · `semi-skimmed milk` · `skimmed milk` · `soya milk` ·
 `sweetened condensed milk` · `whole milk`
 
 **Ginger:** `dried ginger` · `fresh ginger` · `ginger paste` · `ground ginger` ·
@@ -259,25 +265,32 @@ milk will do.
 
 **Cloves:** `ground cloves` · `whole cloves`
 
-**Vanilla:** `vanilla essence` · `vanilla extract` · `vanilla pod`
+**Vanilla:** `vanilla bean paste` · `vanilla essence` · `vanilla extract` ·
+`vanilla pod` · `vanilla pods`
 
 **Cardamom:** `black cardamom pod` · `black cardamom pods` ·
 `black cardamom powder` · `black cardamom seed` · `black cardamom seeds` ·
 `green cardamom pod` · `green cardamom pods` · `green cardamom powder` ·
 `green cardamom seed` · `green cardamom seeds`
 
-**Mustard:** `dijon mustard` · `english mustard` · `english mustard powder` ·
-`french mustard` · `mustard oil` · `whole mustard seeds` · `wholegrain mustard`
+**Mustard:** `american mustard` · `black mustard seeds` · `dijon mustard` ·
+`english mustard` · `english mustard powder` · `french mustard` ·
+`mustard oil` · `white mustard seeds` · `whole mustard seeds` ·
+`wholegrain mustard`
 
 **Soy sauce:** `dark soy sauce` · `light soy sauce`
 
-**Vinegar:** `apple cider vinegar` · `balsamic vinegar` · `malt vinegar` ·
-`red wine vinegar` · `rice vinegar` · `sherry vinegar` · `white wine vinegar`
+**Vinegar:** `apple cider vinegar` · `balsamic vinegar` · `coconut vinegar` ·
+`malt vinegar` · `red wine vinegar` · `rice vinegar` · `sherry vinegar` ·
+`white wine vinegar`
 
 **Chocolate:** `dark chocolate` · `milk chocolate` · `unsweetened chocolate` ·
 `very dark chocolate` · `white chocolate`
 
 **Loomi:** `black loomi` · `white loomi` · `yellow loomi`
+
+**Yoghurt:** `coconut milk yoghurt` · `coconut yoghurt` · `greek yoghurt` ·
+`greek-style yoghurt` · `natural yoghurt` · `soya yoghurt`
 <!-- vocab:qualifiers end -->
 
 **Milk, eggs and butter have house defaults, and the line says when one was
@@ -293,10 +306,50 @@ line item saying "The source gave "butter"."* Where the source does say —
 "unsalted butter", "medium eggs", "whole milk" — that is reading, and you
 write it, with no note.
 
-**A weight the source gives beside a count goes in the amount's bracket**,
-never the item, because the scaler reads only the amount: amount `"2 (about
-300 g)"`, item `"mackerel fillets"`. "approx" is "about". A bracket that
-says more ("about 150 g each", "or 400 g frozen") stays in the item.
+**A note records a choice, never a rename.** Write "the source gave …" only
+where the house picked between things the source left open: which butter,
+milk or egg size, golden caster sugar, light soy sauce, whole or ground
+cloves. Where the house name means exactly what the source said — "light
+brown sugar" to `light brown soft sugar`, "cider vinegar" to `apple cider
+vinegar`, "salad onions" to `spring onions`, "yellow mustard seed" to `white
+mustard seeds` — write the house name and **no note**. Helen (#1531): *"where
+a fix is just updating e.g. "light brown sugar" to "light brown soft sugar",
+don't add a note to the ingredient line. Same for other similar small
+mechanical fixes."*
+
+**A 2-lb loaf tin is written one way**: "2-lb (900 g) loaf tin, about 25 x
+12.5 x 8 cm", in the `QQ Claude` line (the `QQ original` keeps the source's
+words).
+
+**Caster sugar has a house default too**: unqualified, it is `golden caster
+sugar`, except in a meringue or a pale icing or cream, where it is `white
+caster sugar`, and the line says what the source printed (`note: "the source
+gave \"caster sugar\""`). Helen: *"Golden for everything unspecified, other
+than meringue or light icing etc."*
+
+**A measured citrus juice is freshly squeezed**: "lemon juice" and "fresh
+lime juice" are written `freshly squeezed lemon juice`, `freshly squeezed lime
+juice`, and the same for every citrus but yuzu, with no note. A line that says
+bottled, or carton, keeps its word. "1 lemon, juiced" is already fresh. Helen:
+*"almost always, freshly squeezed lemon juice is best, as well as correct. If a
+recipe requires bottled for reasons like acidity predictability then it'll say
+so."* The tidy pass converts a draft.
+
+**A second measure goes in the amount's bracket**, never the item, because
+the scaler reads only the amount. That covers a weight beside a count, amount
+`"2 (about 300 g)"`, item `"mackerel fillets"`, and a spoon beside its grams
+or millilitres, where **the spoon leads**: amount `"1 tsp (6 g)"`, item `"fine
+sea salt"`, never `"6 g (1 tsp)"` or `"fine sea salt, about 1 tsp"`. A cup
+leads its grams the same way: `"1 cup (180 g)"`. A quantity is never in the
+item, in brackets or as a comma clause: "1 large cucumber, about 400 g" is
+amount `"1 large (about 400 g)"`, item `"cucumber"`, and neither is a note
+that is only a quantity. **The count says what the bracket is.** One thing's
+bracket is its size, with no "each": a whole bird or joint is amount `"1
+(about 2 kg)"`, and the page says "2 (about 2 kg each)" when scaled. Several
+things of a stated size say "each": "2 lemon soles, about 300 g each" is
+amount `"2 (about 300 g each)"`, item `"lemon soles"`. Several things'
+bracket without "each" is their total. "approx", "around" and "roughly" are "about". A measure
+that says more ("or 400 g frozen", "about 60 ml juice") stays in the item.
 
 **The ingredient list is the source's own list. Never add to it from the
 method.** Helen: *"We shouldn't list incidentals. We can trust the
@@ -352,8 +405,8 @@ method:
 
 **A recipe developed in this chat, not transcribed from a page, has `QQ
 Claude` lines only** — there is no source text to keep beside them. Its
-notes are QQ-labelled notes, and an allergy check goes in the body under a
-`QQ Allergy check` heading, word for word. Helen: *"QQ Claude lines only"*.
+notes are QQ-labelled notes, and any allergy check it carries is dropped
+(above). Helen: *"QQ Claude lines only"*.
 
 `QQ` is Helen's marker for "not yet in my voice". It stays on the file
 indefinitely; she takes it off one step at a time as she reads. Never remove
@@ -391,12 +444,38 @@ remedy for a problem the instruction already prevents.
 
 A step may be two short sentences. It is often better as two.
 
-**No "heat the oven" step.** The temperature goes in the step where the oven
-is first used: "Roast at 180°C fan for 10 mins". A later step in the same oven
-names no figure unless it changes. Helen: *"I HATE having a "heat the oven"
-step. I mean, like, duhhh. … mention the temperature the first time it's
-used."* The grill is the same: "grill on its highest setting for 5 mins". The
-`QQ original` keeps the source's own step, preheat and all.
+**Never write "preheat the oven".** The temperature goes in the step where the
+oven is first used: "Roast at 180°C fan for 10 mins". A later step in the same
+oven names no figure unless it changes. Helen: *"I dislike "Preheat the oven",
+so please never write it. Just include the correct oven temperature in the
+prose at the cook step. Trust the cook."* The grill is the same: "grill on its
+highest setting for 5 mins". The `QQ original` keeps the source's own step,
+preheat and all, and **a source step that only heats the oven gets no `QQ
+Claude` line at all**.
+
+### A temperature to cook to
+
+**Where the source gives a temperature to cook meat or fish to, the `QQ
+Claude` line says it one way: "until the middle reads 52°C".** Name the place
+the source names ("the thickest part", "the thigh"), give the figure as
+printed, and put the doneness straight after it where the source gives one:
+"until the middle reads 52°C for medium rare". Helen: *"the number and
+doneness are a pair."* Two parts are two clauses: "until the breast reads
+68°C and the thigh 75°C".
+
+- **Never add a link to a step**, to a chart or anywhere else. Her repository
+  links the figure to its chart when it wires the recipe to her temperature
+  data, and only then.
+- **Never "internal temperature of", "check the chart" or "use a meat
+  thermometer".** "Reads" already says how.
+- **Never a figure the source does not print**, from a safety table or from
+  general knowledge. A source that goes by "until the juices run clear" keeps
+  exactly that, and your list says it gives no temperature.
+- **A figure that is not safe on its own keeps the source's hold beside it**
+  ("rest until it has held 65°C for 10 mins"). If the source gives none, say
+  so in your list; never supply one.
+- **Leave out `internal_temp_ref`, `doneness` and `cooking_methods`.** They
+  point into data you do not have, and her repository fills them in.
 
 ### One `QQ original` per source step; split the rewrite where it is dense
 
@@ -415,8 +494,12 @@ verbatim, then a `QQ Claude` line for each thing a cook would stop and do.
 - **Never the other direction, and never a new order.** Two source steps are
   never merged under one `QQ original`, and nothing moves ahead of what the
   source put before it.
-- **`method_groups` is grouping, not splitting.** A source step sits whole,
-  with all its `QQ Claude` lines, inside the group it belongs to.
+- **`method_groups` is grouping, not splitting.** A source step sits whole
+  inside the group it belongs to. **The one exception is a step that
+  straddles two phases** (cool the cake, then ice it): its `QQ original`
+  stays whole in the earlier group, and the `QQ Claude` lines for the later
+  phase open the next group. Helen: *"consider if these should be split into
+  separate steps, which could then be split over the sections."*
 
 ### `method_groups` — split the phases here, or nobody ever will
 
@@ -466,6 +549,14 @@ restructuring somebody else's recipe, which §3's rules forbid everywhere else.
 One unnamed ingredient group and a flat `method:` is the matching pair, and it
 is correct for plenty of recipes.
 
+**Few groups, never a heading per step.** Helen: *"not to split the method
+into too many groups (it's really annoying!)"*. A group is a phase that makes
+its own thing (a crumble, a sauce, a pastry) or happens at another time (the
+day before). A run of steps on one pan is one group however many verbs it has:
+a soup's soften, simmer and blend are `soup`, not three groups. Two or three
+groups is usual; more than four is almost always too many, and a group of one
+short step should join its neighbour.
+
 ### What the rewrite must NOT change
 
 - **Never invent a temperature, a time or a quantity the source does not give.**
@@ -489,8 +580,8 @@ is correct for plenty of recipes.
   convert. Helen's ruling, and a source in §5's list may say otherwise.
 - **Never merge or reorder steps, and never cut a `QQ original`.** A source
   step is one `QQ original`, with one `QQ Claude` line or, where it is dense,
-  several (§3). A step that straddles two phases stays whole in the earlier
-  method group.
+  several (§3). A step that straddles two phases keeps its `QQ original` in
+  the earlier method group; its later `QQ Claude` lines may open the next.
 - **Times that disagree: `cook_time` takes the header's**, the method keeps
   its own, and a `QQ` note names the mismatch.
 - **A clear typo in the ingredient list is fixed in `item:`** ("oregano
@@ -520,9 +611,9 @@ term.
 **Mood** — *what you feel like eating, a craving:*
 <!-- vocab:tags:mood start -->
 `bakes`, `carbs party`, `cheese-tastic`, `dessert`, `drinks`, `fakeaway`,
-`fiddly and fun`, `herbivore-ish`, `hot snack`, `ice cream`, `knife and fork`,
-`nibbles`, `one-handed food`, `salad`, `showstopper`, `soup`, `sweet snack`,
-`virtuous`
+`fiddly and fun`, `herbivore-ish`, `ice cream`, `knife and fork`, `nibbles`,
+`one-handed food`, `salad`, `savoury snack`, `showstopper`, `soup`,
+`sweet treat`, `virtuous`
 <!-- vocab:tags:mood end -->
 
 **Practicalities** — *what the occasion demands of you, regardless:*
@@ -534,9 +625,9 @@ term.
 Meanings you would not guess:
 
 - **`main`** — this could be dinner. **Work it out by subtraction, last, once
-  the other tags are chosen.** With any of `dessert`, `sweet snack`,
+  the other tags are chosen.** With any of `dessert`, `sweet treat`,
   `ice cream`, `drinks` or `nibbles`: never. With none of those and none of
-  `bakes`, `extras`, `side`, `starter`, `breakfast` or `hot snack`: add
+  `bakes`, `extras`, `side`, `starter`, `breakfast` or `savoury snack`: add
   `main`. With one of that second six, it depends on the dish (a quiche is a
   bake and dinner; a starter for two may be a main; a sauce is not), so decide
   and say which way you went in the hand-back list. **Savoury pancakes are
@@ -564,7 +655,8 @@ Meanings you would not guess:
 - **`freezable`** and **`make-ahead`** are separate axes. Neither implies the
   other.
 - **`drinks`** is anything drinkable that is not a cocktail — a cordial, a hot
-  chocolate, a frappé.
+  chocolate, a frappé, a spiced tea. The rough line is alcohol: a drink with
+  none is a food recipe, a drink with some goes to the cocktails site.
 - **`virtuous`** is narrow: lean protein, or genuinely veg-forward with a wine
   or citrus sauce doing the work. Not "contains a vegetable".
 - **`herbivore-ish`** — a main where a vegetable, a pulse or a mushroom is the
@@ -588,7 +680,7 @@ And the plainer ones, as Helen means them:
   pizza dough are in. A soufflé, a Wellington, a microwave mug cake and
   anything set in the fridge are not.
 - **`dessert`** — a pudding course you serve at the table.
-- **`sweet snack`** — small sweet things eaten by hand outside a meal:
+- **`sweet treat`** — small sweet things eaten by hand outside a meal:
   brownies, biscuits, fudge, truffles, a fairy cake, a scone, a muffin. Her
   test: *"would I serve it on a cake plate at 4 o clock after a long
   improving walk?"* **It has to be made as individual pieces: a whole cake
@@ -605,9 +697,14 @@ And the plainer ones, as Helen means them:
 - **`cheese-tastic`** — cheese is the pleasure of the dish, not a garnish.
   Feta does not count; burrata does.
 - **`fakeaway`** — a home version of something you would order in.
-- **`hot snack`** — small, hot and eaten between meals: toasties, fritters,
-  things on toast.
-- **`nibbles`** — finger food to pass round with drinks.
+- **`savoury snack`** — a small savoury thing for one or two between meals,
+  hot or cold: toasties, fritters, crumpets, things on toast, kale crisps.
+  Never sweet: a sweet one is a `sweet treat`.
+- **`nibbles`** — savoury, bite-sized, passed round with drinks at a party.
+  **A dish served at the table in portions is a `starter`, not nibbles**:
+  fishcakes, a tart, a pâté for four, a salad. Never with `sweet treat`,
+  `dessert`, `main`, `salad`, `soup` or `knife and fork`;
+  `scripts/check_food_tags.py` reports a clash.
 - **`breakfast`** — eaten in the morning.
 - **`extras`** — not a dish by itself: sides, sauces, stocks, pickles, doughs.
 - **`festive`** — Christmas, or another named feast, where the dish is the
@@ -632,7 +729,7 @@ correctly leaves it blank.** A plain sponge, a dressing, a spice blend has no
 hero. Egg as a binder or a leavening mechanism is not `eggs`; a dish that is
 literally about the egg is. `chocolate` is a dish that tastes of chocolate,
 cocoa powder alone included; cocoa as a colour is not. Squash and potatoes
-count as `root veg`. `greens`
+count as `root veg`. Goose is `poultry`. `greens`
 is leaves, brassicas and beans eaten whole in the pod (kale, cabbage, sprouts,
 broccoli, cauliflower, chard, spinach; green, fine and runner beans,
 mangetout, sugar snaps); a tomato, courgette, pepper or leek dish has no star,
@@ -705,6 +802,11 @@ Alsace-style"` when it is her version of a regional dish. Never `"Helen"`,
 and never a `place` alone: *"Place for the regionals is cute, but put me on
 there too please."*
 
+**A magazine's issue is the one Helen names** — her folder or message says
+"Good Food 2015-11", so it is November 2015, whatever a page's footer shows.
+Helen: *"issue details should always follow the folder I send you the recipe
+in, no need to guess"*.
+
 **The date is what separates a `publication` from a `website`.** A publication
 must carry one; a website must not. A year alone is a complete date. Some
 titles are genuinely both — *Good Food* has a print issue and a site — so **if
@@ -742,6 +844,11 @@ batch comes from one of them, the index may say so once.
 - An aside under the standing "gf tip" rubric is transcribed without the label: it is Good Food's tip, not gluten-free. Helen: *"Good Food tip, the magazine source I use a lot?"*
 - Cite it as "Adapted from Good Food, <Month Year>", never "BBC Good Food". An issue whose footer says "Christmas" is the November issue. Helen: *""Christmas 2026" means "November 2026" -- this is always the case for Good Food, Nov not Dec."*
 - Add the recipe's author to the citation (", <Firstname Lastname>") where the magazine makes a fuss about them: a byline, a photo, a named feature. Helen: *"Add Good Food recipe authors where the magazine has made a fuss about them."*
+- A credit printed down the margin ("Recipe SARA BUENFELD") is not a fuss: the citation stays the magazine's. Helen: *"Margin credits: no."*
+
+**Nigella Lawson** — a `source:` containing "Nigella Lawson":
+- nigella.com labels its fan figure (180°C/160°C Fan) where it gives one; where it prints a single figure with its gas mark (240°C/gas mark 9), that is conventional, so the fan figure is 20 lower: the rewrite says 220°C fan. Helen: *"Yes"*
+- A nigella.com page names the book it is "Featured in": cite that book, "Adapted from <Book>, Nigella Lawson", source_type book. Helen: *"Citation."*
 
 **Delia Smith** — a `source:` containing "Delia":
 - Keep the ounces. Never convert a Delia recipe to metric.
@@ -834,6 +941,8 @@ agonising over.** Get it right where it is easy; do not let it slow down section
 - **Never reconstruct a truncated method**, even when the pattern is obvious.
 - **Never convert a baking recipe's ounces to grams**, or a source's
   temperature to a different scale.
+- **Never link a step**, to a temperature chart or anything else, and never
+  add `internal_temp_ref`, `doneness` or `cooking_methods` (§3).
 
 ---
 
@@ -891,6 +1000,7 @@ line above the envelope is its issue title:
 ---
 title: "Crispy Sage Butter Gnocchi"
 meta:
+  made_before: false
   rewritten: false
   awaiting_fix: false
   proofread: false

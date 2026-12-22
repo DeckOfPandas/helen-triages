@@ -1002,3 +1002,44 @@ def test_spice_order_within_group(recipe):
         + "\n\nOrder: coriander, cumin, turmeric, fennel, then any of "
           "cinnamon/cloves/nutmeg/cardamom/star anise/ajwain/mace."
     )
+
+
+# A salt or pepper line, as opposed to peppers the vegetable or another chilli.
+_SEASONING = re.compile(r"\b(salt|pepper|peppercorns)\b", re.I)
+_NOT_SEASONING = re.compile(r"\bpeppers\b|bell pepper|red pepper|szechuan|sichuan|cayenne", re.I)
+
+# Seasoning lines with no amount that Helen keeps: each does a job the
+# method's "season" can't (DECISIONS §4, #1548).
+KEPT_BARE_SEASONING = {
+    ("caramel", "coarse sea salt"),
+    ("five-spice-crispy-duck-legs", "Coarse salt"),
+    ("slow-cooked-duck-legs-confit", "coarse sea salt"),
+    ("mini-chicken-pot-pies", "flaked sea salt, to sprinkle"),
+    ("peach-burrata-cherry-salad", "flaked sea salt, to finish"),
+    ("chocolate-mousse", "salt, more than one might think"),
+    ("meringue-swans-with-diplomat-cream", "a healthy grab of salt"),
+    ("miso-ginger-braised-pork-belly", "white pepper, freshly ground"),
+    ("pineapple-ginger-spatchcock-chicken", "freshly ground black peppercorns, to taste"),
+}
+
+
+def test_no_bare_seasoning_line(recipe):
+    """A salt or pepper line needs an amount, or a place on
+    KEPT_BARE_SEASONING. Plain seasoning is the method's job (#1548)."""
+    bare = []
+    for group in recipe.fm.get("ingredient_groups") or []:
+        for item in group.get("items") or []:
+            if isinstance(item, str):
+                item = {"item": item}
+            name = str(item.get("item") or "")
+            if (item.get("amount") or not _SEASONING.search(name)
+                    or _NOT_SEASONING.search(name)
+                    or (recipe.slug, name) in KEPT_BARE_SEASONING):
+                continue
+            bare.append(name)
+    assert not bare, (
+        f"{where(recipe)} lists seasoning with no amount: {bare}. Delete the "
+        f"line and let the method season, give it an amount (in baking, "
+        f"`1 pinch` of `salt, to taste`), or, if it does a job the method "
+        f"can't, add it to KEPT_BARE_SEASONING. DECISIONS §4, #1548."
+    )

@@ -29,9 +29,8 @@ PyYAML==6.0.3
 # three by hand, as a set, and rebuild the image.
 #
 # INSTALLING THIS PACKAGE DOES NOT INSTALL A BROWSER -- `playwright install
-# chromium` does, and that is a Dockerfile step. So CI gets the binding and no
-# browser, which means any browser test MUST skip on whether a browser can
-# actually LAUNCH, never on whether the import succeeds. Skipping on the import
-# would turn CI red the moment this line landed, which is exactly the
-# "expected to fail" arrangement Helen ruled against on 2026-09-20 (#1191).
+# chromium` does: a Dockerfile step in the image, a workflow step in CI. So a
+# browser test skips on whether a browser can actually LAUNCH, never on whether
+# the import succeeds, and CI's HT_REQUIRE_BROWSER makes that skip a failure
+# there (#1191).
 playwright==1.63.0

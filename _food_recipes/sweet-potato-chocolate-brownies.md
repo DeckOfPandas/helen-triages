@@ -8,7 +8,7 @@ prep_time: "15 mins plus cooling"
 cook_time: "1 hr 30 min, mostly baking the potatoes"
 main_ingredients: ["sweet potatoes", "almond butter", "cocoa powder", "dark chocolate", "maple syrup", "plain flour"]
 star_ingredient: "root veg"
-tags: ["bakes", "sweet snack"]
+tags: ["bakes", "sweet treat"]
 ingredient_groups:
   - items:
     - amount: "2 (about 400 g)"
@@ -17,6 +17,8 @@ ingredient_groups:
       item: almond butter
     - amount: "100 g"
       item: maple syrup
+    - amount: "100 g"
+      item: "dark chocolate, 70% cacao, roughly chopped"
     - amount: "50 g"
       item: plain flour
     - amount: "25 g"
@@ -25,8 +27,6 @@ ingredient_groups:
       item: baking powder
     - amount: "25 g"
       item: chopped almonds or whatever, to top
-    - amount: "100 g"
-      item: "dark chocolate, 70% cacao, roughly chopped"
 method:
   - "Roast the sweet potato halves at 180°C fan for 40–50 mins until softened. Leave to cool, then blitz until smooth. Blitz in the almond butter, maple syrup, and 50 g of the chocolate."
   - "Stir the flour, cocoa powder and baking powder into the potato mixture."
@@ -35,6 +35,7 @@ method:
 method_short:
   - ""
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

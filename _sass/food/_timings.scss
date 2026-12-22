@@ -20,12 +20,43 @@
   margin: $space-xl 0 0 0;
 }
 
-// The two inputs, stacked: what, then how heavy. Each field is a small grid of
-// its own, label over control.
-.ct-form {
+// The control panel: what and how heavy side by side, the doneness buttons
+// and the link to the charts each a row across it. Each field is a small grid
+// of its own, label over control. One column on a phone.
+.ct-inputs {
   display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
   justify-items: start;
-  gap: $space-md;
+  align-items: end;
+  gap: $space-lg;
+  margin: $spacing-block-gap 0 $space-xl 0;
+  padding: $space-lg;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+}
+
+@media (max-width: 600px) {
+  .ct-inputs { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ct-field--doneness,
+.ct-chart-line,
+.brine-calc-result {
+  grid-column: 1 / -1;
+}
+
+// Kitchen Notes' brine calculator wears the same panel. It stays hidden until
+// its script runs, and `display: grid` above would otherwise show it.
+.brine-calc[hidden] { display: none; }
+
+// The salt to weigh out: a figure you act on.
+.brine-calc-result {
+  margin: 0;
+  font-family: $font-label;
+  font-weight: 600;
+}
+
+.ct-chart-line {
   margin: 0;
 }
 
@@ -70,36 +101,36 @@
   }
 }
 
-// The finishing temperature, directly under the protein heading: a caption to
-// the heading, the one figure that holds however the thing is cooked (#243).
-// Figure left, link right, so the link does not read as part of the sentence.
-.ct-doneat {
+// The doneness buttons: one per level the protein has, and none where it has
+// none, so the field is hidden then (cook-timer.js). The pressed one is
+// filled; the rest are outlined, so the choice reads without colour.
+.ct-doneness {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: $space-md;
-  font-size: 1.06rem;
-  margin: 0 0 $spacing-block-gap 0;
-
-  // A protein with no published finishing temperature renders this empty, and
-  // an empty <p> would keep its bottom margin.
-  &:empty { display: none; }
-
-  a {
-    font-family: $font-body;
-    font-weight: 600;
-    font-size: 0.88rem;
-    white-space: nowrap;
-  }
+  gap: $space-sm;
 }
 
-// The inputs, above the heading they retitle (#253). No bottom margin: the
-// heading below brings its own top margin. The top margin is needed because
-// .ct-strapline's margin is top-only, so without it the strapline and the
-// first box sit flush (#254).
-.ct-inputs {
-  margin: $spacing-block-gap 0 0 0;
+.ct-level {
+  font-family: $font-label;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: $color-text;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: 999px;
+  padding: $space-xs $space-md;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    color: $color-white;
+    background: $color-blinging-blackberry;
+    border-color: $color-blinging-blackberry;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-blinging-blackberry;
+    outline-offset: 2px;
+  }
 }
 
 .ct-summary {
@@ -171,46 +202,56 @@ article.recipe .recipe-body-content .ct-methods {
   }
 }
 
-// One method, as a block. Three faces, one job each: body for the outcome
-// (read), Courier for the method's name (a label), Plex Mono for the time and
-// the oven stages (figures you act on).
-//
-// The time spans all three rows, so a two-line time cannot push the name and
-// the oven stages down. Below 600px it cannot have a column to itself, so it
-// shares the first row only, and a method with a by-doneness time (two lines)
-// gives the time a row of its own under the outcome.
+// One method, as a block. Two faces, one job each: Courier for the outcome
+// and the method's name (labels), Plex Mono for the temperatures, times and
+// oven stages (figures you act on). The right column spans all three rows
+// and has a fixed share of the width, so a long timing line wraps inside it.
+// Below 600px it reads like the desktop: outcome, name, oven, then the
+// temperatures and timing.
 .ct-method {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
   grid-template-areas: "outcome time" "name time" "oven time";
   column-gap: $space-lg;
   row-gap: $space-xs;
   border-bottom: 1px solid $color-border;
 
   @media (max-width: 600px) {
-    grid-template-areas: "outcome time" "name name" "oven oven";
-
-    &:has(.ct-doneness) {
-      grid-template-areas: "outcome outcome" "time time" "name name" "oven oven";
-    }
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "outcome" "name" "oven" "time";
   }
 }
 
+// The row's title: the outcome, punched like the charts' row labels, in
+// violet, the page's non-clickable accent. The stroke follows the letter's
+// colour, not the label tier's grey.
 .ct-method-outcome {
   grid-area: outcome;
-  font-size: 1rem;
-  font-weight: 600;
-  color: $color-text;
+  font-family: $font-headings;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-label;
+  color: $color-blinging-blackberry;
+  --lettering-label-stroke-c: #{$color-blinging-blackberry};
+  @include lettering(label);
   line-height: 1.35;
 }
 
 .ct-method-name {
   grid-area: name;
   font-family: $font-headings;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
-  color: $color-clear-text;
+  color: $color-text;
   line-height: 1.4;
+}
+
+// A name that links to Kitchen Notes (local builds only) looks like every
+// other row's name: the link's colour and weight are the body's, not the row's.
+article.recipe .recipe-body-content .ct-method-name a {
+  color: inherit;
+  font-weight: inherit;
 }
 
 .ct-method-time {
@@ -219,12 +260,11 @@ article.recipe .recipe-body-content .ct-methods {
   justify-self: end;
   text-align: right;
   font-family: $font-label;
-  font-weight: 600;
 
-  // Wide enough for the widest by-doneness line ("medium 1h20m – 1h50m");
-  // narrower and its last figure drops to a line of its own.
   @media (max-width: 600px) {
-    max-width: 12rem;
+    justify-self: start;
+    text-align: left;
+    margin-top: $space-xs;
   }
 }
 
@@ -288,26 +328,35 @@ article.recipe .recipe-body-content .ct-methods {
   }
 }
 
-// A method whose rate depends on doneness shows every level, stacked (#246).
-// Each figure must not break mid-span; the stacking is between levels, not
-// inside one.
-.ct-doneness {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: $space-xxs;
-}
-
-.ct-doneness-level {
+// The right-hand column: one line per temperature instruction, then when to
+// start checking and the whole estimated time. The figure to act on is bold
+// and blue; who a line is for ("breast", "leg") is secondary ink.
+.ct-temp,
+.ct-check {
   display: block;
 }
 
-.ct-doneness-label {
-  // Named explicitly: this sits inside .ct-method-time, which is Plex Mono,
-  // and "rare" is a label, not a figure you act on.
-  font-family: $font-headings;
-  font-weight: 400;
+.ct-temp {
+  font-size: 0.9rem;
+  color: $color-text;
+  line-height: 1.45;
+}
+
+.ct-temp-who {
   color: $color-clear-text;
-  margin-right: $space-sm;
-  font-size: 0.85em;
+}
+
+.ct-temp-act {
+  font-weight: 700;
+  color: $color-sparkling-spirulina-dark;
+}
+
+.ct-check {
+  font-size: 0.7rem;
+  color: $color-clear-text;
+  margin-top: $space-xs;
+}
+
+.ct-check + .ct-check {
+  margin-top: 0;
 }

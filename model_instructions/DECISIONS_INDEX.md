@@ -47,7 +47,7 @@ argument and the rules each field is read by.
 - 2026-08-02 · §4 · body content below the front matter continues the recipe; it is not a blog post.
 - 2026-08-09 · §4 · #75 · incidental: true hides a cooking fluid the cook will use as they like.
 - 2026-08-20 · §4 · staged drafts are read by the draft suite and are expected to be suite-clean.
-- 2026-08-21 · §4 · #429 · meta: is exactly three flags in order, and promotion is never a step where "has it been cooked?" is open.
+- 2026-11-21 · §4 · #429 · (replacing #429's 2026-08-21 ruling) — food meta: is four flags, made_before first, and an untried recipe does not publish.
 - 2026-10-30 · §4 · a food DRAFT's meta: block sits directly under title:.
 - 2026-08-29 · §4 · the ingest contract is one question: is the answer in the source document, or in Helen's head?
 - 2026-08-29 · §4 · ingredient and method groups are split at ingest, once, and not again afterwards.
@@ -59,7 +59,8 @@ argument and the rules each field is read by.
 - 2026-10-18 · §4 · an ingest ignores a "you will need" equipment list.
 - 2026-11-03 · §4 · page furniture: drop what sells; everything else written on the page goes in the body.
 - 2026-10-18 · §4 · a sidebar box ingested as a recipe has no body.
-- 2026-10-30 · §4 · a magazine page's citation: the book shape plus "via" for an extract, a credit only from the page itself, the cover month.
+- 2026-10-30 · §4 · a magazine page's citation: the book shape plus "via" for an extract, and a credit only from the page itself.
+- 2026-11-19 · §4 · a margin credit is no author; a feature built around a cook is; a book the page names is cited with its author.
 - 2026-10-30 · §4 · header and method times that disagree: cook_time takes the header's and a QQ note names the mismatch.
 - 2026-10-30 · §4 · the method may add a phase no ingredient group matches, and a step straddling two phases stays whole in the earlier one.
 - 2026-10-30 · §4 · a clear typo in the source's ingredient list is fixed in item: and kept in the QQ original.
@@ -83,7 +84,18 @@ argument and the rules each field is read by.
 - 2026-11-03 · §4 · a recipe written up in a chat, not transcribed from a page, has QQ Claude method lines and no QQ original.
 - 2026-11-03 · §4 · an unqualified milk, egg or butter takes the house default, and the line says what the source printed.
 - 2026-10-08 · §4 · a QQ Claude line gives the fan figure alone.
-- 2026-11-11 · §4 · a rewrite has no "heat the oven" step; the temperature goes where the oven is first used.
+- 2026-11-19 · §4 · a rewrite never says "preheat the oven"; the temperature goes where the oven is first used.
+- 2026-11-19 · §4 · a source step that straddles two phases may have its QQ Claude lines split across the method groups.
+- 2026-11-22 · §4 · few method groups, never a heading per step.
+- 2026-11-22 · §4 · copyediting: a measurement before a noun takes a hyphen.
+- 2026-11-22 · §4 · #1531 · "the source gave" records a choice, never a rename.
+- 2026-11-22 · §4 · duck and quails' eggs carry no size — Helen: "Duck eggs don't need a size." test_egg_size_is_stated skips them.
+- 2026-11-22 · §4 · an untried draft is not reminded of its times or its QQ tagline.
+- 2026-11-19 · §4 · cook_time leaves out cooling: "X mins, plus overnight cooling".
+- 2026-11-19 · §4 · caster sugar a source leaves unqualified is golden, except in a meringue or a pale icing or cream, where it is white.
+- 2026-11-21 · §4 · #1517 · vanilla bean paste is a house vanilla, and 1 tsp of it = 1 tsp vanilla extract = 1 pod, every way round, as a hint.
+- 2026-11-19 · §4 · a 2-lb loaf tin is written "2-lb (900 g) loaf tin, about 25 x 12.5 x 8 cm".
+- 2026-11-19 · §4 · a teaspoon is 5 ml and a tablespoon 15 ml, on both sites.
 - 2026-10-29 · §4 · an unheaded first ingredient group is named for the dish or its main component, unasked.
 - 2026-10-28 · §4 · makes: is written as a count of a named thing.
 - 2026-11-03 · §4 · a dessert, cake or bake makes the thing, sized from its tin, with the source's slices in brackets.
@@ -100,10 +112,11 @@ argument and the rules each field is read by.
 - 2026-08-20 · §4 · #406 · "Adapted from" prefixes published work and only published work.
 - 2026-08-20 · §4 · #406 · a source with no date is a website; a publication is a print issue and always carries one.
 - 2026-08-20 · §4 · #406 · a source nobody has established is source: "QQ" with source_type: unknown, and on a published recipe it is meant to break the build.
-- 2026-08-21 · §4 · #406 · a book source names its author, as <title>, <author> or <Author>'s <title>; there is no authorless form and no exception list.
+- 2026-11-19 · §4 · #406 · (replacing 2026-08-21, #406) — a book source names its author, as <title>, <author> or <Author>'s <title>, unless it is a collection.
 - 2026-09-11 · §4 · #406 · source: "unknown" is the closed answer, and only Helen closes it.
 - 2026-08-20 · §4 · #406 · a citation names its source and never its publisher.
 - undated · §4 · #69 #68 · Undated, #69, #68 — ingredient groups are ordered by title relevance: the group named for the dish leads; within a group, ingredients follow call order.
+- 2026-12-16 · §4 · #1548 · a seasoning line stays in an ingredients list only if it tells the cook something the method can't.
 - 2026-08-18 · §4.0 · the gate flag is awaiting_fix, with an underscore, and the gate fails CLOSED.
 - 2026-08-18 · §4.0 · a held-back page is REMOVED from its collection, not hidden from the index.
 - 2026-08-18 · §4.0 · #331 #367 · every agent edit to a recipe sets proofread: false in the same commit, whatever its size.
@@ -143,12 +156,16 @@ argument and the rules each field is read by.
 - 2026-09-06 · §5 · #711 · every note starts with a capital letter and ends with a full stop, on both sites.
 - 2026-11-05 · §5 · a spoon amount takes no "of" — Helen: "Never "2 tbsp of" something.
 - 2026-11-05 · §5 · a scaled amount of one or less is singular: "½ bunch".
-- 2026-11-05 · §5 · a weight goes in the amount's bracket, never the item.
+- 2026-12-21 · §5 · a second measure goes in the amount's bracket, spoon first.
+- 2026-12-22 · §5 · #1561 · a protein the calculator weighs links to it under the scaler.
 - 2026-11-11 · §5 · numbers in prose: words up to ten, numerals from 11.
 - 2026-11-11 · §5 · a time straight after its verb takes "for".
 - undated · §5 · Undated — "180°C fan" is correct and is not a conversion; what is banned is a second, conventional-oven temperature beside it, and gas marks always.
 - 2026-10-13 · §5 · #146 · "never add fan in bulk" is withdrawn — It was a rule from before ingest supplied the fan figure: a bare oven temperature might have been the source's conventional number, so each …
 - 2026-10-18 · §5 · Riverford Companions prints a conventional oven figure; the fan figure is 20 lower.
+- 2026-11-19 · §5 · (replacing 2026-10-30's cover month) — a magazine's issue is the one Helen's folder names.
+- 2026-11-19 · §5 · nigella.com's single oven figure is conventional; the fan figure is 20 lower.
+- 2026-11-19 · §5 · a nigella.com recipe cites the book its page is "Featured in".
 - 2026-10-30 · §5 · where a source prints metric and imperial, keep the metric, bakes included; ounces only where it gives nothing else.
 - 2026-10-30 · §5 · a single oven figure from an unruled source is kept as printed and asked about once for the book; a labelled fan figure wins over a gas mark that disagrees.
 - 2026-10-19 · §5 · an unlabelled oven pair 20 degrees apart is conventional and fan.
@@ -159,6 +176,9 @@ argument and the rules each field is read by.
 - undated · §5 · Undated — cardamom is always green or black, and always pods, powder or seeds.
 - 2026-08-12 · §5 · #167 · milk names its type from the source, and "milk (any kind)" is a real answer for a recipe that does not care.
 - undated · §5 · #139 · Undated, #139 — dark-family chocolate carries its cacao percentage on the ingredient list and never in main_ingredients.
+- 2026-11-21 · §5 · a measured citrus juice is "freshly squeezed lemon juice", every citrus but yuzu, unless the line says bottled.
+- 2026-11-21 · §5 · one name for one product: flaked sea salt, extra-virgin olive oil, natural yoghurt, whole milk, and the rest.
+- 2026-11-21 · §5 · #1548 · revised 2026-12-16 (#1548) — unsalted butter with no salt: a bake gets a pinch of salt; a savoury dish salts in its method or prose.
 - 2026-08-29 · §6 · main_ingredients has no cap; the old eight had been read as a budget.
 - 2026-09-06 · §6 · #762 · where two spellings of one ingredient exist the majority wins, and it is fixed in the data: cornflour, beansprouts.
 - 2026-09-22 · §6 · derive_main_ingredients.py reorders a list and never changes its members, and never writes to _food_recipes/.
@@ -173,13 +193,14 @@ argument and the rules each field is read by.
 - 2026-10-30 · §7 · cocoa powder alone earns chocolate where the dish tastes of chocolate.
 - 2026-10-21 · §7 · legumes and mushrooms are star ingredients, and greens means leaves and brassicas.
 - 2026-10-29 · §7 · beans eaten whole in the pod are greens, and the legumes filter finds them too; potatoes are root veg.
+- 2026-11-19 · §7 · goose is poultry — Helen: "Goose is poultry, I was wrong earlier.
 - 2026-10-21 · §7 · knife and fork and herbivore-ish are moods.
 - 2026-08-09 · §7 · #72 · per-recipe tag calls stand and are not "fixed" for consistency.
 - 2026-08-12 · §7 · #187 · eggs is a star ingredient only where the dish is about the egg.
 - 2026-10-08 · §7 · food gets no tag deriver; it gets a report.
 - 2026-10-10 · §7 · food tags are proposed by a session reading the draft against each tag's written meaning, for Helen's yes or no.
 - 2026-10-10 · §7 · bakes means "would this appear on Great British Bake Off?"
-- 2026-10-10 · §7 · sweets is renamed sweet snack — Helen: "what if we rename 'sweets' to 'sweet snacks', or something else with the word 'sweet' in it?
+- 2026-11-21 · §7 · #1526 · (replacing 2026-10-10's sweet snack) — three snack tags: nibbles, savoury snack, sweet treat, with clashes reported.
 - 2026-10-10 · §7 · fiddly and fun is a mood for the PROCESS, and showstopper is narrowed to the RESULT.
 - 2026-10-11 · §7 · main is a real practicality tag, seeded by subtraction, and the same rule is the proposal at ingest.
 - 2026-10-21 · §7 · a frittata, baked eggs, a vegetable fritter or a griddle cake may be a main; savoury pancakes are breakfast or a snack, never a main.
@@ -188,7 +209,7 @@ argument and the rules each field is read by.
 - 2026-10-21 · §7 · fruit is a cake's star only where the fruit is the point.
 - 2026-10-11 · §7 · no soup is one-handed food — Helen: "soup is never called one-handed food".
 - 2026-10-11 · §7 · melting chocolate is prep, so a fridge cake is no-cook.
-- 2026-10-11 · §7 · a sweet snack is named for the piece — A brownie or a bar is one; a cake cut up to serve is not.
+- 2026-10-11 · §7 · a sweet treat is named for the piece — A brownie or a bar is one; a cake cut up to serve is not.
 - 2026-08-16 · §7 · #216 · make-ahead means a substantial part of the dish, or all of it, is prepared well ahead of serving; it is a separate axis from freezable.
 - 2026-10-10 · §7 · feta does not count for cheese-tastic, even a whole baked block; burrata does.
 - 2026-10-10 · §7 · fiddly and fun needs a fiddle a cook would really do, and threading skewers is not one.
@@ -197,6 +218,7 @@ argument and the rules each field is read by.
 - 2026-10-29 · §7 · dietary restrictions are not marked — Helen: "I don't mark dietary restrictions." No tag, note, field or question for vegan, gluten-free and the like, at ingest or after; a claim …
 - 2026-10-11 · §7 · a quiche, a tarte tatin, a soufflé and a salad that is the meal are a main; a plain cauliflower cheese and a sprout salad are extras.
 - 2026-11-05 · §7 · #1462 · A9 — the course labels are filters, and MOOD's drinks and desserts stay as they are.
+- 2026-11-19 · §7 · a non-alcoholic drink is a food recipe tagged drinks; an alcoholic one is a cocktail.
 - 2026-08-01 · §8 · the ingredient picker stays, and so does title search.
 - 2026-08-16 · §8 · #281 · a bad candidate in the exclude (LEAVE OUT) picker is fixed for what ships, not for the drafts.
 - 2026-09-15 · §8 · #1092 · food's HAS TO HAVE picks several ingredients, ANDed.
@@ -206,6 +228,8 @@ argument and the rules each field is read by.
 - undated · §8 · #273 · Undated, #273 — in the exclude picker a descriptor that does not change what the thing is collapses into the plain ingredient.
 - 2026-08-16 · §8 · #281 · an "X or Y" ingredient splits into two picker entries only where both halves are already known ingredients; two joined by a method both count; a citrus fruit covers its juice and …
 - undated · §8 · Undated — gressingham is stripped as a modifier, "five-spice powder" is "five-spice", and to glaze is a trailing phrase.
+- 2026-11-21 · §8 · a qualifier that names no different product is one chip with the plain ingredient; a kind keeps its own.
+- 2026-12-22 · §8.2 · a recipe Helen says scales linearly steps by halves.
 - 2026-09-07 · §8.2 · #801 · the food index has cocktails' shopping list and scaler.
 - 2026-11-03 · §8.2 · #1458 · the food shortlist is costed, on a local build only, as the cocktail one is.
 - 2026-11-03 · §8.2 · #1458 · a recipe's line quotes one portion of a serves: recipe or one batch of a makes: one, and does not move with the box.
@@ -236,12 +260,12 @@ argument and the rules each field is read by.
 - 2026-11-12 · §8.2 · #1504 · a recipe page can show a tick box on every ingredient line, behind a TICK BOXES OFF / ON switch under INGREDIENTS.
 - 2026-11-12 · §8.2 · a recipe written in imperial measures has an IMPERIAL / METRIC switch under INGREDIENTS, imperial by default.
 - 2026-11-12 · §8.2 · #1472 · a stock line's hint says how much of each product makes its volume of water, for all six brands, behind a tap.
-- 2026-11-12 · §8.2 · #1498 · a ground spice's hint gives its weight to grind your own, not a count of seeds, sticks or pods.
+- 2026-11-21 · §8.2 · #1498 #1527 #1528 · spice hints go both ways, by weight, and only on sourced figures; pastes convert to fresh from the jars.
 - 2026-10-09 · §8.2 · #1297 · the shopping list reads the zest and the juice of one lemon as one lemon.
 - 2026-10-10 · §8.2 · #1125 #1297 · on a recipe page a handful, sprig or bunch scales to the nearest quarter; a pinch, dash, splash, knob, drop, twist, lot or pat to the nearest half.
 - 2026-10-10 · §8.2 · #1297 · on the shopping list a by-eye measure is bought as the next whole one, with the recipes' figure in brackets, stepped as the recipe page steps it.
 - 2026-10-10 · §8.2 · #1297 · a counted row's label agrees with its number ("2 lemons"), from a list of nouns and never from a general plural rule.
-- 2026-10-10 · §8.2 · #1297 · the shopping list names what it did not scale, and puts the batch rows last under a hairline.
+- 2026-12-18 · §8.2 · #1521 · the food shopping list: one tick target a line, one price, one rough total, and "check the cupboard" last.
 - 2026-10-11 · §8.2 · on the shopping list a yield that is one named thing is counted as that thing, not as a batch.
 - 2026-10-11 · §8.2 · a batch row says the thing made once: after the title where the title does not name it, with the title's own noun made singular.
 - 2026-10-11 · §8.2 · a makes: that opens with a number must name the thing ("16 bars", never "16").
@@ -256,11 +280,19 @@ argument and the rules each field is read by.
 - 2026-11-05 · §8.2 · #1462 · C2 — a scaled egg prints as a fraction — Asked how three eggs at two of four portions should read, Helen: "1 1/2 large eggs." The portion scaler does not round or refuse a whole …
 - 2026-11-06 · §8.2 · #1474 · the shopping list reads "approx" like ~, and a bracketed aside or a "per …" rate is not pluralised.
 - 2026-11-11 · §8.2 · #1481 · a per-person amount becomes the total for the people chosen, "per person" dropped.
-- 2026-09-10 · §8.3 · #918 · shortlisted is a view, not a filter: it never combines with another filter.
-- 2026-09-15 · §8.3 · #1093 · a shortlist link is shown, not saved, and "keep these" makes it yours.
-- 2026-10-11 · §8.3 · opening a sent shortlist link shows the index with the shopping list open.
-- 2026-09-10 · §8.3 · #546 · Undated, #546 — the shortlist lives in one browser on one device, one list per site, with no account; that is a ceiling, not a first step.
-- 2026-10-10 · §8.3 · #1342 · the note over a shared shortlist and its "keep these" button keep the wording an agent wrote.
+- 2026-12-17 · §8.3 · #1521 · food has named shortlists, and a recipe reaches the shopping list only from a cook list.
+- 2026-12-18 · §8.3 · #546 · Undated, #546 — shortlists live in one browser on one device, with no account; that is a ceiling, not a first step.
+- 2026-12-18 · §8.3 · #1521 · a list's page ticks recipes onto its cook list in place: nothing moves, nothing is regrouped, and there is no arranging.
+- 2026-12-18 · §8.3 · #1521 · no list colours — Helen: "Remove per-list colours completely"; "Every list heading and the overview heading use the site's ordinary heading rule." The shopping breakdown names …
+- 2026-12-18 · §8.3 · #1521 · the words: "cook list", no second person, and no possessive built from a list name.
+- 2026-12-18 · §8.3 · #1521 · on food the shortlist pill names its one list, and no "see your shortlists" link sits beside it.
+- 2026-12-18 · §8.3 · #1521 · a recipe page opened from a list carries the list page's own "cook" box, labelled with the list's name, beside the scaler.
+- 2026-12-17 · §8.3 · #1521 · a link opens the page it was copied from, carries the cook list, and saves nothing until "keep these".
+- 2026-12-17 · §8.3 · #1521 · an old /food/?shortlist=… link opens the shopping list with every recipe it names on the cook list.
+- 2026-09-10 · §8.3 · #918 · on the cocktail index, shortlisted is a view, not a filter: it never combines with another filter.
+- 2026-09-15 · §8.3 · #1093 · on cocktails, a shortlist link is shown, not saved, and "keep these" makes it yours.
+- 2026-10-11 · §8.3 · opening a sent cocktail shortlist link shows the index with the shopping list open.
+- 2026-10-10 · §8.3 · #1342 · the note over a shared cocktail shortlist and its "keep these" button keep the wording an agent wrote.
 - 2026-08-16 · §9.1 · cocktail field names and vocabularies are public; only the drinks are private.
 - 2026-10-11 · §9.1 · the public repo's main moves only by a PR Helen merges; a small set of changes may be pushed straight to a private drafts repo's main.
 - 2026-09-02 · §9.1.1 · #668 · drinks carry food's three flags, every draft starts with all three false, and proofread gates publication on both sites.
@@ -564,7 +596,7 @@ argument and the rules each field is read by.
 - 2026-08-30 · §9.13 · the drinks index's three text inputs take food's input type and food's neutral grey underline, not a section hue.
 - 2026-09-02 · §9.13 · an index search input's placeholder disappears on focus, not on the first keystroke.
 - 2026-09-02 · §9.13 · a chosen filter chip keeps its chosen colours while the pointer is still over it.
-- 2026-09-05 · §9.13 · #729 #730 · / #730 — the shortlisted-only control is a bordered pill in the row under the count, on both indexes.
+- 2026-09-05 · §9.13 · #729 #730 · / #730 — the shortlisted-only control is a bordered pill in the row under the count, on the cocktail index
 - 2026-09-05 · §9.13 · on a narrow screen the universe line stacks in two stages and hides nothing.
 - undated · §9.13 · Undated — the universe line has no square brackets round the tape, and ingredients that are cut off end with an ellipsis and a closing round bracket.
 - 2026-10-30 · §9.13 · #541 · Undated, #541 — the drinks index clears all exactly as food does, with the same control in the same place.
@@ -663,6 +695,8 @@ argument and the rules each field is read by.
 - undated · §10 · Undated — test_ingredient_notes_are_lowercase_fragments flags and never rewrites.
 - 2026-11-05 · §10 · #1462 · E6 — no downloadable _site artifact on PRs.
 - 2026-11-12 · §10 · #1480 · a food alias key that nothing reaches is reported, not failed.
+- 2026-12-22 · §10 · the test-speed audit — CI is the whole gate for the live site; a push is preceded by the tests for what changed, and nothing more.
+- 2026-11-21 · §11 · every check that can run at ingest does, so its questions come with the batch.
 - 2026-08-12 · §11 · a heading lettering change applies to every heading on the whole site.
 - 2026-08-12 · §11 · #131 #128 · the CSS --modifier class naming is real BEM and stays; the full migration plan is not to be resurrected.
 - 2026-08-16 · §11 · Helen is asked each decision as it is hit, not in a batch at the end.
@@ -874,7 +908,7 @@ argument and the rules each field is read by.
 - 2026-09-30 · §13 · #1210 · the four page actions are not one row: they were four controls of three kinds drawn alike, and no arrangement of them could settle.
 - 2026-10-30 · §13 · #1447 · print and pdf sit at the right, directly above the rule that ends a recipe's or drink's head.
 - 2026-09-30 · §13 · #1210 · the shortlist pair sits at the right of the first line under the head's rule: the toggle's line on a drink page, INGREDIENTS' line on food.
-- 2026-09-30 · §13 · #1210 · the shortlist button and the see-shortlist link are deliberately unmatched: a bordered pill, and quiet caps SEE SHORTLIST (N) with no arrow, absent while N is 0.
+- 2026-09-30 · §13 · #1210 #1521 · on a drink page the shortlist button and the see-shortlist link are deliberately unmatched (a food recipe page has the pill alone since #1521, §8.3): a bordered pill, and quiet …
 - 2026-10-10 · §13 · #1354 · once the footer stacks, a 2rem hairline sits over about.
 - undated · §13 · #387 · Undated, #387 — the back arrow returns through browser history when the reader came from the index in this tab, and is a plain link otherwise.
 - 2026-09-16 · §13 · #1119 · the back arrow is the header door's arrow graphic, mirrored, at 3rem.
@@ -917,16 +951,28 @@ argument and the rules each field is read by.
 - 2026-10-06 · §13 · #733 · the site ships zero raster images; the device draws the leopard SVG once and keeps the picture.
 - 2026-10-08 · §13 · #733 · the fur is drawn at strength 1.5 on every device; a phone (600px and under) gets half the nap and nothing else differs.
 - 2026-10-08 · §13 · #733 #030304 #060607 · cocktails is "black on black": $color-paper #030304, $color-chrome-ground #060607, $color-surface #0d0d0f.
+- 2026-12-22 · §14 · a leg has two figures on purpose — Helen: "Leg on the bird (at least 75°C, best 79–82°C) is limited by the breast.
 - 2026-08-13 · §14 · the temperature data and charts say "Out at", never "pull at".
 - 2026-08-14 · §14 · a recipe's internal temperature never appears in its metadata grid.
 - 2026-08-15 · §14 · #213 #218 #272 · the reference pages are reached from the footer: no nav link and no index page.
-- 2026-08-16 · §14 · #246 · the timings calculator has no rare/medium control.
+- 2026-12-17 · §14 · #246 · overturning #246 — the methods page has doneness buttons.
+- 2026-12-17 · §14 · one red-meat scale, and out-at depends on how it is cooked.
+- 2026-12-18 · §14 · one chart, one cut; the bars are always ways of cooking it.
+- 2026-12-18 · §14 · a bird whose breast and legs want different temperatures is jointed before it cooks, never roasted whole with the crown taken off early.
+- 2026-12-20 · §14 · a crown is its own WHAT choice, where the weight is the crown's; a whole bird's weight is the whole bird's.
+- 2026-12-18 · §14 · Kitchen Notes' equilibrium brine has a calculator, in half-gram steps.
+- 2026-12-18 · §14 · a recipe step says its temperature one way, and never links to the methods page.
+- 2026-12-18 · §14 · the methods page's what, weight and doneness are one control panel, with the link to that animal's charts in it.
+- 2026-12-21 · §14 · chicken and turkey breast may be taken to 63°C and held at 65°C or above for 10 minutes.
+- 2026-12-21 · §14 · the 63°C fish line is the USDA's, labelled "USDA 63°C", on every fish chart.
+- 2026-12-17 · §14 · duck legs have their own figure, not the whole bird's.
+- 2026-12-17 · §14 · the temperatures page prints its sources.
 - 2026-08-19 · §14 · #382 · there is no methods tables page and no steak table; fish and shellfish live on the calculator page.
 - 2026-08-21 · §14 · #400 · the sourcing prose cut from cooking_methods.yml is kept in cooking-methods-prose-archive.html, committed and unpublished.
 - 2026-08-21 · §14 · youvetsi carries no internal temperature.
 - 2026-11-03 · §14 · chicken served whole takes poultry.chicken; cut-up chicken does not.
 - 2026-11-03 · §14 · a braise takes no temperature, whatever the meat.
-- undated · §14 · Undated (August 2026) — pork "medium" and fresh ham's "hint of pink" stay as they are.
+- 2026-12-17 · §14 · pink pork, pink duck and pink rolled joints stay; the official rule is shown, and following it is optional.
 - 2026-10-08 · §14 · #1326 · the reference pages have no tooltips, and nothing that lived in one was rehomed.
 - 2026-10-08 · §14 · #1327 · the temperature charts stay one scroll, with the contents as sticky chips; no per-protein picker.
 - 2026-10-08 · §14 · #1329 #1330 · the methods page is stacked blocks grouped by cut, each with its oven setting; fish and shellfish are lists with no notes.
@@ -935,7 +981,7 @@ argument and the rules each field is read by.
 - 2026-11-12 · §14 · #1500 · a bar sits right under its own label, with all the air below it.
 - 2026-11-12 · §14 · #1501 · each row of the ALL chart links up to its own section; the whole row is the link, and hovering anywhere on it turns the label hot pink.
 - 2026-10-30 · §14 · #1450 · a section's cross-links each take their own line, left-aligned, at every width.
-- 2026-10-09 · §14 · on the methods page the weight sits under the dropdown, the four birds read "(whole)", and times are compact (4h50m – 5h30m).
+- 2026-10-09 · §14 · on the methods page the four birds read "(whole)", and times are compact (4h50m – 5h30m).
 - 2026-10-09 · §14 · the slow-cooked cuts are one chart section of their own.
 - 2026-10-09 · §14 · a chart row's words belong to the bar directly under them: label and figure share a baseline, the bar sits tight below, and all the row's air is under the bar.
 - 2026-10-09 · §14 · cut-group and fish names on the methods page wear the heading-tier lettering with the single violet rule.
@@ -943,7 +989,7 @@ argument and the rules each field is read by.
 - 2026-10-10 · §14 · the oven setting is a list of short stage lines in the data, and method rows have real air between them.
 - undated · §14 · #244 · Undated, #244 — the timings page answers "how long does this take", not "what time do I put it in".
 - 2026-11-05 · §14 · #1462 · E2 — working backwards from a serving time does not come back, and its code is gone.
-- undated · §14 · Undated — every cooking time on the timings page is rounded to the nearest five minutes.
+- 2026-12-21 · §14 · a cooking time on the timings page rounds to five minutes, and under 30 minutes to the minute.
 - undated · §14 · #412 · Undated, #412 — fish and shellfish is an entry in the timings dropdown that replaces the calculator with a static section.
 - undated · §14 · #243 · Undated, #243 — the finishing temperature sits directly under the protein heading.
 - undated · §14 · #338 #352 · Undated, #338 / #352 — a wired recipe's cook time ends "but check internal temperatures chart", and the words are never "cooking temperatures".
@@ -951,11 +997,11 @@ argument and the rules each field is read by.
 - undated · §14 · Undated — the temperature axis starts at 35°C, not 40.
 - undated · §14 · #240 · Undated, #240 — a chart's crosslink sits in a paragraph of its own directly under the heading, not on the heading's line.
 - undated · §14 · #333 · Undated, #333 — the doneness chart's "more" link on a recipe page is right-aligned.
-- 2026-08-16 · §14 · #243 · on the methods page the finishing temperature sits directly under the protein heading.
+- 2026-12-17 · §14 · #243 · overturning #243 — the finishing temperature moves from under the protein heading into each method.
 - 2026-10-10 · §14 · a method's two-line time does not push the left column's content down.
 - 2026-08-13 · §14 · the notes in the cooking-methods data keep safety and sources and drop correction history.
 - 2026-08-14 · §14 · the beef closed-oven-off method is not in the cooking methods.
-- 2026-10-10 · §14 · Undated — every cooking method carries a short outcome, so methods are compared by what the cook gets.
+- 2026-12-18 · §14 · Undated — every cooking method carries a short outcome, so methods are compared by what the cook gets.
 - 2026-08-14 · §14 · no test sums a method's timings against cook_time; the nudge to the temperature chart is the answer.
 - undated · §14 · Undated — every oven figure in cooking_methods.yml says "fan"; none is left bare and none names a conventional temperature.
 - 2026-09-06 · §14 · #529 #459 · a cocktails reference page must answer a question the cards stopped answering; a bare list does not pass #459.

@@ -1,66 +1,62 @@
-{% comment %} A protein's whole doneness spectrum, on a recipe page (#189).
+{% comment %} A recipe's internal temperatures, below its Notes (#189).
 
-   Parameters
-   node       a node from internal_temperatures.yml carrying a `doneness` map
-   single     a single-figure node, where there is no spectrum
-   suggested  the level this recipe recommends (its own `doneness:` front
-   matter), or blank
+   node       the node its internal_temp_ref resolves to
+   cooking    the way of cooking the ref ends in, or blank for every one
+   suggested  the level the recipe recommends (its `doneness:`), or blank
+   methods    the methods page's entry for this animal (its `cooking_methods:`)
+   this       the recipe's `temp_this_recipe`: a way of cooking, whose line is
+              marked "this recipe", or `held_65`, which adds the breast held
+              at 65°C as a row and marks it
 
-   Doneness is the eater's choice, so every level is drawn. The recipe's
-   suggestion is marked in place on the scale, not isolated.
+   Doneness is the eater's choice, so every level is drawn and the
+   suggestion is marked in place. The official line is drawn where it covers
+   everything, never the rolled-joint one: no recipe here is a rolled roast.
 {% endcomment %}
-
-{% if include.node.doneness or include.single %}
-  <div class="doneness">
-    <div class="tc">
-      <div class="tc-plot">
-        {% comment %} The shaded zone is not optional on a recipe page: without it a level below
-           the safety benchmark is offered as an unqualified choice. A chart you cook
-           from has to carry its own warning. {% endcomment %}
-        {% if include.node.safety_min %}
-          <div class="tc-unsafe" style="--t:{{ include.node.safety_min }};"></div>
-          <div class="tc-threshold-label" style="--t:{{ include.node.safety_min }};">{{ include.node.safety_label }} &rarr;</div>
-        {% endif %}
-        {% comment %} A single-figure node (a tough cut, a whole bird, cured ham) draws one row
-           rather than nothing: this chart is the only place its figure appears on the
-           page. {% endcomment %}
-        {% unless include.node.doneness %}
-          {% include food/temp_row.html label=" " spec=include.single %}
-        {% endunless %}
-        {% for level in include.node.doneness %}
-          {% assign label = level[0] | replace: "_", " " | capitalize %}
-          {% assign spec = level[1] %}
-          {% assign is_suggested = false %}
-          {% if include.suggested and level[0] == include.suggested %}{% assign is_suggested = true %}{% endif %}
-          {% include food/temp_row.html label=label spec=spec suggested=is_suggested %}
-        {% endfor %}
-      </div>
-      {% include food/temp_axis.html %}
+{% assign dc = include.node %}
+{% if include.cooking != "" %}{% assign dc_cks = include.cooking %}{% else %}{% assign dc_cks = "" %}{% endif %}
+<div class="doneness">
+  <div class="tc">
+    <div class="tc-plot">
+      {% include food/temp_official.html kind=dc.official skip="rolled" %}
+      {% if dc.breast %}
+        {% include food/temp_node.html node=dc.breast cookings=dc_cks label="Breast" this_cooking=include.this %}
+        {% include food/temp_node.html node=dc.leg label="Leg" %}
+      {% elsif dc.thigh %}
+        {% include food/temp_node.html node=dc.thigh label="Leg" %}
+      {% else %}
+        {% assign dc_label = dc.chart_label | default: " " %}
+        {% include food/temp_node.html node=dc cookings=dc_cks label=dc_label suggested=include.suggested this_cooking=include.this %}
+      {% endif %}
+      {% if include.this == "held_65" %}
+        {% include food/temp_node.html node=site.data.food.internal_temperatures.poultry.breast_held_65 label="Breast, held at 65°C" suggested="single" %}
+      {% endif %}
     </div>
-
-    {% comment %} The key, only where there is a spectrum: a single-figure chart's one value
-       already says what it is. The flags are computed from the levels drawn, so a
-       chart cannot claim a mark it does not show: `carry` is true only where some
-       level's rested range starts clear of its out-at range. The key has no entry
-       for the shaded zone; its own label on the plot names the figure. {% endcomment %}
-    {% if include.node.doneness %}
-      {% assign _rested = false %}{% assign _carry = false %}
-      {% for level in include.node.doneness %}
-        {% if level[1].rested_min %}{% assign _rested = true %}{% endif %}
-        {% if level[1].rested_min and level[1].rested_min > level[1].out_at_max %}{% assign _carry = true %}{% endif %}
-      {% endfor %}
-      {% include food/temp_key.html rested=_rested carry=_carry %}
-    {% endif %}
-    {% comment %} And in words as well as in shading -- a hatch says "below the
-       line", it can't say which levels clear it or what the figure is for.
-       {% endcomment %}
-    {% if include.node.safety_summary %}
-      <p class="doneness-safety">{{ include.node.safety_summary }}</p>
-    {% endif %}
-
-    {% assign _anchor = include.node.chart_anchor | default: include.single.chart_anchor %}
-    {% if _anchor %}
-      <p class="doneness-more"><a href="{{ '/food/reference/internal-temperatures/' | relative_url }}#{{ _anchor }}">more {% if _anchor contains "fish" %}fish{% else %}meat{% endif %} temperatures &rarr;</a></p>
-    {% endif %}
+    {% include food/temp_axis.html %}
   </div>
-{% endif %}
+
+  {% comment %} The key names the ways of cooking drawn, where there are bars to tell
+     apart; a single figure's chart already says what it is. {% endcomment %}
+  {% assign dc_out = dc.out_at | default: dc.breast.out_at %}
+  {% if dc_out %}
+    {% if dc_cks == "" %}
+      {% assign dc_list = "" %}
+      {% for dc_c in site.data.food.internal_temperatures.cookings %}{% assign dc_k = dc_c[0] %}{% if dc_out[dc_k] %}{% assign dc_list = dc_list | append: dc_k | append: "," %}{% endif %}{% endfor %}
+      {% assign dc_cks = dc_list %}
+    {% endif %}
+    {% include food/temp_key.html cookings=dc_cks %}
+  {% endif %}
+
+  {% comment %} A cut with its own chart (Wellington, rack, loin, tenderloin) links to
+     that chart, not the joint's. {% endcomment %}
+  {% assign dc_c = include.cooking %}
+  {% assign dc_anchor = dc.chart_anchors[dc_c] | default: dc.chart_anchor %}
+  {% comment %} Another way to cook it is the methods page, never a link in a step:
+     a recipe's own method seldom matches one of ours (DECISIONS §14). {% endcomment %}
+  {% if dc_anchor or include.methods %}
+    <p class="doneness-more">
+      {%- if dc_anchor %}<a class="doneness-more-link" href="{{ '/food/reference/internal-temperatures/' | relative_url }}#{{ dc_anchor }}">more {% if dc_anchor contains "fish" %}fish{% else %}meat{% endif %} temperatures &rarr;</a>{% endif -%}
+      {%- if dc_anchor and include.methods %}<span class="doneness-more-dot"> · </span>{% endif -%}
+      {%- if include.methods %}<a class="doneness-more-link" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein={{ include.methods }}">cook it another way &rarr;</a>{% endif -%}
+    </p>
+  {% endif %}
+</div>

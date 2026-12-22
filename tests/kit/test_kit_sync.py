@@ -80,7 +80,7 @@ def test_adopt_writes_the_kit_the_templates_and_the_generated_files(project, kit
     lock = json.loads((project / ".claude" / "kit" / "kit.lock").read_text())
     assert lock["kit_commit"] == git(kit, "rev-parse", "HEAD").strip()
     assert lock["kit_repo"] == "helen-contains-claude-webdev"
-    assert ".claude/hooks/guard-sed.py" in lock["files"] and "scripts/gh-read.sh" in lock["files"]
+    assert ".claude/hooks/guard-main-branch.py" in lock["files"] and "scripts/gh-read.sh" in lock["files"]
     assert "CLAUDE.md" not in lock["files"] and "README.md" not in lock["files"]
     for path, digest in lock["files"].items():
         assert hashlib.sha256((project / path).read_bytes()).hexdigest() == digest, path
@@ -129,15 +129,56 @@ def test_a_kit_change_arrives_and_project_files_stay(project, kit):
     assert "Nothing to sync" in sync(project, kit).stdout
 
 
+def _drop_a_hook(kit: Path) -> str:
+    """Drop the kit's first guard from its hooks folder and from the settings that wire it."""
+    hook = sorted((kit / ".claude" / "hooks").glob("guard-*.py"))[0]
+    settings_path = kit / ".claude" / "kit" / "settings.kit.json"
+    settings = json.loads(settings_path.read_text())
+    for group in settings["hooks"]["PreToolUse"]:
+        group["hooks"] = [h for h in group["hooks"] if not h["command"].endswith(f'/hooks/{hook.name}"')]
+    settings_path.write_text(json.dumps(settings, indent=2) + "\n")
+    hook.unlink()
+    subprocess.run(["python3", "tools/kit/build.py"], cwd=kit, check=True, capture_output=True)
+    commit_all(kit)
+    return f".claude/hooks/{hook.name}"
+
+
+def test_a_dropped_hook_stays_a_placeholder_for_one_sync(project, kit):
+    path = _drop_a_hook(kit)
+    done = sync(project, kit)
+    assert done.returncode == 0, done.stderr
+    assert "placeholders" in done.stdout and f"`{path}`" in done.stdout
+    run = subprocess.run(["python3", path], cwd=project, input="{}", capture_output=True, text=True)
+    assert run.returncode == 0, "a placeholder must allow, or running sessions are locked out"
+    lock = json.loads((project / ".claude" / "kit" / "kit.lock").read_text())
+    assert lock["placeholders"] == [path] and path not in lock["files"]
+
+    done = sync(project, kit)
+    assert done.returncode == 0, done.stderr
+    assert "now deleted" in done.stdout and not (project / path).exists()
+    assert "placeholders" not in json.loads((project / ".claude" / "kit" / "kit.lock").read_text())
+    assert "Nothing to sync" in sync(project, kit).stdout
+
+
+def test_a_hook_the_kit_ships_again_replaces_its_placeholder(project, kit):
+    path = _drop_a_hook(kit)
+    original = git(kit, "show", f"HEAD~1:{path}")
+    assert sync(project, kit).returncode == 0
+    git(kit, "revert", "--no-edit", "HEAD")
+    done = sync(project, kit)
+    assert done.returncode == 0, done.stderr
+    assert (project / path).read_text() == original
+
+
 def test_an_edited_kit_file_stops_the_sync(project, kit):
-    guard = project / ".claude" / "hooks" / "guard-sed.py"
+    guard = project / ".claude" / "hooks" / "guard-main-branch.py"
     guard.write_text(guard.read_text() + "# local tweak\n")
     (kit / "tools" / "dev" / "crop.js").unlink()
     commit_all(kit)
     before = snapshot(project)
     done = sync(project, kit)
     assert done.returncode == 1
-    assert ".claude/hooks/guard-sed.py" in done.stderr and "helen-contains-claude-webdev" in done.stderr
+    assert ".claude/hooks/guard-main-branch.py" in done.stderr and "helen-contains-claude-webdev" in done.stderr
     assert snapshot(project) == before
 
 
@@ -235,14 +276,14 @@ def test_a_watched_file_is_never_deleted_and_is_written_once_if_missing(watching
 
 
 def test_taking_over_a_kit_file_later_does_not_count_as_editing_it(project, kit):
-    guard = project / ".claude" / "hooks" / "guard-awk.py"
+    guard = project / ".claude" / "hooks" / "guard-git-output.py"
     guard.write_text(guard.read_text() + "# ours now\n")
-    (project / ".claude" / "kit" / "watched").write_text(".claude/hooks/guard-awk.py\n")
+    (project / ".claude" / "kit" / "watched").write_text(".claude/hooks/guard-git-output.py\n")
     done = sync(project, kit)
     assert done.returncode == 0, done.stderr
     assert guard.read_text().endswith("# ours now\n")
     lock = json.loads((project / ".claude" / "kit" / "kit.lock").read_text())
-    assert ".claude/hooks/guard-awk.py" in lock["watched"] and ".claude/hooks/guard-awk.py" not in lock["files"]
+    assert ".claude/hooks/guard-git-output.py" in lock["watched"] and ".claude/hooks/guard-git-output.py" not in lock["files"]
 
 
 @pytest.mark.parametrize("line", [".devcontainer/devcontainer.json no/such/source\n",
@@ -310,12 +351,12 @@ def test_the_kits_tests_leave_a_projects_own_conftest_and_names_alone(project):
 
 def test_the_projects_suite_goes_red_on_an_edited_kit_file(project):
     """The lock test that ships to projects, run inside one."""
-    guard = project / ".claude" / "hooks" / "guard-awk.py"
+    guard = project / ".claude" / "hooks" / "guard-git-output.py"
     guard.write_text(guard.read_text() + "# local tweak\n")
     done = subprocess.run(["python3", "-m", "pytest", "-q", "tests/kit/test_kit_lock.py"],
                           cwd=project, capture_output=True, text=True, timeout=120)
     assert done.returncode == 1, done.stdout
-    assert ".claude/hooks/guard-awk.py" in done.stdout
+    assert ".claude/hooks/guard-git-output.py" in done.stdout
     assert "Make this change in helen-contains-claude-webdev" in done.stdout
     guard.write_text(guard.read_text().replace("# local tweak\n", ""))
     done = subprocess.run(["python3", "-m", "pytest", "-q", "tests/kit/test_kit_lock.py"],

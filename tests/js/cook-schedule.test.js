@@ -1,17 +1,10 @@
-// Tests for assets/js/cook-schedule.js: the arithmetic behind the cook timer
-// (food/reference/cooking-methods-and-timings/), no DOM required.
+// Tests for assets/js/cook-schedule.js: the arithmetic and temperature lines
+// behind the methods page (food/reference/cooking-methods-and-timings/), no DOM.
 //
-// Run from the repo root with no arguments. Node's test runner discovers
-// *.test.js itself; passing this file's directory does not work the same way:
+//   node --test tests/js/cook-schedule.test.js
 //
-//   node --test
-//
-// A wrong number here ruins a meal: it decides what time a joint goes into the
-// oven so that dinner is ready when you said it would be.
-//
-// Fixtures are hand-built, not the real _data/food/cooking_methods.yml, so no
-// test depends on what is in the data file today. tests/test_reference_data.py
-// guards the data itself, including that every `relative` row can find a base.
+// Fixtures are hand-built in the data's shape, so no test depends on today's
+// figures; tests/test_reference_data.py guards the data itself.
 'use strict';
 
 const test = require('node:test');
@@ -21,372 +14,324 @@ const CS = require('../../assets/js/cook-schedule.js');
 // --- fixtures ---------------------------------------------------------------
 
 const RATE = {
-  id: 'standard', name: 'Standard constant roast', shape: 'rate', group: 'G',
+  id: 'standard', name: 'Standard', shape: 'rate', group: 'G',
   rate_min: 40, rate_max: 50, flat_add: 20
 };
-
 const RATE_WITH_MAX = {
   id: 'lowslow', name: 'Low and slow', shape: 'rate', group: 'G',
   rate_min: 55, rate_max: 75, flat_add: 10, flat_add_max: 15
 };
-
-// RATE_WITH_MAX on the by_doneness shape (#245): the two branches must agree on
-// the flat_add_max / flat_add / 0 fallback chain.
-const BY_DONENESS_WITH_MAX = {
-  id: 'haunch', name: 'Haunch, high heat then reduce', shape: 'by_doneness', group: 'G',
+const SEAR = {
+  id: 'sear', name: 'High-heat sear, then reduce', shape: 'by_doneness', group: 'G',
   by_doneness: {
-    rare: { rate_min: 55, rate_max: 75, flat_add: 10, flat_add_max: 15 }
+    rare: { rate_min: 33, rate_max: 33, flat_add: 20 },
+    medium_rare: { rate_min: 38, rate_max: 38, flat_add: 20 },
+    medium: { rate_min: 44, rate_max: 44, flat_add: 20 }
   }
 };
-
-const TOTAL = {
-  id: 'spatch', name: 'Spatchcocked', shape: 'total', group: 'G',
-  total_min: 40, total_max: 40
+const BLAST = {
+  id: 'blast', name: 'Low, rest, then blast', shape: 'rate', group: 'G',
+  rate_min: 60, rate_max: 60, then_min: 30, then_max: 40
 };
-
-const STAGED = {
-  id: 'simmer_roast', name: 'Simmer then roast', shape: 'staged', group: 'G',
-  stages: [
-    { name: 'simmer', rate_min: 45, rate_max: 45 },
-    { name: 'roast', rate_min: 15, rate_max: 20 }
-  ]
-};
-
-const BY_DONENESS = {
-  id: 'rib', name: 'Rib roast', shape: 'by_doneness', group: 'G',
-  by_doneness: {
-    rare: { rate_min: 40, rate_max: 40, flat_add: 20 },
-    medium: { rate_min: 50, rate_max: 50, flat_add: 25 }
-  }
-};
-
-const RELATIVE_SAME = {
-  id: 'glazed', name: 'Glazed', shape: 'relative', group: 'G',
-  relative_to: 'Same as plain equivalent'
-};
-
-const RELATIVE_PLUS = {
-  id: 'boneless', name: 'Boneless', shape: 'relative', group: 'G',
-  relative_to: 'Add ~10% to time vs. same-weight bone-in'
-};
-
-const DISPUTED = {
-  id: 'duck_spatch', name: 'Spatchcocked duck', shape: 'disputed', group: 'G',
-  timing: '~20–60 min/kg — genuinely conflicting sources, see note'
-};
-
-const UNPARSED = {
-  id: 'prose', name: 'By feel', shape: 'unparsed', group: 'G',
-  timing: 'Until the juices run clear'
-};
+const TOTAL = { id: 'well', name: 'Wellington', shape: 'total', group: 'W', total_min: 25, total_max: 35 };
+const RELATIVE = { id: 'stuffed', name: 'Stuffed', shape: 'relative', group: 'G', relative_to: 'Same as plain; add ~20%' };
+const ORPHAN = { id: 'orphan', name: 'Orphan', shape: 'relative', group: 'nowhere' };
+const DISPUTED = { id: 'd', name: 'Disputed', shape: 'disputed', group: 'G' };
+const ALL = [RATE, RATE_WITH_MAX, SEAR, BLAST, TOTAL, RELATIVE, ORPHAN, DISPUTED];
 
 const TEMPS = {
+  beef: { joint: {
+    rests_to: { rare: [50, 52], medium_rare: [54, 57], well_done: [70, null] },
+    out_at: {
+      hot_oven: { rare: [42, 44], medium_rare: [46, 48], well_done: [62, 64] },
+      low_then_blast: { rare: [45, 47], medium_rare: [49, 52], well_done: [65, 67] },
+      wellington: { rare: [38, 40], medium_rare: [42, 44] }
+    }
+  } },
+  ham: { gammon: { rests_to: [70, 75], out_at: { roasted: [67, 69] } } },
   poultry: {
-    chicken: { endpoint: '75°C' }        // no rest_min: chicken publishes none
+    whole: { breast: { rests_to: [72, 74], out_at: { hot_oven: [68, 68] } }, leg: { at_least: 75, best: [79, 82] } },
+    whole_duck_or_goose: { thigh: { at_least: 75, best: [79, 82] } },
+    crown: { rests_to: [72, 74], out_at: { hot_oven: [68, 68] } },
+    chicken_leg: { tender: [80, 90] }
   },
-  beef: {
-    tender: {
-      rest_min: 15,
-      doneness: {
-        rare: { out_at: '48–50°C' },
-        medium: { out_at: '57–60°C' }
-      }
-    },
-    brisket: { target: '95°C', rest_min: 30 }
-  }
+  slow_cooked: { tender: [90, 95] },
+  pork: { joint: { rests_to: { medium: [63, 65], well_done: [73, 75] }, out_at: { hot_oven: { medium: [56, 58], well_done: [66, 68] } } } }
 };
 
-// --- rounding and duration formatting ---------------------------------------
-// Cooking times round to the nearest five minutes.
+// --- formatting -------------------------------------------------------------
 
-test('round5 rounds to the nearest five minutes, both directions', () => {
-  assert.strictEqual(CS.round5(97), 95);
-  assert.strictEqual(CS.round5(98), 100);
-  assert.strictEqual(CS.round5(0), 0);
-});
-
-// The compact form: '45m', '2h5m', and '1h – 2h' with an en dash. The house
-// style for a recipe page's time line (MANUAL §5) is not what this column is.
-
-test('hhmm: under an hour is minutes alone, with no "0h"', () => {
-  assert.strictEqual(CS.hhmm(44), '45m');
-  assert.strictEqual(CS.hhmm(0), '0m');
-});
-
-test('hhmm: a whole number of hours drops the minutes', () => {
-  assert.strictEqual(CS.hhmm(60), '1h');
+test('hhmm rounds to five minutes from 30 and stays compact', () => {
+  assert.strictEqual(CS.hhmm(99.2), '1h40m');
   assert.strictEqual(CS.hhmm(120), '2h');
-  // 62 rounds down to 60 first, so it is a whole hour by the time it prints.
-  assert.strictEqual(CS.hhmm(62), '1h');
+  assert.strictEqual(CS.hhmm(32), '30m');
 });
 
-test('hhmm: hours and minutes together, run on with no space', () => {
-  assert.strictEqual(CS.hhmm(125), '2h5m');
-  assert.strictEqual(CS.hhmm(85), '1h25m');
-  assert.strictEqual(CS.hhmm(290), '4h50m');
+test('under 30 minutes a time rounds to the minute, not to 5', () => {
+  assert.strictEqual(CS.hhmm(12), '12m', 'lamb rack checks at 12 min');
+  assert.strictEqual(CS.span(7, 10), '7m – 10m', 'a venison loin is 7–10 min, as the data says');
+  assert.strictEqual(CS.hhmm(29.4), '29m');
 });
 
-test('span collapses to a single figure when the ends round together', () => {
-  // 95 and 97 are one answer once you have decided five minutes is the
-  // resolution; "1h35m – 1h35m" would be the arithmetic showing.
+test('span collapses when both ends round alike', () => {
   assert.strictEqual(CS.span(95, 97), '1h35m');
+  assert.strictEqual(CS.span(60, 90), '1h – 1h30m');
 });
 
-test('span prints both ends when they genuinely differ, joined by an en dash', () => {
-  assert.strictEqual(CS.span(60, 120), '1h – 2h');
-  assert.strictEqual(CS.span(240, 290), '4h – 4h50m');
-  assert.strictEqual(CS.span(10, 15), '10m – 15m');
+test('degrees prints a pair, a point and an open end', () => {
+  assert.strictEqual(CS.degrees([42, 44]), '42–44°C');
+  assert.strictEqual(CS.degrees([68, 68]), '68°C');
+  assert.strictEqual(CS.degrees([70, null]), '70°C+');
 });
 
-// --- resolve: one branch per shape ------------------------------------------
-// _data/food/cooking_methods.yml's header documents the shape values. Each gets
-// its own test, including the two that refuse: a calculator that averaged a
-// disputed row into a confident serving time would be worse than one that
-// declined.
+// --- resolving a method to minutes -------------------------------------------
 
-test('rate: minutes per kg plus the flat addition', () => {
-  const r = CS.resolve(RATE, 2, 'rare', [RATE]);
-  assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.lo, 40 * 2 + 20);
-  assert.strictEqual(r.hi, 50 * 2 + 20);
+test('rate: per kg plus the flat add, flat_add_max on the top end', () => {
+  assert.deepStrictEqual(CS.resolve(RATE, 2, 'rare', ALL), { ok: true, mainLo: 100, lo: 100, hi: 120 });
+  const r = CS.resolve(RATE_WITH_MAX, 2, 'rare', ALL);
+  assert.strictEqual(r.lo, 120);
+  assert.strictEqual(r.hi, 165);
 });
 
-test('rate: flat_add_max applies to the upper end when the data states one', () => {
-  const r = CS.resolve(RATE_WITH_MAX, 2, 'rare', [RATE_WITH_MAX]);
-  assert.strictEqual(r.lo, 55 * 2 + 10);
-  assert.strictEqual(r.hi, 75 * 2 + 15);
+test('a hot start counts: 2.4 kg of beef seared first is about 1h40m, not 1h20m', () => {
+  const r = CS.resolve(SEAR, 2.4, 'rare', ALL);
+  assert.strictEqual(CS.hhmm(r.lo), '1h40m');
 });
 
-test('rate: a missing flat_add is nothing, not NaN', () => {
-  const bare = { shape: 'rate', rate_min: 30, rate_max: 30 };
-  const r = CS.resolve(bare, 1.5, 'rare', [bare]);
-  assert.strictEqual(r.lo, 45);
-  assert.strictEqual(r.hi, 45);
+test('by_doneness falls back to the nearest LOWER level it has', () => {
+  // medium_well is not a level of SEAR: medium's rate, so a check comes early.
+  assert.strictEqual(CS.resolve(SEAR, 1, 'medium_well', ALL).lo, 64);
+  // blue is below every level: the first level.
+  assert.strictEqual(CS.resolve(SEAR, 1, 'blue', ALL).lo, 53);
 });
 
-test('total: a fixed time that ignores the weight box, and says so', () => {
-  const light = CS.resolve(TOTAL, 0.4, 'rare', [TOTAL]);
-  const heavy = CS.resolve(TOTAL, 9, 'rare', [TOTAL]);
-  assert.deepStrictEqual([light.lo, light.hi], [40, 40]);
-  assert.deepStrictEqual([heavy.lo, heavy.hi], [40, 40]);
-  // The aside is the only thing stopping this reading as a bug on screen.
-  assert.match(light.aside, /doesn't change this one/);
+test('then_ minutes go in the total but not in mainLo', () => {
+  const r = CS.resolve(BLAST, 2, 'rare', ALL);
+  assert.deepStrictEqual([r.mainLo, r.lo, r.hi], [120, 150, 160]);
 });
 
-test('staged: two rates in sequence, summed AND reported stage by stage', () => {
-  const r = CS.resolve(STAGED, 2, 'rare', [STAGED]);
-  assert.strictEqual(r.lo, 45 * 2 + 15 * 2);   // 120
-  assert.strictEqual(r.hi, 45 * 2 + 20 * 2);   // 130
-  assert.deepStrictEqual(r.stages, [
-    { name: 'simmer', lo: 90, hi: 90 },
-    { name: 'roast', lo: 30, hi: 40 }
-  ]);
+test('total is fixed whatever the weight', () => {
+  assert.deepStrictEqual(CS.resolve(TOTAL, 9, 'rare', ALL), { ok: true, mainLo: 25, lo: 25, hi: 35 });
 });
 
-test('by_doneness: the rate for the level you asked for', () => {
-  const r = CS.resolve(BY_DONENESS, 2, 'medium', [BY_DONENESS]);
-  assert.strictEqual(r.lo, 50 * 2 + 25);
-  assert.strictEqual(r.hi, 50 * 2 + 25);
-  assert.match(r.aside, /showing medium/);
+test('relative borrows the first rate row in its group, scaled', () => {
+  const r = CS.resolve(RELATIVE, 2, 'rare', ALL);
+  assert.strictEqual(r.lo, 120);
+  assert.strictEqual(r.hi, 144);
 });
 
-test('by_doneness: an unknown level falls back to rare rather than producing NaN', () => {
-  // The page only ever asks for "rare" today, but the fallback is what keeps a
-  // future doneness control from silently returning NaN minutes.
-  const r = CS.resolve(BY_DONENESS, 2, 'blue', [BY_DONENESS]);
-  assert.strictEqual(r.lo, 40 * 2 + 20);
+test('a row with no figure, or no base, declines', () => {
+  assert.strictEqual(CS.resolve(DISPUTED, 2, 'rare', ALL).ok, false);
+  assert.strictEqual(CS.resolve(ORPHAN, 2, 'rare', ALL).ok, false);
 });
 
-test('by_doneness: flat_add_max applies to the upper end when the data states one', () => {
-  // #245: the upper end reads flat_add_max, as the rate branch does.
-  // BY_DONENESS_WITH_MAX mirrors venison's haunch
-  // (haunch_high_heat_start_then_reduce in _data/food/cooking_methods.yml), a
-  // live by_doneness row with a flat_add.
-  const r = CS.resolve(BY_DONENESS_WITH_MAX, 1, 'rare', [BY_DONENESS_WITH_MAX]);
-  assert.strictEqual(r.lo, 55 + 10);
-  assert.strictEqual(r.hi, 75 + 15);
+// --- start checking at ----------------------------------------------------------
+
+test('start checking at three quarters of the shortest main cook', () => {
+  assert.strictEqual(CS.checkFrom(RATE, 2, 'rare', ALL), 75);
+  // the then_ minutes are left out
+  assert.strictEqual(CS.checkFrom(BLAST, 2, 'rare', ALL), 90);
 });
 
-test('by_doneness: underscores in the level become spaces in the aside', () => {
-  const wd = {
-    shape: 'by_doneness',
-    by_doneness: { well_done: { rate_min: 60, rate_max: 60 }, rare: { rate_min: 40, rate_max: 40 } }
+test('check_from and check_from_per_kg override the three quarters', () => {
+  assert.strictEqual(CS.checkFrom({ ...TOTAL, check_from: 15 }, 2, 'rare', ALL), 15);
+  assert.strictEqual(CS.checkFrom({ ...RATE, check_from_per_kg: 30 }, 2, 'rare', ALL), 60);
+});
+
+test('a declining row has no check time', () => {
+  assert.strictEqual(CS.checkFrom(DISPUTED, 2, 'rare', ALL), null);
+});
+
+test('orderMethods: shortest first, declining rows last', () => {
+  const order = CS.orderMethods([DISPUTED, RATE_WITH_MAX, TOTAL, RATE], 2, 'rare').map(m => m.id);
+  assert.deepStrictEqual(order, ['well', 'standard', 'lowslow', 'd']);
+});
+
+// --- temperatures ------------------------------------------------------------------
+
+test('lookup splits a ref into node and way of cooking', () => {
+  const hit = CS.lookup(TEMPS, 'beef.joint.hot_oven');
+  assert.strictEqual(hit.node, TEMPS.beef.joint);
+  assert.strictEqual(hit.cooking, 'hot_oven');
+  assert.strictEqual(CS.lookup(TEMPS, 'poultry.whole.hot_oven').cooking, 'hot_oven');
+  assert.strictEqual(CS.lookup(TEMPS, 'slow_cooked').cooking, null);
+  assert.strictEqual(CS.lookup(TEMPS, 'beef.nope'), null);
+});
+
+// Each line read whole, as the row prints it.
+const said = lines => lines.map(l => (l.who ? l.who + ' ' : '') + l.act + l.rest);
+
+test('a method line says what to take it out at and what it rests to', () => {
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'beef.joint.hot_oven', 'medium_rare')),
+    ['out at 46–48°C → rest to 54–57°C']);
+  assert.strictEqual(CS.tempLines(TEMPS, 'beef.joint.hot_oven', 'medium_rare')[0].act, 'out at 46–48°C');
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'ham.gammon.roasted', 'rare')),
+    ['out at 67–69°C → rest to 70–75°C']);
+});
+
+test('a blast finishes rather than rests', () => {
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'beef.joint.low_then_blast', 'rare')),
+    ['out at 45–47°C → finishes at 50–52°C']);
+});
+
+test('a level a way of cooking does not reach says so, and names the level', () => {
+  assert.deepStrictEqual(CS.tempLines(TEMPS, 'beef.joint.wellington', 'well_done'),
+    [{ who: '', act: '', rest: 'not advised for well done' }]);
+});
+
+test('birds, slow cooks and fork tests have their own lines', () => {
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'poultry.whole.hot_oven', 'rare')),
+    ['breast out at 68°C → rest to 72–74°C', 'leg out at 75°C or more, best 79–82°C']);
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'poultry.whole_duck_or_goose', 'rare')),
+    ['leg out at 75°C or more, best 79–82°C'], 'one leg line for all four birds, never "thigh"');
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'slow_cooked', 'rare')), ['tender at 90–95°C']);
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, null, 'rare')), ['until fork-tender']);
+});
+
+test('a jointed bird gives each part its own out-at line, named by its key', () => {
+  const ref = { breast: 'poultry.crown.hot_oven', legs: 'poultry.chicken_leg' };
+  assert.deepStrictEqual(said(CS.tempLines(TEMPS, ref, null)),
+    ['breast out at 68°C → rest to 72–74°C', 'legs out at 80–90°C'],
+    'every line of a jointed row opens "out at", the legs\' tender figure included');
+  assert.deepStrictEqual(CS.levelsFor(TEMPS, [{ temp_ref: ref }]), []);
+});
+
+const TURKEY_JOINTED = { shape: 'parts', parts: [
+  { part: 'crown', weight_share: 0.67, rate_min: 20, rate_max: 20, flat_add: 70,
+    flat_add_over_kg: 4, flat_add_over: 90 },
+  { part: 'legs', when: 'in first', lead_min: 30, lead_max: 45 }] };
+
+test('a jointed turkey times its crown at two thirds of the bird\'s weight', () => {
+  const [crown, legs] = CS.partTimes(TURKEY_JOINTED, 6, null, [TURKEY_JOINTED]);
+  assert.strictEqual(Math.round(crown.lo), 150, 'a 6 kg bird is a 4 kg crown: 20 × 4 + 70');
+  assert.deepStrictEqual([Math.round(legs.lo), Math.round(legs.hi)], [180, 195],
+    'the legs are the crown plus their 30–45 min head start');
+  assert.strictEqual(legs.check, null, 'only the crown has a check');
+  const big = CS.partTimes(TURKEY_JOINTED, 7.5, null, [TURKEY_JOINTED])[0];
+  assert.strictEqual(Math.round(big.lo), 20 * 5 + 90, 'past a 4 kg crown it adds 90');
+  assert.strictEqual(CS.resolve(TURKEY_JOINTED, 6, null, []).hi, legs.hi, 'the row lasts as long as its longest part');
+});
+
+test('a jointed row of fixed totals keeps its own times and words', () => {
+  const goose = { shape: 'parts', parts: [
+    { part: 'crown', when: 'in after 1h', check_from: 45, total_min: 60, total_max: 65 },
+    { part: 'legs', when: 'in first', total_min: 150, total_max: 150, aside: 'finishing as the crown rests',
+      confidence: 'low' }] };
+  const [crown, legs] = CS.partTimes(goose, 5, null, [goose]);
+  assert.deepStrictEqual([crown.check, crown.lo, crown.hi, crown.rough], [45, 60, 65, false]);
+  assert.deepStrictEqual([legs.when, legs.lo, legs.aside, legs.rough],
+    ['in first', 150, 'finishing as the crown rests', true]);
+  assert.strictEqual(CS.checkFrom(goose, 5, null, [goose]), 45);
+  assert.strictEqual(CS.partTimes({ shape: 'rate', rate_min: 20, rate_max: 20 }, 2, null, []), null);
+});
+
+test('a weight outside the band a timing was measured on names the band', () => {
+  const row = { weight_min: 4.5, weight_max: 6.5, measured_on: '4.5–6.5 kg birds' };
+  assert.strictEqual(CS.bandNote(row, 2.4), 'timing measured on 4.5–6.5 kg birds');
+  assert.strictEqual(CS.bandNote(row, 7), 'timing measured on 4.5–6.5 kg birds');
+  assert.strictEqual(CS.bandNote(row, 5), null, 'inside the band, no note');
+  assert.strictEqual(CS.bandNote({ weight_min: 4, weight_max: 8 }, 2), null, 'no measured band, no note');
+});
+
+test('a relative row starts checking where its base does, not three quarters of the way', () => {
+  const plain = { shape: 'rate', group: 'g', rate_min: 60, rate_max: 70, flat_add: 30, check_from_per_kg: 40 };
+  const glazed = { shape: 'relative', group: 'g', relative_to: 'Same as plain equivalent' };
+  const boneless = { shape: 'relative', group: 'g', relative_to: 'Add ~10% to time vs. same-weight bone-in' };
+  const all = [plain, glazed, boneless];
+  assert.strictEqual(CS.checkFrom(glazed, 2.4, 'medium', all), 96, '40 min/kg, as the plain row');
+  assert.ok(Math.abs(CS.checkFrom(boneless, 2.4, 'medium', all) - 105.6) < 1e-9, 'and 10% more where its time is');
+  const noCheck = { shape: 'rate', group: 'h', rate_min: 60, rate_max: 60, flat_add: 30 };
+  const rel = { shape: 'relative', group: 'h', relative_to: 'Base method + final glazing stage' };
+  assert.strictEqual(CS.checkFrom(rel, 2, null, [noCheck, rel]), 112.5, 'a base with no check: three quarters');
+});
+
+test('a total sourced only for well done says so when another level is chosen', () => {
+  const leg = { shape: 'rate', group: 'g', rate_min: 60, rate_max: 70, total_for: 'well_done' };
+  const glazed = { shape: 'relative', group: 'g', relative_to: 'Same as plain equivalent' };
+  assert.strictEqual(CS.totalFor(leg, 'medium', [leg]), 'well_done');
+  assert.strictEqual(CS.totalFor(leg, 'well_done', [leg]), null, 'well done chosen: the total is in all');
+  assert.strictEqual(CS.totalFor(glazed, 'medium', [leg, glazed]), 'well_done', 'a relative row inherits it');
+  const beef = { shape: 'by_doneness', by_doneness: { rare: {}, medium: {} } };
+  assert.strictEqual(CS.totalFor(beef, 'well_done', [beef]), 'medium', 'well done borrows medium\'s rate');
+  assert.strictEqual(CS.totalFor(beef, 'rare', [beef]), null);
+});
+
+test('a row\'s rest comes from its temperature node, by way of cooking or by bird', () => {
+  const temps = {
+    beef: { joint: { out_at: { hot_oven: {}, low_then_blast: {} }, rest: { hot_oven: [15, 20], low_then_blast: 0 } } },
+    poultry: { whole: { breast: { out_at: { hot_oven: [68, 68] } }, rest: { chicken: 15, turkey: [30, 45] } },
+               crown: { out_at: { hot_oven: [68, 68] }, rest: { chicken: 15, turkey: 20 } } },
+    ham: { gammon: { out_at: { roasted: [67, 69] } } }
   };
-  assert.match(CS.resolve(wd, 1, 'well_done', [wd]).aside, /showing well done\./);
+  assert.deepStrictEqual(CS.restFor(temps, 'beef.joint.hot_oven', 'beef'), [15, 20]);
+  assert.strictEqual(CS.restText([15, 20]), 'rest 15–20m');
+  assert.strictEqual(CS.restText(CS.restFor(temps, 'beef.joint.low_then_blast', 'beef')), 'carve at once');
+  assert.deepStrictEqual(CS.restFor(temps, 'poultry.whole.hot_oven', 'turkey'), [30, 45]);
+  assert.strictEqual(CS.restText(CS.restFor(temps, 'poultry.crown.hot_oven', 'chicken')), 'rest 15m');
+  assert.deepStrictEqual(CS.restFor(temps, { breast: 'poultry.crown.hot_oven', legs: 'x' }, 'turkey'), [20, 20],
+    'a jointed row rests as its crown');
+  assert.strictEqual(CS.restFor(temps, 'ham.gammon.roasted', 'ham'), null, 'nothing sourced, nothing shown');
 });
 
-// --- relative: borrowing another row's timing --------------------------------
+const text = (html) => html.replace(/<[^>]+>/g, '').replace(/\u00a0/g, ' ');
+const LINE_TEMPS = {
+  beef: { joint: { out_at: { hot_oven: {} }, rest: { hot_oven: [15, 20] } } },
+  pork: { joint: { out_at: { hot_oven: {} }, rest: { hot_oven: 15 } } }
+};
 
-test('baseFor picks the first plain `rate` row in the same group', () => {
-  const all = [DISPUTED, RATE, RATE_WITH_MAX, RELATIVE_SAME];
-  assert.strictEqual(CS.baseFor(RELATIVE_SAME, all), RATE);
+test('the timing line ends with the rest, then "rough guide" only where confidence is low', () => {
+  const row = { shape: 'rate', rate_min: 40, rate_max: 40, flat_add: 20, temp_ref: 'beef.joint.hot_oven' };
+  const line = (confidence) => text(CS.timingLines(LINE_TEMPS, { ...row, confidence }, 2, null, [row], 'beef')[0]);
+  assert.strictEqual(line('medium'), 'start checking at 1h15m · about 1h40m in all · rest 15–20m');
+  assert.strictEqual(line('high'), 'start checking at 1h15m · about 1h40m in all · rest 15–20m');
+  assert.strictEqual(line('low'), 'start checking at 1h15m · about 1h40m in all · rest 15–20m · rough guide');
+  const bare = { ...row, temp_ref: 'ham.gammon.roasted', confidence: 'low' };
+  assert.strictEqual(text(CS.timingLines(LINE_TEMPS, bare, 2, null, [bare], 'ham')[0]),
+    'start checking at 1h15m · about 1h40m in all · rough guide', 'no sourced rest, none shown');
 });
 
-test('baseFor ignores rate rows belonging to a different group', () => {
-  const otherGroup = Object.assign({}, RATE, { group: 'OTHER' });
-  assert.strictEqual(CS.baseFor(RELATIVE_SAME, [otherGroup]), null);
+test('a well-done-only total names its level, and an untimed row says go by the probe', () => {
+  const leg = { shape: 'rate', rate_min: 60, rate_max: 70, flat_add: 30, check_from_per_kg: 40,
+                total_for: 'well_done', temp_ref: 'pork.joint.hot_oven', confidence: 'medium' };
+  assert.strictEqual(text(CS.timingLines(LINE_TEMPS, leg, 2.4, 'medium', [leg], 'pork')[0]),
+    'start checking at 1h35m · about 2h55m – 3h20m for well done · rest 15m');
+  const breast = { shape: 'disputed', temp_ref: null, confidence: 'low' };
+  assert.strictEqual(text(CS.timingLines(LINE_TEMPS, breast, 2, null, [breast], 'lamb')[0]),
+    'no reliable time yet · go by the probe');
 });
 
-test('relative: "same as plain equivalent" borrows the base timing unchanged', () => {
-  const all = [RATE, RELATIVE_SAME];
-  const r = CS.resolve(RELATIVE_SAME, 2, 'rare', all);
-  const base = CS.resolve(RATE, 2, 'rare', all);
-  assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.lo, base.lo);
-  assert.strictEqual(r.hi, base.hi);
-  // The row it borrowed from is NAMED: a number you can't trace is a number
-  // you can't check.
-  assert.match(r.aside, /Standard constant roast/);
-  assert.doesNotMatch(r.aside, /plus/);
+test('a timing line breaks only after a dot, never before one', () => {
+  const row = { shape: 'rate', rate_min: 40, rate_max: 40, flat_add: 20, temp_ref: 'beef.joint.hot_oven', confidence: 'low' };
+  const html = CS.timingLines(LINE_TEMPS, row, 2, null, [row], 'beef')[0];
+  assert.ok(!/ ·/.test(html), 'a plain space before a dot lets the line start with it');
+  assert.strictEqual((html.match(/\u00a0· /g) || []).length, 3);
 });
 
-test('relative: "add ~10%" multiplies the base, and says by how much', () => {
-  const all = [RATE, RELATIVE_PLUS];
-  const r = CS.resolve(RELATIVE_PLUS, 2, 'rare', all);
-  assert.ok(Math.abs(r.lo - 100 * 1.1) < 1e-9);
-  assert.ok(Math.abs(r.hi - 120 * 1.1) < 1e-9);
-  assert.match(r.aside, /plus 10%/);
+test('a number keeps its unit on oven and band lines', () => {
+  assert.strictEqual(CS.keepUnits('220°C fan, uncovered, for last 20–30 min'),
+    '220°C fan, uncovered, for last 20–\u206030\u00a0min');
+  assert.strictEqual(CS.keepUnits('timing measured on 4.5–5 kg birds'), 'timing measured on 4.5–\u20605\u00a0kg birds');
+  assert.strictEqual(CS.keepUnits('Legs: covered, 130°C fan for 1h'), 'Legs: covered, 130°C fan for 1h');
 });
 
-test('relative: no base row in the group means it declines rather than guesses', () => {
-  // test_relative_methods_can_find_a_base in tests/test_reference_data.py stops
-  // the real data ever reaching this branch; this is the JS side holding the
-  // line anyway.
-  const r = CS.resolve(RELATIVE_SAME, 2, 'rare', [RELATIVE_SAME]);
-  assert.strictEqual(r.ok, false);
-  assert.strictEqual(r.why, RELATIVE_SAME.relative_to);
+test('a jointed row puts the rest on its crown line', () => {
+  const temps = { poultry: { crown: { out_at: { hot_oven: [68, 68] }, rest: { chicken: 15 } } } };
+  const row = { shape: 'parts', confidence: 'medium',
+    temp_ref: { breast: 'poultry.crown.hot_oven', legs: 'x' },
+    parts: [{ part: 'crown', check_from: 30, total_min: 40, total_max: 50 },
+            { part: 'legs', when: 'in with the crown', total_min: 50, total_max: 55, confidence: 'low' }] };
+  const lines = CS.timingLines(temps, row, 1.8, null, [row], 'chicken').map(text);
+  assert.deepStrictEqual(lines, [
+    'crown: start checking at 30m · about 40m – 50m in all · rest 15m',
+    'legs: in with the crown · about 50m – 55m in all · rough guide']);
 });
 
-// --- the two that refuse -----------------------------------------------------
-
-test('disputed: declines, and hands back the conflicting range and the reason', () => {
-  const r = CS.resolve(DISPUTED, 2, 'rare', [DISPUTED]);
-  assert.strictEqual(r.ok, false);
-  assert.strictEqual(r.lo, undefined);
-  assert.strictEqual(r.hi, undefined);
-  assert.match(r.why, /Sources genuinely disagree/);
-  assert.match(r.why, /20–60 min\/kg/);      // the row's own wording, quoted
-  assert.match(r.why, /Use a thermometer/);
+test('the doneness buttons are only the levels the animal has', () => {
+  const beef = [{ temp_ref: 'beef.joint.hot_oven' }, { temp_ref: 'slow_cooked' }, { temp_ref: null }];
+  assert.deepStrictEqual(CS.levelsFor(TEMPS, beef), ['rare', 'medium_rare', 'well_done']);
+  assert.deepStrictEqual(CS.levelsFor(TEMPS, [{ temp_ref: 'poultry.whole.hot_oven' }]), []);
 });
 
-test('unparsed: declines, quoting the original prose rather than parsing it', () => {
-  const r = CS.resolve(UNPARSED, 2, 'rare', [UNPARSED]);
-  assert.strictEqual(r.ok, false);
-  assert.match(r.why, /No formula in the data/);
-  assert.match(r.why, /Until the juices run clear/);
-});
-
-test('an unrecognised shape declines too — it never falls through to a number', () => {
-  // The default branch is the one that catches a shape nobody has written a
-  // rule for yet. Silence would be the dangerous answer here.
-  const r = CS.resolve({ shape: 'something_new', timing: 'who knows' }, 2, 'rare', []);
-  assert.strictEqual(r.ok, false);
-});
-
-// --- ordering ---------------------------------------------------------------
-
-test('orderMethods sorts by the lower bound, shortest first', () => {
-  const all = [STAGED, TOTAL, RATE];
-  const names = CS.orderMethods(all, 2, 'rare').map((m) => m.name);
-  assert.deepStrictEqual(names, ['Spatchcocked', 'Standard constant roast', 'Simmer then roast']);
-});
-
-test('orderMethods sinks the rows that decline to the bottom, alphabetically', () => {
-  // An unanswerable row has no lower bound to rank on, and at the top of a
-  // table of times it would read as the fastest.
-  const all = [UNPARSED, DISPUTED, RATE];
-  const names = CS.orderMethods(all, 2, 'rare').map((m) => m.name);
-  assert.deepStrictEqual(names, ['Standard constant roast', 'By feel', 'Spatchcocked duck']);
-});
-
-test('orderMethods returns a new array and leaves the caller\'s alone', () => {
-  const all = [STAGED, TOTAL, RATE];
-  const copy = all.slice();
-  CS.orderMethods(all, 2, 'rare');
-  assert.deepStrictEqual(all, copy);
-});
-
-// --- the temperature lookup -----------------------------------------------
-// `temps` is injected, not required: the page serialises internal_temperatures
-// .yml into the document and this module has no business knowing that.
-
-test('finishingTemp follows a dotted ref to an endpoint', () => {
-  assert.strictEqual(CS.finishingTemp(TEMPS, 'poultry.chicken'), '75°C');
-});
-
-test('finishingTemp falls back to a target when there is no endpoint', () => {
-  assert.strictEqual(CS.finishingTemp(TEMPS, 'beef.brisket'), '95°C');
-});
-
-test('finishingTemp on a doneness table shows the FIRST level, and names it', () => {
-  // The page can only show one doneness at a time; the card links out to the
-  // rest of the spectrum rather than pretending this is the only answer.
-  assert.strictEqual(CS.finishingTemp(TEMPS, 'beef.tender'), '48–50°C (rare)');
-});
-
-test('finishingTemp returns null rather than throwing on a missing or bad ref', () => {
-  assert.strictEqual(CS.finishingTemp(TEMPS, null), null);
-  assert.strictEqual(CS.finishingTemp(TEMPS, ''), null);
-  assert.strictEqual(CS.finishingTemp(TEMPS, 'beef.nosuchcut'), null);
-  assert.strictEqual(CS.finishingTemp(TEMPS, 'no.such.path.at.all'), null);
-});
-
-// --- the protein dropdown ----------------------------------------------------
-
-test('proteinOrder sorts by the label you read, not by the data file\'s key order', () => {
-  const methods = {
-    turkey: { label: 'Turkey' },
-    beef: { label: 'Beef' },
-    ham: { label: 'Ham (gammon)' }
-  };
-  assert.deepStrictEqual(CS.proteinOrder(methods), ['beef', 'ham', 'turkey']);
-});
-
-// --- every doneness level is reachable (#246) ----------------------------------
-// resolve() returns every level alongside the requested one, and the page
-// renders them all. These assert the whole set: a test that only checked
-// `levels.length > 0` would pass on a resolve() that returned the requested
-// level twice.
-
-test('by_doneness: resolve returns every level, not only the one asked for', () => {
-  const r = CS.resolve(BY_DONENESS, 2, 'rare', [BY_DONENESS]);
-  assert.deepStrictEqual(
-    r.levels.map((l) => l.name),
-    Object.keys(BY_DONENESS.by_doneness),
-    'levels must name every doneness the data declares, in the data order'
-  );
-});
-
-test('by_doneness: each level carries its OWN figures, not the requested one repeated', () => {
-  const r = CS.resolve(BY_DONENESS, 2, 'rare', [BY_DONENESS]);
-  const seen = new Set(r.levels.map((l) => l.lo + '-' + l.hi));
-  assert.strictEqual(
-    seen.size, r.levels.length,
-    'two levels resolved to identical figures. The fixture states different ' +
-    'rates per level, so this means every level was computed from the ' +
-    'requested one -- the exact bug that made medium unreachable.'
-  );
-  r.levels.forEach((lv) => {
-    const d = BY_DONENESS.by_doneness[lv.name];
-    assert.strictEqual(lv.lo, d.rate_min * 2 + (d.flat_add || 0));
-    assert.strictEqual(lv.hi, d.rate_max * 2 + (d.flat_add_max || d.flat_add || 0));
-  });
-});
-
-test('by_doneness: flat_add_max is honoured per level, not just on the asked-for one', () => {
-  // The #245 bug (an asymmetric upper bound silently dropped) would otherwise
-  // be free to reappear inside `levels` while resolve's own lo/hi stayed right.
-  const r = CS.resolve(BY_DONENESS_WITH_MAX, 1, 'rare', [BY_DONENESS_WITH_MAX]);
-  r.levels.forEach((lv) => {
-    const d = BY_DONENESS_WITH_MAX.by_doneness[lv.name];
-    if (d.flat_add_max) {
-      assert.strictEqual(lv.hi, d.rate_max * 1 + d.flat_add_max);
-      assert.notStrictEqual(lv.hi, d.rate_max * 1 + (d.flat_add || 0));
-    }
-  });
-});
-
-test('a shape without doneness has no levels, so the page renders one figure', () => {
-  const r = CS.resolve(RATE_WITH_MAX, 2, 'rare', [RATE_WITH_MAX]);
-  assert.strictEqual(r.levels, undefined);
+test('proteinOrder is alphabetical by label', () => {
+  assert.deepStrictEqual(CS.proteinOrder({ b: { label: 'Venison' }, a: { label: 'Beef' } }), ['a', 'b']);
 });

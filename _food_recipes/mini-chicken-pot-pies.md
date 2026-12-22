@@ -1,6 +1,7 @@
 ---
 title: "Mini Chicken Pot Pies"
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
@@ -32,13 +33,12 @@ ingredient_groups:
       item: "garlic, crushed"
     - amount: "60 g"
       item: "plain flour"
-    - amount: "1 tsp"
-      item: "dried tarragon"
-    - item: "salt and pepper"
     - amount: "450 ml"
       item: "chicken stock"
     - amount: "130 ml"
       item: "semi-skimmed milk"
+    - amount: "1 tsp"
+      item: "dried tarragon"
     - amount: "450 g"
       item: "cooked chicken"
       note: "leftover roast chicken"
@@ -54,7 +54,7 @@ ingredient_groups:
       item: "Parmesan, grated"
     - amount: "2 tbsp"
       item: "dried tarragon"
-    - item: "sea salt flakes, to sprinkle"
+    - item: "flaked sea salt, to sprinkle"
 method_groups:
   - name: "filling"
     steps:

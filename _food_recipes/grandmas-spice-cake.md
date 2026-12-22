@@ -19,8 +19,6 @@ ingredient_groups:
       item: egg
     - amount: "1 tbsp"
       item: golden syrup
-    - amount: ½ tsp
-      item: bicarbonate of soda dissolved in 3 fl oz milk (any kind)
     - amount: "8 oz"
       item: self-raising flour
     - amount: "2 tsp"
@@ -28,6 +26,8 @@ ingredient_groups:
     - amount: 1 tsp
       item: "mixed spice powder"
       note: "mixed spice isn't really sold like this any more, but my [mixed spice powder](../mixed-spice-powder/) is better anyway"
+    - amount: ½ tsp
+      item: bicarbonate of soda dissolved in 3 fl oz milk (any kind)
 method:
   - Cream the butter and sugar thoroughly until fluffy. Longer than you think.
   - Mix in the beaten egg a little at a time, then the syrup.
@@ -44,6 +44,7 @@ notes:
   - label: "Cracking"
     text: "If the top of the cake cracks, bake at a lower temperature."
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

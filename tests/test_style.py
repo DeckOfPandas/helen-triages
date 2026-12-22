@@ -448,6 +448,46 @@ def test_citrus_is_measured_not_squeezed(recipe):
     )
 
 
+# A measured citrus juice is "freshly squeezed" (DECISIONS §5), unless the
+# line says it is not fresh. `citrus_juice_house` is the one reading;
+# scripts/tidy_drafts.py imports it to apply it. Yuzu is not here: in the UK
+# it is bought bottled.
+_CITRUS_FRUITS = ("blood orange", "seville orange", "pink grapefruit", "orange",
+                  "lemon", "lime", "grapefruit", "clementine", "satsuma",
+                  "mandarin", "tangerine")
+_CITRUS_JUICE = re.compile(
+    r"^(?:fresh(?:ly)?[- ]squeezed |fresh |squeezed )?(?P<fruit>"
+    + "|".join(_CITRUS_FRUITS) + r") juice\b", re.I)
+_NOT_FRESH = re.compile(
+    r"\b(?:bottled|carton|shop-bought|store-bought|from concentrate|long-life"
+    r"|ready-made|cordial)\b", re.I)
+
+
+def citrus_juice_house(item):
+    """The item as house style writes it, or None if it is already right or
+    is not a measured citrus juice: "lemon juice" and "fresh lemon juice"
+    become "freshly squeezed lemon juice"; a bottled or carton line is left."""
+    text = str(item or "")
+    m = _CITRUS_JUICE.match(text)
+    if not m or _NOT_FRESH.search(text):
+        return None
+    fruit = m.group("fruit").lower().replace("seville", "Seville")
+    new = f"freshly squeezed {fruit} juice" + text[m.end():]
+    return None if new == text else new
+
+
+def test_citrus_juice_is_freshly_squeezed(recipe):
+    bad = [i.get("item") for g in recipe.fm.get("ingredient_groups") or []
+           for i in (g or {}).get("items") or []
+           if isinstance(i, dict) and "QQ" not in str(i.get("item"))
+           and citrus_juice_house(i.get("item"))]
+    assert not bad, (
+        f"{where(recipe)} lists citrus juice not written as freshly squeezed: "
+        f"{bad}. Write \"freshly squeezed lemon juice\" (lime, orange and the "
+        f"rest the same), or say \"bottled\"; scripts/tidy_drafts.py fixes a draft."
+    )
+
+
 # --- butter, sugar, flour: closed list of qualifiers ------------------------
 # #74. Each is a closed list of allowed names, not merely "isn't bare":
 # "caster sugar" and "muscovado sugar" are qualified and still wrong.
@@ -460,7 +500,8 @@ _QUALIFIED_BUTTER = {"salted butter", "unsalted butter", "clarified butter"}
 # A line that is butter for the tin and nothing else. "plus extra" means the
 # line is an ingredient of the dish too, so it does not match.
 _ONLY_FOR_GREASING = re.compile(r"^(?!.*\bplus\b).*,\s*(?:extra,\s*)?(?:for greasing|to grease)\b", re.I)
-_QUALIFIED_FLOUR = {"plain flour", "self-raising flour", "rice flour", "gluten-free flour", "wholemeal flour", "dark rye flour"}
+_QUALIFIED_FLOUR = {"plain flour", "self-raising flour", "rice flour", "gluten-free flour", "wholemeal flour", "dark rye flour",
+                    "strong white bread flour", "spelt flour", "semolina flour"}
 _QUALIFIED_SUGAR = {
     "golden caster sugar", "golden granulated sugar", "white caster sugar",
     "light brown soft sugar", "dark brown soft sugar",
@@ -473,9 +514,11 @@ _QUALIFIED_SUGAR = {
 _COMPOUND_EXCLUDE = {
     "butter": re.compile(
         r"\b(butter beans?|peanut butter|almond butter|cashew butter"
-        r"|pistachio butter|all-butter)\b", re.I,
+        r"|pistachio butter|hazelnut butter|nut butters?|all-butter)\b", re.I,
     ),
-    "sugar": re.compile(r"\bsugar snap\b", re.I),
+    "sugar": re.compile(r"\bsugar snaps?\b|\bsugar-free\b|\bsugar flowers?\b", re.I),
+    "ginger": re.compile(
+        r"\bginger (?:ale|beer|jam|preserve|marmalade|wine)\b|\bpickled ginger\b", re.I),
     "flour": None,
     "cloves": re.compile(r"\bgarlic\b", re.I),
     "milk": re.compile(r"\b(milk chocolate|malted milk powder)\b", re.I),
@@ -551,7 +594,8 @@ def test_sugar_specifies_type(recipe):
 _QUALIFIED_MUSTARD = {
     "english mustard", "english mustard powder", "dijon mustard",
     "french mustard", "wholegrain mustard", "whole mustard seeds",
-    "mustard oil",
+    "white mustard seeds", "black mustard seeds", "mustard oil",
+    "american mustard",
 }
 _QUALIFIED_SOY_SAUCE = {"dark soy sauce", "light soy sauce"}
 _QUALIFIED_GINGER = {"fresh ginger", "ground ginger", "ginger paste", "dried ginger",
@@ -629,7 +673,8 @@ def test_mixed_spice_and_five_spice_say_powder(recipe):
 _QUALIFIED_NUTMEG = {"whole nutmeg", "ground nutmeg"}
 _QUALIFIED_CINNAMON = {"cinnamon stick", "cinnamon sticks", "ground cinnamon"}
 _QUALIFIED_CLOVES = {"whole cloves", "ground cloves"}
-_QUALIFIED_VANILLA = {"vanilla extract", "vanilla essence", "vanilla pod"}
+_QUALIFIED_VANILLA = {"vanilla extract", "vanilla essence", "vanilla pod",
+                      "vanilla pods", "vanilla bean paste"}
 
 
 def test_nutmeg_cinnamon_cloves_vanilla_specify_type(recipe):
@@ -672,6 +717,7 @@ def test_cardamom_specifies_type(recipe):
 _QUALIFIED_VINEGAR = {
     "apple cider vinegar", "balsamic vinegar", "red wine vinegar",
     "rice vinegar", "sherry vinegar", "white wine vinegar", "malt vinegar",
+    "coconut vinegar",
 }
 
 
@@ -690,7 +736,8 @@ def test_vinegar_specifies_type(recipe):
 # minced` is complete. The ingredient list is checked as amount plus item;
 # main_ingredients has no amount, so the form must be in the string itself.
 _QUALIFIED_GARLIC_FORM = re.compile(
-    r"\bcloves?\b|\bhead\b|\bpaste\b|\bpur[ée]e\b|\bpowder\b|\bgranulated\b|\bwild garlic\b", re.I,
+    r"\bcloves?\b|\bheads?\b|\bpaste\b|\bpur[ée]e\b|\bpowder\b|\bgranul(?:ated|es)\b"
+    r"|\bsalt\b|\bwild garlic\b", re.I,
 )
 
 
@@ -741,6 +788,7 @@ _QUALIFIED_MILK = {
     "whole milk", "semi-skimmed milk", "skimmed milk", "buttermilk",
     "oat milk", "almond milk", "soya milk", "coconut milk", "evaporated milk",
     "condensed milk", "sweetened condensed milk", "goat's milk", "any kind",
+    "any plant-based milk",
 }
 
 
@@ -761,6 +809,26 @@ def test_milk_specifies_type(recipe):
     )
 
 
+# Yoghurt names its kind on the ingredient line (DECISIONS §5);
+# main_ingredients keeps the plain "yoghurt" chip, which the picker merges to.
+# Full-fat and low-fat forms qualify a listed kind ("full-fat natural yoghurt").
+_QUALIFIED_YOGHURT = {
+    "natural yoghurt", "greek yoghurt", "greek-style yoghurt",
+    "coconut yoghurt", "coconut milk yoghurt", "soya yoghurt",
+}
+
+
+def test_yoghurt_specifies_type(recipe):
+    """Bare "yoghurt" leaves the cook choosing between natural and Greek, which
+    differ in thickness and tang. Checked on the ingredient lines only."""
+    bad = [b for b in _unqualified(recipe, "yoghurt", _QUALIFIED_YOGHURT)
+           if b.startswith("ingredient")]
+    assert not bad, (
+        f"{where(recipe)} has unqualified yoghurt: {bad!r}. "
+        f"Allowed: {', '.join(sorted(_QUALIFIED_YOGHURT))}."
+    )
+
+
 # --- chocolate: type, plus a cacao percentage on the recipe page only -------
 # #139. Dark-family chocolate carries a cacao percentage on the recipe's
 # ingredient list, so a cook knows what to buy; main_ingredients stays a plain
@@ -776,7 +844,7 @@ _ALL_CHOCOLATE_TYPES = set(_CHOCOLATE_PERCENT) | _CHOCOLATE_NO_PERCENT
 _CHOCOLATE_FORM_EXEMPT = re.compile(r"\b(chips|shavings)\b", re.I)
 
 # A prepared product, not a bar of chocolate to type: exempt entirely.
-_CHOCOLATE_COMPOUND_EXCLUDE = re.compile(r"\bchocolate (syrup|beans)\b", re.I)
+_CHOCOLATE_COMPOUND_EXCLUDE = re.compile(r"\bchocolate (syrup|beans|flavouring)\b", re.I)
 
 
 def test_chocolate_specifies_type(recipe):
@@ -871,11 +939,15 @@ def _whole_egg_items(recipe):
 def test_egg_size_is_stated(recipe):
     """#144, #145. Every whole-egg ingredient states a UK size
     (small/medium/large/extra large) in its `amount:` field, not in `item:`
-    ("large eggs, lightly beaten" with amount: "3" fails).
+    ("large eggs, lightly beaten" with amount: "3" fails). Duck and quails'
+    eggs are not sold by UK size, so they carry none: Helen, "Duck eggs
+    don't need a size".
     """
     bad = []
     for item in _whole_egg_items(recipe):
         amount = str(item.get("amount", ""))
+        if re.search(r"\b(duck|quails?'?)\s+eggs?\b", str(item.get("item", "")), re.I):
+            continue
         if not _EGG_SIZE_RE.search(amount):
             bad.append(item.get("item"))
     assert not bad, (
@@ -916,6 +988,22 @@ def test_main_ingredients_egg_count_agrees(recipe):
 # is itself the amount. scripts/tidy_drafts.py imports the pattern from here.
 _LEADING_SIZE_WORD = re.compile(r"^(small|medium|large|extra large|baby)\s+", re.I)
 
+# A measurement that modifies a noun takes a hyphen, "3-cm chunks", as "a
+# 20-cm cake" already does; one that describes stays open, "1 cm thick".
+# Helen's copyediting; the nouns are read off the drafts' own phrases.
+# scripts/tidy_drafts.py imports it (`--only cm`); tests/test_drafts.py holds it.
+_CM_NOUNS = (
+    r"pieces?|chunks?|cubes?|dice|slices?|rounds?|circles?|squares?|strips?|"
+    r"lengths?|sticks?|discs?|rings?|border|rim|tins?|cakes?|sandwich|"
+    r"springform|loose-bottomed|fluted|ovenproof|baking|pies?|tarts?|"
+    r"traybake|sponge|nozzle|cutters?|rectangles?|hole|opening|frying|pan|"
+    r"dish|ramekins?|skillet|mould|cheesecake|wedges?|batons?")
+CM_ADJECTIVE = re.compile(
+    rf"(?<![\w.,-])(\d+(?:[.,]\d+)?|\d*[½¼¾⅓⅔]) cm (?=(?:{_CM_NOUNS})\b)")
+# An `amount:` is a quantity the scaler and the paste hint parse ("2 cm
+# piece"), not prose, so the rule never reaches one.
+CM_AMOUNT_LINE = re.compile(r"^\s*-?\s*amount:")
+
 
 def test_size_word_is_with_the_count_not_the_item(recipe):
     """"2 large cooking apples" as amount: "2", item: "large cooking apples"
@@ -940,25 +1028,67 @@ def test_size_word_is_with_the_count_not_the_item(recipe):
     )
 
 
-# --- a weight belongs in the amount -------------------------------------------
-# DECISIONS §5. The scaler reads only the amount, so a bracket in the item
-# that is nothing but a quantity never moves. "(about 150 g each)", "(or
-# 400 g frozen)" and "(about 60 ml juice)" say something else and stay.
+# --- a second measure belongs in the amount -----------------------------------
+# DECISIONS §5. The scaler and the shopping list read only the amount, so a
+# quantity in the item (bracketed, or a comma clause of its own) or a note
+# that is only a quantity never reaches them; "each" marks a per-item size.
+# "(or 400 g frozen)" and "(about 60 ml juice)" say something else and stay.
 _NUM = r"(?:\d+(?:\.\d+)?[½¼¾⅓⅔]?|[½¼¾⅓⅔])"
-_QTY = rf"{_NUM}(?:\s*[–-]\s*{_NUM})?\s*(?:g|kg|ml|l|litres?|oz|lb|fl oz)"
-_ITEM_WEIGHT = re.compile(
-    rf"\(\s*(?:about|approx\.?|around|roughly|weighing)?\s*{_QTY}"
-    rf"(?:\s+\d+\s*oz)?(?:\s*/\s*{_QTY}(?:\s+\d+\s*oz)?)?(?:\s+in total)?\s*\)")
+_RANGE = rf"{_NUM}(?:\s*[–-]\s*{_NUM})?"
+_QTY = rf"{_RANGE}\s*(?:g|kg|ml|l|litres?|oz|lb|fl oz|tsp|tbsp|cups?)\b"
+_ABOUT = r"(?:about|approx\.?|around|roughly|weighing)?\s*"
+_TAIL = r"(?:\s+in total|\s+each)?"
+_ITEM_MEASURE = re.compile(
+    rf"\(\s*{_ABOUT}{_QTY}(?:\s+\d+\s*oz)?(?:\s*/\s*{_QTY}(?:\s+\d+\s*oz)?)?"
+    rf"{_TAIL}\s*\)"
+    rf"|(?:^|,)\s*{_ABOUT}{_QTY}{_TAIL}\s*(?=,|$)")
+_NOTE_MEASURE = re.compile(rf"^\s*{_ABOUT}{_QTY}{_TAIL}\s*$")
 
 
 def test_weight_is_in_the_amount_not_the_item(recipe):
     bad = [str(item.get("item")) for group in recipe.fm.get("ingredient_groups") or []
            for item in (group.get("items") or [])
-           if isinstance(item, dict) and _ITEM_WEIGHT.search(str(item.get("item", "")))]
+           if isinstance(item, dict)
+           and (_ITEM_MEASURE.search(str(item.get("item", "")))
+                or _NOTE_MEASURE.match(str(item.get("note") or "")))]
     assert not bad, (
-        f"{where(recipe)} writes a weight in the item, where the scaler never "
-        f"moves it: {bad!r}. Put it in the amount's bracket: amount: \"1 bunch "
-        f"(about 25 g)\", item: \"fresh dill\"."
+        f"{where(recipe)} writes a measure in the item or its note, where the "
+        f"scaler never moves it: {bad!r}. Put it in the amount's bracket: "
+        f"amount: \"1 bunch (about 25 g)\", item: \"fresh dill\"; amount: "
+        f"\"1 tsp (6 g)\"; a size per item says so: amount: \"2 (about 150 g "
+        f"each)\", item: \"burrata\"."
+    )
+
+
+# A spoon or cup leads and the metric figure is its bracket (DECISIONS §5).
+_METRIC_BEFORE_SPOON = re.compile(
+    rf"^(?:about\s+)?{_RANGE}\s*(?:g|kg|ml|l)\s*"
+    rf"\(\s*(?:about\s+)?{_RANGE}\s*(?:tsp|tbsp|cups?)\s*\)$")
+
+
+_ONE_EACH = re.compile(r"^1(?:\s+[a-z]+)?\s*\([^)]*\beach\)$")
+
+
+def test_one_thing_is_not_each(recipe):
+    """One counted thing's bracket is already its size; the scaler says
+    "each" when there are more (DECISIONS §5)."""
+    bad = [str(item.get("amount")) for group in recipe.fm.get("ingredient_groups") or []
+           for item in (group.get("items") or [])
+           if isinstance(item, dict) and _ONE_EACH.match(str(item.get("amount", "")).strip())]
+    assert not bad, (
+        f"{where(recipe)} says \"each\" of one thing: {bad!r}. Write "
+        f"\"1 (about 2 kg)\"; the page says \"2 (about 2 kg each)\" when scaled."
+    )
+
+
+def test_spoon_leads_its_metric_bracket(recipe):
+    bad = [str(item.get("amount")) for group in recipe.fm.get("ingredient_groups") or []
+           for item in (group.get("items") or [])
+           if isinstance(item, dict)
+           and _METRIC_BEFORE_SPOON.match(str(item.get("amount", "")).strip())]
+    assert not bad, (
+        f"{where(recipe)} puts the metric figure before the spoon: {bad!r}. "
+        f"The spoon leads: amount: \"1 tsp (6 g)\", not \"6 g (1 tsp)\"."
     )
 
 
@@ -988,7 +1118,7 @@ def test_homemade_pastry_has_salt(recipe):
         )
 
 
-# --- unsalted butter needs salt somewhere, or an explicit note --------------
+# --- unsalted butter needs salt: listed, or said in the method, prose or a note
 # #138. The method need not say "salt" where a catch-all step covers every
 # ingredient ("Blend everything together"). A bare "all" is not one: "mix all
 # the flour in" names one ingredient, and would excuse any method.
@@ -1010,11 +1140,15 @@ def test_unsalted_butter_has_salt_or_a_note(recipe):
             f"single catch-all step that already covers every ingredient)."
         )
         return
+    # Seasoning lives in the method (#1548), so a method step or the prose that
+    # salts counts as much as a note does.
     notes = recipe.fm.get("notes") or []
     note_text = " ".join((n.get("text", "") if isinstance(n, dict) else str(n)) for n in notes)
-    assert _SALT_WORD.search(note_text), (
-        f"{where(recipe)} uses unsalted butter with no salt ingredient and "
-        f"no note explaining it doesn't need one -- add salt, or a note."
+    said = " ".join([note_text, " ".join(recipe.method_steps), recipe.body])
+    assert _SALT_WORD.search(said), (
+        f"{where(recipe)} uses unsalted butter with no salt ingredient, and "
+        f"neither the method, a note nor the prose mentions salt -- season "
+        f"in the method, or say in a note why it needs none."
     )
 
 
@@ -1165,11 +1299,14 @@ _OVEN_WORD_RE = re.compile(r"\b(?:bake|roast|blast|oven)\w*\b", re.I)
 _OVEN_TEMP_RE = re.compile(r"\d{2,3}(?:[–-]\d{2,3})?\s*°C(\s*fan)?\b", re.I)
 # The phrasings that mark a °C figure as an INTERNAL temperature, so the fan
 # rule does not demand "fan" on a thermometer reading. "out at" is the site's
-# own wording for it (never "pull at"), so it has to be on this list.
+# own wording for it (never "pull at"), so it has to be on this list. So is
+# the second figure of "reads 42–44°C for rare or 46–48°C for medium rare",
+# and a hold ("held 65°C or above").
 _INTERNAL_TEMP_RE = re.compile(
     r"(?:(?:internal|thigh|breast|core|centre|center)\s+temp(?:erature)?\s+of"
     r"|(?:take\s+(?:it|them)\s+)?out\s+at"
-    r"|reads?|reach(?:es)?)"
+    r"|°C(?:\s+for\s+[a-z ]+?)?\s+or"
+    r"|reads?|reach(?:es)?|held|(?:the\s+)?(?:thigh|breast|leg))"
     r"(?:\s+(?:at least|about|around))?\s*$",
     re.I,
 )
@@ -1242,4 +1379,15 @@ def test_ingredient_group_names_do_not_repeat_for_the(recipe):
         f"the': {bad!r}. The layout already adds it, so this renders as 'For "
         f"the for the ...'. Name the group for its part alone, or prefix it "
         f"'variation: ' if it is optional (#329)."
+    )
+
+
+def test_half_steps_is_true_on_a_makes_recipe(recipe):
+    """`half_steps:` is Helen's word that a `makes:` recipe scales by halves
+    throughout (DECISIONS §8.2): only `true`, and only beside `makes:`."""
+    if "half_steps" not in recipe.fm:
+        return
+    assert recipe.fm["half_steps"] is True and recipe.fm.get("makes"), (
+        f"{where(recipe)} has `half_steps: {recipe.fm['half_steps']!r}`; it is "
+        f"either `true` on a recipe with `makes:`, or absent."
     )

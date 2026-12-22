@@ -1,0 +1,140 @@
+---
+layout: default
+title: "Kitchen Notes"
+permalink: /food/reference/kitchen-notes/
+published: false
+---
+
+{% comment %} An A to Z of small techniques that recipes link to by anchor, as
+   ../../reference/kitchen-notes/#sterilising-jars. An entry's id is its
+   link target: renaming one breaks every recipe that points at it. {% endcomment %}
+
+<article class="recipe">
+  <div class="recipe-title">
+    <h1 class="recipe-main-title"><span class="recipe-title-text">Kitchen Notes</span></h1>
+  </div>
+
+  <div class="recipe-body-content">
+
+    <ul class="tc-contents">
+      <li><a href="#brine-equilibrium">Brine, equilibrium</a></li>
+      <li><a href="#brine-recipes-converting">Brine recipes, converting</a></li>
+      <li><a href="#flambe">Flambé</a></li>
+      <li><a href="#gravy">Gravy</a></li>
+      <li><a href="#jointing-poultry">Jointing poultry</a></li>
+      <li><a href="#mirepoix">Mirepoix</a></li>
+      <li><a href="#pan-juices-brined-meat">Pan juices from brined meat</a></li>
+      <li><a href="#roux">Roux</a></li>
+      <li><a href="#skin-drying-after-brining">Skin, drying after brining</a></li>
+      <li><a href="#soffritto">Soffritto</a></li>
+      <li><a href="#spatchcocking">Spatchcocking</a></li>
+      <li><a href="#sterilising-jars">Sterilising jars</a></li>
+      <li><a href="#tempering-chocolate">Tempering</a></li>
+    </ul>
+
+    <h2 class="recipe-section-heading" id="brine-equilibrium"><span class="section-heading-text section-heading-text--reference">Brine, equilibrium</span></h2>
+
+    <p>Decide how salty you want the meat, then add only that much salt. Weigh the meat and the water together and multiply by 1–1.25%: that's your salt in grams. For example, 5 kg of turkey plus 4 litres of water is 9 kg → 90–112.5 g of salt. It can't overshoot, so timing stops being a source of anxiety: a day for pieces, longer for a whole bird. Keep it at 5°C or below. That means the fridge, not the garden, whatever the foxes think.</p>
+
+    {% comment %} The text above is the whole method; the calculator only adds to it, so
+       it is hidden until assets/js/brine-calculator.js runs. {% endcomment %}
+    <form class="ct-inputs brine-calc" data-brine-calculator hidden>
+      <label class="ct-field">
+        <span>Meat (kg)</span>
+        <input name="meat" type="number" min="0" step="0.1" value="5" inputmode="decimal">
+      </label>
+      <label class="ct-field">
+        <span>Water (litres)</span>
+        <input name="water" type="number" min="0" step="0.1" value="4" inputmode="decimal">
+      </label>
+      <label class="ct-field">
+        <span>Target (%)</span>
+        <input name="pct" type="number" min="0" step="0.05" value="1.25" inputmode="decimal">
+      </label>
+      <p class="brine-calc-result" data-brine-salt aria-live="polite"></p>
+    </form>
+
+    <p>Source: QQ</p>
+
+    <h2 class="recipe-section-heading" id="brine-recipes-converting"><span class="section-heading-text section-heading-text--reference">Brine recipes, converting</span></h2>
+
+    <p>Most brine recipes run at 4–6% of the water and assume you'll take the meat out on time. To convert one, keep the aromatics as they are, work out the salt again as above, and scale the sugar, honey or syrup down by the same factor. You'll often read that brined meat cooks faster. Nobody seems to have measured it, so probe.</p>
+
+    <h2 class="recipe-section-heading" id="flambe"><span class="section-heading-text section-heading-text--reference">Flambé</span></h2>
+
+    <p>Setting light to the alcohol in a pan, to burn off the harsh edge and leave the flavour.</p>
+    <ul>
+      <li>Take the pan off the heat before the spirit goes in, and never pour straight from the bottle.</li>
+      <li>Add the brandy and flambé. Light it at the edge with a long match, or tilt the pan towards a gas flame.</li>
+      <li>Once the flames die down, carry on. Keep a lid nearby to smother them if they don't.</li>
+    </ul>
+
+    <h2 class="recipe-section-heading" id="gravy"><span class="section-heading-text section-heading-text--reference">Gravy: thickening it</span></h2>
+
+    <p>Two ways, depending on when you notice.</p>
+    <ul>
+      <li><strong>From the start, with flour.</strong> Spoon most of the fat out of the tin. Put the tin on the hob, or scrape everything into a pan. Stir in the flour, and cook for a minute. Add the wine, scrape up the stuck bits and bubble until reduced by half. Add the stock and simmer for 5–10 mins.</li>
+      <li><strong>At the end, with cornflour.</strong> Mix the cornflour with a little cold water until smooth. Bring the gravy back to the boil while stirring continuously, stir in the cornflour, then turn the heat right down and simmer to thicken.</li>
+    </ul>
+    <p>Taste before adding any salt, especially after brining.</p>
+
+    <h2 class="recipe-section-heading" id="jointing-poultry"><span class="section-heading-text section-heading-text--reference">Jointing poultry</span></h2>
+
+    <p>The breast wants to come out at 68°C and the legs want 80–90°C. In one oven, they won't both get what they want. Joint the bird before brining: a crown, two legs, and the backbone, wings and neck for stock. As a bonus, it fits in the fridge.</p>
+
+    <h2 class="recipe-section-heading" id="mirepoix"><span class="section-heading-text section-heading-text--reference">Mirepoix</span></h2>
+
+    <p>The French base: onions, carrots and celery, diced, roughly two parts onion to one each of carrot and celery. Sweat the onions, carrots and celery until soft and golden, then increase the heat to brown them, if the recipe wants colour. Add the garlic 2 mins before they're done.</p>
+    <p>See also <a href="#soffritto">soffritto</a>.</p>
+
+    <h2 class="recipe-section-heading" id="pan-juices-brined-meat"><span class="section-heading-text section-heading-text--reference">Pan juices from brined meat</span></h2>
+
+    <p>They're already seasoned, and sweet if the brine was. Make the stock unsalted, taste before you salt anything, and add a splash of water to the tin so the sugar doesn't burn.</p>
+
+    <h2 class="recipe-section-heading" id="roux"><span class="section-heading-text section-heading-text--reference">Roux</span></h2>
+
+    <p>Equal weights of butter and flour, cooked together to thicken a sauce.</p>
+    <ul>
+      <li>Melt the butter gently, then stir in the flour for a smooth paste, and cook for a minute or two.</li>
+      <li>Add the milk a little at a time, stirring/whisking continuously until completely smooth and almost shiny.</li>
+      <li>Bring to the boil, then simmer for a few minutes, stirring continuously, until it thickens.</li>
+    </ul>
+
+    <h2 class="recipe-section-heading" id="skin-drying-after-brining"><span class="section-heading-text section-heading-text--reference">Skin, drying after brining</span></h2>
+
+    <p>Wet skin steams. Pat it dry and leave it uncovered on a rack in the fridge overnight. Don't rinse raw poultry first: it only spreads the bacteria round the sink.</p>
+
+    <h2 class="recipe-section-heading" id="soffritto"><span class="section-heading-text section-heading-text--reference">Soffritto</span></h2>
+
+    <p>The Italian base: the same onions, carrots and celery as a <a href="#mirepoix">mirepoix</a>, chopped finer, cooked low and slow in olive oil until very soft and sweet rather than browned. Often with garlic, sometimes with parsley or pancetta.</p>
+
+    <h2 class="recipe-section-heading" id="spatchcocking"><span class="section-heading-text section-heading-text--reference">Spatchcocking</span></h2>
+
+    <p>Flattening a bird so it roasts faster and more evenly.</p>
+    <ul>
+      <li>Turn the bird breast-side down. Cut along both sides of the backbone with kitchen scissors and lift it out. Keep it, with the neck, for future <a href="{{ '/food/recipes/cockerel-stock/' | relative_url }}">stock</a>.</li>
+      <li>Turn the bird over and press down hard on the breastbone with the heel of your hand until it cracks and lies flat.</li>
+    </ul>
+
+    <h2 class="recipe-section-heading" id="sterilising-jars"><span class="section-heading-text section-heading-text--reference">Sterilising jars</span></h2>
+
+    <ul>
+      <li>Wash the jars in hot soapy water and rinse.</li>
+      <li>Bake them for 20 mins at 140°C fan.</li>
+      <li>Simmer the rubber seals or lids in hot water for a few minutes. They don't go in the oven.</li>
+      <li>Hot filling, hot jars: fill chutney and pickles while both are still hot, and seal straight away. Cold filling, cold jars: let the jars cool first, for mincemeat and anything stirred in once cold.</li>
+    </ul>
+
+    <h2 class="recipe-section-heading" id="tempering-chocolate"><span class="section-heading-text section-heading-text--reference">Tempering chocolate</span></h2>
+
+    <p>Melting and cooling chocolate so it sets glossy and snaps, rather than dull and streaky.</p>
+    <ul>
+      <li>Chop it finely. Melt half the chocolate in a bain-marie, to 45–50°C for dark.</li>
+      <li>Take off the heat, and stir in the rest until it has melted and the chocolate has cooled to 31–32°C (29–30°C for milk, 28–29°C for white).</li>
+      <li>Use it straight away. If it thickens, a few seconds back over the water brings it round.</li>
+    </ul>
+
+  </div>
+</article>
+
+<script src="{{ '/assets/js/brine-calculator.js' | relative_url }}"></script>

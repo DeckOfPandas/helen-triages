@@ -150,7 +150,8 @@
     return total.approx ? '~' + text : text;
   }
 
-  /* The restating bracket, `{unit, lo, hi, about?}`, as "(about 12.5 g)". */
+  /* The restating bracket, `{unit, lo, hi, about?, each?, total?}`, as
+     "(about 12.5 g)", "(about 2 kg each)" or "(about 800 g total)". */
   function parenText(paren) {
     var pas = displayUnit(paren.unit, tidy(paren.hi));
     var plo = amountNumber(paren.lo * pas.factor, pas.unit);
@@ -160,7 +161,8 @@
       : plo;
     var punit = unitLabel(pas.unit, phi * pas.factor);
     return '(' + (paren.about ? 'about ' : '') +
-      (punit ? pnumber + ' ' + punit : pnumber) + ')';
+      (punit ? pnumber + ' ' + punit : pnumber) +
+      (paren.each ? ' each' : paren.total ? ' total' : '') + ')';
   }
 
   /* A stepped measure (handful, sprig, pinch) is bought in whole ones, rounded
@@ -545,13 +547,22 @@
       var unit = canon ? canon.unit : written;
       var factor = canon ? canon.factor : 1;
 
-      if (group.units[unit] === undefined) {
-        group.units[unit] = {
+      /* Things of a stated size each total only with things of the same size:
+         two 2-kg joints are not one 4-kg one. One counted thing's bracket is
+         its size, as on the recipe page (DECISIONS §5). */
+      var spoon = /^(?:tsp|tbsp|cups?)$/.test(unit);
+      var perItem = split.lo !== undefined && (split.each || (!canon && !spoon &&
+        scale >= 1 && parsed.quantity === 1 && parsed.max === undefined));
+      var key = perItem
+        ? unit + ' (' + split.lo + '–' + split.hi + ' ' + split.unit2 + ' each)'
+        : unit;
+      if (group.units[key] === undefined) {
+        group.units[key] = {
           unit: unit, lo: 0, hi: 0, approx: false, paren: null
         };
-        group.unitOrder.push(unit);
+        group.unitOrder.push(key);
       }
-      var total = group.units[unit];
+      var total = group.units[key];
 
       var lo = parsed.quantity * scale * factor;
       var hi = (parsed.max === undefined ? parsed.quantity : parsed.max) * scale * factor;
@@ -566,8 +577,18 @@
         if (!total.paren) {
           total.paren = { unit: punit, lo: 0, hi: 0 };
         }
-        total.paren.lo += split.lo * scale * pfactor;
-        total.paren.hi += (split.hi === null ? split.lo : split.hi) * scale * pfactor;
+        if (perItem) {
+          total.paren.lo = split.lo * pfactor;
+          total.paren.hi = (split.hi === null ? split.lo : split.hi) * pfactor;
+          total.paren.each = true;
+          if (split.about) total.paren.about = true;
+        } else {
+          total.paren.lo += split.lo * scale * pfactor;
+          total.paren.hi += (split.hi === null ? split.lo : split.hi) * scale * pfactor;
+          if (split.about) total.paren.about = true;
+          // A count's bracket adds up the things it counts (DECISIONS §5).
+          if (!canon && !spoon) total.paren.count = true;
+        }
       }
     });
 
@@ -575,8 +596,9 @@
       var group = groups[key];
 
       var usedUnit = {};
-      var totals = group.unitOrder.map(function (unit) {
-        var total = group.units[unit];
+      var totals = group.unitOrder.map(function (key) {
+        var total = group.units[key];
+        var unit = total.unit;
         // A stepped measure is bought in whole ones, rounded up from what
         // the recipes ask for; see the note above `wholeMeasurePattern`.
         // A unit on both lists steps in quarters.
@@ -593,6 +615,11 @@
               (usedHi > usedLo ? '–' + fractionText(usedHi) : '');
             usedUnit[unit] = unitLabel(unit, usedHi);
           }
+        }
+        if (total.paren && total.paren.count) total.paren.total = total.hi > 1;
+        // "each" is said only of more than one (DECISIONS §5).
+        if (total.paren && total.paren.each && total.lo === 1 && total.hi === 1) {
+          total.paren.each = false;
         }
         return {
           used: used,

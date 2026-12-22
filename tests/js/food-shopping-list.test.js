@@ -876,3 +876,42 @@ test('#1474: a rate is not pluralised', () => {
   assert.strictEqual(textOf([ing('2 slices per person', 'bread', 'bakery')], 'bread'),
     '2 slices per person');
 });
+
+test('"thick" and "thin" are sizes, like "large": never pluralised', () => {
+  const brioche = [ing('4 thick', 'slices of day-old brioche', 'other', 2)];
+  assert.strictEqual(textOf(brioche, 'slices of day-old brioche'), '8 thick', 'never "8 thicks"');
+  assert.strictEqual(textOf([ing('3 thin', 'slices of ham', 'other', 2)], 'slices of ham'), '6 thin');
+  assert.strictEqual(textOf([ing('4 thick slices', 'brioche', 'other', 2)], 'brioche'), '8 thick slices',
+    'a written noun still takes its plural');
+});
+
+test('things of a size "each" total only with things of the same size (DECISIONS §5)', () => {
+  assert.strictEqual(textOf([
+    ing('1 (about 2 kg each)', 'whole duck', 'other'),
+    ing('1 (about 2 kg each)', 'whole duck', 'other')
+  ], 'whole duck'), '2 (about 2 kg each)');
+  assert.strictEqual(textOf([
+    ing('1 (about 2 kg each)', 'gammon joint', 'other'),
+    ing('1 (about 3 kg each)', 'gammon joint', 'other')
+  ], 'gammon joint'), '1 (about 2 kg) + 1 (about 3 kg)');
+  assert.strictEqual(textOf([ing('1 (about 2 kg each)', 'whole duck', 'other', 3)],
+    'whole duck'), '3 (about 2 kg each)');
+});
+
+test('one counted thing is a size each; several are a total (DECISIONS §5)', () => {
+  assert.strictEqual(textOf([ing('1 large (about 400 g)', 'cucumber', 'produce')],
+    'cucumber'), '1 large (about 400 g)');
+  assert.strictEqual(textOf([
+    ing('1 large (about 400 g)', 'cucumber', 'produce'),
+    ing('1 large (about 400 g)', 'cucumber', 'produce', 2)
+  ], 'cucumber'), '3 large (about 400 g each)');
+  assert.strictEqual(textOf([ing('1 (about 2 kg)', 'gammon joint', 'other', 2)],
+    'gammon joint'), '2 (about 2 kg each)');
+  assert.strictEqual(textOf([ing('2 (about 300 g)', 'mackerel fillets', 'other', 2)],
+    'mackerel fillets'), '4 (about 600 g total)');
+  // A spoon and its grams are one amount said twice.
+  assert.strictEqual(textOf([
+    ing('1 tsp (6 g)', 'fine sea salt', 'cupboard'),
+    ing('1 tsp (6 g)', 'fine sea salt', 'cupboard')
+  ], 'fine sea salt'), '2 tsp (12 g)');
+});

@@ -8,7 +8,8 @@ prep_time: "15 mins plus at least 8 hrs curing and 2 hrs flavouring"
 cook_time: "1 hr 30 mins plus 15 mins resting"
 main_ingredients: ["duck legs", "five-spice powder", "bay leaves", "fresh thyme"]
 star_ingredient: "duck"
-internal_temp_ref: poultry.duck
+internal_temp_ref: poultry.duck_leg
+cooking_methods: duck
 tags: ["showstopper", "main", "knife and fork"]
 ingredient_groups:
   - name: "duck"
@@ -25,7 +26,7 @@ method:
   - "Rub each leg thoroughly with coarse salt, pushing it into all the scores and under every fold of skin."
   - "Arrange in a single layer, skin-side up, tucking bay leaves and thyme sprigs underneath and in between, then leave uncovered in the fridge for 8–12 hours so the skin dries out."
   - "Rub the salt off each leg thoroughly, and rub five-spice into each leg, again especially into all the scores and under every fold. Leave uncovered in the fridge for at least 2 hours."
-  - step: "Roast uncovered at 160°C fan for 75 mins to render the fat and cook the meat through (check [internal temperatures chart](#doneness)). Baste gently with the rendered fat after 60 mins and again at 75 mins."
+  - step: "Roast uncovered at 160°C fan for 75 mins to render the fat and cook the meat through, until the thickest part reads [79–82°C](#doneness). Baste gently with the rendered fat after 60 mins and again at 75 mins."
     note: A cast iron tray is great for rendering the fat evenly.
   - Blast at 220°C fan for 10–15 mins to crisp the skin.
   - step: "Rest, loosely covered, for at least 15 mins before serving."
@@ -36,6 +37,7 @@ notes:
   - label: "Timing"
     text: "Plan for 24 hours: salt overnight, five-spice for a couple of hours the next day, then the roast on the day."
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

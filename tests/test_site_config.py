@@ -441,32 +441,34 @@ def test_the_recipe_scaler_is_handed_the_half_step_measures():
         )
 
 
-def test_the_food_shopping_scripts_load_in_dependency_order():
-    """food-shopping-list.js reads HTF.shoppingList, and filters.js reads both.
+@pytest.mark.parametrize("page, wiring", [
+    (("food", "shortlists.html"), "shortlists-shop.js"),
+    (("food", "shortlists-shopping.html"), "shortlists-shop.js"),
+])
+def test_the_food_shopping_scripts_load_in_dependency_order(page, wiring):
+    """Each script reads the one before it as it parses.
 
     The shopping list (#801) is a chain: the amount parser (shopping-list.js),
-    the food arithmetic (food-shopping-list.js) and the wiring (filters.js).
-    food-shopping-list.js reads HTF.shoppingList at module scope, so loading
-    it first throws as it parses and kills filters.js's whole startup: a blank
-    index, not just a missing panel.
+    the food arithmetic (food-shopping-list.js), the rows' words and markup
+    (food-shopping-rows.js) and the page's wiring. A script loaded before the
+    one it reads throws as it parses and kills the page's whole startup.
     """
-    html = read("food", "index.html")
-    order = ["shopping-list.js", "food-shopping-list.js", "filters.js"]
+    html = read(*page)
+    order = ["shopping-list.js", "food-shopping-list.js", "food-shopping-rows.js", wiring]
     found = {}
     for name in order:
         # `shopping-list\.js` would also match `food-shopping-list.js`; the
         # slash pins the pattern to the start of a filename.
         match = re.search(r"<script src=[^>]*/" + re.escape(name), html)
-        assert match, f"food/index.html no longer loads assets/js/{name}."
+        assert match, f"{'/'.join(page)} no longer loads assets/js/{name}."
         found[name] = match.start()
 
-    assert (found["shopping-list.js"] < found["food-shopping-list.js"]
-            < found["filters.js"]), (
-        "the shopping list's three scripts are out of order in food/index.html. "
-        "shopping-list.js defines HTF.shoppingList, which food-shopping-list.js "
-        "reads as it parses; that defines HTF.foodShoppingList, which filters.js "
-        "calls. Any other order throws once in the console and leaves the whole "
-        "index unfiltered."
+    positions = [found[name] for name in order]
+    assert positions == sorted(positions), (
+        f"the shopping list's scripts are out of order in {'/'.join(page)}: "
+        f"they must load as {order}. Each reads the one before it as it "
+        "parses; any other order throws once in the console and leaves the "
+        "page unwired."
     )
 
 
@@ -592,10 +594,14 @@ def test_the_shopping_list_reads_the_aisles_from_the_data_file():
     The keyword table stays off the page: the matching happens at build time
     in _plugins/food_shopping.rb.
     """
-    html = read("food", "index.html")
+    for page in (("food", "shortlists.html"),):
+        assert "{% include food/recipe-data.html %}" in read(*page), (
+            f"{'/'.join(page)} no longer includes _includes/food/recipe-data.html, "
+            "so its shopping list has no recipes, aisles or order.")
+    html = read("_includes", "food", "recipe-data.html")
     assert 'id="recipe-aisles"' in html, (
-        "food/index.html no longer emits the #recipe-aisles block, so the "
-        "shopping list has no headings and no order to put them in."
+        "_includes/food/recipe-data.html no longer emits the #recipe-aisles "
+        "block, so the shopping list has no headings and no order to put them in."
     )
     assert "site.data.food.aisles.order" in html, (
         "the #recipe-aisles block no longer reads _data/food/aisles.yml's own "
@@ -604,7 +610,7 @@ def test_the_shopping_list_reads_the_aisles_from_the_data_file():
     )
     # Comments stripped first: the template's prose names what it does not emit.
     assert "aisles.keywords" not in _strip_comments(html, ".html"), (
-        "food/index.html looks like it is emitting the aisle KEYWORD table. "
+        "_includes/food/recipe-data.html looks like it is emitting the aisle KEYWORD table. "
         "That belongs at build time in _plugins/food_shopping.rb -- one "
         "implementation of the matching rule, and 400 keywords off the page."
     )
@@ -820,9 +826,9 @@ def test_recipe_badges_are_links_carrying_their_own_filter_value():
     # value containing a space.
     assert "url_encode" in html, (
         "_includes/recipe_badges.html builds a badge href without url_encode. "
-        "Six taxonomy values contain a space (oily fish, root veg, carbs "
-        "party, hot snack, ice cream, one-handed food) and would produce a "
-        "URL with a raw space in it."
+        "Taxonomy values containing a space (oily fish, root veg, carbs "
+        "party, savoury snack, sweet treat, one-handed food...) would produce "
+        "a URL with a raw space in it."
     )
     for param in ("?star=", "?tag="):
         assert param in html, (
@@ -2281,6 +2287,13 @@ def test_no_element_can_force_horizontal_scroll():
 # nothing static can compute. Each row here is a declared exception with the
 # claim it makes. An entry for a row that has a narrow variant fails the test.
 MULTI_TRACK_ROWS_WITHOUT_A_NARROW_VARIANT = {
+    ".tc-lines": (
+        "A chart's lines: word, bar, figure. Every `1fr` is `minmax(0, 1fr)`, "
+        "which has no content floor, and at 600px and under the row is the "
+        "word beside an `auto` figure, `out at 42–44°C` or `not advised`, "
+        "about 110px, with the bar on its own line beneath; shot at phone "
+        "width with no overflow."
+    ),
     ".drink-count-block": (
         "`1fr auto` (#1412): the count or the shortlisted pill, beside the ship "
         "legend or `× clear ship`. The legend is `SHIP IT?` and the ship key's "
@@ -2722,6 +2735,38 @@ def test_the_deploy_workflow_runs_the_tests_and_gates_on_them():
         "treats the directory as a single test file and reports 'tests 1, "
         "fail 1' without running any of the tests inside it."
     )
+
+
+def test_ci_is_the_whole_gate_for_the_live_site():
+    """CI runs everything that can judge the live site, browser included.
+
+    A full local run before a push is not the rule (DECISIONS §10), so CI is
+    the only place these run for certain: Chromium installed before pytest,
+    `HT_REQUIRE_BROWSER` on pytest so a failed install is red and not a skip,
+    and verify.py's two checks that read no drafts.
+    """
+    wf = ROOT / ".github" / "workflows" / "build-and-deploy.yml"
+    steps = (yaml.safe_load(wf.read_text(encoding="utf-8"))["jobs"]["test"]
+             .get("steps") or [])
+    runs = [str(s.get("run", "")) for s in steps]
+
+    def first(fragment):
+        hits = [i for i, run in enumerate(runs) if fragment in run]
+        assert hits, f"The test job never runs `{fragment}`."
+        return hits[0]
+
+    pytest_at = first("python3 -m pytest")
+    assert first("playwright install --with-deps chromium") < pytest_at, (
+        "Chromium is not installed before pytest runs, so the browser smoke "
+        "test has no browser in CI."
+    )
+    env = steps[pytest_at].get("env") or {}
+    assert str(env.get("HT_REQUIRE_BROWSER")) == "1", (
+        "The pytest step does not set HT_REQUIRE_BROWSER: \"1\", so a broken "
+        "browser install would skip the smoke test and the run would go green."
+    )
+    first("python3 scripts/check_glass_regen.py")
+    first("python3 scripts/build_ingest_vocab.py --check")
 
 
 # --- the shared chrome's own artwork (#374) -----------------------------------
@@ -3396,6 +3441,20 @@ def test_the_leopard_version_is_the_hash_of_the_committed_files():
     )
 
 
+def _food_shopping_measures():
+    """_includes/food/shopping-measures.html, the shopping list's attributes,
+    after checking every page that builds food shopping lines puts them on the
+    element shortlists-shop.js reads them from."""
+    for page, element in ((("food", "shortlists-shopping.html"), r'id="shopping-list"'),
+                          (("food", "shortlists.html"), r'data-shortlists\b')):
+        assert re.search(element + r'[^>]*\{%\s*include food/shopping-measures\.html\s*%\}',
+                         read(*page)), (
+            f"{'/'.join(page)} no longer carries _includes/food/shopping-measures.html "
+            "where shortlists-shop.js reads it, so totals are not rounded, counts "
+            "not made plural, and a recipe's shopping lines not found to untick.")
+    return read("_includes", "food", "shopping-measures.html")
+
+
 def test_the_index_shopping_list_is_handed_the_by_eye_measures():
     """The by-eye measures reach the index's shopping list (#1297).
 
@@ -3404,22 +3463,19 @@ def test_the_index_shopping_list_is_handed_the_by_eye_measures():
     hands it to `build()` as `wholeMeasures`. Break a link and nothing
     errors: the list prints "1.17 handfuls".
     """
-    index = read("food", "index.html")
+    measures = _food_shopping_measures()
     assert re.search(
-        r'id="shopping-list"[^>]*data-whole-measures="\{\{\s*'
+        r'data-whole-measures="\{\{\s*'
         r'site\.data\.food\.scaling\.half_step_measures\s*\|\s*concat:\s*'
         r'site\.data\.food\.scaling\.half_step_counts\s*\|\s*join:\s*\',\'',
-        index), (
-        "food/index.html no longer joins half_step_measures and "
-        "half_step_counts onto #shopping-list as data-whole-measures."
+        measures), (
+        "_includes/food/shopping-measures.html no longer joins "
+        "half_step_measures and half_step_counts as data-whole-measures."
     )
-    filters = read("assets", "js", "filters.js")
-    assert "getAttribute('data-whole-measures')" in filters, (
-        "filters.js no longer reads data-whole-measures off the panel."
-    )
-    assert "wholeMeasures: WHOLE_MEASURES" in filters, (
-        "filters.js reads the by-eye measures and does not hand them to "
-        "HTF.foodShoppingList.build(), so no total is rounded."
+    wiring = read("assets", "js", "shortlists-shop.js")
+    assert "wholeMeasures: words('data-whole-measures')" in wiring, (
+        "shortlists-page.js no longer hands data-whole-measures to build(), "
+        "so no total is rounded."
     )
 
 
@@ -3478,21 +3534,16 @@ def test_the_index_shopping_list_is_handed_the_count_nouns():
         "The list is for words where adding an `s` is always right."
     )
 
-    index = read("food", "index.html")
     assert re.search(
-        r'id="shopping-list"[^>]*data-count-nouns="\{\{\s*'
-        r'site\.data\.food\.scaling\.count_nouns\s*\|\s*join:\s*\',\'', index), (
-        "food/index.html no longer joins site.data.food.scaling.count_nouns "
-        "onto #shopping-list as data-count-nouns."
+        r'data-count-nouns="\{\{\s*'
+        r'site\.data\.food\.scaling\.count_nouns\s*\|\s*join:\s*\',\'',
+        _food_shopping_measures()), (
+        "_includes/food/shopping-measures.html no longer joins "
+        "site.data.food.scaling.count_nouns as data-count-nouns."
     )
-    filters = read("assets", "js", "filters.js")
-    assert "getAttribute('data-count-nouns')" in filters
-    assert "countNouns: COUNT_NOUNS" in filters, (
-        "filters.js reads the count nouns and does not hand them to build()."
-    )
-    assert 'class="shopping-list-note"' in index, (
-        "food/index.html has lost the `(Not scaled: ...)` line's element; "
-        "filters.js fills it and says nothing when it is missing."
+    wiring = read("assets", "js", "shortlists-shop.js")
+    assert "countNouns: words('data-count-nouns')" in wiring, (
+        "shortlists-shop.js no longer hands the count nouns to build()."
     )
 
 
@@ -3546,12 +3597,9 @@ def test_the_quarter_step_measures_reach_both_scalers():
         "_plugins/food_shopping.rb now hands half_step_counts to the "
         "half-recipe judge, which would let an odd count of pats or lots halve."
     )
-    index = read("food", "index.html")
     assert re.search(
         r'data-quarter-measures="\{\{\s*site\.data\.food\.scaling\.'
-        r'quarter_step_measures\s*\|\s*join:\s*\',\'', index), (
-        "food/index.html no longer joins quarter_step_measures onto the panel."
+        r'quarter_step_measures\s*\|\s*join:\s*\',\'', _food_shopping_measures()), (
+        "_includes/food/shopping-measures.html no longer joins quarter_step_measures."
     )
-    filters = read("assets", "js", "filters.js")
-    assert "getAttribute('data-quarter-measures')" in filters
-    assert "quarterMeasures: QUARTER_MEASURES" in filters
+    assert "quarterMeasures: words('data-quarter-measures')" in read("assets", "js", "shortlists-shop.js")

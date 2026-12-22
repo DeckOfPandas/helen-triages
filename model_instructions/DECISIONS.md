@@ -277,14 +277,18 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   it properly"*. Seven staged files had gone unscanned, the ones closest to
   publication. The folders are now `1-rewrite/`, `2-make/`, `3-keep/` and
   `4-promote/` (`PIPELINE.md`).
-- **2026-08-21, #429 — `meta:` is exactly three flags in order, and promotion
-  is never a step where "has it been cooked?" is open.** `cooked_before` and
-  `date_last_edited` are retired; both were read by nothing. Helen's ruling: a
-  recipe is cooked-and-liked (promoted), cooked-and-disliked (deleted) or not
-  cooked, *"why would I put it on my battle tested site?"* And *"I never want
-  to publish anything I haven't tested."* No test enforces it on food: it is
-  hers to decide at promotion. The made-and-liked state short of a rewrite is
-  now the drafts folder `3-keep/`, not a flag.
+- **2026-11-21 (replacing #429's 2026-08-21 ruling) — food `meta:` is four
+  flags, `made_before` first, and an untried recipe does not publish.** Helen,
+  before a month of Christmas test cooking: *"I now want to differentiate
+  between recipes I've cooked before and haven't cooked before, local site
+  only"*, so she can browse for candidates *"without having to remember they
+  exist"*. She chose an explicit flag over the folders, and kept #429's *"I
+  never want to publish anything I haven't tested"* as a gate leg: `made_before:
+  true` or the page is held back (cocktails differ, #722). The local index has
+  an `untried` pill that composes with every filter; never a row badge (#562).
+  Seeded once from the pipeline (published, `3-keep/`, `4-promote/` true, the
+  rest false); after that it is hers, set as she rewrites and proofreads, and
+  no command flips it. `date_last_edited` stays retired.
 - **2026-10-30 — a food DRAFT's `meta:` block sits directly under `title:`.**
   Helen: *"I'd like metadata (e.g. rewritten: false) to sit near the top of
   recipe files, to help me when I'm rewriting so I don't keep opening the same
@@ -346,10 +350,16 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   *"Delete the bodies"*: the body repeated the `QQ original` lines unmarked,
   and would have published the book's text.
 - **2026-10-30 — a magazine page's citation: the book shape plus "via" for an
-  extract, a credit only from the page itself, the cover month.** Helen chose
-  *"Book shape, then "via""*, *"Yes, but not (c)"* (an uncredited page in a
-  book feature is the magazine's, and a first-name tip credit is no author)
-  and *"The cover month"*. `SOURCE_ATTRIBUTION_SPEC.md` holds the shapes.
+  extract, and a credit only from the page itself.** Helen chose *"Book
+  shape, then "via""* and *"Yes, but not (c)"* (an uncredited page in a book
+  feature is the magazine's, and a first-name tip credit is no author). The
+  issue it names is §5's folder ruling. `SOURCE_ATTRIBUTION_SPEC.md` holds
+  the shapes.
+- **2026-11-19 — a margin credit is no author; a feature built around a cook
+  is; a book the page names is cited with its author.** Asked about "Recipe
+  SARA BUENFELD" in a margin, Helen: *"Margin credits: no."* Asked about a
+  feature on Richard Burr, and NOPI and *Plenty More* printed without their
+  author: *"Those all sound like real credits, so please add them."*
 - **2026-10-30 — header and method times that disagree: `cook_time` takes the
   header's and a `QQ` note names the mismatch.** Helen chose *"Header, and
   flag it"*.
@@ -460,10 +470,12 @@ No live ruling. The layering, its helpers and the traps met building it are in `
 - **2026-11-03 — a recipe written up in a chat, not transcribed from a page,
   has `QQ Claude` method lines and no `QQ original`.** Helen, of the fish
   write-ups: *"QQ Claude lines only"*; their "REMOVED:" ingredient lines and
-  "Allergy check" sections: *"leave as-is so I can decide how to amend"*. A
-  REMOVED line stays as a `QQ REMOVED:` ingredient line, the allergy check
-  stays word for word in the body under a `QQ Allergy check` heading, and the
-  write-up's notes become QQ-labelled notes. The words are already a
+  "Allergy check" sections, then: *"leave as-is so I can decide how to
+  amend"*. A REMOVED line stays as a `QQ REMOVED:` ingredient line, and the
+  write-up's notes become QQ-labelled notes. **Replaced 2026-11-22 for
+  allergy text:** *"never to note allergy concerns anywhere -- I will always
+  sort that myself, and I only ever delete its lines."* An allergy check is
+  dropped at ingest, and no ingest writes one. The words are already a
   paraphrase, so there is no source text to keep beside them. Applied again to
   the cockerel batch, 2026-11-06, whose source is Helen's (§4, "Henry").
 - **2026-11-03 — an unqualified milk, egg or butter takes the house default,
@@ -478,12 +490,70 @@ No live ruling. The layering, its helpers and the traps met building it are in `
 - **2026-10-08 — a `QQ Claude` line gives the fan figure alone.** One of the
   rulings from two claude.ai chats that Helen confirmed as standing, each a
   yes. Its `QQ original` keeps everything the source printed.
-- **2026-11-11 — a rewrite has no "heat the oven" step; the temperature goes
-  where the oven is first used.** Helen: *"I HATE having a "heat the oven"
-  step. I mean, like, duhhh. … mention the temperature the first time it's
-  used."* So "Roast at 180°C fan for 10 mins", and a later step in the same
-  oven names no figure unless it changes. The grill is the same: "grill on
-  its highest setting for 5 mins". The `QQ original` keeps the source's step.
+- **2026-11-19 — a rewrite never says "preheat the oven"; the temperature goes
+  where the oven is first used.** Helen, 2026-11-11: *"I HATE having a "heat
+  the oven" step. I mean, like, duhhh."*; 2026-11-19: *"I dislike "Preheat
+  the oven", so please never write it. Just include the correct oven
+  temperature in the prose at the cook step. Trust the cook."* So "Roast at
+  180°C fan for 10 mins", and a later step in the same oven names no figure
+  unless it changes; the grill likewise. The `QQ original` keeps the source's
+  step, and a source step that only heats the oven has no `QQ Claude` line.
+- **2026-11-19 — a source step that straddles two phases may have its `QQ
+  Claude` lines split across the method groups.** Helen, of a step that cools
+  a cake and then ices it: *"consider if these should be split into separate
+  steps, which could then be split over the sections."* The `QQ original`
+  stays whole in the earlier group; the lines for the later phase open the
+  next group.
+- **2026-11-22 — few method groups, never a heading per step.** Helen:
+  *"not to split the method into too many groups (it's really annoying!)"*,
+  after collapsing a soup's Soften / Simmer / Blend into one. A group makes
+  its own thing or happens at another time; more than four is almost always
+  too many. In `INGEST_ONE_RECIPE.md` (web Claude) and the ingest command.
+- **2026-11-22 — copyediting: a measurement before a noun takes a hyphen.**
+  Helen: *"3-cm chunks rather than 3 cm chunks."* One that describes stays
+  open (1 cm thick, 2 cm apart). `tidy_drafts.py --only cm` fixes drafts;
+  `QQ original` lines keep the source's words.
+- **2026-11-22, #1531 — "the source gave" records a choice, never a
+  rename.** Helen: *"where a fix is just updating e.g. "light brown sugar" to
+  "light brown soft sugar", don't add a note to the ingredient line. Same for
+  other similar small mechanical fixes."* The note stays where the house
+  chose between things the source left open (butter, milk, egg size, golden
+  caster, light soy, whole or ground cloves); a rename to the house's name for
+  the same thing gets none.
+- **2026-11-22 — duck and quails' eggs carry no size.** Helen: *"Duck eggs
+  don't need a size."* `test_egg_size_is_stated` skips them.
+- **2026-11-22 — an untried draft is not reminded of its times or its QQ
+  tagline.** Helen: *"Real times for all will follow when I've tested, so
+  don't remind me about these for drafts until I try to promote"*, and *"hold
+  QQ tagline warnings until made_before is true"*. `promotion_qa.py` holds
+  both while `made_before` is not true; promotion still refuses them.
+- **2026-11-19 — `cook_time` leaves out cooling: "X mins, plus overnight
+  cooling".** Helen, of a meringue left overnight in a switched-off oven:
+  *"Don't add the cooling time to the cook time -- say "X mins, plus
+  overnight cooling"."* Where the oven goes off as the dish goes in, *"No
+  cooking, then overnight cooling"*: `"None, plus overnight cooling"`.
+- **2026-11-19 — caster sugar a source leaves unqualified is golden, except
+  in a meringue or a pale icing or cream, where it is white.** Helen:
+  *"Golden for everything unspecified, other than meringue or light icing
+  etc."* The line says what the source printed (`note: "the source gave
+  \"caster sugar\""`), as milk, eggs and butter do (below).
+- **2026-11-21, #1517 — `vanilla bean paste` is a house vanilla, and 1 tsp of
+  it = 1 tsp vanilla extract = 1 pod, every way round, as a hint.** Helen:
+  *"Add vanilla bean paste (plus a conversion to and from pods -- 1 tsp = 1
+  pod"*; asked, she added extract one for one and pods to the nearest half.
+  Essence is not ruled and gets no hint. `_QUALIFIED_VANILLA` in
+  `tests/test_style.py`; the hint is MANUAL §8.2's.
+- **2026-11-19 — a 2-lb loaf tin is written "2-lb (900 g) loaf tin, about
+  25 x 12.5 x 8 cm".** Helen: *"if this version here is more full then use
+  this one everywhere."* In `QQ Claude` lines and published methods; a `QQ
+  original` keeps the source's words.
+- **2026-11-19 — a teaspoon is 5 ml and a tablespoon 15 ml, on both sites.**
+  Helen: *"for cocktails the standard I believe is 5 ml. Let's use that
+  everywhere, but log my info in case we change our minds."* Her info: a UK
+  teaspoon is 6 ml, a US one 5 ml, and *"1 tbsp = 2 tsp for both"*; asked,
+  the house's 15 ml tablespoon is 3 teaspoons. `_data/food/costs.yml` and
+  `measures:` in `_data/cocktails/ingredients.yml` hold the figures; a
+  cocktail still writes millilitres, never `tsp`.
 - **2026-10-29 — an unheaded first ingredient group is named for the dish or
   its main component, unasked.** Helen: *"hopefully this would be obvious,
   like "for the beef", or "for the pie"?"* The name is read after "For the".
@@ -499,6 +569,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   out."* So `makes: "one 20-cm cake (about 10 slices)"`, `"one 900-g loaf
   (8–10 slices)"`, `"one 23-cm cake"` where no slices are given, `"16
   biscuits"`. The scaler counts the whole thing and ignores the bracket.
+  A pudding or trifle is sized from its basin or bowl, with the source's
+  servings in the bracket: `"one 1.1-litre pudding (serves 4–6)"`, `"one
+  20-cm trifle (serves 8–10)"`. Helen, 2026-11-19: *"Yes, and please
+  document."*
 - **2026-10-08 — Helen's own recipes are `source: "Henry"`, `source_type:
   person`, and her own version of a regional dish is `"Henry,
   Alsace-style"`.** Confirmed as standing the same day, as the old journal
@@ -579,13 +653,15 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   build, which is fine."* Not `Unknown` and not blank: the first reads as a
   finished answer and the second as nothing to see. Each of the pair requires
   the other. Do not guess a citation to get past it.
-- **2026-08-21, #406 — a `book` source names its author, as `<title>,
-  <author>` or `<Author>'s <title>`; there is no authorless form and no
-  exception list.** Helen: *"I can't imagine knowing the name of a book but
-  not its author."* `Adapted from Wagamama Feed Your Soul` had passed on two
-  published pages. The one book that seemed to have no author was not a book:
-  *"it's from Good Food, from a special one-off section"*, so it is a dateless
-  `website`. If a book seems authorless, check it is a book, then ask her.
+- **2026-11-19 (replacing 2026-08-21, #406) — a `book` source names its
+  author, as `<title>, <author>` or `<Author>'s <title>`, unless it is a
+  collection.** Helen, 2026-08-21: *"I can't imagine knowing the name of a
+  book but not its author."* `Adapted from Wagamama Feed Your Soul` had passed
+  on two published pages, and the one book that seemed authorless was a
+  magazine's one-off section, so a dateless `website`. Then, of *The Great
+  British Bake Off: Celebrations*, 2026-11-19: *"No author -- it's a
+  collection."* A collection is cited by its title. Any other authorless book:
+  check it is a book, then ask her.
 - **2026-09-11, #406 — `source: "unknown"` is the closed answer, and only
   Helen closes it.** Helen, with the apple coleslaw ready to publish and its
   source still `QQ`: *"Please write 'unknown' for the source on coleslaw."*
@@ -610,6 +686,16 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   before a matching one. Call order within a group (#68) is the rule too, but
   it is not reliably automatable and has no test, so a green suite says
   nothing about it.
+- **2026-12-16, #1548 — a seasoning line stays in an ingredients list only if
+  it tells the cook something the method can't.** Helen: *"I mostly don't
+  actually want seasoning in the ingredients list. Sometimes salt is
+  requested in specific quantities, for example as a % of the weight of some
+  protein, in which case it needs to be there."* Kept: a line with an amount,
+  a particular salt doing a job (coarse to cure, flaked to finish), a warning
+  ("more than one might think"), and pepper that is part of the spicing.
+  Gone: plain "salt and pepper", "to taste" and "to season". In baking, salt
+  is `1 pinch`-or-more of `salt, to taste`: *"we trust the cook to add
+  enough."* `test_no_bare_seasoning_line` holds it, with a short kept list.
 
 ### §4.0 The gate flags
 
@@ -900,13 +986,38 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   Helen, of the mackerel's dill halved: *"half a bunch"*. It was "½ bunches".
   Above one is plural ("1½ bunches"). One rule for every unit on both sites:
   `unitLabel` in `assets/js/shopping-list.js`.
-- **2026-11-05 — a weight goes in the amount's bracket, never the item.**
-  Asked whether "fresh dill (approx 25 g)" should scale by the scaler reading
-  item text or by moving the weight, Helen chose *"Move into the amount"*:
-  amount `"1 bunch (about 25 g)"`, item `"fresh dill"`. "approx", "around"
-  and "roughly" become "about". A bracket that says more ("about 150 g
-  each", "or 400 g frozen", "about 60 ml juice") stays in the item.
-  `test_weight_is_in_the_amount_not_the_item` (`tests/test_style.py`).
+- **2026-12-21 — a second measure goes in the amount's bracket, spoon first.**
+  Helen chose *"Move into the amount"* for "fresh dill (approx 25 g)" on
+  2026-11-05, and on 2026-12-21, shown that "6 g fine sea salt, about 1 tsp"
+  scales to "12 g …, about 1 tsp": *"Please make that the rule, and correct
+  at ingestion"*, and of the order, *"Spoon first. And enforce please."* So
+  amount `"1 bunch (about 25 g)"`, item `"fresh dill"`; amount `"1 tsp (6 g)"`,
+  never `"6 g (1 tsp)"`; a cup leads its grams as a spoon does. Neither a
+  bracket nor a comma clause in the item, nor a note, may be only a quantity.
+  "approx", "around" and "roughly" become "about". A measure that says more
+  ("or 400 g frozen", "about 60 ml juice") stays in the item. **The written
+  count says what the bracket is.** *"if you're cooking two turkeys you want
+  "2 x [weight]", not to add the weights together."* One counted thing's
+  bracket is its size, and *"we don't want "each" in an ingredient line when
+  we request 1 whole bird. We want to add the "each" when the scaler moves to
+  2x"*: `"1 (about 2 kg)"` doubles to "2 (about 2 kg each)", and a cucumber
+  to "2 large (about 400 g each)" (*"who buys cucumber by weight!"*). Several
+  things' bracket is their total, and says so scaled: `"2 (about 300 g)"`
+  doubles to "4 (about 600 g total)". Several of a size say "each" in the
+  source: `"2 (about 150 g each)"`. A spoon's bracket is the same amount,
+  never a total. On the shopping list sizes "each" add up only with the same
+  size. `test_weight_is_in_the_amount_not_the_item`,
+  `test_spoon_leads_its_metric_bracket` and `test_one_thing_is_not_each`, on
+  recipes and drafts.
+- **2026-12-22, #1561 — a protein the calculator weighs links to it under
+  the scaler.** Helen: *"To serve more people, I'd either buy a bigger
+  turkey, or cook two"*; *"link to our methods timing calculator page …
+  probably as a line under the scaler to keep the ingredients list clean"*,
+  *"for recipes that cook protein we detail on our page. So don't link for
+  chicken in a stew or grilled chicken breasts, but do for a turkey crown, a
+  duck leg, a pork shoulder"*. So a recipe whose `cooking_methods:` is a
+  calculator entry says "See cooking methods and timings to cook a different
+  weight". `test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler`.
 - **2026-11-11 — numbers in prose: words up to ten, numerals from 11.**
   Helen: *"numbers up to ten in prose are written out, and numbers 11 and
   above are numerals. When numbers are behaving like "2 cm" or "5 g" then
@@ -942,6 +1053,19 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   the fan figure is 20 lower.** Asked whether "190°C/Gas 5" there is
   conventional, Helen: *"Conventional: fan is 20 less".* A `QQ Claude` line
   says "170°C fan"; the `QQ original` keeps the printed figure.
+- **2026-11-19 (replacing 2026-10-30's cover month) — a magazine's issue is
+  the one Helen's folder names.** Helen:
+  *"issue details should always follow the folder I send you the recipe in,
+  no need to guess"*. A folder `Good Food 2015-11` is `Good Food, November
+  2015`, whatever a page's footer shows or hides.
+- **2026-11-19 — nigella.com's single oven figure is conventional; the fan
+  figure is 20 lower.** Her answers for Ham in Coca Cola (240 → 220°C fan,
+  180 → 160°C fan) and Christmas Chutney (140 → 120°C fan) were each 20 below,
+  and asked whether that is the rule for the site, Helen: *"Yes."*
+- **2026-11-19 — a nigella.com recipe cites the book its page is "Featured
+  in".** Offered a note or the citation, Helen: *"Citation."* So `"Adapted
+  from Nigella Christmas, Nigella Lawson"`, `source_type: book`. Both rulings
+  are in `sources.yml`.
 - **2026-10-30 — where a source prints metric and imperial, keep the metric,
   bakes included; ounces only where it gives nothing else.** Helen chose
   *"Metric when both printed"*, making general what she ruled for Good Food on
@@ -1004,6 +1128,32 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   is the index's pill. Milk and white chocolate never take a percentage. Chips
   and shavings need a type word and no percentage. `_CHOCOLATE_PERCENT` and
   the three chocolate tests in `tests/test_style.py`.
+- **2026-11-21 — a measured citrus juice is "freshly squeezed lemon juice",
+  every citrus but yuzu, unless the line says bottled.** Helen: *"Please make
+  the house style "freshly squeezed lemon juice", for all citrus... If a
+  recipe requires bottled for reasons like acidity predictability then it'll
+  say so."* Food only: a cocktail's `lemon juice` is a closed generic already
+  shelved as freshly squeezed. Her grant covered the four published lines.
+  `citrus_juice_house` in `tests/test_style.py`; the tidy pass applies it.
+- **2026-11-21 — one name for one product: flaked sea salt, extra-virgin
+  olive oil, natural yoghurt, whole milk, and the rest.** An audit of every
+  ingredient name (`scripts/audit_ingredient_names.py`) found 56 groups
+  written more than one way. Helen ruled the synonyms, naming two herself:
+  *"1. flaked sea salt. 9. extra-virgin olive oil."* Each is a house spelling
+  in `tests/conftest.py` (`SPELLINGS`), so recipes and drafts alike hold to it.
+  Asked whether to declare every food ingredient as cocktails do, she chose
+  closed lists for the families where synonyms creep plus the audit for the
+  long tail; yoghurt joined the closed lists. Her grant covered nine
+  published lines.
+- **2026-11-21, revised 2026-12-16 (#1548) — unsalted butter with no salt: a
+  bake gets a pinch of salt; a savoury dish salts in its method or prose.**
+  Helen: *"Bakes salt, savoury note"*; then, once seasoning left the
+  ingredients lists, of a front-matter note that only repeats the method: *"I
+  don't see why a front matter note helps, other than as a hack"* and *"I need
+  to be able to say "salt helps" and similar in the prose."* A bake lists
+  `a pinch` of `salt, to taste` and the method uses it.
+  `test_unsalted_butter_has_salt_or_a_note` accepts salt in the method, the
+  prose or a note.
 
 ## §6 `main_ingredients`
 
@@ -1099,6 +1249,9 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   and legumes categories"*, choosing an automatic word list and the one
   `greens` badge. `star_also` in `_data/food/taxonomy.yml` holds the list;
   shelled beans stay `legumes`. And: *"Potatoes are root veg."*
+- **2026-11-19 — goose is `poultry`.** Helen: *"Goose is poultry, I was wrong
+  earlier. Please fix here and everywhere."* (Replaces the same day's
+  "goose is game".)
 - **2026-10-21 — `knife and fork` and `herbivore-ish` are moods.** The audit
   found 39 draft mains with no mood: plainly cooked centrepieces, and
   vegetables as the main event. On the first Helen ruled out "proper dinner"
@@ -1140,14 +1293,18 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   a baked cheesecake, pizza dough, fondants, puddings, crumbles, burger buns.
   Not: a soufflé, a beef Wellington, meringue swans (*"No one gets in cosy
   baking mode and makes ad hoc swans with creme diplomat"*).
-- **2026-10-10 — `sweets` is renamed `sweet snack`.** Helen: *"what if we
-  rename 'sweets' to 'sweet snacks', or something else with the word 'sweet'
-  in it? Biscuits should be in there, but every single time I have to remind
-  myself why it's not just toffee and chocolate truffles."* Singular, as `hot
-  snack`'s twin. Under the new name *"Fairy cakes are in again now"*; her
-  test: *"would I serve it on a cake plate at 4 o clock after a long improving
-  walk?"* A saved link filtering on `sweets` matches nothing, judged a fair
-  price.
+- **2026-11-21, #1526 (replacing 2026-10-10's `sweet snack`) — three snack
+  tags: `nibbles`, `savoury snack`, `sweet treat`, with clashes reported.**
+  Helen: *"Rename "sweet snack" -> "sweet treat"."* and, asked to review "hot
+  snack" against "nibbles", chose the split: `nibbles` is savoury,
+  bite-sized and passed round with drinks at a party; `hot snack` became
+  `savoury snack`, small, for one or two between meals, hot or cold; a sweet
+  one is a `sweet treat` (so mince pies and mug cakes). Truffles, fishcakes
+  and potato cakes are not nibbles (*"Not nibbles"*). Pairs that never sit
+  together are `tag_hints: clashes` in `_data/food/taxonomy.yml`, reported by
+  `scripts/check_food_tags.py` at ingest. Her test for a sweet treat stands:
+  *"would I serve it on a cake plate at 4 o clock after a long improving
+  walk?"* A saved link on an old name matches nothing.
 - **2026-10-10 — `fiddly and fun` is a mood for the PROCESS, and `showstopper`
   is narrowed to the RESULT.** Helen: *"I wonder if we need a 'I want to faff'
   tag ... I honestly prefer savoury things, so remembering about e.g. tomato
@@ -1161,9 +1318,9 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   want to cook dinner, scrolling through a list for inspiration without
   having to visually filter out kale crisps and various cakes."* Then:
   *"Declare it, please seed by subtraction, then as we go forward from this
-  baseline now, we derive."* Never with `dessert`, `sweet snack`, `ice cream`,
+  baseline now, we derive."* Never with `dessert`, `sweet treat`, `ice cream`,
   `drinks`, `nibbles`; asked about with `bakes`, `extras`, `starter`,
-  `breakfast`, `hot snack`. A derived "dinner" button was the alternative: it
+  `breakfast`, `savoury snack`. A derived "dinner" button was the alternative: it
   is wrong at the edges, which are the dishes she scrolls for. Reading "we
   derive" as a proposal, not a deriver, is a session's.
 - **2026-10-21 — a frittata, baked eggs, a vegetable fritter or a griddle
@@ -1172,7 +1329,7 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   in another hat, right? Let's allow those to be mains."* Then, the same day,
   shown that the rule took `main` off the kale frittata and kept
   `herbivore-ish` off green baked eggs, she ruled that both are mains.
-  Each is a `main` question like `starter` or `hot snack`.
+  Each is a `main` question like `starter` or `savoury snack`.
 - **2026-10-21 — `side` is a practicality, split out of `extras`.** Helen,
   retagging Jansson's temptation and a gratin: *"-extras +side -- let's
   discuss this, there are lots of these"*, then yes to splitting it out.
@@ -1189,7 +1346,7 @@ No live ruling. The layering, its helpers and the traps met building it are in `
 - **2026-10-11 — melting chocolate is prep, so a fridge cake is `no-cook`.**
   Helen first agreed the opposite, then: *"pulsing chocolate in the microwave
   isn't messy like cooking!"*
-- **2026-10-11 — a `sweet snack` is named for the piece.** A brownie or a bar
+- **2026-10-11 — a `sweet treat` is named for the piece.** A brownie or a bar
   is one; a cake cut up to serve is not. Helen: *"I think sweet snacks are
   individual things, not slices of something else."* So not a traybake cut
   into squares either.
@@ -1248,6 +1405,11 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   concern to me."* Later: *"'Desserts' and 'drinks' seem to contain the right
   things."* So `main`, `side` and `starter` stay in PRACTICALITIES beside
   `freezable`, and a food MOOD called `drinks` beside a drinks site is fine.
+- **2026-11-19 — a non-alcoholic drink is a food recipe tagged `drinks`; an
+  alcoholic one is a cocktail.** Helen, of a mince pie tea: *"Mince Pie Tea
+  should live on the food site. I don't know what the rule is here.
+  Non-alcoholic vs alcoholic isn't quite right, but probably near enough."*
+  A rough line, to be revisited when a drink sits badly on it.
 
 ## §8 Ingredient search
 
@@ -1318,9 +1480,25 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   a precedent for stripping other brand names. The two five-spice spellings
   are one picker entry and get no "(all)" button.
   `_data/food/ingredient_words.yml`.
+- **2026-11-21 — a qualifier that names no different product is one chip
+  with the plain ingredient; a kind keeps its own.** Shown 25 groups of
+  `main_ingredients` chips split by a qualifier, Helen merged lemon juice,
+  zest and unwaxed lemons into `lemon` (lime and orange the same): *"1"*;
+  and raw honey, natural yoghurt, fine polenta, fine green beans, frozen peas
+  and spinach, whole blanched almonds and the fine and flaky salts:
+  *"Merge them"*. Kinds stay apart, per §6: whole cloves and whole nutmeg
+  (*"Name each as its list does"*), whole milk, flaked almonds, a whole bird,
+  cooked turkey or chicken, and bottled juices. Each is an alias in
+  `_data/food/ingredient_words.yml`.
 
 ### §8.2 The food shopping list and its scaler — #801, built 2026-09-07
 
+- **2026-12-22 — a recipe Helen says scales linearly steps by halves.** Of
+  the clementine syllabub: *"let's say 1.5 l, and yes please teach the scaler
+  about it. This recipe scales literally linearly... Let's allow 0.75 l,
+  1.5 l, 2.25 l and so on."* So `half_steps: true` skips the half judge and
+  steps by half a recipe throughout, and a measure yield may be a decimal
+  ("about 1.5 l"), shown as one. Only Helen sets the flag.
 - **2026-09-07, #801 — the food index has cocktails' shopping list and
   scaler.** Helen: *"add scaler and shopping list feature to food recipe
   shortlist page. This can be copied directly from the food page — I would
@@ -1350,7 +1528,8 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   recipe page says how many are missing and names them: "From £1.43 a batch
   in ingredients, not counting 1 unpriced item (cockerel carcass)." — Helen:
   *"number 1, but with "not counting X unpriced items""*; the names on
-  2026-11-08, #1486.
+  2026-11-08, #1486. The shopping list's total names them too (#1523), on a
+  quieter second line under the figure.
 - **2026-11-03, #1458 — a researched food price's range is the median's
   bracket: the middle 50% of 6+ shop prices, the range of 3–5, the mean's two
   ends of 2.** Helen: *"2 points mean, 3-5 points median with range in
@@ -1464,7 +1643,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   dozen" doubled can be "two dozen". Our scaler is integer.'*; *"950 ml for
   one order of a recipe becomes 1900 ml for 2"*; *"64+ tiny macarons, 128+
   tiny macarons"*; *'if "some" is originally guessed to be 4 portions, 2x
-  should be 8 portions'*. The words are `yields:` in `_data/food/scaling.yml`.
+  should be 8 portions'*. 2026-11-21: *'update that marinade to makes "enough
+  marinade for 4 portions of fish", which then scales to "...for 8 portions"
+  and so on'*, so an "enough <thing> for N" lead-in is read. The words are
+  `yields:` in `_data/food/scaling.yml`.
   Not ruled: whether the "Makes" line at the top of the page moves with the
   box.
 - **2026-10-04, #1286 — a `makes:` recipe is offered half a recipe only where
@@ -1518,8 +1700,9 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   three candidates on the page: *"option c please"*. The switch is the metric
   one's twin: *"I would like a toggle, the same as for imperial <-> metric next
   to it. The left side should say "TICK BOXES OFF" and the right side should
-  say "TICK BOXES ON"."* Where the two do not fit on one line, the metric
-  switch takes the next. In both, *"the centres of the words and toggle should
+  say "TICK BOXES ON"."* Each has a line of its own at every width: *"Please
+  add the linebreak at all widths, so tickbox switch on one line, imperial
+  switch on the next line."* In both, *"the centres of the words and toggle should
   be horizontally aligned"*. The boxes hang left of the
   lines and move none of them: *"don't move the ingredients when you show the
   tickboxes"*. Every ingredient list is indented, grouped or not, and the
@@ -1547,11 +1730,17 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   where, *"Behind a tap"*, and then, of the first build, *"please use the same
   pattern as the YOLO / ship explainer on the cocktails site"*: a ringed i
   opening a modal box. The spice hints share it.
-- **2026-11-12, #1498 — a ground spice's hint gives its weight to grind your
-  own, not a count of seeds, sticks or pods.** Helen: *"Default to weight
-  instead of seeds, sticks and pods. Take classic figures for fresh ginger."*
-  So ginger also gives 1 tbsp grated fresh per ¼ tsp ground. Nutmeg also
-  says how much of a nutmeg, the "about half" of her issue comment.
+- **2026-11-21, #1498 #1527 #1528 — spice hints go both ways, by weight, and
+  only on sourced figures; pastes convert to fresh from the jars.** Helen
+  (#1498): *"Default to weight instead of seeds, sticks and pods. Take classic
+  figures for fresh ginger."* A ground line says its weight and no longer
+  "Grinding your own? Weigh…" (#1527, *"Delete"*, every spice). #1528: *"I
+  want to show the conversions both ways, so on all spices"*; a whole line
+  reads *"About 2 g, or 1 tsp ground cumin."* Asked, she ruled sourced figures
+  only, so sticks, pods, cloves, mace and allspice wait; kept USDA's seed
+  weight on ground cumin, coriander, fennel and fenugreek; took the jars'
+  pastes; and for lemongrass: *"1 lemongrass stalk is 1-2 tsp of paste --
+  trust the cook"*.
 - **2026-10-09, #1297 — the shopping list reads the zest and the juice of one
   lemon as one lemon.** Helen: *'I would like to cleverly combine e.g. "zest
   of 1 lemon" and "juice of 1 lemon" to make "1 lemon" in the shopping list.'*
@@ -1591,17 +1780,23 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   both collections and was wrong for about a quarter of 251 names ("sprigs
   thyme", "goose", "skinless"). Known and accepted: "pounds yellow onions" at
   one or less reads "pounds yellow onion".
-- **2026-10-10, #1297 — the shopping list names what it did not scale, and
-  puts the batch rows last under a hairline.** Helen: *'we add a note to the
-  scaler: "(Not scaled: extra teriyaki sauce, juice of ½ lime, a few coriander
-  sprigs, a few sprigs Thai basil)" Adding this to the shopping list page
-  would at least show the user in what ways the list is incomplete.'* and *"If
-  we group the batched recipes at the bottom of the shopping list scaler
-  section, it's clear the portions scaler multiplies portions whereas the
-  batches are manual. Maybe just a little vertical space and a soft hairline
-  separator?"* A row is named when any line behind it had no amount. Since
-  2026-10-11 each unscaled item also carries its recipes' names in brackets:
-  *"so the user knows what to do"*.
+- **2026-12-18, #1521 — the food shopping list: one tick target a line, one
+  price, one rough total, and "check the cupboard" last.** Helen: *"One
+  price per line, no range and no aisle subtotals. One total at the bottom,
+  with its range and how many lines have no price."*; *"No "Not scaled"
+  paragraph. A line with no amount says "some"; a partly scaled one says
+  "+ some"."*; *"round to whole pounds with thousands separators, e.g.
+  "about £970 (£700–£1,230), not counting 74 unpriced lines". Line prices
+  keep their pence."*; *"Keep every line to one row on a phone: a compact
+  "2 ▾" (or "1 ▾") next to the price"*; and *"any change to a recipe's
+  portions or cook list, from any page, unticks its shopping lines."* The
+  last group, "check the cupboard", is her own list of shelf-stable things
+  in `_data/food/cupboard.yml` (salt, pepper, spices, dried herbs, oils,
+  vinegars, flours, sugars, raising agents, stock; not honey, syrups or
+  vanilla), and *"Eggs, butter, milk, onions and other fresh things go back
+  in their aisles."* `pantry.yml` keeps its index job. Food only (#1555
+  holds the cocktails list). Replaces #1297's "Not scaled" note and its
+  batch rows under a hairline.
 - **2026-10-11 — on the shopping list a yield that is one named thing is
   counted as that thing, not as a batch.** Helen: *'anything that creates a
   batch should get "makes" -- I don't want to tell anyone what a portion size
@@ -1611,7 +1806,11 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   where the title names the thing; *'"[2] jars of peanut sauce", "[3] rainbow
   confetti traybakes"'* where it does not. A container comes first with "of";
   anything else follows the title. Which words are containers is
-  `yields.container_words`, a session's list of nine. No colon. The recipe
+  `yields.container_words`, a session's list. 2026-11-21, Helen: *'"1 × 24-cm
+  trifle Blackberry Syllabub with Marsala Pear Compote bowl", which should be
+  "1 x 24-cm trifle bowl of Blackberry Syllabub with..."'*, so a vessel (bowl,
+  basin, mould, ramekin) is a container, and a thing that follows a title
+  goes before its " with …". No colon. The recipe
   page ("2 × 8-inch cakes") was already right.
 - **2026-10-11 — a batch row says the thing made once: after the title where
   the title does not name it, with the title's own noun made singular.**
@@ -1685,44 +1884,91 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   (no `serves:`) it prints as written and is never multiplied by the scale.
   `perPerson` in `assets/js/food-shopping-list.js`.
 
-### §8.3 The shortlist is a view, not a facet — #918, 2026-09-10
+### §8.3 Shortlists: named lists on food, one list on cocktails — #1521, 2026-12-18
 
-- **2026-09-10, #918 — `shortlisted` is a view, not a filter: it never
-  combines with another filter.** Helen, after fourteen steps of weekend
-  planning on both indexes, four of them surprising: *"I'll even say a bug not
-  a preference."* It had been declared an ordinary filter and so ANDed with
-  everything. Pressing it on clears every other filter and shows the whole
-  shortlist; setting any other filter turns it off and applies that filter to
-  the whole collection; a half-typed search keeps it; `clear all` turns it
-  off. Not taken: keep composing and say so in the count ("1 of 2 shortlisted
-  match"). She had already ruled it a bug.
-- **2026-09-15, #1093 — a shortlist link is shown, not saved, and "keep these"
-  makes it yours.** Helen chose *"Show it, don't save it"* over merging the
-  list in, replacing the reader's own, or parking the feature; and *"Yes, a
-  'keep these' button"*, which merges the list in and never un-marks anything.
-  Until then the reader's own store is untouched, and any filter or `clear
-  all` leaves the view as #918 says. The link is `?shortlist=slug,slug`;
+- **2026-12-17, #1521 — food has named shortlists, and a recipe reaches the
+  shopping list only from a cook list.** Helen: *"A recipe is on a list
+  because I might cook it. Only the ones I pick are "cooking", and only those
+  reach the shopping list."* and *"each page does one job, and I want the
+  temperature turned down."* An overview, a page per list, and the shopping
+  list as a page of its own. Cocktails keep their single list until their
+  own move. MANUAL §8.9.
+- **Undated, #546 — shortlists live in one browser on one device, with no
+  account; that is a ceiling, not a first step.** Helen: *"one browser, one
+  device, no sharing, no account etc is truly all I want -- I actively don't
+  want more."* `localStorage`, one store per site. Share links and the
+  backup block save nothing until "keep these". Do not propose sync or
+  sign-in. #1521 replaced only "one list per site", for food.
+- **2026-12-18, #1521 — a list's page ticks recipes onto its cook list in
+  place: nothing moves, nothing is regrouped, and there is no arranging.**
+  Helen: *"Ticking never reorders anything."*, *"No sideways movement,
+  ever."* and *"Arranging: none on list pages for now. Stored order is the
+  order recipes were added."* The ticked card's edge space is held on every
+  card. Removing needs no confirmation: a same-height slot reads "<recipe>
+  removed from <list> · undo". Only the overview arranges, and it arranges
+  whole lists.
+- **2026-12-18, #1521 — no list colours.** Helen: *"Remove per-list colours
+  completely"*; *"Every list heading and the overview heading use the site's
+  ordinary heading rule."* The shopping breakdown names each recipe's list
+  in small grey text. Replaces the colours of 2026-11-22.
+- **2026-12-18, #1521 — the words: "cook list", no second person, and no
+  possessive built from a list name.** Helen: *"'Cook list' replaces
+  'cooking' everywhere in the feature."*, *"No second person in anything
+  this PR adds or changes."* and *"No possessives built from list names
+  anywhere."* Her own strings: *"Sent as a link. Nothing is saved until
+  "keep these"."*, *"add its recipes to "X" (portions on "X" stay)"*, *"all
+  shortlists →"*, *"Paste a link or a block from "share or back up"."* and
+  *"Put all 5 recipes back in the running? Shortlists and portions stay as
+  they are."* Replaces #1342's "a shared shortlist (N)" for food.
+- **2026-12-18, #1521 — on food the shortlist pill names its one list, and no
+  "see your shortlists" link sits beside it.** Helen: *"The shortlist pill
+  names the list when the recipe is on exactly one ("✓ christmas canapes"),
+  says "✓ 2 lists" for more, and "+ shortlist" for none."* and *"On food
+  recipe pages, drop the "your n shortlists →" link beside the pill. The
+  picker's own link stays. This replaces #1210 for food"*. The name is shown
+  as written, on one line, truncated, with the full name in its aria-label.
+- **2026-12-18, #1521 — a recipe page opened from a list carries the list
+  page's own "cook" box, labelled with the list's name, beside the scaler.**
+  Helen: *"replace "Saved on <list> · cook this" / "On <list>'s cook list ·
+  put back" with the list page's own "cook" checkbox, labelled with the list
+  name, beside the scaler."* The scaler saves that list's portions.
+- **2026-12-17, #1521 — a link opens the page it was copied from, carries the
+  cook list, and saves nothing until "keep these".** Helen: *"A link opens
+  the page it was copied from."* and *"Read both &cooking= and &cook= in
+  links and backups, so older backups still bring the cook list in. Write
+  &cook=."* When a merge clashes, the reader's own state and portions win.
+  The overview has one "copy all", with the raw links behind "show links".
+  The import preview says "all new, added at the end" once when nothing
+  clashes. Replaces #1093's link for food.
+- **2026-12-17, #1521 — an old `/food/?shortlist=…` link opens the shopping
+  list with every recipe it names on the cook list.** Helen: *"Old
+  /food/?shortlist=… links open the shopping list with every recipe on it.
+  This replaces my 2026-10-11 ruling."* `?shortlist=1` opens every cook
+  list's. The 2026-10-11 ruling below stands for cocktails.
+- **2026-09-10, #918 — on the cocktail index, `shortlisted` is a view, not a
+  filter: it never combines with another filter.** Helen, after fourteen
+  steps of weekend planning on both indexes, four of them surprising:
+  *"I'll even say a bug not a preference."* Pressing it on clears every other
+  filter and shows the whole shortlist; setting any other filter turns it
+  off and applies that filter to the whole collection; a half-typed search
+  keeps it; `clear all` turns it off. The food index has no shortlisted view
+  since #1521: it only browses.
+- **2026-09-15, #1093 — on cocktails, a shortlist link is shown, not saved,
+  and "keep these" makes it yours.** Helen chose *"Show it, don't save it"*
+  over merging the list in, replacing the reader's own, or parking the
+  feature; and *"Yes, a 'keep these' button"*, which merges the list in and
+  never un-marks anything. The link is `?shortlist=slug,slug`;
   `?shortlist=1` keeps its meaning.
-- **2026-10-11 — opening a sent shortlist link shows the index with the
-  shopping list open.** Helen: *"when I enter a URL for a shortlist, please
-  show the index page with the shortlist open (i.e. with shopping list
-  open)"*. Read as the sent-list link, since `?shortlist=1` already opened it;
-  that reading is a session's. Opening still saves nothing. (Replaces #1093's
-  *"Hide it in shared view"* of 2026-09-15.) It covers both sites: asked on
-  2026-11-03 (#1462 C4), Helen: *"Yes shopping list shared link ruling covers
-  cocktails."*
-- **Undated, #546 — the shortlist lives in one browser on one device, one
-  list per site, with no account; that is a ceiling, not a first step.**
-  Helen: *"one browser, one device, no sharing, no account etc is truly all I
-  want -- I actively don't want more."* And it *"can be food rows or cocktail
-  cards ... doesn't need to be a mixed list on one page"*. `localStorage`, one
-  store per site. The share link of #1093 is the one thing added since, and it
-  saves nothing. Do not propose sync or sign-in.
-- **2026-10-10, #1342 — the note over a shared shortlist and its "keep these"
-  button keep the wording an agent wrote.** Helen, shown both: *"Both good,
-  thanks!"* "a shared shortlist (N)" and "keep these" are approved strings,
-  not placeholders awaiting her copy. The share panel's two lines are her own
-  words (PR #1100).
+- **2026-10-11 — opening a sent cocktail shortlist link shows the index with
+  the shopping list open.** Helen: *"when I enter a URL for a shortlist,
+  please show the index page with the shortlist open (i.e. with shopping
+  list open)"*. Opening still saves nothing. On 2026-11-03 (#1462 C4): *"Yes
+  shopping list shared link ruling covers cocktails."* Replaced for food by
+  #1521.
+- **2026-10-10, #1342 — the note over a shared cocktail shortlist and its
+  "keep these" button keep the wording an agent wrote.** Helen, shown both:
+  *"Both good, thanks!"* "a shared shortlist (N)" and "keep these" are
+  approved strings, not placeholders awaiting her copy.
 
 ## §9 Cocktails
 
@@ -3718,7 +3964,8 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   `_sass/cocktails/_filters.scss` is load-bearing, because `:hover` and
   `.is-on` are equally specific.
 - **2026-09-05, #729 / #730 — the shortlisted-only control is a bordered pill
-  in the row under the count, on both indexes.** Helen: *"Style it nicely.
+  in the row under the count, on the cocktail index** (food's index has had
+  only a "shortlists" link since #1521, §8.3). Helen: *"Style it nicely.
   Maybe as a toggle [show shortlist]. Possibly place it below X survivors."*
   From three treatments on the real index: *"pill same, perfect."*, and *"we
   don't use any others so I'm concerned about overload"*. For food: *"Same
@@ -4354,9 +4601,29 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   to a recipe line can retire an alias, and that must not turn `main` red
   and stop the deploy. The list prints at the end of a run with the drafts
   present, under "Alias keys nothing reaches".
+- **2026-12-22, the test-speed audit — CI is the whole gate for the live
+  site; a push is preceded by the tests for what changed, and nothing
+  more.** Helen asked
+  whether a full local run before pushing, then CI's own, was duplication.
+  For everything that can judge the live site, it was: `test` is a required
+  check, so a red PR cannot merge. CI gained Chromium (`HT_REQUIRE_BROWSER`,
+  per #1200) and verify.py's two draft-free checks. The drafts checks are not
+  a pre-push step. Helen: *"I almost don't care about what gets pushed to the
+  drafts repo, a) because it's private on github and never published on my
+  site, but also b) because drafts are drafts and life is too short."* And:
+  *"I'm never waiting on using the site, but I'm ALWAYS waiting while
+  building it!"*, accepting a slower CI for the browser test.
 
 ## §11 Working practices
 
+- **2026-11-21 — every check that can run at ingest does, so its questions
+  come with the batch.** Helen: *"I would like as few rounds as possible
+  between ingestion and cooking, then between deciding to keep and
+  publication."* Offered five changes, she chose three: the whole tidy pass
+  at every ingest, `promotion_qa.py` at ingest (FIX fixed, HELEN'S in the one
+  list), and `check_food_tags.py`'s hints in that list. Declined for now: a
+  "known recipe" mode straight to `4-promote/`. The ingest finishing pass in
+  `.claude/commands/ingest.md` is the procedure; PIPELINE.md §3 says so too.
 - **2026-08-12 — a heading lettering change applies to every heading on the
   whole site.** Helen: *"Did your heading lettering change touch all headings
   on the whole site? That is what I want."* A design ruling the old journal
@@ -5608,7 +5875,8 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   on both sites, *"Loading this shows recipes without saving them."* The fear
   the export was built for (*"I just KNOW that something will go wrong and I'll
   lose my shortlist"*) is served by the link, which keeps no portions or
-  glasses.
+  glasses. Cocktails only since #1521: food's lists have "share or back up"
+  (§8.3).
 - **2026-09-20, #1088 — "If you liked this, how about…" is final.** Helen:
   *"The if you like this text isn't a placeholder. Final version."* The words
   were hers from #927's title. A placeholder marker means she has not ruled,
@@ -5737,8 +6005,9 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   doesn't have the read it make it toggle."* Helen: *"when the buttons stack
   don't let them push INGREDIENTS downwards"*. Below 600px it takes the line
   above on both, so the shape never depends on width or count.
-- **2026-09-30, #1210 — the shortlist button and the see-shortlist link are
-  deliberately unmatched: a bordered pill, and quiet caps `SEE SHORTLIST (N)`
+- **2026-09-30, #1210 — on a drink page the shortlist button and the
+  see-shortlist link are deliberately unmatched (a food recipe page has the
+  pill alone since #1521, §8.3): a bordered pill, and quiet caps `SEE SHORTLIST (N)`
   with no arrow, absent while N is 0.** Helen: *"I can't make them look
   similar."* They are not similar: one changes this page, the other leaves it.
   *"I also dislike the -> arrow so please remove that at least"*. Word first,
@@ -6007,6 +6276,12 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 
 ## §14 Reference pages
 
+- **2026-12-22 — a leg has two figures on purpose.** Helen: *"Leg on the bird
+  (at least 75°C, best 79–82°C) is limited by the breast. Legs cooked on
+  their own (80–90°C) can go further for tenderness, which is why we joint.
+  Both are deliberate and both are on the charts as separate rows."*
+  `poultry.whole.leg` and `poultry.chicken_leg` are not a conflict; don't flag
+  them.
 - **2026-08-13 — the temperature data and charts say "Out at", never "pull
   at".** Pull is American. `tests/test_style.py` knows the phrase.
 - **2026-08-14 — a recipe's internal temperature never appears in its metadata
@@ -6014,9 +6289,8 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   metadata — it's ugly, it spoils the rule of 3, and it's nowhere in sight
   when you're actually cooking."* It renders below Notes, at `#doneness`. The
   same day: the single reference page split into temperatures and timings
-  (#183, #189, #202); roasted duck legs use `poultry.duck`, since "in the
-  thigh" is exactly what a leg is; and drafts are exempt from temperature
-  wiring, which is wasted work until the dish is cooked.
+  (#183, #189, #202); and drafts are exempt from temperature wiring, which is
+  wasted work until the dish is cooked.
 - **2026-08-15, #213, #218, #272 — the reference pages are reached from the
   footer: no nav link and no index page.** Helen, on why the footer and not
   the nav: she uses them *"when I'm planning out what I've decided to cook,
@@ -6024,10 +6298,91 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   (#213) was closed won't-do-for-now and `food/reference/index.html` was
   deleted (#218). Both were listed as not re-opened in the redesign of
   2026-10-08.
-- **2026-08-16, #246 — the timings calculator has no rare/medium control.** A
-  session's call, not Helen's ruling. Only 2 of 73 methods have the
-  `by_doneness` shape, so both figures render on those two and no control was
-  added: a control that usually does nothing reads as broken.
+- **2026-12-17, overturning #246 — the methods page has doneness buttons.**
+  Helen: *"It rested on only two methods varying by doneness. Now most
+  red-meat roasting methods do."* Only the levels the chosen animal has; none
+  for an animal with none.
+- **2026-12-17 — one red-meat scale, and out-at depends on how it is
+  cooked.** Rare to well done rest to the same figures for beef, steak, lamb
+  and venison; the out-at differs by way of cooking, *"the whole reason for
+  this job"*. So a chart draws one bar per way of cooking sharing one
+  "rests to" box. The figures are argued in `model_instructions/RECORD.md`,
+  and the data files win over it.
+- **2026-12-18 — one chart, one cut; the bars are always ways of cooking
+  it.** Helen: *"Bars must never mix oven types with cuts."* Overturning
+  Wellington on the beef chart: beef is roasting joints and Wellington; lamb,
+  leg and rack; venison, haunch, loin and rack; pork, joints and tenderloin.
+  Each animal keeps one chip and one h2; the sub-charts' h3s wear the methods
+  page's group-heading style, *"so one heading style means one thing on both
+  pages"*. Poultry is three charts with a row per cut (chicken and turkey;
+  duck and goose; duck breast, which loses its own h2 so the POULTRY chip
+  covers it), no note under any. A leg is "leg", never "thigh" (2026-12-21). The rolled line, "Rolled joints: FSA 70°C",
+  goes only on joints that can be rolled. A chart's two ways of cooking are
+  one violet, solid then striped (her pick of three candidates). A bar's figure reads "out-at → rests-to" and the doneness
+  name sits alone: *"The figure you act on comes first everywhere."* The ALL
+  chart is the out-at span as a bar and the rests-to span as a box.
+- **2026-12-18 — a bird whose breast and legs want different temperatures is
+  jointed before it cooks, never roasted whole with the crown taken off
+  early.** Kitchen Notes: *"The breast wants to come out at 68°C and the legs
+  want 80–90°C. In one oven, they won't both get what they want."* Turkey's
+  methods gain "Jointed: crown and legs cooked separately", outcome "Breast and
+  legs both at their best": *"The outcome says what you get, not what you
+  do."* Its lines read "breast out at …" and "legs out at 80–90°C": *"Every
+  temperature line starts with the same verb."* Each part has its own
+  approximate time, moving with the weight (Helen, 2026-12-20): the crown's by
+  its rate at two thirds of the bird, and the legs' as the crown's plus their
+  30–45 min head start, since there is no published per-kilo rate for legs
+  alone (M20, M21). Chicken, duck and goose have a jointed row too, from
+  their own sources. Its name links to Kitchen Notes where that page builds,
+  in text colour.
+- **2026-12-20 — a crown is its own WHAT choice, where the weight is the
+  crown's; a whole bird's weight is the whole bird's.** Helen's brief: the
+  turkey crown read the box as the crown's weight beside rows reading it as
+  the bird's, *"which makes no sense."* Chicken, turkey, duck and goose crowns
+  each get one row, reading "out at …" with no "breast". A jointed crown is
+  two thirds of the bird (`carcass_shares.yml`, W1–W3), rounded to 0.1 kg, so
+  a 6 kg turkey is a 4 kg crown and stays below the 4 kg step. The turkey
+  crown checks at three quarters of its time, not a fixed 90 min. A timing
+  measured on a band of weights names the band when the weight is outside
+  it, and keeps its times.
+  `test_no_method_takes_the_crown_off_a_roasting_bird`.
+- **2026-12-18 — Kitchen Notes' equilibrium brine has a calculator, in half-gram
+  steps.** Helen: *"I have good scales."* The formula and worked example stay
+  in the page's text, so it works with JavaScript off.
+- **2026-12-18 — a recipe step says its temperature one way, and never links
+  to the methods page.** "until the middle reads [42–44°C for medium rare]":
+  the figure is the link, and the level sits inside it where there is one,
+  because *"the number and doneness are a pair"*. Another way to cook it is
+  a "cook it another way →" link under the recipe's chart: a step's link to
+  one of our methods *"doesn't make sense"* when the recipe's own method
+  matches none of them.
+- **2026-12-18 — the methods page's what, weight and doneness are one control
+  panel, with the link to that animal's charts in it.** No protein heading
+  and no "Cooking methods" heading. Each row's title is its outcome, in
+  violet; its temperature lines are whole instructions ("out at 46–48°C →
+  rest to 54–57°C", "breast …" and "leg …" where they differ), the out-at
+  part bold in a darkened cerulean, so no note under a group heading: *"every
+  line now says what its numbers mean."* Then, small, the timing, which
+  ends with the rest and, where the timing's confidence is low, "rough
+  guide" (2026-12-21): "start checking at 1h25m · about 1h55m in all · rest
+  15–20m". A rest is shown only where a source gives one. On a phone the
+  block reads outcome, method, oven, then temperatures and timing.
+- **2026-12-21 — chicken and turkey breast may be taken to 63°C and held at
+  65°C or above for 10 minutes.** It is the FSA's own alternative to 70°C for
+  2 minutes, so The official line says both, and the chart has a "Breast,
+  held at 65°C" row. The cockerel crown cooks that way, and its chart marks
+  that row "this recipe"; a recipe whose node has no levels marks its way
+  of cooking instead (`temp_this_recipe`).
+- **2026-12-21 — the 63°C fish line is the USDA's, labelled "USDA 63°C", on
+  every fish chart.** The official line: *"Fish has no UK temperature
+  advisory. The 63°C line is from the USDA."* Source S8, the USDA FSIS
+  chart.
+- **2026-12-17 — duck legs have their own figure, not the whole bird's.**
+  Helen: *"74–75°C is safe but tough."* `poultry.duck_leg` is tender at
+  79–82°C; a confit or a casserole takes none, being a braise.
+- **2026-12-17 — the temperatures page prints its sources.** Overturning the
+  reference pages' silence on them: a page of numbers this contested shows
+  where each came from, under References. Confidence stays in the data only.
 - **2026-08-19, #382 — there is no methods tables page and no steak table;
   fish and shellfish live on the calculator page.** Nine of the tables page's
   twelve sections duplicated the calculator. Helen, on the steak table: *"I
@@ -6056,10 +6411,12 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   *"braising chicken doesn't need a temperature. Same for all other meats."*
   The youvetsi kind of `NO_TEMPERATURE_BECAUSE` entry, made general: a braised
   or curried cut is never wired, even when the data has its figure.
-- **Undated (August 2026) — pork "medium" and fresh ham's "hint of pink" stay
-  as they are.** Both sit below the cited safety figure. They were flagged and
-  deliberately not corrected: whether to serve pork pink is Helen's call, and
-  no session changes those figures.
+- **2026-12-17 — pink pork, pink duck and pink rolled joints stay; the
+  official rule is shown, and following it is optional.** Helen: *"The
+  official rules are shown, and following them is optional."* The charts draw
+  the line from each node's `official`; The official line section says it in
+  her words, including whom she would not serve them pink to. No session
+  "corrects" those figures.
 - **2026-10-08, #1326 — the reference pages have no tooltips, and nothing that
   lived in one was rehomed.** Offered the four facts that existed only in a
   hover (cured ham's packaging caveat, duck breast off the bone, the fork test
@@ -6068,9 +6425,7 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **2026-10-08, #1327 — the temperature charts stay one scroll, with the
   contents as sticky chips; no per-protein picker.** Helen, asked: *"Honestly
   I don't know. Immediate reaction is 1, with good nav."* Then, from the
-  candidates: *"Internal temp: one line sticky jump bar."* A row is its label
-  and figure on one line with the bar under them at full width, at every
-  width. The chips wrap rather than scroll sideways (2026-10-09: *"Option A
+  candidates: *"Internal temp: one line sticky jump bar."* The chips wrap rather than scroll sideways (2026-10-09: *"Option A
   please, perfect."*). The thermometer treatment lost; its candidates script
   is in git history. Not re-opened, on purpose: the split
   pages, no cards, one axis for the whole page.
@@ -6113,13 +6468,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **2026-10-30, #1450 — a section's cross-links each take their own line,
   left-aligned, at every width.** Helen: *"I don't see why we shouldn't do
   each on its own line at all screen widths."*
-- **2026-10-09 — on the methods page the weight sits under the dropdown, the
-  four birds read "(whole)", and times are compact (`4h50m – 5h30m`).** Helen:
+- **2026-10-09 — on the methods page the four birds read "(whole)", and times are compact (`4h50m – 5h30m`).** Helen:
   *"So the user is saying 'I have chicken, 3 kg'."* Of the times: *"Collapse
   timing display to e.g. '2h - 3h', '4h - 4h50m', '10m - 15 m'. En dashes."*
-  (`hhmm` and `span` in `cook-schedule.js`). The two inputs are one stacked
-  form above the protein heading, and the weight hides when the dropdown says
-  fish. The compact time is for this column of figures only: the house rule
+  (`hhmm` and `span` in `cook-schedule.js`). The weight hides when the
+  dropdown says fish. The compact time is for this column of figures only: the house rule
   "mins, never min" is about recipe pages' time lines and is not re-opened.
 - **2026-10-09 — the slow-cooked cuts are one chart section of their own.**
   Asked whether pulling them out of the roasting charts would read as
@@ -6173,10 +6526,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   back, and its code is gone.** Helen: *"delete all please. That was all a poor
   idea on my part -- this site is not a friend!!!!"* The site says what to
   cook and how long it takes; it does not plan the cook's day.
-- **Undated — every cooking time on the timings page is rounded to the nearest
-  five minutes.** Helen: *"let's round cooking times to the nearest 5 mins to
-  preserve sanity."* `round5` in `cook-schedule.js`. A figure like "1h37m" is
-  false precision for a roast, and nobody sets a timer to it.
+- **2026-12-21 — a cooking time on the timings page rounds to five minutes,
+  and under 30 minutes to the minute.** Helen, earlier: *"let's round cooking
+  times to the nearest 5 mins to preserve sanity."* A figure like "1h37m" is
+  false precision for a roast; but a venison loin's 7–10 minutes rounded to
+  fives says nothing. `round5` in `cook-schedule.js`.
 - **Undated, #412 — fish and shellfish is an entry in the timings dropdown
   that replaces the calculator with a static section.** Helen: *"Not cooked by
   time."* It is not a protein with a rate per kilo, so picking it hides the
@@ -6211,10 +6565,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **Undated, #333 — the doneness chart's "more" link on a recipe page is
   right-aligned.** Helen: *"so it doesn't feel too close to the footer
   links"*. `.doneness .doneness-more` in `_sass/food/_temperature-chart.scss`.
-- **2026-08-16, #243 — on the methods page the finishing temperature sits
-  directly under the protein heading.** Helen, of where it had been: *"it
-  makes no sense where it is"*. It is a caption to the heading: the one figure
-  that holds however the thing is cooked.
+- **2026-12-17, overturning #243 — the finishing temperature moves from under
+  the protein heading into each method.** One figure cannot hold for every
+  method once out-at depends on the cooking: the old line said *"Done at
+  48–50°C (rare)"* above brisket. Each method leads with its temperature,
+  then "rests to", then "start checking at".
 - **2026-10-10 — a method's two-line time does not push the left column's
   content down.** Helen: *"let's not allow the extra line to push the
   left-column content down too."* The time spans all three rows of the block's
@@ -6232,8 +6587,9 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   compared by what the cook gets.** Helen: *"summarising the cooking options
   by user need... the method name then the description of the chicken you
   get."* `outcome:` in `cooking_methods.yml`, held by
-  `test_every_method_has_a_short_outcome`. Since 2026-10-10 the page prints it
-  first in each block.
+  `test_every_method_has_a_short_outcome`, at seven words at most (Helen,
+  2026-12-18, for "Breast and legs both at their best"). Since 2026-10-10 the
+  page prints it first in each block.
 - **2026-08-14 — no test sums a method's timings against `cook_time`; the
   nudge to the temperature chart is the answer.** Helen: *"if a recipe
   contains complicated meat, a nudge to the temperature chart should catch

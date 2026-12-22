@@ -1,6 +1,7 @@
 ---
 title: "Pan-Fried Mackerel Fillets with Beetroot and Fennel"
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
@@ -12,7 +13,6 @@ prep_time: "10 mins"
 cook_time: "3 mins"
 main_ingredients: ["mackerel", "beetroot", "fennel", "apple", "cucumber", "yoghurt", "dill", "lemon"]
 star_ingredient: "oily fish"
-internal_temp_ref: fish.general
 tags: ["salad", "starter", "virtuous", "main"]
 ingredient_groups:
   - items:
@@ -29,7 +29,7 @@ ingredient_groups:
     - amount: "1"
       item: "apple, cored, quartered and sliced"
     - amount: "1 tbsp"
-      item: "fresh lemon juice, plus lemon wedges to serve"
+      item: "freshly squeezed lemon juice, plus lemon wedges to serve"
     - amount: "100 g"
       item: full-fat natural yoghurt
     - amount: "1 bunch (about 25 g)"

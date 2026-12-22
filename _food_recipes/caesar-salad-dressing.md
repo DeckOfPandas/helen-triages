@@ -14,7 +14,7 @@ ingredient_groups:
     - amount: "225 g"
       item: mayonnaise
     - amount: "1 tbsp"
-      item: lemon juice
+      item: "freshly squeezed lemon juice"
     - amount: "1 tsp"
       item: Worcestershire sauce
     - amount: "1 tsp"
@@ -34,6 +34,7 @@ method:
 method_short:
   - "lol"
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

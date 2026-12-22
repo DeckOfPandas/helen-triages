@@ -255,6 +255,7 @@ prices:
   prawns: { kg: "raw king prawns" }
   salmon: { kg: "salmon fillets", each: "salmon fillet" }
   smoked salmon: { kg: "smoked salmon, sliced" }
+  cured salmon: { kg: "smoked salmon, sliced" }
   tuna: { kg: "tinned tuna (drained)" }
   cod loin: { kg: "cod loins" }
   smoked haddock: { kg: "smoked haddock" }
@@ -295,6 +296,7 @@ prices:
   crème fraîche: { l: "crème fraîche" }
   creme fraiche: { l: "crème fraîche" }
   egg: { each: "egg" }
+  duck egg: { each: "egg" }
   egg white: { each: "egg" }
   egg yolk: { each: "egg" }
   feta: { kg: "feta" }
@@ -373,12 +375,14 @@ prices:
   dried cranberries: { kg: "dried cranberries" }
   flour: { kg: "flour" }
   strong flour: { kg: "strong flour" }
+  bread flour: { kg: "strong flour" }
   wholemeal flour: { kg: "wholemeal flour" }
   rice flour: { kg: "rice flour" }
   glacé cherries: { kg: "glacé cherries" }
   glace cherries: { kg: "glacé cherries" }
   hazelnuts: { kg: "hazelnuts" }
   jam: { kg: "jam" }
+  ginger jam: { kg: "jam" }
   lasagne: { kg: "lasagne" }
   lentils: { kg: "lentils" }
   marmalade: { kg: "marmalade" }
@@ -408,6 +412,7 @@ prices:
   vegetable stock: { l: "vegetable stock", each: "vegetable stock" }
   fish stock: { l: "fish stock", each: "fish stock" }
   lemon curd: { kg: "lemon curd" }
+  orange curd: { kg: "lemon curd" }
   ketchup: { kg: "ketchup" }
   chilli sauce: { l: "chilli sauce" }
   sriracha: { l: "sriracha" }
@@ -475,6 +480,7 @@ prices:
   wine vinegar: { l: "white wine vinegar" }
   red wine vinegar: { l: "red wine vinegar" }
   white wine vinegar: { l: "white wine vinegar" }
+  tarragon vinegar: { l: "white wine vinegar" }
   cider vinegar: { l: "cider vinegar" }
   balsamic vinegar: { l: "balsamic vinegar" }
   sherry vinegar: { l: "sherry vinegar" }
@@ -592,7 +598,9 @@ prices:
   daikon/mooli: { kg: "daikon", each: "daikon" }
   dairy-free sunflower spread: { kg: "dairy-free sunflower spread" }
   date molasses: { l: "date molasses" }
+  pomegranate molasses: { l: "date molasses" }
   digestive biscuits: { kg: "digestive biscuits" }
+  ginger nuts: { kg: "digestive biscuits" }
   dried fenugreek leaves: { kg: "dried fenugreek leaves" }
   dried juniper berries: { kg: "dried juniper berries" }
   dry pitted black olives: { kg: "dry pitted black olives" }

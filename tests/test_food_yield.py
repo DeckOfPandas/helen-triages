@@ -80,6 +80,9 @@ CASES = {
         dict(kind=COUNT, base=1, stem="double-layer 8-inch cake", times=False),
     "one 7-inch round cake": dict(kind=COUNT, base=1, stem="7-inch round cake", times=True),
     "one pie": dict(kind=COUNT, base=1, stem="pie", singular=True, times=False),
+    # Helen: "enough marinade for 4 portions of fish", which scales to "for 8".
+    "enough marinade for 4 portions of fish":
+        dict(kind=COUNT, base=4, prefix="enough marinade for", stem="portions", rest=" of fish"),
     'one 9"-square tin': dict(kind=COUNT, base=1, stem='9"-square tin', times=True),
     "Two 8-inch cakes": dict(kind=COUNT, base=2, stem="8-inch cakes", singular=False),
 
@@ -97,6 +100,8 @@ CASES = {
     "1 litre": dict(kind=MEASURE, base=1, unit="litre"),
     "about 2 kg (3 meals)": dict(kind=MEASURE, base=2, unit="kg"),
     "250 g, enough for approximately 8 ramen dishes": dict(kind=MEASURE, base=250, unit="g"),
+    # A decimal measure, as Helen writes litres: the box holds it as written.
+    "about 1.5 l, serving about 8": dict(kind=MEASURE, base=1.5, unit="l", prefix="about", box="1.5"),
 
     # --- no count at the start: the portions box stays, with its estimate -----
     "Some": None,
@@ -124,8 +129,7 @@ CASES = {
     "12–16": None,
     "around 10": None,
     "9 or 16": None,
-    # --- shapes nobody writes, which the integer box could not hold ----------
-    "1.5 litres": None,
+    # --- shapes nobody writes, which the box could not hold -------------------
     "300–400 ml": None,
     "2.5 loaves": None,
 }
@@ -230,12 +234,11 @@ def test_every_published_makes_line_is_read(readings):
 
 
 def test_every_reading_starts_from_a_whole_number_or_a_range_of_one(readings):
-    """The box is an integer, over every real line, published and drafts.
+    """Every real line, published and drafts, reads to a box the page can show.
 
-    It shows a whole number, or a range of one ("5–6") for a figure on a
-    half. A `makes:` range reads as its lower number, so no real line starts
-    on a half; the half branch holds a reading that ever does to a shape the
-    page can show.
+    A count shows a whole number, or a range of one ("5–6") for a figure on a
+    half; a `makes:` range reads as its lower number, so no real line starts
+    on a half. A measure shows its figure as written: "about 1.5 l" is 1.5.
     """
     problems = []
     for text in sorted(set(PUBLISHED.values()) | set(DRAFTS.values())):
@@ -243,13 +246,16 @@ def test_every_reading_starts_from_a_whole_number_or_a_range_of_one(readings):
         if got is None:
             continue
         base = got["base"]
-        if base < 1 or (base * 2) != int(base * 2):
+        if got["kind"] == MEASURE:
+            if not base > 0 or got["box"] != str(base):
+                problems.append(f"{text!r}: measure {base} shown as {got['box']!r}")
+        elif base < 1 or (base * 2) != int(base * 2):
             problems.append(f"{text!r}: base {base}")
         elif base != int(base) and got["box"] != f"{int(base)}–{int(base) + 1}":
             problems.append(f"{text!r}: base {base} shown as {got['box']!r}")
         elif base == int(base) and got["box"].rstrip("+") != str(int(base)):
             problems.append(f"{text!r}: base {base} shown as {got['box']!r}")
-    assert not problems, "a `makes:` reading the integer box cannot hold:\n  " + "\n  ".join(problems)
+    assert not problems, "a `makes:` reading the box cannot hold:\n  " + "\n  ".join(problems)
 
 
 # ---- The half step: half a recipe, where the numbers halve sanely (§8.2) ----
@@ -335,12 +341,15 @@ GETS_A_HALF_STEP = {
     "ben-jerrys-sweet-cream-base-3", "bens-chocolate-ice-cream",
     # "1 batch": half a batch is offered where every line halves (#1089).
     "caramel", "cherry-glaze",
-    "chocolate-ganache", "delias-classic-pancakes", "five-spice-powder",
+    # `half_steps: true`: Helen's word that it scales by halves (§8.2).
+    "clementine-syllabub-cranberry",
+    "chocolate-ganache", "christmas-chutney-dates-cranberries-clementines", "delias-classic-pancakes", "five-spice-powder",
     "florentines", "gluten-free-crumble-topping", "grandmas-fairy-cakes",
     "henrys-blackberry-gelato-sicilian-style", "henrys-dark-chocolate-almond-truffles",
     "jerrys-chocolate-ice-cream", "macarons", "mixed-spice-powder",
     "mrs-nicholsons-creme-patissiere",
     "mrs-nicholsons-yorkshire-puddings", "pear-shrub",
+    "sticky-soy-miso-dipping-sauce",
     "sweet-potato-chocolate-brownies", "teriyaki-marinade-or-glaze", "teriyaki-sauce",
     "wagamama-teriyaki-sauce",
     "wagamama-yakitori-sauce",
@@ -392,10 +401,13 @@ def test_the_half_step_is_offered_only_where_halving_is_sane(verdicts, name):
 
 
 def test_the_published_recipes_offered_a_half_step_are_the_listed_ones(verdicts):
+    # As _plugins/food_shopping.rb does: `half_steps: true` is offered unjudged.
+    flagged = {"published:" + path.stem for path in (ROOT / "_food_recipes").glob("*.md")
+               if _front_matter(path).get("half_steps") is True}
     offered = {key.split(":", 1)[1] for key, v in verdicts.items()
-               if key.startswith("published:") and v["half"]["ok"]}
+               if key.startswith("published:") and (v["half"]["ok"] or key in flagged)}
     refused = {key.split(":", 1)[1]: v["half"]["why"] for key, v in verdicts.items()
-               if key.startswith("published:") and not v["half"]["ok"]}
+               if key.startswith("published:") and not (v["half"]["ok"] or key in flagged)}
     assert len(offered) + len(refused) > 30, (
         f"only {len(offered) + len(refused)} published `makes:` recipes were "
         f"judged; the scan has stopped finding them."

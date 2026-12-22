@@ -63,7 +63,7 @@ flowchart TD
     MP --> PF["HELEN PROOFREADS THE RENDERED PAGE<br/>jekyll-local /…/drafts/‹folder›/‹slug›/<br/>rewritten: true (hers) · proofread: true"]:::helen
     PF --> PROMO["PROMOTION (Helen, or Claude when she asks)<br/>re-check the gate · copy · byte-compare ·<br/>delete from private · baseline commit · PR"]:::claude
     PROMO --> MERGE["Helen merges → deploy"]:::helen
-    MERGE --> LIVE["_food_recipes/ · _cocktail_recipes/<br/>awaiting_fix: false AND proofread: true<br/>cocktails also rewritten: true"]:::live
+    MERGE --> LIVE["_food_recipes/ · _cocktail_recipes/<br/>awaiting_fix: false AND proofread: true<br/>cocktails also rewritten: true<br/>food also made_before: true"]:::live
 
     LIVE -->|"an agent edit"| TOUCH{"how big?"}:::claude
     TOUCH -->|"a word or a number"| ASK["ask Helen; she may grant<br/>no flip (move the baseline)"]:::helen
@@ -144,6 +144,8 @@ one stage on both sites.
 | folder | food | cocktails | means |
 |---|---|---|---|
 | `0-not-made/` | — | ✓ | temporary: drinks she has never made, wishlisted ones included. Not a stage, and no test requires it |
+| `0-christmas/` | ✓ | — | temporary: food she is planning for the family Christmases of 2026. Not a stage, and no test requires it |
+| `2026-11-19/` | ✓ | — | temporary: the non-Christmas recipes ingested on 19 November 2026, kept together for now. Not a stage, and no test requires it |
 | pool (the root) | ✓ | ✓ | ingested; nobody has touched it since |
 | `1-rewrite/` | ✓ | ✓ | she has picked it and will rewrite it next |
 | `2-make/` | ✓ | ✓ | readable enough to make from |
@@ -194,9 +196,13 @@ enforces it: food's `recipe` fixture includes every draft in `3-keep/` and
 in `tests/conftest.py`: a `QQ`, an estimated time, the tagline, group and
 spice order) are enforced in `4-promote/` only.
 
-Whenever a draft lands in `1-rewrite/`, `2-make/`, `3-keep/` or `4-promote/`,
-by her word or her hand, run `python3 scripts/promotion_qa.py <folder or
-path>`. It applies the same rules, in place, and sorts the findings: **FIX**
+**The same rules run at ingest** (`.claude/commands/ingest.md`, finishing
+pass), so their questions arrive with the batch's and `keep` raises nothing
+new. Helen: as few rounds as possible between ingestion and cooking, and
+between deciding to keep and publication. Whenever a draft lands in
+`1-rewrite/`, `2-make/`, `3-keep/` or `4-promote/`, by her word or her hand,
+run `python3 scripts/promotion_qa.py <folder or path>` again, for anything a
+rewrite has changed. It applies the same rules, in place, and sorts the findings: **FIX**
 (mechanical: fix it, in a commit of its own), **HELEN'S** (bring them in one
 list) and **AT 3-KEEP** (the empty note pair, `claude_rewritten`, a link to
 another draft: fine until `3-keep/`, a FIX there). A `2-make/` draft is also
@@ -247,8 +253,8 @@ Six steps, the same on both sites. This is the short version;
    thing wrong is `awaiting_fix: true` in a commit that says what; it is fixed
    between them, she re-reads, and the flag goes back.
 6. **Promotion.** Helen promotes a recipe herself, or asks Claude to. Claude never decides a file is ready and never moves one to the public repo unasked. The steps: re-check the gate at copy time, failing
-   closed (`awaiting_fix: false` and `proofread: true`, and on a cocktail
-   `rewritten: true`); copy into the public collection; byte-compare; delete
+   closed (`awaiting_fix: false` and `proofread: true`, on a cocktail
+   `rewritten: true`, and on food `made_before: true`, Helen's flag); copy into the public collection; byte-compare; delete
    from the private repo; move the baseline constant in a commit of its own
    and prove the guard still bites; check each page by name in the production
    build; run `python3 scripts/verify.py`; open the PR on `main`, naming any

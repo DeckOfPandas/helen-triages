@@ -8,7 +8,7 @@ prep_time: "30 mins plus 30 mins resting"
 cook_time: "20 mins"
 main_ingredients: ["ground almonds", "icing sugar", "cocoa powder", "egg whites", "mascarpone", "cream", "vanilla extract", "cream of tartar", "plain flour", "natural yoghurt", "double cream"]
 star_ingredient:
-tags: ["bakes", "showstopper", "sweet snack", "fiddly and fun"]
+tags: ["bakes", "showstopper", "sweet treat", "fiddly and fun"]
 ingredient_groups:
   - name: "vanilla biscuits"
     items:
@@ -72,6 +72,7 @@ notes:
     text: "As for all egg-white recipes, eggs more than a week old work best. The bowl must be perfectly clean and dry before starting. Wipe it out with lemon juice if in doubt."
 
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

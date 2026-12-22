@@ -1,11 +1,11 @@
 ---
-title: "Beef Wellington"
-tagline: "The ultimate showstopper. Two days of love for ten minutes of glory."
+title: "Gordon Ramsay's Two Half-Wellingtons"
+tagline: "The ultimate showstopper. Two days of love for ten minutes of glory. Increase the chance of glory by reading [the advice below](#cooking-wellingtons-to-temperature)."
 source: "Adapted from Gordon Ramsay's Ultimate Cookery Course"
 source_type: book
 serves: "4–6"
 prep_time: "1 hr 30 mins, plus overnight chilling"
-cook_time: "15–20 mins"
+cook_time: "25–35 mins"
 main_ingredients: ["beef fillets", "puff pastry", "wild mushrooms", "Parma ham", "Dijon mustard", "egg yolks", "red wine", "shallots", "beef stock", "thyme"]
 star_ingredient: "beef"
 tags: ["showstopper", "make-ahead", "fiddly and fun", "main", "knife and fork"]
@@ -13,7 +13,8 @@ tags: ["showstopper", "make-ahead", "fiddly and fun", "main", "knife and fork"]
 # centre (see the "Internal temperature" note below), but you know what
 # you've actually served here. Change the doneness key if it's not right;
 # see _data/food/internal_temperatures.yml for the other levels available.
-internal_temp_ref: beef.tender_roast
+internal_temp_ref: beef.joint.wellington
+cooking_methods: beef
 doneness: medium_rare
 ingredient_groups:
   - name: "wellington"
@@ -31,7 +32,6 @@ ingredient_groups:
       item: Parma ham
     - amount: "2"
       item: "egg yolks, beaten with 1 tbsp water and a pinch of salt"
-    - item: sea salt and freshly ground black pepper
   - name: "red wine sauce"
     items:
     - amount: "200 g"
@@ -76,7 +76,7 @@ method_groups:
   - name: "Cook and serve"
     steps:
       - "Score the pastry lightly, making sure not to cut through, and brush again with egg wash."
-      - "Bake at 180°C fan for 15–20 mins until the pastry is golden brown (check [internal temperatures chart](#doneness)). Rest for 10 mins before carving."
+      - "Bake at 180°C fan until the pastry is golden brown and the middle reads [42–44°C for medium rare](#doneness). Start checking at 15 mins and allow 25–35. Rest until it reads 54–57°C, about 10–15 mins, then carve."
       - step: "Reheat the sauce and serve alongside the sliced Wellington. Slice across the middle (across the grain) on a slight angle for maximal prettiness."
 method_short:
   - "Wrap and chill, sear, duxelle, assemble, sauce, cook."
@@ -86,7 +86,32 @@ notes:
   - label: "Portion size"
     text: "In theory this serves four, but fillet is rich...and also expensive. Two Wellingtons may feed six comfortably if there are generous sides. Helen, Simon, Patrick and Lauren once happily shared just one, but then there were two different kinds of potato Dauphinoise on the table at the time, so."
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
 ---
+
+<h2 class="recipe-section-heading" id="cooking-wellingtons-to-temperature"><span class="section-heading-text">Cooking Wellingtons to temperature</span></h2>
+
+- **Cook from fridge-cold, spaced well apart.** Bake at 180°C fan. The cook time above is Mr Ramsay being optimistic: allow 25–35 mins, but watch the probe from 15.
+- **Probe the slimmest one.** Push the probe in through one end, along the middle. Go by the lowest sensor.
+- **At 35°C, check the pastry.** If it's still pale, turn the oven up to 220°C fan.
+- **At 38°C, take it out for rare.** Check the other Wellingtons with an instant-read thermometer, and pull each when they hit the target temperature. For other doneness levels, see [the Wellington section of the temperature chart](#doneness).
+- **Rest with the probe in, and slice at 50°C.** That's probably after 10–15 mins. Slicing stops carryover almost completely.
+
+<h2 class="recipe-section-heading"><span class="section-heading-text">In pursuit of crispy bottoms</span></h2>
+<p class="recipe-section-subtitle">a.k.a. I've been watching GBBO</p>
+
+- **Dry the filling and chill everything.**
+  - Cook the duxelles bone-dry, and blot with kitchen paper at the end.
+  - After searing, wrap the fillet firmly and chill it straight away.
+  - Chill the ham-wrapped fillet before the pastry goes on, and again after, so the butter in the pastry is cold enough to puff.
+- **Add a moisture barrier.**
+  - The Parma ham in this recipe already does the job.
+  - Adding a thin layer of pâté, or crêpes as per the French version, gives any moisture somewhere to go before it reaches the pastry.
+- **Bake from underneath like you mean it.**
+  - Trim the pastry so the seam underneath isn't a double layer.
+  - Heat a heavy tray while the oven preheats, and slide the Wellingtons on using a sheet of baking paper, to spare the fingertips.
+  - Blind-baking the base is an option in theory. But let's be realistic.
+- **Rest them on a rack, not a board.** Otherwise the base steams itself soggy.

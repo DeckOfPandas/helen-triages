@@ -1,6 +1,7 @@
 ---
 title: "Stuffed Rib of Beef"
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
@@ -10,7 +11,8 @@ source_type: author
 serves: "7"
 prep_time: "45 mins"
 cook_time: "1 hr 45 mins"
-internal_temp_ref: beef.tender_roast
+internal_temp_ref: beef.joint.hot_oven
+cooking_methods: beef
 main_ingredients: ["rib of beef", "baby spinach", "portobello mushrooms", "tarragon", "breadcrumbs", "lemon thyme", "English mustard powder", "carrots", "parsnips", "egg yolk"]
 star_ingredient: "beef"
 tags: ["showstopper", "fiddly and fun", "main", "knife and fork"]
@@ -26,7 +28,6 @@ ingredient_groups:
     - amount: "6"
       item: "parsnips, peeled and halved lengthways"
     - item: olive oil
-    - item: sea salt and freshly ground black pepper
   - name: "stuffing"
     items:
     - amount: "1"
@@ -58,10 +59,13 @@ method_groups:
       - "Ease the meat apart and push the stuffing in. Any excess goes in a small covered dish, baked for the last 10–15 mins. Tie string horizontally round the meat and vertically between the ribs."
       - "Mix the mustard powder with salt, pepper and enough olive oil to make a thin paste, and rub it into the meat."
       - "Put the carrots and parsnips in the tin, drizzle with olive oil, and sit the beef on top. Roast at 230°C fan for 15 mins to brown."
-      - "Drop to 180°C fan and roast for about 15 mins per 450 g, plus 15 mins for rare or 20–30 for medium rare (check [internal temperatures chart](#doneness)). Take the vegetables out after 35 mins."
+      - "Drop to 180°C fan and roast for about 15 mins per 450 g, plus 15 mins for rare or 20–30 for medium rare, until the middle reads [42–44°C for rare](#doneness) or [46–48°C for medium rare](#doneness). Take the vegetables out after 35 mins."
       - "Cover loosely with foil and rest for at least 20 mins, up to 45."
       - "Return the vegetables to the oven for 15 mins to finish."
       - "Untie the beef, slice away the rib bones, and carve. Serve with the stuffing and vegetables."
 method_short:
   - ""
+notes:
+  - label: "Safety advisory"
+    text: "For rare or medium rare temperatures, the raw egg yolk in the stuffing won't cook through. You could cook the stuffing separately if this is worrying."
 ---

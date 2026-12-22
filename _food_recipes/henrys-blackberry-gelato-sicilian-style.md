@@ -1,6 +1,7 @@
 ---
 title: "Henry's Sicilian-Style Blackberry Gelato"
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
@@ -34,7 +35,7 @@ ingredient_groups:
     - amount: "30 g"
       item: "golden granulated sugar"
     - amount: "1 tbsp"
-      item: "fresh lemon juice"
+      item: "freshly squeezed lemon juice"
 method_groups:
   - name: "purée"
     steps:

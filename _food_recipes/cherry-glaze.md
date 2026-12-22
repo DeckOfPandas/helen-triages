@@ -14,12 +14,12 @@ ingredient_groups:
     items:
     - amount: "3 tbsp"
       item: honey
-    - amount: "1½ tbsp"
-      item: dark soy sauce
     - amount: "3 tbsp"
       item: red wine vinegar
     - amount: "150 ml"
       item: chicken stock
+    - amount: "1½ tbsp"
+      item: dark soy sauce
     - amount: "1 cup"
       item: "cherries, pitted and halved"
 method:
@@ -33,6 +33,7 @@ notes:
   - label: "Frozen cherries"
     text: "If using frozen cherries, thaw and strain them ahead to get rid of the spare water."
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

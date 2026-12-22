@@ -1,6 +1,7 @@
 ---
 title: "Coq au Sauternes"
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
@@ -23,7 +24,6 @@ ingredient_groups:
       item: "salted butter"
     - amount: "1 tbsp"
       item: "groundnut oil"
-    - item: "salt and white pepper"
   - name: "braise"
     items:
     - amount: "4 (about 200 g)"

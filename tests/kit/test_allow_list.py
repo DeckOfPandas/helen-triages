@@ -32,16 +32,6 @@ REVIEWED_OPEN_RULES = {
     "Bash(git check-ignore *)",
     "Bash(git commit -F *)",
     "Bash(git add -- *)",
-    "Bash(sh scripts/gh-agent.sh issue list *)",
-    "Bash(sh scripts/gh-agent.sh issue view *)",
-    "Bash(sh scripts/gh-agent.sh issue comment *)",
-    "Bash(sh scripts/gh-agent.sh issue create *)",
-    "Bash(sh scripts/gh-agent.sh issue edit *)",
-    "Bash(sh scripts/gh-agent.sh pr list *)",
-    "Bash(sh scripts/gh-agent.sh pr view *)",
-    "Bash(sh scripts/gh-agent.sh pr diff *)",
-    "Bash(sh scripts/gh-agent.sh pr create *)",
-    "Bash(sh scripts/gh-agent.sh pr comment *)",
     "Bash(sh scripts/gh-read.sh *)",
     "Bash(sh scripts/gh-write.sh *)",
     "Bash(sh scripts/github-public-status.sh *)",
@@ -154,8 +144,8 @@ def test_pytest_is_allowed_only_without_arguments():
 
 def test_no_allow_rule_runs_a_tmp_script():
     """A tmp/ script keeps asking. It is code nobody has reviewed, and the
-    checker sees only its name -- it could read outside the project, which
-    `blockReadsOutsideWorkingDirectories` exists to stop."""
+    checker sees only its name -- it could read Claude's login, and
+    guard-secret-reads.py sees only a command's own words, not a script's."""
     for rule in _rules("allow"):
         assert "tmp/" not in rule, rule
 

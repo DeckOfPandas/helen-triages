@@ -110,6 +110,7 @@ NOT_FOR_DRAFTS = {
     "test_soy_sauce_as_tamari_alternative_specifies_dark_or_light":
         "content judgement; 4 drafts",
     "test_sugar_specifies_type": "content judgement; 117 drafts",
+    "test_yoghurt_specifies_type": "content judgement, checked at promotion",
     "test_unsalted_butter_has_salt_or_a_note": "content judgement; 19 drafts",
     "test_vinegar_specifies_type": "content judgement; 19 drafts",
     "test_oven_temperature_says_fan":
@@ -122,6 +123,9 @@ NOT_FOR_DRAFTS = {
         "test_no_estimated_time_reaches_promotion holds them at 4-promote/",
     "test_ingredient_group_order_matches_title": "6 drafts; flag-only for recipes too",
     "test_spice_order_within_group": "16 drafts; content judgement, MANUAL 10",
+    "test_no_bare_seasoning_line":
+        "content judgement, tidied as each draft comes through (#1548); "
+        "the staged drafts already run it as `recipe`",
     "test_no_oven_conversions":
         "20 drafts, and it fires on exactly the un-rewritten QQ source text "
         "the marker exists to protect -- stripping a gas mark there is editing "
@@ -136,7 +140,7 @@ NOT_FOR_DRAFTS = {
     "test_required_field_present":
         "the draft twin checks key presence only, deliberately, without the "
         "'and it must be written' half",
-    "test_meta_block_is_exactly_the_three_flags_in_order":
+    "test_meta_block_is_exactly_the_four_flags_in_order":
         "5 drafts, down from 341 -- the #429 migration landed 2026-08-29 and "
         "this is no longer a TODO. Three legitimately carry claude_rewritten, "
         "which #418 allows on a draft and this rule forbids outright; two have "
@@ -146,6 +150,7 @@ NOT_FOR_DRAFTS = {
         "wiring a temperature is wasted work until Helen has cooked it "
         "(MANUAL 14); the test catches each draft on the day it is promoted",
     "test_doneness_names_a_real_level": "same reasoning as internal_temp_ref",
+    "test_temp_this_recipe_names_something_its_chart_draws": "same reasoning as internal_temp_ref",
     "test_no_recipe_says_cooking_temperatures":
         "0 drafts; about a published page's own cross-link wording",
     "test_title_and_slug_dont_diverge":
@@ -321,6 +326,20 @@ def test_number_ranges_use_en_dashes(draft):
     _st.test_number_ranges_use_en_dashes(draft)
 
 
+def test_a_measurement_before_a_noun_is_hyphenated(draft):
+    """"3-cm chunks", not "3 cm chunks": Helen's copyediting. A `QQ original`
+    line keeps the source's words; `tidy_drafts.py --only cm` fixes the rest.
+    """
+    from conftest import _QQ_LINE
+    bad = [line.strip()[:70] for line in draft.path.read_text(encoding="utf-8").split("\n")
+           if not _QQ_LINE.match(line) and not _st.CM_AMOUNT_LINE.match(line)
+           and _st.CM_ADJECTIVE.search(line)]
+    assert not bad, (
+        f"{where_draft(draft)} writes a measurement before a noun without its "
+        f"hyphen: {bad}. Run `python3 scripts/tidy_drafts.py --site food --only cm --apply`."
+    )
+
+
 def test_weight_is_in_the_amount_not_the_item(draft):
     _st.test_weight_is_in_the_amount_not_the_item(draft)
 
@@ -330,7 +349,8 @@ def test_meta_fields_are_nested_not_top_level(draft):
 
 
 def test_meta_block_complete(draft):
-    """A draft's `meta:` is a mapping carrying `rewritten` and `proofread`.
+    """A draft's `meta:` carries `made_before`, `rewritten` and `proofread`,
+    and `made_before` is a real boolean: the local "untried" filter reads it.
 
     Narrower than the recipe version, which also requires `awaiting_fix`: that
     flag fails closed and is Helen's to set, so a draft may not have one yet.
@@ -340,8 +360,12 @@ def test_meta_block_complete(draft):
     assert isinstance(meta, dict), (
         f"{where_draft(draft)} has no `meta:` block, or it is not a mapping."
     )
-    missing = [f for f in ("rewritten", "proofread") if f not in meta]
+    missing = [f for f in ("made_before", "rewritten", "proofread") if f not in meta]
     assert not missing, f"{where_draft(draft)} `meta:` is missing {missing}."
+    assert isinstance(meta["made_before"], bool), (
+        f"{where_draft(draft)} has `meta.made_before: {meta['made_before']!r}`; "
+        f"write an unquoted true or false."
+    )
 
 
 def test_meta_sits_directly_under_the_title(draft):
@@ -380,7 +404,7 @@ _MAIN_WORDS = {
             r"|cognac|rum|cider|beer|stout|mirin|sake",
 }
 _BAKE_STAPLES = {"flour", "butter", "eggs", "sugar"}
-_BAKE_TAGS = {"bakes", "dessert", "sweet snack"}
+_BAKE_TAGS = {"bakes", "dessert", "sweet treat"}
 # Where the word names something else.
 _NOT_THE_WORD = re.compile(
     r"\b(?:butter beans?|peanut butter|nut butter|almond butter|cocoa butter"
@@ -572,19 +596,22 @@ def test_a_draft_slug_drops_and_and_with(draft):
 def test_a_draft_has_a_notes_slot_and_no_unlabelled_note(draft):
     """Every draft has a notes slot, and a note with text has a label (#1258).
 
-    `notes: []` is not allowed on a draft: it carries at least the empty pair,
-    which neither layout prints. Imported text is labelled `QQ`, so
+    `notes: []` is not allowed on a draft before 3-keep/: it carries at least
+    the empty pair, which neither layout prints. Imported text is labelled `QQ`, so
     `test_no_qq_placeholder` holds the recipe back until Helen has read it.
     `scripts/tidy_drafts.py --only notes` writes both.
     """
     notes = draft.fm.get("notes")
-    assert notes, (
+    # From 3-keep/ on the published rules hold, and they refuse the empty
+    # pair (test_note_dicts_have_label_and_text), so no notes is allowed there.
+    staged = {"3-keep", "4-promote"} & set(draft.path.parts)
+    assert notes or staged, (
         f"{where_draft(draft)} has `notes: {notes!r}`, so there is nowhere to "
         f"type a note without recalling the YAML shape. Write the empty pair "
         f'-- `- label: ""` / `text: ""` -- or run '
         f"`python3 scripts/tidy_drafts.py --only notes --apply`."
     )
-    for i, note in enumerate(notes, 1):
+    for i, note in enumerate(notes or [], 1):
         if not isinstance(note, dict):
             continue                    # the test above names this one
         assert not note.get("text") or note.get("label"), (
@@ -647,6 +674,22 @@ def test_no_ampersand_in_title(draft, taxonomy):
 
 def test_citrus_is_measured_not_squeezed(draft):
     _st.test_citrus_is_measured_not_squeezed(draft)
+
+
+def test_weight_is_in_the_amount_not_the_item(draft):
+    _st.test_weight_is_in_the_amount_not_the_item(draft)
+
+
+def test_spoon_leads_its_metric_bracket(draft):
+    _st.test_spoon_leads_its_metric_bracket(draft)
+
+
+def test_one_thing_is_not_each(draft):
+    _st.test_one_thing_is_not_each(draft)
+
+
+def test_citrus_juice_is_freshly_squeezed(draft):
+    _st.test_citrus_juice_is_freshly_squeezed(draft)
 
 
 def test_spellings(draft):
@@ -775,3 +818,7 @@ def test_drink_links_resolve_in_drafts(draft):
         f"{where_draft(draft)} links to drink(s) {broken}, which exist in "
         f"neither _cocktail_recipes/ nor _cocktail_drafts/."
     )
+
+
+def test_half_steps_is_true_on_a_makes_recipe(draft):
+    _st.test_half_steps_is_true_on_a_makes_recipe(draft)

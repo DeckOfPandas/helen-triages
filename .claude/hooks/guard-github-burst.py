@@ -2,10 +2,11 @@
 """Refuse a burst of GitHub issue or PR creations.
 
 GitHub flags an account that creates many issues or PRs in a short time as
-spam, and then hides everything it ever wrote from everyone else. This logs
-creations and refuses one within MIN_GAP of the last, or one that would make
-more than MAX_ISSUES_PER_DAY issues or MAX_PRS_PER_DAY PRs in 24 hours. The
-gap counts issues and PRs together. A command that creates two is refused.
+spam, and then hides everything it ever wrote from everyone else. GitHub
+publishes no limit, so this only spaces them out: it logs creations, issues
+and PRs together, and refuses one too soon after the last. After QUIET with
+nothing created, a second may follow the first in QUICK_GAP; every other
+creation waits MIN_GAP. A command that creates two is refused.
 
 A creation is any of: `scripts/gh-write.sh pr-create` or `issue-create`;
 `issue create` or `pr create` through `scripts/gh-agent.sh` or bare `gh`; and
@@ -21,7 +22,8 @@ The log is CREATION_LOG under the Claude Code config directory, so every
 session and worktree in the container shares one count, it survives a restart
 of the container, and it lies outside the working directory. A creation is
 counted when this allows it, before it runs: one that then fails still
-counts, which errs towards fewer.
+counts, which errs towards fewer. One gh-write.sh is sure to refuse, its
+repo named as owner/repo, is refused here instead, and not counted.
 
 Invoked as `python3 <path>` so it needs no execute bit.
 """
@@ -34,10 +36,10 @@ import re
 import sys
 import time
 
-MIN_GAP = 5 * 60
-MAX_ISSUES_PER_DAY = 20
-MAX_PRS_PER_DAY = 20
-DAY = 24 * 60 * 60
+QUICK_GAP = 30
+MIN_GAP = 2 * 60
+QUIET = 10 * 60
+DAY = 24 * 60 * 60              # how long the log keeps an entry
 CREATION_LOG = os.path.join("claude-kit", "github-creations.log")
 
 _GH = r"(?:^|[\s/;&|(`])"
@@ -46,6 +48,7 @@ CREATIONS = [
     re.compile(_GH + r"(?:gh|gh-agent\.sh)\s+(?:-\S+\s+)*(issue|pr)\s+create\b"),
 ]
 GH_API = re.compile(_GH + r"(?:gh|gh-agent\.sh)\s+api\b[^\n;&|]*")
+OWNER_SLASH_REPO = re.compile(r"gh-write\.sh\s+(?:pr-create|issue-create)\s+['\"]?([^\s'\"/]+/[^\s'\"]+)")
 POST = re.compile(r"(?:-X|--method)(?:\s+|=)['\"]?POST\b", re.IGNORECASE)
 COLLECTION = re.compile(r"/(issues|pulls)(?![\w/-])")
 _SCRIPT_INTERPRETERS = {"sh", "bash", "dash", "python3", "python", "ruby", "node", "perl"}
@@ -111,7 +114,21 @@ def _recent(lines: list[str], now: float) -> list[tuple[float, str]]:
     return kept
 
 
+def _span(seconds: int) -> str:
+    return f"{seconds} seconds" if seconds < 60 else f"{seconds // 60} minutes"
+
+
+def gap_needed(stamps: list[float]) -> int:
+    """QUICK_GAP when the creation before the last came after QUIET, else MIN_GAP."""
+    stamps = sorted(stamps)
+    if len(stamps) < 2 or stamps[-1] - stamps[-2] >= QUIET:
+        return QUICK_GAP
+    return MIN_GAP
+
+
 def _when(seconds: float) -> str:
+    if seconds < 60:
+        return f"{int(seconds) + 1} seconds"
     minutes = max(1, int(seconds // 60) + 1)
     if minutes < 90:
         return f"{minutes} minute{'s' if minutes != 1 else ''}"
@@ -144,7 +161,7 @@ def judge(kinds: list[str], now: float) -> str | None:
     if len(kinds) > 1:
         return (
             f"BLOCKED: this one command creates {len(kinds)} GitHub issues or "
-            f"PRs; the limit is one every {MIN_GAP // 60} minutes. {SPAM}\n\n"
+            f"PRs; they must be spaced out. {SPAM}\n\n"
             f"{BATCH_ADVICE}\n\nWHAT TO DO NOW: make one creation per call."
         )
     path = log_path()
@@ -153,27 +170,20 @@ def judge(kinds: list[str], now: float) -> str | None:
         fcntl.flock(handle, fcntl.LOCK_EX)
         handle.seek(0)
         entries = _recent(handle.read().splitlines(), now)
-        latest = max((stamp for stamp, _ in entries), default=None)
-        if latest is not None and now - latest < MIN_GAP:
+        stamps = [stamp for stamp, _ in entries]
+        latest = max(stamps, default=None)
+        gap = gap_needed(stamps)
+        if latest is not None and now - latest < gap:
             return (
                 f"BLOCKED: a GitHub issue or PR was created less than "
-                f"{MIN_GAP // 60} minutes ago, and the limit is one every "
-                f"{MIN_GAP // 60} minutes. {SPAM}\n\n{BATCH_ADVICE}\n\n"
+                f"{_span(gap)} ago. After {QUIET // 60} quiet minutes a second "
+                f"may follow in {_span(QUICK_GAP)}; otherwise each waits "
+                f"{_span(MIN_GAP)}. {SPAM}\n\n{BATCH_ADVICE}\n\n"
                 "WHAT TO DO NOW: fold this into an issue or PR that already "
                 "exists, or wait. The next slot opens in about "
-                f"{_when(latest + MIN_GAP - now)}."
+                f"{_when(latest + gap - now)}."
             )
-        kind = kinds[0]
-        limit = MAX_PRS_PER_DAY if kind == "PR" else MAX_ISSUES_PER_DAY
-        same = [stamp for stamp, logged in entries if logged == kind]
-        if len(same) >= limit:
-            return (
-                f"BLOCKED: {len(same)} {kind}s have been created on GitHub in "
-                f"the last 24 hours, and the limit is {limit}. {SPAM}\n\n"
-                f"{BATCH_ADVICE}\n\nWHAT TO DO NOW: tell the human. The next "
-                f"{kind} slot opens in about {_when(min(same) + DAY - now)}."
-            )
-        entries.append((now, kind))
+        entries.append((now, kinds[0]))
         handle.seek(0)
         handle.truncate()
         handle.write("".join(f"{int(stamp)} {kind}\n" for stamp, kind in entries))
@@ -206,6 +216,14 @@ def main() -> int:
     kinds = creations_in(command)
     if not kinds:
         return 0
+    owned = OWNER_SLASH_REPO.search(command)
+    if owned:
+        # gh-write.sh refuses an owner/ prefix; counted, the slot would be lost.
+        return _deny(
+            f"BLOCKED, and not counted: gh-write.sh takes a bare repo name, "
+            f"so '{owned.group(1)}' is refused before anything is created.\n\n"
+            f"WHAT TO DO NOW: run it again with '{owned.group(1).rsplit('/', 1)[-1]}'."
+        )
     try:
         reason = judge(kinds, time.time())
     except OSError as error:

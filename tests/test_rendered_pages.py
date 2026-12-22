@@ -40,13 +40,13 @@ from conftest import FRONT_MATTER  # noqa: E402  (the cross-recipe links, below)
 # builds read those directories, and so does a concurrent pytest (#1153).
 # The copy carries whatever drafts collections the machine has; `.git`, the
 # caches and the tooling directories are left out.
-_COPY_IGNORE = shutil.ignore_patterns(
-    ".git", "tmp", "_site", "node_modules", ".claude", "__pycache__",
-    ".pytest_cache", ".jekyll-cache")
+_COPY_IGNORE = (".git", "tmp", "_site", "node_modules", ".claude", "__pycache__",
+                ".pytest_cache", ".jekyll-cache")
+DRAFTS_COLLECTIONS = ("_food_drafts", "_cocktail_drafts")
 
 
 @contextlib.contextmanager
-def built_with_fixtures(name, files, local=False):
+def built_with_fixtures(name, files, local=False, drafts=True):
     """Build the site from a copy of the tree, plus `files`.
 
     `files` maps a repo-relative path to its text. Yields the output directory;
@@ -54,15 +54,19 @@ def built_with_fixtures(name, files, local=False):
 
     Production config alone unless `local=True`, which adds `_config_local.yml`
     for a question only the local build can answer: the production gate removes
-    a held-back dish before the index renders (#1201).
+    a held-back dish before the index renders (#1201). A local build renders
+    every draft through its layout, about a minute, so `drafts=False` leaves
+    them out of the copy for a test that reads none.
     """
     _require_bundler()
     src = ROOT / "tmp" / f"_fixture_src_{name}"
     out = ROOT / "tmp" / f"_fixture_out_{name}"
     shutil.rmtree(src, ignore_errors=True)
     shutil.rmtree(out, ignore_errors=True)
+    ignore = _COPY_IGNORE if drafts else _COPY_IGNORE + DRAFTS_COLLECTIONS
     try:
-        shutil.copytree(ROOT, src, ignore=_COPY_IGNORE, symlinks=True)
+        shutil.copytree(ROOT, src, ignore=shutil.ignore_patterns(*ignore),
+                        symlinks=True)
         for relpath, text in files.items():
             target = src / relpath
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -181,75 +185,128 @@ def chart_of(html: str) -> str:
     return html[html.index('id="doneness"'):]
 
 
-def rows(fragment: str) -> list[tuple[str, str]]:
-    """(label, value) for each chart row, in order."""
-    labels = [re.sub(r"<[^>]+>", "", l).strip()
-              for l in re.findall(r'class="tc-row-label">(.*?)</div>', fragment, re.S)]
-    values = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", v)).strip()
-              for v in re.findall(r'class="tc-value"[^>]*>(.*?)</div>', fragment, re.S)]
-    return list(zip(labels, values))
+def _text(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
+
+
+def rows(fragment: str) -> list[tuple[str, list[str]]]:
+    """(label, the figures beside its bars) for each chart head, in order. The
+    head carries the name alone; each figure reads "out-at → rests-to"."""
+    out = []
+    for block in fragment.split('class="tc-head')[1:]:
+        label = re.search(r'class="tc-row-label">(.*?)</span>', block, re.S).group(1)
+        figs = re.findall(r'class="tc-fig">(.*?)</span>', block, re.S)
+        out.append((_text(label.split('<span class="tc-suggested"')[0]), [_text(f) for f in figs]))
+    return out
+
+
+def chart_lines(fragment: str) -> list[tuple[str, str]]:
+    """(the line's markup before its figure, the figure) for each bar line."""
+    return [(track, _text(fig)) for track, fig in
+            re.findall(r'class="tc-line[ "](.*?)<span class="tc-fig">(.*?)</span>', fragment, re.S)]
 
 
 # --- the leak ----------------------------------------------------------------
 
 def test_only_tough_cuts_are_labelled_tender_at(site):
     """`{% assign %}` in an include writes to the including PAGE's scope, so a
-    `prefix` set on one row is still set on the next. Only the tough cuts and
-    the All summary may say "tender at".
+    prefix set on one head is still set on the next. Only the nodes that hold
+    a `tender` figure may say "tender at".
     """
     html = page(site, "/food/reference/internal-temperatures/")
-    labelled = [(l, v) for l, v in rows(html) if v.startswith("tender at")]
-    assert len(labelled) == 5, (
-        f"expected exactly 5 rows to say 'tender at' (beef's tough cuts, pork's, "
-        f"lamb's and venison's slow-cooked, and the All summary), found "
-        f"{len(labelled)}: {labelled}"
-    )
+    labelled = sorted(l for l, figs in rows(html) if any(f.startswith("tender at") for f in figs))
+    assert labelled == ["Beef, lamb, pork, venison", "Legs and thighs, on their own",
+                        "Legs, on their own", "Poultry legs, on their own", "Slow-cooked"], labelled
 
 
-# --- the safety zone ---------------------------------------------------------
+# --- the official line ---------------------------------------------------------
 
-def test_the_safety_zone_renders_where_the_data_says(site):
-    """The shaded zone is present, at the node's `safety_min` rather than a
-    number written into the markup."""
-    data = temps()
-    for url, node in (
-        ("/food/recipes/teriyaki-salmon/", data["fish"]["salmon"]),
-        ("/food/reference/internal-temperatures/", data["pork"]["roasting"]),
-    ):
-        html = page(site, url)
-        fragment = chart_of(html) if "recipes" in url else html
-        found = re.findall(r'class="tc-unsafe" style="--t:(\d+);', fragment)
-        assert str(node["safety_min"]) in found, (
-            f"{url}: expected a shaded zone at {node['safety_min']}°C, found {found or 'none'}"
-        )
+def official_lines(fragment: str) -> list[tuple[str, str]]:
+    """(temp, "shaded" or "line") for each official line drawn."""
+    return [(t, "shaded" if s else "line") for s, t in
+            re.findall(r'class="tc-official( tc-official--shaded)?" style="--t:(\d+);', fragment)]
 
 
-def test_a_protein_with_no_threshold_shades_nothing(site):
-    """The inverse, and it matters as much: UK guidance treats pink beef as fine,
-    so a beef page implying otherwise would be its own kind of wrong."""
+def test_the_official_line_renders_where_the_data_says(site):
+    """The lines are drawn from the data's `official_line`, not written into
+    the markup: shaded for pork and salmon, a bare line on a joint that can
+    be rolled, and none on a cut that cannot (Wellington, rack, loin)."""
+    lines = temps()["official_line"]
+    ref = page(site, "/food/reference/internal-temperatures/")
+    between = lambda a, b: ref[ref.index(f'id="{a}"'):ref.index(f'id="{b}"')]
+    salmon = chart_of(page(site, "/food/recipes/teriyaki-salmon/"))
+    shaded, rolled = (str(lines["all"]["temp"]), "shaded"), (str(lines["rolled"]["temp"]), "line")
+    assert official_lines(between("pork", "ham")) == [shaded, shaded]
+    assert official_lines(between("beef-tender-roasting-cuts", "beef-wellington")) == [rolled]
+    assert official_lines(between("beef-wellington", "lamb")) == []
+    assert official_lines(between("lamb", "lamb-rack")) == [rolled]
+    assert official_lines(between("lamb-rack", "venison-tender-roasting-cuts")) == []
+    assert official_lines(between("venison-tender-roasting-cuts", "venison-loin")) == [rolled]
+    assert official_lines(between("venison-loin", "pork")) == []
+    assert official_lines(salmon) == [(str(lines["us_fish"]["temp"]), "shaded")]
+    assert lines["us_fish"]["label"] in salmon
+
+
+def test_a_recipe_draws_no_rolled_line(site):
+    """A recipe page draws `all` and `us_fish` but not `rolled`: none of the
+    wired roasts is rolled, and pink beef is fine by the UK advice."""
     fragment = chart_of(page(site, "/food/recipes/roast-beef-fillet/"))
-    assert "tc-unsafe" not in fragment, "beef has no safety threshold and must not shade"
+    assert official_lines(fragment) == [], "a beef recipe must not draw a line"
 
 
 # --- the chart says what the data says ---------------------------------------
 
 def test_a_recipe_chart_draws_every_level_once(site):
-    data = temps()
+    data = temps()["beef"]["joint"]
     fragment = chart_of(page(site, "/food/recipes/roast-beef-fillet/"))
     drawn = rows(fragment)
-    levels = data["beef"]["tender_roast"]["doneness"]
-    assert len(drawn) == len(levels), f"{len(levels)} levels in the data, {len(drawn)} drawn"
-    for (_, value), spec in zip(drawn, levels.values()):
-        assert spec["out_at"] in value, f"row {value!r} doesn't show its own out-at figure"
+    assert [l.lower() for l, _ in drawn] == [k.replace("_", " ") for k in data["rests_to"]]
+    deg = lambda p: f"{p[0]}°C+" if p[1] is None else f"{p[0]}–{p[1]}°C"
+    for (_, figs), (level, rests) in zip(drawn, data["rests_to"].items()):
+        assert figs == [f"{deg(data['out_at']['hot_oven'][level])} → {deg(rests)}"], figs
+
+
+def test_a_cut_with_its_own_chart_links_to_it(site):
+    """Wellington has its own chart, so its recipe's "more temperatures" goes
+    there and not to the roasting joints' chart above it."""
+    html = page(site, "/food/recipes/gordon-ramsays-two-half-wellingtons/")
+    assert "internal-temperatures/#beef-wellington" in chart_of(html)
+
+
+_WEIGHT_LINE = re.compile(
+    r'class="recipe-scale-weight">See <a href="[^"]*/food/reference/cooking-methods-and-timings/'
+    r'\?protein=([a-z-]+)">cooking methods and timings</a> to cook a different weight\.')
+
+
+def test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler(site):
+    """Every recipe whose `cooking_methods:` is a calculator entry says where
+    to cook a different weight, at that entry; fish, which the page lists but
+    never weighs, and an unwired recipe say nothing (DECISIONS §5)."""
+    entries = yaml.safe_load(
+        (ROOT / "_data" / "food" / "cooking_methods.yml").read_text(encoding="utf-8"))
+    checked = {"with": 0, "without": 0}
+    for md in sorted((ROOT / "_food_recipes").glob("*.md")):
+        built = site / "food" / "recipes" / md.stem / "index.html"
+        if not built.exists():
+            continue
+        fm = yaml.safe_load(md.read_text(encoding="utf-8").split("---")[1]) or {}
+        found = _WEIGHT_LINE.findall(built.read_text(encoding="utf-8"))
+        if fm.get("cooking_methods") in entries:
+            assert found == [fm["cooking_methods"]], f"{md.stem}: {found}"
+            checked["with"] += 1
+        else:
+            assert not found, f"{md.stem} links a weight it cannot look up: {found}"
+            checked["without"] += 1
+    assert checked["with"] >= 10 and checked["without"] >= 10, checked
 
 
 def test_exactly_one_level_is_marked_as_the_recipes_own(site):
-    """`doneness:` in front matter decides which row is marked. A typo resolves
-    to nothing and the chart recommends nothing, silently — which is why
-    test_doneness_names_a_real_level exists, and this is the other half of it."""
+    """`doneness:` in front matter decides which head is marked. A typo
+    resolves to nothing and the chart recommends nothing, silently, which is
+    why test_doneness_names_a_real_level exists; this is the other half."""
     fragment = chart_of(page(site, "/food/recipes/roast-beef-fillet/"))
-    marked = re.findall(r'class="tc-row tc-row--suggested"', fragment)
-    assert len(marked) == 1, f"expected 1 suggested row, found {len(marked)}"
+    marked = re.findall(r'class="tc-head tc-head--suggested"', fragment)
+    assert len(marked) == 1, f"expected 1 suggested head, found {len(marked)}"
     assert "this recipe" in fragment
 
 
@@ -450,18 +507,23 @@ def test_every_icon_partial_class_has_a_styled_base(site):
     )
 
 
-def test_every_chart_row_draws_its_filled_bar(site):
-    """Every chart row draws the filled bar that carries its figure; the tests
-    above assert on the label, value and zone around it, never on the mark."""
-    for url in ("/food/reference/internal-temperatures/", "/food/recipes/roast-beef-fillet/"):
+def test_every_chart_line_draws_its_bar(site):
+    """Every line with a figure to act on draws its bar ("not advised", a
+    bare "rests to" and venison's "braise it instead" draw none), and every head is followed by a block that
+    draws something. The salmon recipe's ref names no way of cooking, so its
+    chart draws every way the node has."""
+    for url in ("/food/reference/internal-temperatures/", "/food/recipes/roast-beef-fillet/",
+                "/food/recipes/teriyaki-salmon/"):
         html = page(site, url)
         fragment = chart_of(html) if "recipes" in url else html
-        row_count = len(re.findall(r'class="tc-row[ "]', fragment))
-        bars = len(re.findall(r'class="tc-out-at"', fragment))
-        assert row_count and bars == row_count, (
-            f"{url}: {row_count} chart rows but {bars} filled bars — "
-            f"every row must draw the figure it is about"
-        )
+        lines = chart_lines(fragment)
+        assert lines, f"{url}: no chart lines"
+        barless = [fig for track, fig in lines
+                   if not fig.startswith(("not advised", "rests to", "braise it instead")) and 'class="tc-out-at"' not in track]
+        assert not barless, f"{url}: these figures have no bar: {barless}"
+        heads = len(re.findall(r'class="tc-head', fragment))
+        blocks = len(re.findall(r'class="tc-lines', fragment))
+        assert heads == blocks, f"{url}: {heads} heads, {blocks} blocks"
 
 
 # --- every text control has a piece of state behind it (#274) ----------------
@@ -475,6 +537,11 @@ CONTROL_STATE_FIELDS = {
     "exclude-search-box": "isExcludeSearching",
 }
 
+# Text boxes on the index that filter nothing, so have no field to clear.
+NOT_FILTERS = {
+    "shortlist-picker-name": "names a new list in the shortlist picker (#1521)",
+}
+
 
 def test_every_text_input_on_the_index_has_state_behind_it(site):
     html = (site / "food" / "index.html").read_text(encoding="utf-8")
@@ -485,7 +552,7 @@ def test_every_text_input_on_the_index_has_state_behind_it(site):
         "below is now vacuous, which is exactly the trap it exists inside."
     )
 
-    unknown = sorted(ids - set(CONTROL_STATE_FIELDS))
+    unknown = sorted(ids - set(CONTROL_STATE_FIELDS) - set(NOT_FILTERS))
     assert not unknown, (
         f"the index page has text input(s) {unknown} that this test has never "
         f"been told about. Every box a user can type into needs a field in "
@@ -499,7 +566,7 @@ def test_every_text_input_on_the_index_has_state_behind_it(site):
     declared = set(re.findall(r"^\s{4}(\w+):\s*\{\s*empty:", spec, re.M))
     wiring = (ROOT / "assets" / "js" / "filters.js").read_text(encoding="utf-8")
 
-    for box_id in sorted(ids):
+    for box_id in sorted(ids - set(NOT_FILTERS)):
         field = CONTROL_STATE_FIELDS[box_id]
         assert field in declared, (
             f"#{box_id} is mapped to the state field '{field}', which "
@@ -562,8 +629,8 @@ FAIL_CLOSED_FIXTURE = (
     '---\ntitle: "{t}"\ntagline: "Temporary fixture, deleted by the test."\n'
     'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredient: "salt"\n'
     'tags: []\ningredient_groups:\n  - items:\n    - item: salt\n'
-    'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  rewritten: true\n'
-    '  proofread: true\n{flag}  cooked_before: false\n'
+    'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
+    '  proofread: true\n{flag}'
     '---\n')
 FAIL_CLOSED_CASES = {
     "zzz-gate-no-flag": "",                             # field absent entirely
@@ -605,8 +672,8 @@ FOOD_GATE_FIXTURE = (
     '---\ntitle: "{t}"\ntagline: "Temporary fixture, deleted by the test."\n'
     'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredient: "salt"\n'
     'tags: []\ningredient_groups:\n  - items:\n    - item: salt\n'
-    'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  rewritten: true\n'
-    '  awaiting_fix: false\n  proofread: {proofread}\n  cooked_before: false\n'
+    'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
+    '  awaiting_fix: false\n  proofread: {proofread}\n'
     '---\n'
 )
 
@@ -651,6 +718,40 @@ def test_an_unproofread_recipe_does_not_reach_the_production_build(fixture_site)
     )
 
 
+# --- the food-only leg: `made_before` (DECISIONS §4) -------------------------
+# The pair differs in that one key; the drink equivalent publishes unmade.
+
+_in_the_fixture_build({
+    f"_food_recipes/{slug}.md": FOOD_GATE_FIXTURE.format(t=slug, proofread="true")
+    .replace("made_before: true", f"made_before: {value}")
+    for slug, value in {"zzz-gate-untried": "false",
+                        "zzz-gate-tried": "true"}.items()})
+
+
+def test_an_untried_recipe_does_not_reach_the_production_build(fixture_site):
+    """A food recipe says `made_before: true` or it does not publish."""
+    out = fixture_site
+    assert not (out / "food" / "recipes" / "zzz-gate-untried" / "index.html").exists(), (
+        "A recipe with `meta.made_before: false` was PUBLISHED. Helen "
+        "publishes nothing she has not cooked: _plugins/publish_gate.rb must "
+        "hold a food recipe back unless `made_before == true`."
+    )
+    assert (out / "food" / "recipes" / "zzz-gate-tried" / "index.html").exists(), (
+        "The control recipe -- identical but for `made_before: true` -- is "
+        "missing too, so this build proves nothing about the gate."
+    )
+
+
+def test_the_live_index_carries_no_untried_filter(prod_site):
+    """`untried` is local only: the live index has no button and no row mark."""
+    html = (prod_site / "food" / "index.html").read_text(encoding="utf-8")
+    assert "untried-toggle" not in html and "data-untried" not in html, (
+        "The production food index carries the local-only untried filter. "
+        "food/index.html must gate both the button and `data-untried` on "
+        "`site.show_drafts`."
+    )
+
+
 # --- the magic bag mark (#1201, settling #507) -------------------------------
 # A magic-bag row carries a quiet mark where `draft` goes, and nothing filters
 # on it. A dish the gate holds back is a draft too: locally its row says
@@ -686,9 +787,11 @@ def local_fixture_site():
 
     A second fixture build, because `draft` beside `magic bag` exists only
     where the gate is skipped. Its own files only: the shared build's gate
-    fixtures would all publish locally.
+    fixtures would all publish locally. No drafts: the test reads its own
+    dishes and one published recipe.
     """
-    with built_with_fixtures("local", MAGIC_BAG_MARK_FILES, local=True) as out:
+    with built_with_fixtures("local", MAGIC_BAG_MARK_FILES, local=True,
+                             drafts=False) as out:
         yield out
 
 
@@ -869,8 +972,8 @@ GROUP_HEADING_FIXTURE = (
     '  - name: to decorate\n    items:\n    - item: salt\n'
     '  - name: to serve\n    items:\n    - item: salt\n'
     '  - name: "variation: plain"\n    items:\n    - item: salt\n'
-    'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  rewritten: true\n'
-    '  awaiting_fix: false\n  proofread: true\n  cooked_before: false\n'
+    'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
+    '  awaiting_fix: false\n  proofread: true\n'
     '---\n'
 )
 
@@ -997,7 +1100,6 @@ def test_a_makes_recipe_counts_what_it_makes_and_never_says_portions(prod_site):
         # slug: (box, the word after it)
         "bens-chocolate-ice-cream": ("950", "ml"),
         "beetroot-chocolate-cake": ("1", "× 8-inch cake"),
-        "sweet-shortcrust-pastry-mince-pies": ("1", "dozen mince pies"),
         "macarons": ("64+", "tiny macarons"),
         # `makes:` says "8 scones (2 large rounds of 4)": scones, not rounds.
         "grandmas-scones": ("8", "scones"),
@@ -1242,8 +1344,7 @@ GATE_FOOD_UNREWRITTEN = (
     'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredient: "salt"\n'
     'tags: []\ningredient_groups:\n  - items:\n    - item: salt\n'
     'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n'
-    '  rewritten: false\n  awaiting_fix: false\n  proofread: true\n'
-    '  cooked_before: false\n---\n'
+    '  made_before: true\n  rewritten: false\n  awaiting_fix: false\n  proofread: true\n---\n'
 )
 
 
@@ -2226,17 +2327,49 @@ def test_the_decoration_resolver_sees_a_cancelling_rule():
 # so the built page is the only place it can be checked; a Python copy of the
 # rule could pass while the site is wrong.
 
-def _shopping_blob(site, page="index.html"):
-    """The #recipe-ingredients JSON off the built food index."""
+def _shopping_blob(site, page="shortlists/index.html"):
+    """The #recipe-ingredients JSON off the built shortlists page (#1521)."""
     html = (site / "food" / page).read_text(encoding="utf-8")
     match = re.search(
         r'<script type="application/json" id="recipe-ingredients">(.*?)</script>',
         html, re.S)
     assert match, (
-        "the built food index has no #recipe-ingredients block, so the shopping "
-        "list has no data and silently shows nothing."
+        "the built shortlists page has no #recipe-ingredients block, so its "
+        "shopping lists have no data and silently show nothing."
     )
     return json.loads(match.group(1))
+
+
+# --- a name is filed by the thing bought, not a word that describes it ---------
+# beetroot-cured salmon is fish, not beetroot; bread flour is cupboard, not bread.
+MODIFIER_AISLES = {
+    "beetroot-cured salmon": "fish",
+    "strong white bread flour": "cupboard",
+    "sugar snap peas": "produce",
+    "lemon curd": "cupboard",
+    "celery salt": "spices",
+    "crispy chilli oil": "cupboard",
+    "stem ginger syrup": "cupboard",
+    "pomegranate molasses": "cupboard",
+    "duck eggs": "dairy",
+    "dry ginger ale": "drinks",
+}
+_in_the_fixture_build({"_food_recipes/zzz-modifier-aisles.md": (
+    '---\ntitle: "zzz-modifier-aisles"\ntagline: "Temporary fixture, deleted by the test."\n'
+    'source: "test"\nsource_type: unknown\nserves: "2"\nmain_ingredients: ["salt"]\ntags: []\n'
+    'ingredient_groups:\n  - items:\n'
+    + "".join(f'    - amount: "1"\n      item: "{name}"\n' for name in MODIFIER_AISLES)
+    + 'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
+    '  awaiting_fix: false\n  proofread: true\n---\n')})
+
+
+def test_a_name_is_filed_by_the_thing_bought_not_its_modifier(fixture_site):
+    blob = _shopping_blob(fixture_site)
+    recipe = next(v for k, v in blob.items() if k.rstrip("/").endswith("zzz-modifier-aisles"))
+    got = {i["n"]: i.get("s") for i in recipe["i"]}
+    wrong = [f"{name!r} is in {got.get(name)!r}, not {aisle!r}"
+             for name, aisle in MODIFIER_AISLES.items() if got.get(name) != aisle]
+    assert not wrong, "\n".join(wrong)
 
 
 # --- star_also: a pod-bean greens dish answers the legumes filter too ---------
@@ -2246,7 +2379,7 @@ STAR_ALSO_FIXTURE = (
     'source: "test"\nsource_type: unknown\nserves: "2"\n'
     'main_ingredients: [{ing}]\nstar_ingredient: "greens"\ntags: []\n'
     'ingredient_groups:\n  - items:\n    - item: "salt"\n'
-    'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  rewritten: true\n'
+    'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
     '  awaiting_fix: false\n  proofread: true\n---\n')
 STAR_ALSO_CASES = {
     "zzz-star-also-beans": ('"Green Beans", "hazelnuts"', "legumes"),
@@ -2262,7 +2395,7 @@ YIELD_ALSO_FIXTURE = (
     'source: "test"\nsource_type: unknown\nmakes: "1 batch, about 100 g"\n'
     'main_ingredients: ["salt"]\ntags: []\n'
     'ingredient_groups:\n  - items:\n    - amount: "100 g"\n      item: "salt"\n'
-    'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  rewritten: true\n'
+    'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
     '  awaiting_fix: false\n  proofread: true\n---\n')
 _in_the_fixture_build({"_food_recipes/zzz-yield-also.md": YIELD_ALSO_FIXTURE})
 
@@ -2350,9 +2483,10 @@ def test_every_recipe_reaches_the_page_with_a_portion_count(site):
 def test_the_production_shopping_blob_holds_exactly_what_has_a_row(prod_site):
     """One row, one entry, in the build that ships.
 
-    An extra entry is the direction that matters: it can be a draft's or a
-    held-back recipe's ingredient list published on the live index, which only
-    the production build shows (#235's shape). A row with no entry is a
+    The blob is the shortlists page's, the rows the index's (#1521). An extra
+    entry is the direction that matters: it can be a draft's or a held-back
+    recipe's ingredient list published on the live site, which only the
+    production build shows (#235's shape). A row with no entry is a
     shortlisted recipe the shopping list silently ignores.
     """
     blob = _shopping_blob(prod_site)
@@ -3531,7 +3665,8 @@ def test_a_fruit_written_as_its_juice_or_zest_is_marked_for_the_list(site):
 
       item: "finely grated zest of 1 lemon"      the count is in the item
       amount: "1", item: "lemon, juiced"         the part is after the comma
-      amount: "1 tbsp", item: "lemon juice"      NOT a lemon: never marked
+      amount: "1 tbsp", item: "freshly squeezed lemon juice"
+                                                 NOT a lemon: never marked
     """
     blob = _shopping_blob(site)
 
@@ -3551,9 +3686,9 @@ def test_a_fruit_written_as_its_juice_or_zest_is_marked_for_the_list(site):
     both = line("/food/recipes/cranberry-sauce/", "orange")
     assert sorted(both.get("pt", [])) == ["juice", "zest"], both
 
-    bottled = line("/food/recipes/smoked-mackerel-pate/", "lemon juice")
-    assert not ({"pt", "f", "x"} & set(bottled)), (
-        f"45 ml of lemon juice was read as some number of lemons: {bottled}"
+    measured = line("/food/recipes/smoked-mackerel-pate/", "freshly squeezed lemon juice")
+    assert not ({"pt", "f", "x"} & set(measured)), (
+        f"45 ml of lemon juice was read as some number of lemons: {measured}"
     )
 
 
@@ -3579,3 +3714,57 @@ def test_only_a_fruit_is_ever_marked_with_a_part(site):
             if last not in fruits:
                 problems.append(f"{url}: {ing['n']!r} marked {ing.get('pt')}")
     assert not problems, "not a fruit, and marked as one:\n  " + "\n  ".join(problems)
+
+
+# --- Kitchen Notes stays local (MANUAL §2.5) ----------------------------------
+
+KITCHEN_NOTES = "food/reference/kitchen-notes"
+
+
+def test_kitchen_notes_has_no_production_url_or_sitemap_entry(prod_site):
+    """Kitchen Notes is `published: false`, so production writes no page and
+    lists none in the sitemap. Flipping the flag alone publishes it."""
+    page = prod_site / KITCHEN_NOTES / "index.html"
+    assert not page.exists(), (
+        f"{page.relative_to(prod_site)} is in the PRODUCTION build: Kitchen Notes "
+        f"has to stay unpublished until Helen picks it up. Check `published: false` "
+        f"on food/reference/kitchen-notes.html.")
+    sitemap = prod_site / "sitemap.xml"
+    assert sitemap.exists(), "no sitemap.xml in the production build: nothing to check"
+    assert "kitchen-notes" not in sitemap.read_text(encoding="utf-8"), (
+        "sitemap.xml lists Kitchen Notes, which production must not publish")
+
+
+def test_no_published_page_links_to_kitchen_notes(prod_site):
+    """No production page names Kitchen Notes: not a link, and not the
+    methods page's `data-kitchen-notes`, which cook-timer.js turns into one."""
+    named = [str(f.relative_to(prod_site)) for f in sorted(prod_site.rglob("*.html"))
+             if "kitchen-notes" in f.read_text(encoding="utf-8", errors="replace")]
+    assert not named, (
+        "these production pages name Kitchen Notes, which production never builds, "
+        "so the link 404s. Gate it on `site.show_local_reference_links`:\n  "
+        + "\n  ".join(named))
+
+
+def test_the_methods_page_links_kitchen_notes_locally(site):
+    """Locally the methods page hands cook-timer.js the Kitchen Notes URL, so
+    a row with a `kitchen_note` links its name there."""
+    html = (site / "food/reference/cooking-methods-and-timings/index.html").read_text(encoding="utf-8")
+    assert 'data-kitchen-notes="/helen-triages/food/reference/kitchen-notes/"' in html, (
+        "the local methods page carries no data-kitchen-notes, so no row's name "
+        "links to Kitchen Notes even where that page builds")
+
+
+def test_the_brine_formula_and_example_are_in_the_page_text(site):
+    """The brine method works with JavaScript off: the formula and the worked
+    example are server-rendered text, outside the calculator, which ships
+    hidden and only adds to them."""
+    html = (site / KITCHEN_NOTES / "index.html").read_text(encoding="utf-8")
+    text = re.sub(r"<form\b.*?</form>", "", html, flags=re.S)
+    for words in ("Weigh the meat and the water together and multiply by 1–1.25%",
+                  "5 kg of turkey plus 4 litres of water is 9 kg → 90–112.5 g of salt"):
+        assert words in text, f"Kitchen Notes' brine text lost {words!r}, outside the calculator"
+    form = re.search(r"<form\b[^>]*data-brine-calculator[^>]*>", html)
+    assert form and "hidden" in form.group(0), (
+        "the brine calculator must ship hidden: brine-calculator.js shows it, so "
+        "with JavaScript off there is no form that does nothing")

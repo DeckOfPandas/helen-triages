@@ -8,13 +8,15 @@ prep_time: "20 mins"
 cook_time: "10 mins"
 main_ingredients: ["peanut butter", "unsalted butter", "plain flour", "dark brown soft sugar", "egg"]
 star_ingredient:
-tags: ["bakes", "sweet snack"]
+tags: ["bakes", "sweet treat"]
 ingredient_groups:
   - items:
     - amount: "180 g"
       item: plain flour
     - amount: "3 g"
       item: baking powder
+    - amount: "¼–½ tsp"
+      item: sea salt, to taste
     - amount: "100 g"
       item: "unsalted butter, room temperature"
     - amount: "100 g"
@@ -29,8 +31,6 @@ ingredient_groups:
     - amount: "1 tsp"
       item: vanilla extract
     - item: Extra demerara sugar to coat
-    - amount: "¼–½ tsp"
-      item: sea salt, to taste
 method:
   - Sift the flour, baking powder and salt.
   - "Cream the butter with the sugars, then mix in the peanut butter, then the egg and vanilla extract."
@@ -43,6 +43,7 @@ method:
 method_short:
   - ""
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

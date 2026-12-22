@@ -8,11 +8,11 @@ and a filter click changes its count. Pixel comparison, a11y and other
 browsers are #1102. The pages come from conftest's `prod_site` build.
 
 Every test takes the `chromium` fixture, which skips when Chromium cannot
-LAUNCH, never on whether playwright imports: CI installs the binding and no
-browser, so an import-based skip would run there, fail, and gate the deploy
+LAUNCH, never on whether playwright imports: the binding installs without a
+browser, so an import-based skip would run on a machine with none and fail
 (DECISIONS §10, #1127). conftest names the skip at the end of the run and
-test_suite_hygiene.py holds the tests to the fixture. `HT_REQUIRE_BROWSER=1`
-turns the skip into a failure.
+test_suite_hygiene.py holds the tests to the fixture. CI installs Chromium
+and sets `HT_REQUIRE_BROWSER=1`, which turns the skip into a failure.
 """
 from __future__ import annotations
 
@@ -516,6 +516,11 @@ def test_metric_switch_converts_the_imperial_amounts_and_back(chromium, visit, p
     _settle(v.page)
     switch = v.page.locator(".ingredient-units")
     assert switch.get_attribute("aria-checked") == "false"
+    # Helen: "tickbox switch on one line, imperial switch on the next line".
+    ticks = v.page.locator(".ingredient-ticks").bounding_box()
+    units = switch.bounding_box()
+    assert units["y"] >= ticks["y"] + ticks["height"], (
+        f"{url} at {width}px: the metric switch is not on the line below the tick switch")
     written = v.page.evaluate(AMOUNTS)
     assert any(IMPERIAL_AMOUNT.search(a) for a in written), f"{url}: {written}"
 

@@ -20,12 +20,13 @@ ingredient_groups:
       item: baking powder
     - amount: "1 tsp"
       item: bicarbonate of soda
-    - item: a good pinch of salt
+    - amount: "a good pinch"
+      item: "salt, to taste"
       note: "don't be shy with the salt because it brings chocolate out amazingly"
     - amount: "200 ml"
       item: semi-skimmed milk
     - amount: "1 tbsp"
-      item: lemon juice
+      item: "freshly squeezed lemon juice"
     - amount: "100 g"
       item: salted butter
     - amount: "175 g"
@@ -77,6 +78,7 @@ notes:
   - label: "Topping"
     text: "Top with icing sugar. Or try [chocolate ganache](../chocolate-ganache/), or simply melted chocolate with salted butter 2:1."
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

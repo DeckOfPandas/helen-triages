@@ -1,6 +1,7 @@
 ---
 title: "Peach, Burrata and Cherry Salad"
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
@@ -16,21 +17,19 @@ tags: ["salad", "cheese-tastic", "main", "starter"]
 ingredient_groups:
   - name: "salad"
     items:
-    - amount: "2"
+    - amount: "2 (about 150 g each)"
       item: "burrata"
-      note: "about 150 g each"
     - amount: "150 g"
       item: "fresh cherries, pitted and halved"
-    - amount: "a large handful"
+    - amount: "a large handful (about 15 g)"
       item: "basil"
-      note: "about 15 g"
     - amount: "3–4 sprigs"
       item: "oregano, leaves picked"
     - amount: "30 g"
       item: "pumpkin seeds, toasted"
     - amount: "2 tbsp"
       item: "balsamic vinegar"
-    - item: "flaky salt, to finish"
+    - item: "flaked sea salt, to finish"
   - name: "peaches"
     items:
     - amount: "4"
@@ -58,7 +57,7 @@ method:
   - "Salt the chopped tomatoes and drain, at least 15 mins, retaining the liquid, then toss the flesh in olive oil."
   - "Deglaze the peach roasting tin with a splash of balsamic and the tomato water, and reduce slightly."
   - "Arrange the tomatoes and peaches on a platter. Scatter over the torn burrata, cherries, basil, oregano, and toasted pumpkin seeds."
-  - "Finish with the pan sauce, and flaky salt."
+  - "Finish with the pan sauce, and flaked sea salt."
 method_short:
   - ""
 ---

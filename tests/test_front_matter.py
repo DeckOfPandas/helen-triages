@@ -70,72 +70,75 @@ def test_doneness_names_a_real_level(recipe, internal_temperatures):
     """`doneness` names a level the resolved node offers, and the node is one
     that offers levels at all (#189).
 
-    Both failures are silent in Liquid: a typo'd level renders the label and
-    its link with no figure between them, and `doneness` on a single-figure
-    node does nothing while looking like it configures something.
+    Both failures are silent in Liquid: a typo'd level renders no figure, and
+    `doneness` on a single-figure node does nothing while looking like it
+    configures something.
     """
+    from test_reference_data import resolve_ref
     ref, level = recipe.fm.get("internal_temp_ref"), recipe.fm.get("doneness")
     if not ref or not level:
         return
-
-    node = internal_temperatures
-    for key in ref.split("."):
-        node = node.get(key) if isinstance(node, dict) else None
+    node, cooking = resolve_ref(internal_temperatures, ref)
     if node is None:
         return                      # test_internal_temp_ref_resolves owns this
 
-    assert "doneness" in node, (
-        f"{where(recipe)} sets `doneness: {level}`, but {ref} has no doneness "
-        f"levels — it is a single figure, so there is nothing to choose."
+    levels = node.get("rests_to")
+    assert isinstance(levels, dict), (
+        f"{where(recipe)} sets `doneness: {level}`, but {ref} is a single "
+        f"figure, so there is nothing to choose."
     )
-    assert level in node["doneness"], (
+    offered = (node.get("out_at") or {}).get(cooking) or levels
+    assert level in offered, (
         f"{where(recipe)} sets `doneness: {level}`, which {ref} doesn't offer. "
-        f"It has: {sorted(node['doneness'])}"
+        f"It has: {list(offered)}"
     )
 
 
 def test_internal_temp_ref_resolves(recipe, internal_temperatures):
-    """`internal_temp_ref` (+ optional `doneness`) resolves to a real path in
-    _data/food/internal_temperatures.yml.
-
-    _layouts/recipe.html walks it the same way, dot-segment by dot-segment,
-    and a typo'd path there renders no "Internal temp" line with no error.
+    """`internal_temp_ref` resolves to a node in internal_temperatures.yml,
+    optionally ending in a way of cooking (`beef.joint.hot_oven`); without
+    one the recipe's chart draws them all. _layouts/recipe.html walks it the
+    same way, and a bad path renders no chart and no error.
     """
+    from test_reference_data import resolve_ref
     ref = recipe.fm.get("internal_temp_ref")
     doneness = recipe.fm.get("doneness")
 
     if ref is None:
         assert doneness is None, (
             f"{where(recipe)} sets `doneness: {doneness!r}` with no "
-            f"`internal_temp_ref:` to apply it to — it does nothing on its own."
+            f"`internal_temp_ref:` to apply it to -- it does nothing on its own."
         )
         return
 
-    node = internal_temperatures
-    walked = []
-    for key in ref.split("."):
-        walked.append(key)
-        assert isinstance(node, dict) and key in node, (
-            f"{where(recipe)} has `internal_temp_ref: {ref}`, but "
-            f"{'.'.join(walked)} doesn't exist in "
-            f"_data/food/internal_temperatures.yml."
-        )
-        node = node[key]
+    node, cooking = resolve_ref(internal_temperatures, ref)
+    assert node is not None, (
+        f"{where(recipe)} has `internal_temp_ref: {ref}`, which doesn't resolve "
+        f"in _data/food/internal_temperatures.yml (its header says how a ref reads)."
+    )
 
-    if doneness is not None:
-        assert isinstance(node, dict) and "doneness" in node, (
-            f"{where(recipe)} sets `doneness: {doneness!r}`, but "
-            f"internal_temp_ref: {ref} has no `doneness` map in "
-            f"_data/food/internal_temperatures.yml -- that entry uses a "
-            f"different shape (endpoint/target/tender_at), which doesn't "
-            f"take a doneness level."
-        )
-        assert doneness in node["doneness"], (
-            f"{where(recipe)} has `doneness: {doneness!r}`, which isn't one "
-            f"of {sorted(node['doneness'].keys())} under "
-            f"internal_temp_ref: {ref} in "
-            f"_data/food/internal_temperatures.yml."
-        )
+
+def test_temp_this_recipe_names_something_its_chart_draws(recipe, internal_temperatures):
+    """`temp_this_recipe` marks the recipe's way on a chart with no levels: a
+    way of cooking the node (or a whole bird's breast) has, or `held_65` on a
+    crown or a whole chicken or turkey. Anything else marks nothing, silently.
+    """
+    from test_reference_data import resolve_ref
+    this = recipe.fm.get("temp_this_recipe")
+    if this is None:
+        return
+    ref = recipe.fm.get("internal_temp_ref")
+    assert ref, f"{where(recipe)} sets `temp_this_recipe` with no `internal_temp_ref`."
+    node, _ = resolve_ref(internal_temperatures, ref)
+    assert node is not None, f"{where(recipe)}: `internal_temp_ref: {ref}` doesn't resolve."
+    if this == "held_65":
+        assert ref.startswith(("poultry.crown", "poultry.whole")) and "duck" not in ref, (
+            f"{where(recipe)}: `held_65` is chicken and turkey breast; {ref} is not.")
+        return
+    ways = (node.get("out_at") or {}) | ((node.get("breast") or {}).get("out_at") or {})
+    assert this in ways, (
+        f"{where(recipe)} sets `temp_this_recipe: {this}`, which {ref} doesn't draw. "
+        f"It has: {sorted(ways)} (or held_65).")
 
 
 # --- duplicate YAML keys are silent data loss ------------------------------
@@ -202,30 +205,29 @@ def test_meta_block_complete(recipe):
     assert isinstance(meta, dict), (
         f"{where(recipe)} has no `meta:` block, or it is not a mapping."
     )
-    missing = [f for f in ("rewritten", "awaiting_fix", "proofread") if f not in meta]
+    missing = [f for f in META_ORDER if f not in meta]
     assert not missing, (
         f"{where(recipe)} `meta:` is missing {missing}. "
-        f"All three are booleans and all three must be present. The publish "
-        f"gate fails closed, so a missing `awaiting_fix` or `proofread` holds "
-        f"the recipe back as surely as the wrong value; a missing `rewritten` "
-        f"records no answer at all."
+        f"All four are booleans and all four must be present. The publish "
+        f"gate fails closed, so a missing `made_before`, `awaiting_fix` or "
+        f"`proofread` holds the recipe back as surely as the wrong value; a "
+        f"missing `rewritten` records no answer at all."
     )
 
 
-# The three flags are read together, in the order a recipe moves through them
-# (#429). Reordering a meta block changes no value, so
-# `_only_invisible_keys_changed` exempts it and a fix here costs no proofread.
-META_ORDER = ["rewritten", "awaiting_fix", "proofread"]
+# The four flags are read together, `made_before` first as on a drink, then in
+# the order a recipe moves through them. Reordering a meta block changes no
+# value, so `_only_invisible_keys_changed` exempts it. DECISIONS §4.
+META_ORDER = ["made_before", "rewritten", "awaiting_fix", "proofread"]
 
 
-def test_meta_block_is_exactly_the_three_flags_in_order(recipe):
+def test_meta_block_is_exactly_the_four_flags_in_order(recipe):
     meta = recipe.fm.get("meta")
     assert isinstance(meta, dict), f"{where(recipe)} has no `meta:` mapping."
     assert list(meta) == META_ORDER, (
         f"{where(recipe)} `meta:` is {list(meta)}, expected exactly "
-        f"{META_ORDER}.\nThe three flags are read together and in the order a "
-        f"recipe moves through them. cooked_before and date_last_edited were "
-        f"retired by #429 — if one is back, it is dead weight, not data."
+        f"{META_ORDER}.\nThe four flags are read together. date_last_edited "
+        f"was retired by #429, and cooked_before is now made_before."
     )
 
 
@@ -420,6 +422,7 @@ def test_group_names_are_quoted(recipe):
 # publish gate, so this is a test and not only a written rule.
 # Ancestry, not dates, decides what the baseline exempts: a rebase rewrites
 # dates but not the shape of history.
+import functools
 import pathlib
 import subprocess
 
@@ -435,7 +438,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 #   2. move it in a commit of its own, quoting her grant in the message;
 #   3. move it before the next agent edit, or it covers that too.
 # Grants made on parallel branches need the merge commit with both behind it.
-BASELINE_COMMIT = "78369ca7"   # 21 recipes' main_ingredients, Helen's grant; 0706b4b6 and every earlier grant behind it
+BASELINE_COMMIT = "955b37ea"   # four Christmas promotions, Helen's grants; c183726f and every earlier grant behind it
 AGENT_TRAILER = "co-authored-by: claude"
 
 
@@ -682,13 +685,44 @@ def _only_invisible_keys_changed(commit, relpath):
     return changed <= set(INVISIBLE_KEYS)
 
 
-def _rewritten_at(repo, rev, relpath):
+class _Blobs:
+    """One `git cat-file --batch` for a whole history walk.
+
+    A bulk move touches hundreds of files, and a `git show` per file version
+    was thousands of processes a walk.
+    """
+
+    def __init__(self, repo):
+        self.proc = subprocess.Popen(["git", "cat-file", "--batch"], cwd=repo,
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    def text(self, spec):
+        """The file at `rev:path`, or None where there is none.
+
+        Newlines are normalised as `text=True` does: some drafts were
+        committed with CRLF, and FRONT_MATTER matches `\\n` only.
+        """
+        self.proc.stdin.write(spec.encode() + b"\n")
+        self.proc.stdin.flush()
+        header = self.proc.stdout.readline().split()
+        if len(header) != 3 or header[1] != b"blob":
+            return None
+        body = self.proc.stdout.read(int(header[2]))
+        self.proc.stdout.read(1)
+        text = body.decode("utf-8", errors="replace")
+        return text.replace("\r\n", "\n").replace("\r", "\n")
+
+    def close(self):
+        self.proc.stdin.close()
+        self.proc.wait()
+
+
+def _rewritten_at(blobs, rev, relpath):
     """`meta.rewritten` for a file at a revision, or None if unreadable."""
-    result = subprocess.run(["git", "show", f"{rev}:{relpath}"],
-                            cwd=repo, capture_output=True, text=True)
-    if result.returncode != 0:
+    text = blobs.text(f"{rev}:{relpath}")
+    if text is None:
         return None
-    match = FRONT_MATTER.match(result.stdout)
+    match = FRONT_MATTER.match(text)
     if not match:
         return None
     try:
@@ -706,10 +740,24 @@ def _agent_claimed_rewrites(repo, pathspec, adjudicated=frozenset(), created_off
     ADJUDICATED_REWRITES. They are skipped HERE rather than filtered by the
     caller, so that the meta-test can ask this same function with an empty
     set and get the unfiltered truth.
+    """
+    walk = _claimed_rewrites(str(repo), _git_head(repo), pathspec, created_offends)
+    return [f"{sha[:8]}  {relpath}" for sha, relpath in walk
+            if sha[:8] not in adjudicated]
 
-    Narrowed with `-G` before doing any real work: only commits whose DIFF
-    touches a `rewritten:` line are candidates, so this stays a handful of
-    `git show` calls rather than a walk of the whole history.
+
+def _git_head(repo):
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo,
+                          capture_output=True, text=True).stdout.strip()
+
+
+@functools.lru_cache(maxsize=None)
+def _claimed_rewrites(repo, head, pathspec, created_offends):
+    """Every (sha, path) flip, unfiltered; one walk per repo, HEAD and question.
+
+    Keyed on HEAD so a test that commits to a throwaway repo walks it afresh.
+    Narrowed with `-G`: only commits whose DIFF touches a `rewritten:` line
+    are candidates.
     """
     shas = subprocess.run(
         ["git", "log", "--format=%H", f"--grep={AGENT_TRAILER}", "-i",
@@ -717,23 +765,32 @@ def _agent_claimed_rewrites(repo, pathspec, adjudicated=frozenset(), created_off
         cwd=repo, capture_output=True, text=True,
     ).stdout.split()
 
-    offenders = []
-    for sha in shas:
-        for relpath, before in _files_and_befores(repo, sha, pathspec, created_offends):
-            after = _rewritten_at(repo, sha, relpath)
-            if before is not True and before is not None and after is True:
-                if sha[:8] in adjudicated:
+    blobs = _Blobs(repo)
+    try:
+        flips = []
+        for sha in shas:
+            for relpath, source in _files_and_sources(repo, sha, pathspec):
+                # The parent is read only behind a `true`: most files in a
+                # candidate commit never say it.
+                if _rewritten_at(blobs, sha, relpath) is not True:
                     continue
-                offenders.append(f"{sha[:8]}  {relpath}")
-    return offenders
+                if source:
+                    before = _rewritten_at(blobs, f"{sha}^", source)
+                else:
+                    before = False if created_offends else None
+                if before is not True and before is not None:
+                    flips.append((sha, relpath))
+        return tuple(flips)
+    finally:
+        blobs.close()
 
 
-def _files_and_befores(repo, sha, pathspec, created_offends):
-    """Each .md the commit leaves in place, with `meta.rewritten` as it was
-    before (#1482): at the same path, or at the path it moved from -- a
-    rename, or a delete of the same filename in the same commit. A file with
-    no earlier self reads as False where `created_offends` (a drafts repo,
-    where an ingest never writes true) and None elsewhere (a promotion, whose
+def _files_and_sources(repo, sha, pathspec):
+    """Each .md the commit leaves in place, with the path its earlier self had
+    in the parent (#1482): the same path, or the path it moved from -- a
+    rename, or a delete of the same filename in the same commit. None where it
+    has no earlier self; the caller reads that as False in a drafts repo,
+    where an ingest never writes true, and None elsewhere (a promotion, whose
     source is in the other repo)."""
     lines = subprocess.run(
         ["git", "show", "--name-status", "-M", "--format=", sha, "--", pathspec],
@@ -747,16 +804,12 @@ def _files_and_befores(repo, sha, pathspec, created_offends):
         if not relpath.endswith(".md") or status == "D":
             continue
         if status.startswith("R"):
-            before = _rewritten_at(repo, f"{sha}^", row[1])
+            source = row[1]
         elif status == "A":
             source = deleted.get(pathlib.PurePosixPath(relpath).name)
-            if source:
-                before = _rewritten_at(repo, f"{sha}^", source)
-            else:
-                before = False if created_offends else None
         else:
-            before = _rewritten_at(repo, f"{sha}^", relpath)
-        out.append((relpath, before))
+            source = relpath
+        out.append((relpath, source))
     return out
 
 
@@ -819,6 +872,63 @@ ADJUDICATED_REWRITES = {
             "them into 1-rewrite/ and rewrote them; the agent moved them to "
             "2-make/ as she asked. The commit that showed #1482's gap; covered "
             "by her standing grant under 026f3224."
+        ),
+        "c2513a43": (
+            "Four 0-christmas/ Christmas Eve mains (pig's cheeks, lobster "
+            "salad, pink radicchio salad, venison terrine), 2026-11-21. "
+            "Helen's own rewrites and flags, made in the agent's worktree and "
+            "committed for her; covered by her standing grant under 026f3224."
+        ),
+        "dd7b6216": (
+            "0-christmas/.../spiced-duck-orange-glazed-endive.md, 2026-11-21. "
+            "Helen's second round, her rewrite and flag, committed for her; "
+            "covered by her standing grant under 026f3224."
+        ),
+        "6469f025": (
+            "Five 0-christmas/ drafts (cranberry sausages, French toast, "
+            "farls, parfait, pickled pears), 2026-11-21. Helen's rewrites and "
+            "flags, rescued from the wrong branch and committed for her; "
+            "covered by her standing grant under 026f3224."
+        ),
+        "a048e173": (
+            "Six Bramley drafts (chutney, rye cake, celeriac soup, Dorset "
+            "apple cake, parsnip soup, mincemeat), 2026-11-22: the rebuild of "
+            "food PR #84 on main, carrying Helen's own rewrites and flags "
+            "unchanged; covered by her standing grant under 026f3224."
+        ),
+        "764b8571": (
+            "Roast turkey, black treacle ham and Raymond's roast goose, "
+            "2026-11-22: Helen's reorganisation of the Christmas drafts and "
+            "her rewrites and flags, committed for her unchanged; covered by "
+            "her standing grant under 026f3224."
+        ),
+        "2bae36b3": (
+            "Alain Ducasse's gougères, 2026-11-22: Helen's rewrite and flags "
+            "(made and rewritten), committed for her unchanged; covered by her "
+            "standing grant under 026f3224."
+        ),
+        "60abdb77": (
+            "Seven 2-make/christmas/ drafts (red cabbage, parfait, chutney, "
+            "crab cups, gougères, pâté, pickled pears), 2026-12-16: Helen's "
+            "moves and flags, made in the agent's worktree and committed for "
+            "her unchanged; covered by her standing grant under 026f3224."
+        ),
+        "df492276": (
+            "4-promote/sweet-shortcrust-pastry-mince-pies.md, 2026-12-16: "
+            "Helen moved her published recipe back to drafts, flag and all; "
+            "the agent's typo fixes rode in the same commit. Covered by her "
+            "standing grant under 026f3224, which she confirmed that day."
+        ),
+        "b9a0e695": (
+            "4-promote/quick-pickled-cucumber.md, 2026-12-21: Helen's own "
+            "rewrite and flag, made in the agent's worktree and committed for "
+            "her with the agent's answers to her questions; covered by her "
+            "standing grant under 026f3224."
+        ),
+        "1a323227": (
+            "4-promote/nigellas-spiced-orange-roast-turkey.md, 2026-12-21: "
+            "Helen's own rewrite and flag, committed for her unchanged; "
+            "covered by her standing grant under 026f3224."
         ),
     },
     "_food_recipes": {

@@ -8,7 +8,6 @@ prep_time: "30 mins"
 cook_time: "6 hrs"
 main_ingredients: ["oxtail", "porter", "plum tomatoes", "leeks", "carrots", "celery", "fresh thyme", "fresh rosemary", "fresh bay leaves"]
 star_ingredient: "beef"
-internal_temp_ref: beef.tough_cuts
 tags: ["freezable", "make-ahead", "one-handed food", "main"]
 ingredient_groups:
   - items:
@@ -47,7 +46,7 @@ method_groups:
       - "Roughly chop the thyme and rosemary leaves, add them along with the bay, and cook for around 20 mins, until soft and sweet, stirring frequently."
       - "Remove the oxtail from the oven and set aside. Reduce the oven temperature to 160°C fan."
       - "Add the cloves and flour to the vegetables, stirring well to combine, then pour in the tomatoes and porter. Add the oxtail and any roasting juices, cover with the beef stock and stir well."
-      - "Bring to the boil, cover, then place in the hot oven for about 5 hours, or until the meat falls away from the bone, stirring every hour or so and adding a splash of water to loosen if needed (check [internal temperatures chart](#doneness))."
+      - "Bring to the boil, cover, then place in the hot oven for about 5 hours, or until the meat falls away from the bone, stirring every hour or so and adding a splash of water to loosen if needed."
   - name: "Finish"
     steps:
       - "Cool for about 10 mins. Strip the meat from the bones and return it to the pan, discarding the bones."
@@ -60,6 +59,7 @@ notes:
   - label: "As a pasta sauce"
     text: "Also excellent stirred through pappardelle and served with grated Parmesan."
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

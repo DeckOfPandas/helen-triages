@@ -1,0 +1,8 @@
+{% comment %} A chart row that is a word, not a bar: a level the cut is not cooked to
+   ("Well done: braise it instead"). `label` is the row's head, `text` its
+   figure, on a bare track like "not advised".
+{% endcomment %}
+<div class="tc-head"><span class="tc-row-label">{{ include.label }}</span></div>
+<div class="tc-lines tc-lines--bare" style="--n:1; --n2:1;">
+  <div class="tc-line"><span class="tc-word"></span><div class="tc-track"></div><span class="tc-fig">{{ include.text }}</span></div>
+</div>

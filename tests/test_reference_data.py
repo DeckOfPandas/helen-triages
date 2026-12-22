@@ -1,29 +1,22 @@
 """The reference data layer's invariants: _data/food/internal_temperatures.yml,
 _data/food/cooking_methods.yml and the recipes wired to them.
-Run: pytest tests/test_reference_data.py
+Run: sh scripts/pytest.sh tests/test_reference_data.py
 
-internal_temperatures.yml holds every temperature twice: the display string the
-pages print ("48–50°C") and the numeric pair the charts draw from
-(out_at_min: 48, out_at_max: 50). The strings carry words the numbers cannot
-("74–75°C in the thigh", "70°C+"), so the duplication is kept and guarded
-here. If the strings are ever derived from the numbers, the tests of that
-agreement go with the duplication.
+Every temperature is a [min, max] pair, max null for "and up". The pages print
+it and the charts draw it from the one pair, so there is no second copy to
+drift; what is held here is that the figures agree with each other.
 """
 import html
 import pathlib
 import re
 
+import yaml
+
 import pytest
 
 
-# A parser of its own, never imported from a script that writes the data: a
-# test sharing its parser with the generator agrees with it however wrong both
-# are.
-_RANGE = re.compile(r"^(\d+(?:\.\d+)?)\s*(?:°C)?\s*[–-]\s*(\d+(?:\.\d+)?)")
-_SINGLE = re.compile(r"^(\d+(?:\.\d+)?)")
-
-TEMP_KEYS = ("out_at", "rested", "endpoint", "target", "tender_at", "carryover",
-             "passes_through")
+OFFICIAL_KINDS = {"all", "rolled", "us_fish", "none"}
+ALLOWED_CARRYOVER_SLIP = 2
 
 
 def _walk(node, path=()):
@@ -34,207 +27,266 @@ def _walk(node, path=()):
             yield from _walk(value, path + (key,))
 
 
-def _numbers_in(text):
-    stripped = text.replace("~", "").strip()
-    m = _RANGE.match(stripped)
-    if m:
-        return float(m.group(1)), float(m.group(2))
-    m = _SINGLE.match(stripped)
-    if m:
-        return float(m.group(1)), float(m.group(1))
-    return None
+def _is_pair(value):
+    return (isinstance(value, list) and len(value) == 2
+            and isinstance(value[0], (int, float))
+            and (value[1] is None or isinstance(value[1], (int, float))))
 
 
-def _nodes_with_temps(data):
+def _pairs(node, path=()):
+    """Every [min, max] pair in the tree, with its dotted path."""
+    if _is_pair(node):
+        yield path, node
+    elif isinstance(node, dict):
+        for key, value in node.items():
+            yield from _pairs(value, path + (key,))
+
+
+def _figure_nodes(data):
+    """Every node a chart draws: one with rests_to, tender or best."""
     for path, node in _walk(data):
-        for key in TEMP_KEYS:
-            if isinstance(node.get(key), str):
-                yield ".".join(path + (key,)), node, key
-
-
-def test_every_temperature_string_has_numbers(internal_temperatures):
-    """A figure the charts can't draw is a figure that silently disappears.
-
-    A field whose value is a sentence with no leading figure is exempt, so the
-    rule is "a leading figure implies a numeric pair", not "every key has
-    numbers".
-    """
-    missing = []
-    for dotted, node, key in _nodes_with_temps(internal_temperatures):
-        if _numbers_in(node[key]) is None:
+        if path and path[0] in ("cookings", "official_line"):
             continue
-        if f"{key}_min" not in node or f"{key}_max" not in node:
-            missing.append(f"{dotted} = {node[key]!r}")
-
-    assert not missing, (
-        "these temperature strings start with a figure but carry no "
-        "numeric pair, so nothing can plot them:\n  " + "\n  ".join(missing)
-    )
-
-
-def test_numbers_agree_with_their_strings(internal_temperatures):
-    """Each numeric pair equals the figures in the string it duplicates, so
-    neither can be edited alone."""
-    wrong = []
-    for dotted, node, key in _nodes_with_temps(internal_temperatures):
-        if f"{key}_min" not in node:
+        # `confidence` maps reuse the figure keys for words.
+        if "confidence" in path or "juicier_option" in path:
             continue
-        parsed = _numbers_in(node[key])
-        if parsed is None:
-            wrong.append(f"{dotted}: has {key}_min but {node[key]!r} has no figure")
+        if any(isinstance(node.get(k), (list, dict)) for k in ("rests_to", "tender", "best")):
+            yield path, node
+
+
+def _spectra(data):
+    """Every node whose rests_to is a map of doneness levels."""
+    for path, node in _figure_nodes(data):
+        if isinstance(node.get("rests_to"), dict):
+            yield path, node
+
+
+def resolve_ref(data, ref):
+    """A ref is a dot-path to a node, optionally ending in a way of cooking.
+    Returns (node, cooking) or (None, None). The pages and cook-schedule.js
+    resolve the same way."""
+    node, cooking = data, None
+    for key in ref.split("."):
+        if not isinstance(node, dict):
+            return None, None
+        outs = node.get("out_at") or (node.get("breast") or {}).get("out_at") or {}
+        if key in outs and key not in node:
+            cooking = key
             continue
-        lo, hi = parsed
-        if node[f"{key}_min"] != lo or node[f"{key}_max"] != hi:
-            wrong.append(
-                f"{dotted}: string {node[key]!r} says {lo:g}–{hi:g}, "
-                f"but {key}_min/{key}_max say "
-                f"{node[f'{key}_min']:g}–{node[f'{key}_max']:g}"
-            )
-
-    assert not wrong, (
-        "numeric fields have drifted from the strings they duplicate — edit "
-        "both, or delete the numbers and derive them:\n  " + "\n  ".join(wrong)
-    )
+        node = node.get(key)
+    if not isinstance(node, dict) or node is data:
+        return None, None
+    if not any(k in node for k in ("rests_to", "tender", "best", "breast", "thigh")):
+        return None, None
+    return node, cooking
 
 
-def test_ranges_are_the_right_way_round(internal_temperatures):
-    backwards = []
-    for dotted, node, key in _nodes_with_temps(internal_temperatures):
-        lo, hi = node.get(f"{key}_min"), node.get(f"{key}_max")
-        if lo is not None and hi is not None and lo > hi:
-            backwards.append(f"{dotted}: {key}_min {lo:g} > {key}_max {hi:g}")
-    assert not backwards, "\n  ".join(backwards)
-
-
-def test_open_ended_figures_are_flagged(internal_temperatures):
-    """`70°C+` has no upper bound, and out_at_max repeats out_at_min to say so.
-
-    Without the flag a consumer can't tell "70 to 70" (a point) from "70 and
-    up" (an open end), and the charts would draw a well-done steak as a 3px
-    tick. The flag and the string have to agree in both directions, so neither
-    can be updated alone.
-    """
-    problems = []
-    for dotted, node, key in _nodes_with_temps(internal_temperatures):
-        open_in_string = node[key].rstrip().endswith("+")
-        flagged = node.get(f"{key}_open") is True
-        if open_in_string and not flagged:
-            problems.append(f"{dotted} = {node[key]!r} needs `{key}_open: true`")
-        if flagged and not open_in_string:
-            problems.append(
-                f"{dotted} has `{key}_open: true` but {node[key]!r} isn't open-ended"
-            )
-    assert not problems, "\n  ".join(problems)
-
-
-def test_carryover_moves_the_temperature_up(internal_temperatures):
-    """A rested figure below its own out_at figure would be a transcription slip.
-
-    Carryover only goes one way: meat keeps cooking after it leaves the heat.
-    Nothing else verifies an out_at/rested pair against a digit swap.
-    """
-    wrong = []
-    for path, node in _walk(internal_temperatures):
-        if "out_at_min" in node and "rested_min" in node:
-            if node["rested_min"] < node["out_at_min"]:
-                wrong.append(
-                    f"{'.'.join(path)}: rests to {node['rested_min']:g}°C but "
-                    f"is pulled at {node['out_at_min']:g}°C"
-                )
-    assert not wrong, "\n  ".join(wrong)
-
-
-def test_every_temperature_fits_on_the_chart_axis(internal_temperatures):
-    """No figure may fall outside the chart's own axis.
-
-    A figure below the axis minimum gives its bar a negative left offset: it
-    escapes the track and prints over the row label. CSS accepts a negative
-    percentage and the page builds, so it reads as a styling nit. The bounds
-    are read from the stylesheet, so narrowing the axis fails here.
-    """
+def _axis_bounds():
     scss = (pathlib.Path(__file__).resolve().parent.parent
             / "_sass" / "food" / "_temperature-chart.scss")
-    if not scss.exists():
-        pytest.skip("the chart stylesheet has gone; nothing to bound against")
-
     text = scss.read_text(encoding="utf-8")
-    bounds = {}
+    bounds = []
     for name in ("tc-min", "tc-max"):
         m = re.search(rf"^\${name}:\s*(-?\d+(?:\.\d+)?)\s*;", text, re.M)
         assert m, f"couldn't find ${name} in {scss.name}"
-        bounds[name] = float(m.group(1))
+        bounds.append(float(m.group(1)))
+    return bounds
 
-    lo, hi = bounds["tc-min"], bounds["tc-max"]
+
+def test_the_temperature_data_is_not_empty(internal_temperatures):
+    """A floor, since every test below is "for every node…"."""
+    assert len(list(_figure_nodes(internal_temperatures))) >= 20
+    assert len(list(_spectra(internal_temperatures))) >= 8
+
+
+def test_every_pair_is_a_pair_the_right_way_round(internal_temperatures):
+    bad = []
+    for path, node in _figure_nodes(internal_temperatures):
+        for key in ("rests_to", "out_at", "tender", "best", "still_tough"):
+            for sub, pair in _pairs(node.get(key), (key,)):
+                if pair[1] is not None and pair[0] > pair[1]:
+                    bad.append(f"{'.'.join(path + sub)}: {pair}")
+    assert not bad, "backwards ranges:\n  " + "\n  ".join(bad)
+
+
+def test_every_temperature_fits_on_the_chart_axis(internal_temperatures):
+    """A figure off the axis draws its bar off the track, over the row's word.
+    The bounds are read from the stylesheet. The lowest figure is lamb rack
+    rare, 37°C, so the axis can start at 35. A `rest` is minutes, not a
+    temperature."""
+    lo, hi = _axis_bounds()
     outside = []
-    for dotted, node, key in _nodes_with_temps(internal_temperatures):
-        # Carryover is a difference between two temperatures, not a point on
-        # this axis.
-        if key == "carryover":
+    for path, pair in _pairs(internal_temperatures):
+        if "rest" in path:
             continue
-        for suffix in ("_min", "_max"):
-            value = node.get(f"{key}{suffix}")
+        for value in pair:
             if value is not None and not (lo <= value <= hi):
-                outside.append(f"{dotted}{suffix} = {value:g}°C")
-
-    assert not outside, (
-        f"these figures fall outside the charts' {lo:g}–{hi:g}°C axis, so their "
-        f"bars would be drawn off the end of the track:\n  "
-        + "\n  ".join(outside)
-        + "\n\nWiden $tc-min/$tc-max in _sass/food/_temperature-chart.scss."
-    )
+                outside.append(f"{'.'.join(path)} = {value:g}°C")
+    for path, node in _walk(internal_temperatures):
+        if isinstance(node.get("at_least"), (int, float)) and not (lo <= node["at_least"] <= hi):
+            outside.append(f"{'.'.join(path)}.at_least = {node['at_least']}")
+    assert not outside, (f"off the {lo:g}–{hi:g}°C axis:\n  " + "\n  ".join(outside))
 
 
-def _doneness_spectra(node, path=()):
-    """Every doneness map under a protein, with the dotted path that holds it.
-
-    Found by walking, not by a list of known sub-keys: a spectrum kept under
-    any other name (venison.loin, venison.haunch) would otherwise be silently
-    missed.
-    """
-    if not isinstance(node, dict):
-        return
-    if isinstance(node.get("doneness"), dict):
-        yield path, node["doneness"]
-    for key, value in node.items():
-        if key != "doneness":
-            yield from _doneness_spectra(value, path + (key,))
+def test_doneness_levels_ascend(internal_temperatures):
+    """Rare is cooler than medium is cooler than well done, in the order the
+    file declares them, which is the order every page draws them."""
+    wrong = []
+    for path, node in _spectra(internal_temperatures):
+        maps = {"rests_to": node["rests_to"]}
+        maps.update({f"out_at.{c}": m for c, m in (node.get("out_at") or {}).items()})
+        for name, levels in maps.items():
+            lows = [pair[0] for pair in levels.values()]
+            if lows != sorted(lows):
+                wrong.append(f"{'.'.join(path)}.{name}: {levels}")
+    assert not wrong, "levels out of order:\n  " + "\n  ".join(wrong)
 
 
-@pytest.mark.parametrize("protein", ["beef", "pork", "lamb", "steak", "venison"])
-def test_doneness_levels_ascend(internal_temperatures, protein):
-    """Rare must be cooler than medium, which must be cooler than well done.
+def test_out_at_levels_are_the_rests_to_levels(internal_temperatures):
+    """A way of cooking may stop short (a Wellington is never well done), but
+    never names a level the node does not rest to, and never skips one."""
+    wrong = []
+    for path, node in _spectra(internal_temperatures):
+        order = list(node["rests_to"])
+        for cooking, levels in (node.get("out_at") or {}).items():
+            if list(levels) != order[:len(levels)]:
+                wrong.append(f"{'.'.join(path)}.out_at.{cooking}: {list(levels)} vs {order}")
+    assert not wrong, "\n  ".join(wrong)
 
-    Reads the levels in the order the file declares them, because that order is
-    what every page renders — so this checks the data as published, not a
-    sorted copy of it.
 
-    There is no skip in here on purpose: a protein in the parametrize list
-    with no `doneness` map under it fails, where a skip would look like
-    coverage and check nothing (MANUAL §12).
-    """
-    spectra = list(_doneness_spectra(internal_temperatures[protein]))
-    assert spectra, (
-        f"{protein} is in this test's parametrize list but no node under it "
-        f"carries a `doneness` map, so there is nothing to put in order. "
-        f"Either the data moved and this list is stale, or the protein never "
-        f"had a spectrum and doesn't belong here — don't skip past it."
-    )
+def test_carryover_agrees_with_out_at_and_rests_to(internal_temperatures):
+    """rests_to, out_at and carryover are stored all three; out_at plus the
+    carryover lands on rests_to within 2°C, read at the bottom of each range.
+    A breast's figures are held the same way."""
+    checked, wrong = 0, []
+    nodes = list(_figure_nodes(internal_temperatures))
+    nodes += [(p + ("breast",), n["breast"]) for p, n in _walk(internal_temperatures)
+              if isinstance(n.get("breast"), dict)]
+    for path, node in nodes:
+        rests, outs, carry = node.get("rests_to"), node.get("out_at") or {}, node.get("carryover") or {}
+        for cooking, rise in carry.items():
+            assert cooking in outs, f"{'.'.join(path)}: carryover for {cooking}, no out_at"
+            if _is_pair(rests):
+                pairs = [(None, rests, outs[cooking])]
+            else:
+                pairs = [(lvl, rests[lvl], out) for lvl, out in outs[cooking].items()]
+            for lvl, rest, out in pairs:
+                checked += 1
+                if abs((rest[0] - out[0]) - rise) > ALLOWED_CARRYOVER_SLIP:
+                    wrong.append(f"{'.'.join(path)} {cooking} {lvl or ''}: out at {out}, "
+                                 f"rests to {rest}, carryover {rise}")
+    assert checked > 50, f"only {checked} figures checked"
+    assert not wrong, "carryover disagrees:\n  " + "\n  ".join(wrong)
 
-    for path, doneness in spectra:
-        where = ".".join((protein,) + path)
-        levels = [(name, spec["out_at_min"]) for name, spec in doneness.items()
-                  if "out_at_min" in spec]
-        assert len(levels) > 1, (
-            f"{where} has {len(levels)} level(s) with an out_at_min — a "
-            f"one-level spectrum is trivially in order, which is the same "
-            f"nothing-checked result as the skip this test used to do"
-        )
-        ascending = all(levels[i][1] <= levels[i + 1][1]
-                        for i in range(len(levels) - 1))
-        assert ascending, (
-            f"{where}'s doneness levels aren't in ascending temperature order "
-            f"as declared: {[(n, f'{t:g}°C') for n, t in levels]}"
-        )
+
+def test_nothing_rests_below_where_it_came_out(internal_temperatures):
+    wrong = []
+    for path, node in _figure_nodes(internal_temperatures):
+        rests = node.get("rests_to")
+        for cooking, out in (node.get("out_at") or {}).items():
+            if _is_pair(out) and _is_pair(rests) and rests[0] < out[0]:
+                wrong.append(f"{'.'.join(path)} {cooking}: out at {out}, rests to {rests}")
+    assert not wrong, "\n  ".join(wrong)
+
+
+def test_every_way_of_cooking_has_a_word_and_a_key(internal_temperatures):
+    vocab = internal_temperatures["cookings"]
+    unknown = []
+    for path, node in _figure_nodes(internal_temperatures):
+        for cooking in node.get("out_at") or {}:
+            if cooking not in vocab:
+                unknown.append(f"{'.'.join(path)}: {cooking}")
+    assert not unknown, "\n  ".join(unknown)
+    assert all(v.get("word") and v.get("key") for v in vocab.values())
+
+
+# --- the official line ----------------------------------------------------------
+# A specification, named explicitly: this decides which charts draw a line.
+OFFICIAL = {
+    "beef.joint": "rolled", "lamb.joint": "rolled", "venison.joint": "rolled",
+    "pork.joint": "all", "poultry.whole": "all", "poultry.crown": "all",
+    "poultry.duck_breast": "all", "poultry.whole_duck_or_goose": "all",
+    "fish.salmon": "us_fish", "fish.white_fish": "us_fish", "fish.tuna": "us_fish",
+    "steak": "none", "poultry.breast_held_65": "all",
+}
+
+
+def test_every_chart_node_names_its_official_line(internal_temperatures):
+    bad = []
+    for path, node in _walk(internal_temperatures):
+        if "chart_anchor" in node and node.get("official") not in OFFICIAL_KINDS:
+            bad.append(f"{'.'.join(path)}: official {node.get('official')!r}")
+    assert not bad, "\n  ".join(bad)
+    for ref, kind in OFFICIAL.items():
+        node, _ = resolve_ref(internal_temperatures, ref)
+        assert node is not None and node.get("official") == kind, (
+            f"{ref} should draw the {kind!r} line")
+
+
+def test_the_official_lines_say_what_the_advice_says(internal_temperatures):
+    lines = internal_temperatures["official_line"]
+    assert set(lines) == OFFICIAL_KINDS - {"none"}
+    assert (lines["all"]["temp"], lines["all"]["shaded"]) == (70, True)
+    assert (lines["rolled"]["temp"], lines["rolled"]["shaded"]) == (70, False)
+    assert lines["us_fish"] == {**lines["us_fish"], "temp": 63, "label": "USDA 63°C", "shaded": True}
+
+
+def test_no_page_calls_the_fish_line_FSA():
+    """The UK gives no figure for fish: 63°C is American."""
+    root = pathlib.Path(__file__).resolve().parent.parent
+    hits = [str(p.relative_to(root)) for d in ("_data", "_includes", "_layouts", "food", "assets")
+            for p in (root / d).rglob("*") if p.is_file() and p.suffix in (".yml", ".html", ".js")
+            and "FSA/USDA" in p.read_text(encoding="utf-8", errors="ignore")]
+    assert not hits, hits
+
+
+# Every level under the line on purpose: tuna is served rare (DECISIONS §14).
+ALL_UNDER_THE_LINE = {"fish.tuna"}
+
+
+def test_a_shaded_line_on_a_spectrum_excludes_something(internal_temperatures):
+    """Shading no level falls under is decoration, and implies a check that
+    found nothing; shading every level falls under is a wrong figure, unless
+    the node is named in ALL_UNDER_THE_LINE."""
+    lines = internal_temperatures["official_line"]
+    problems = []
+    for path, node in _spectra(internal_temperatures):
+        line = lines.get(node.get("official"))
+        if not line or not line["shaded"]:
+            continue
+        tops = {lvl: pair[1] or pair[0] for lvl, pair in node["rests_to"].items()}
+        if all(t >= line["temp"] for t in tops.values()):
+            problems.append(f"{'.'.join(path)}: nothing rests under {line['temp']}")
+        if all(t < line["temp"] for t in tops.values()) and ".".join(path) not in ALL_UNDER_THE_LINE:
+            problems.append(f"{'.'.join(path)}: nothing clears {line['temp']}")
+    assert not problems, "\n  ".join(problems)
+
+
+def test_every_mark_shares_the_plots_coordinate_space():
+    """Bars, the rests-to box, gridlines, the official line, its label and the
+    axis ticks all measure from the same inset plot column (#1327): one °C
+    figure, one place. Checked in the source, since a mismatch still builds."""
+    scss = (pathlib.Path(__file__).resolve().parent.parent
+            / "_sass" / "food" / "_temperature-chart.scss").read_text(encoding="utf-8")
+
+    def block(selector):
+        start = scss.index("\n" + selector + " {")
+        return scss[start:scss.index("\n}", start)]
+
+    problems = []
+    if "var(--tc-l) minmax(0, 1fr) var(--tc-r)" not in block(".tc-lines"):
+        problems.append(".tc-lines: the plot is no longer the middle column")
+    if "grid-column: 2 / 3" not in block(".tc-rested"):
+        problems.append(".tc-rested: not placed in the plot column")
+    for sel in (".tc-official", ".tc-plot"):
+        if "var(--tc-l)" not in block(sel):
+            problems.append(f"{sel}: not measured from the plot's inset")
+    if "tc-at(" not in block(".tc-threshold-label"):
+        problems.append(".tc-threshold-label: not placed by tc-at()")
+    axis = block(".tc-axis-scale")
+    if "var(--tc-l)" not in axis or "var(--tc-r)" not in axis:
+        problems.append(".tc-axis-scale: not inset like the plot")
+    assert not problems, "\n  ".join(problems)
 
 
 # --- cooking methods: the calculator's data layer ----------------------------
@@ -245,8 +297,7 @@ import pytest as _pytest  # noqa: E402  (kept local to this appended section)
 
 pytestmark = pytest.mark.food
 
-SHAPES = {"rate", "total", "staged", "by_doneness", "relative",
-          "disputed", "unparsed"}
+SHAPES = {"rate", "total", "by_doneness", "relative", "disputed", "parts"}
 
 
 @_pytest.fixture
@@ -307,21 +358,80 @@ def test_relative_methods_can_find_a_base(cooking_methods):
     )
 
 
-def test_temp_refs_resolve(cooking_methods, internal_temperatures):
-    """The link between the two reference datasets. Same failure mode as
-    test_internal_temp_ref_resolves: Liquid and JS both return undefined for a
-    bad path rather than erroring, so the 'done at' line just disappears."""
-    bad = []
-    for protein, node in cooking_methods.items():
-        ref = node.get("internal_temp_ref")
-        if not ref:
+def test_every_method_names_its_temperature(cooking_methods, internal_temperatures):
+    """Every row carries `temp_ref`, null only for a fork test, or a map of
+    parts cooked apart ({breast: ref, leg: ref}). A ref that does not resolve
+    shows nothing rather than erroring, in Liquid and in JS, so the row's lead
+    line just disappears. A node drawn per way of cooking needs the way named,
+    or the row has no out-at to show."""
+    bad, nulls = [], 0
+    for protein, m in _all_methods(cooking_methods):
+        where = f"{protein}/{m['id']}"
+        if "temp_ref" not in m:
+            bad.append(f"{where}: no temp_ref")
             continue
-        walk = internal_temperatures
-        for key in ref.split("."):
-            walk = walk.get(key) if isinstance(walk, dict) else None
-        if walk is None:
-            bad.append(f"{protein}: internal_temp_ref {ref!r} doesn't resolve")
+        if m["temp_ref"] is None:
+            nulls += 1
+            continue
+        refs = m["temp_ref"]
+        refs = refs.items() if isinstance(refs, dict) else [("", refs)]
+        for part, ref in refs:
+            node, cooking = resolve_ref(internal_temperatures, ref or "")
+            if node is None:
+                bad.append(f"{where}: temp_ref {part or ''}{' ' if part else ''}{ref!r} doesn't resolve")
+            elif (node.get("out_at") or node.get("breast")) and cooking is None:
+                bad.append(f"{where}: {ref!r} names no way of cooking")
     assert not bad, "\n  ".join(bad)
+    assert nulls <= 5, f"{nulls} rows say 'until fork-tender'; most should have a figure"
+
+
+def test_a_hot_start_is_counted_in_the_total(cooking_methods):
+    """A row that sears or blasts first, then times the rest per kg, must add
+    the first stage in flat_add: leaving it out made a 2.4 kg seared beef
+    joint 1h20m instead of about 1h40m."""
+    import re as _re
+    missed = []
+    for protein, m in _all_methods(cooking_methods):
+        if m["shape"] not in ("rate", "by_doneness"):
+            continue
+        oven = m.get("oven")
+        if not isinstance(oven, list) or len(oven) < 2:
+            continue
+        first = _re.search(r"for (?:the first )?(\d+)(?:[–-](\d+))? min", oven[0])
+        if not first or "for the rest" not in " ".join(oven[1:]):
+            continue
+        stated_whole = any(w in m.get("timing", "") for w in ("including", "total"))
+        levels = list((m.get("by_doneness") or {}).values()) or [m]
+        for level in levels:
+            if level.get("flat_add", 0) < int(first.group(1)) and not stated_whole:
+                missed.append(f"{protein}/{m['id']}: {oven[0]!r} but flat_add "
+                              f"{level.get('flat_add', 0)}")
+    assert not missed, "\n  ".join(missed)
+
+
+def test_then_minutes_and_check_from_are_sane(cooking_methods):
+    """then_min/then_max come after the main cook and go in the total only;
+    check_from overrides "start checking at". Both must read as minutes."""
+    bad = []
+    for protein, m in _all_methods(cooking_methods):
+        where = f"{protein}/{m['id']}"
+        lo, hi = m.get("then_min"), m.get("then_max")
+        if (lo is None) != (hi is None) or (lo is not None and not 0 < lo <= hi <= 180):
+            bad.append(f"{where}: then_min {lo!r}, then_max {hi!r}")
+        for key in ("check_from", "check_from_per_kg"):
+            v = m.get(key)
+            if v is not None and not (isinstance(v, (int, float)) and 0 < v < 600):
+                bad.append(f"{where}: {key} {v!r}")
+    assert not bad, "\n  ".join(bad)
+
+
+def test_rate_rows_lead_their_group(cooking_methods):
+    """A `relative` row borrows the first `rate` row in its group, so the
+    cured ham group starts with roast_only_plain."""
+    rows = cooking_methods["ham"]["methods"]
+    group = next(m["group"] for m in rows if m["id"] == "roast_only_plain")
+    first = [m["id"] for m in rows if m.get("group") == group]
+    assert first[0] == "roast_only_plain", first
 
 
 def test_worked_examples_agree_with_their_own_formulas(cooking_methods):
@@ -444,7 +554,7 @@ def test_every_method_has_a_short_outcome(cooking_methods):
         outcome = m.get("outcome")
         if not outcome:
             problems.append(f"{protein}/{m['id']}: no outcome")
-        elif len(outcome.split()) > 5:
+        elif len(outcome.split()) > 7:     # Helen's cap, DECISIONS §14
             problems.append(f"{protein}/{m['id']}: {len(outcome.split())} words — {outcome!r}")
     assert not problems, "\n  ".join(problems)
 
@@ -498,8 +608,8 @@ def test_every_method_belongs_to_a_declared_group(cooking_methods):
     uses.
     """
     headings = _archive_group_headings()
-    assert len(headings) == 14, (
-        f"expected 14 group headings in the archive, found {len(headings)}"
+    assert len(headings) == 19, (
+        f"expected 19 group headings in the archive, found {len(headings)}"
     )
     declared = set(headings)
     orphans = []
@@ -545,77 +655,144 @@ def test_the_data_file_is_not_empty(cooking_methods):
     Almost every other test here is "for every method…", which is trivially
     true of an empty file, so the shape is asserted before anything about it.
     """
-    assert len(cooking_methods) == 9, (
-        f"expected 9 proteins with timings, found {len(cooking_methods)}: "
+    assert len(cooking_methods) == 13, (
+        f"expected 13 proteins with timings, found {len(cooking_methods)}: "
         f"{sorted(cooking_methods)}"
     )
     total = sum(len(node["methods"]) for node in cooking_methods.values())
-    assert total == 73, (
-        f"expected 73 methods, found {total} — 66 were migrated, beef's "
-        f"closed-oven-off method was dropped on 2026-08-14 at Helen's request "
-        f"(65), and venison's eight arrived on 2026-08-16 with issue #205: "
-        f"five roasting rows (haunch three ways, rack, loin) and three "
-        f"slow-cooked ones (shoulder twice, shank). Neck is folded into the "
-        f"shoulder rows on purpose — no UK source publishes a neck timing"
+    assert total == 82, (
+        f"expected 82 methods, found {total}: the rows the temperature "
+        f"research settled (model_instructions/RECORD.md), a jointed row per "
+        f"whole bird, and a row per crown"
     )
 
 
-def test_a_method_step_naming_an_internal_temperature_is_wired_to_the_data():
-    """If a method step says "internal temperature", the recipe must have an
-    internal_temp_ref, and the step must actually state a figure.
+def test_a_jointed_crown_is_timed_at_the_recorded_crown_share(cooking_methods):
+    """A part timed by weight takes its share of the bird from
+    carcass_shares.yml, the sourced figure, never a number of its own."""
+    shares = yaml.safe_load((ROOT / "_data" / "food" / "carcass_shares.yml").read_text(encoding="utf-8"))
+    used, wrong = 0, []
+    for protein, m in _all_methods(cooking_methods):
+        for part in m.get("parts") or []:
+            if "weight_share" in part:
+                used += 1
+                if part["weight_share"] != shares["crown_share"]:
+                    wrong.append(f"{protein}/{m['id']} {part['part']}: {part['weight_share']}")
+    assert used, "no jointed part is timed by weight; turkey's crown should be"
+    assert not wrong, f"not the crown_share {shares['crown_share']}: " + ", ".join(wrong)
 
-    An unfinished "an internal temperature of X" publishes as written. The
-    test below sees only steps carrying a `#doneness` link, and
-    NO_TEMPERATURE_BECAUSE cannot notice a recipe contradicting it in prose.
 
-    Fires only on the literal phrase "internal temp", not on any °C figure:
-    sugar work, custard and tempering figures are not protein doneness.
-    """
+def test_a_measured_band_has_both_ends(cooking_methods):
+    """The page names a band only when the weight is outside it, so a band
+    with an end missing would never, or always, show."""
+    bad = [f"{p}/{m['id']}" for p, m in _all_methods(cooking_methods)
+           if m.get("measured_on") and not (m.get("weight_min") and m.get("weight_max")
+                                            and m["weight_min"] <= m["weight_max"])]
+    assert not bad, "measured_on without a weight_min–weight_max: " + ", ".join(bad)
+
+
+def test_no_method_takes_the_crown_off_a_roasting_bird(cooking_methods):
+    """Roasting a bird whole, then taking the crown off early to let the legs
+    catch up, is not a method here: a bird is jointed before it cooks, or
+    roasted whole (DECISIONS §14)."""
     import re as _re
-    import yaml as _yaml
+    early = _re.compile(r"crown\b.{0,40}\b(off|out|remov\w*)\b.{0,20}\b(early|first|before)"
+                        r"|\b(early|first)\b.{0,30}\bcrown\b.{0,20}\b(off|out|remov\w*)", _re.I)
+    hits = []
+    for protein, m in _all_methods(cooking_methods):
+        text = " ".join(str(m.get(k) or "") for k in
+                        ("id", "name", "outcome", "timing", "covering", "notes", "oven"))
+        if _re.search(r"crown.?off|off.?early", m["id"]) or early.search(text):
+            hits.append(f"{protein}/{m['id']}: {m.get('name')!r}")
+    assert not hits, (
+        "these rows roast a bird whole and take the crown off early, which "
+        "Helen has ruled out; joint the bird first instead:\n  " + "\n  ".join(hits))
 
-    problems = []
-    checked = 0
+
+def test_a_kitchen_note_names_an_entry_on_the_page(cooking_methods):
+    """A row's `kitchen_note` is an anchor on Kitchen Notes. A wrong one
+    links locally to the top of that page, and nothing notices."""
+    import re as _re
+    page = (pathlib.Path(__file__).resolve().parent.parent
+            / "food" / "reference" / "kitchen-notes.html").read_text(encoding="utf-8")
+    ids = set(_re.findall(r'id="([^"]+)"', page))
+    bad, named = [], 0
+    for protein, m in _all_methods(cooking_methods):
+        if m.get("kitchen_note"):
+            named += 1
+            if m["kitchen_note"] not in ids:
+                bad.append(f"{protein}/{m['id']}: kitchen_note {m['kitchen_note']!r} is not an id on kitchen-notes.html")
+    assert named, "no method names a kitchen_note: this test checked nothing"
+    assert not bad, "\n  ".join(bad)
+
+
+def _recipe_steps(fm):
+    """Every method step's text, from `method:` and `method_groups:` alike."""
+    steps = []
+    for step in fm.get("method") or []:
+        steps.append(step.get("step") if isinstance(step, dict) else step)
+    for group in fm.get("method_groups") or []:
+        for step in group.get("steps") or []:
+            steps.append(step.get("step") if isinstance(step, dict) else step)
+    return [str(t) for t in steps if t]
+
+
+def _published_recipes():
+    import yaml as _yaml
     for path in sorted(pathlib.Path("_food_recipes").glob("*.md")):
         raw = path.read_text(encoding="utf-8")
-        fm = _yaml.safe_load(raw.split("---")[1]) or {}
+        yield path, (_yaml.safe_load(raw.split("---")[1]) or {})
 
-        steps = []
-        for step in fm.get("method") or []:
-            steps.append(step.get("step") if isinstance(step, dict) else step)
-        for group in fm.get("method_groups") or []:
-            for step in group.get("steps") or []:
-                steps.append(step.get("step") if isinstance(step, dict) else step)
 
-        for text in [s for s in steps if s]:
-            # The chart link is a signpost, not a claim: its text contains
-            # "internal temp" (#352) on steps that state no figure. It is
-            # removed first, so a step that signposts the chart and also
-            # names a figure is still checked.
-            probe = _re.sub(r"\[internal temperatures chart\]\(#doneness\)", "", text)
-            if not _re.search(r"internal temp", probe, _re.I):
-                continue
-            checked += 1
-            if not fm.get("internal_temp_ref"):
-                problems.append(
-                    f"{path.name}: a method step says 'internal temperature' but the "
-                    f"recipe has no internal_temp_ref, so the figure in that sentence "
-                    f"is answerable to nothing. Wire it to a node in "
-                    f"internal_temperatures.yml, or reword the step."
-                )
-            if not _re.search(r"\d+\s*(?:[–-]\s*\d+)?\s*°C", text):
-                problems.append(
-                    f"{path.name}: a method step says 'internal temperature' but states "
-                    f"no °C figure -- {text.strip()[:90]!r}. An unfinished sentence like "
-                    f"'an internal temperature of X' publishes as written."
-                )
+DONENESS_LINK = re.compile(r"\[([^\]]*)\]\(#doneness\)")
+# "[42–44°C for medium rare]", "[at least 75°C]", "[70°C]": the figure is the
+# link, and a level travels inside it because the two are a pair (DECISIONS §14).
+LINK_TEXT = re.compile(r"^(?:at least )?\d+(?:–\d+)?°C(?: for ([a-z ]+))?$")
 
-    assert checked, (
-        "No method step anywhere says 'internal temperature'. That is possible "
-        "-- it was true of all but three recipes when this was written -- but "
-        "it means this test is checking nothing, so confirm it is real before "
-        "trusting the green."
-    )
+
+def test_a_step_says_its_temperature_one_way(internal_temperatures):
+    """A step names the temperature to cook to as "reads [figure]", the
+    figure itself the link to the chart, with "for <level>" inside the link
+    where the node has levels and never where it has none. No signposts
+    ("check the chart"), no "internal temperature of", and no link to the
+    methods page, which the chart under the recipe carries instead."""
+    problems, links = [], 0
+    for path, fm in _published_recipes():
+        node, _ = resolve_ref(internal_temperatures, fm.get("internal_temp_ref") or "")
+        levels = node.get("rests_to") if isinstance(node, dict) else None
+        levels = {k.replace("_", " ") for k in levels} if isinstance(levels, dict) else set()
+        for text in _recipe_steps(fm):
+            if re.search(r"internal temp", text, re.I):
+                problems.append(f"{path.name}: says 'internal temperature'; write 'reads [figure]' -- {text[:80]!r}")
+            if "cooking-methods-and-timings" in text:
+                problems.append(f"{path.name}: a step links to the methods page; `cooking_methods:` puts it under the chart")
+            for label in DONENESS_LINK.findall(text):
+                links += 1
+                m = LINK_TEXT.match(label)
+                if not m:
+                    problems.append(f"{path.name}: [{label}](#doneness) is not a figure")
+                elif levels and m.group(1) not in levels:
+                    problems.append(f"{path.name}: [{label}] needs 'for <level>', one of {sorted(levels)}")
+                elif not levels and m.group(1):
+                    problems.append(f"{path.name}: [{label}] names a level its node does not have")
+    assert links, "no step links a figure to #doneness: this test checked nothing"
+    assert not problems, "\n  ".join(problems)
+
+
+def test_a_wired_recipe_names_its_methods_page_entry(cooking_methods):
+    """`cooking_methods:` gives the chart's "cook it another way" link its
+    animal; poultry and slow cooks cannot be told apart from the ref."""
+    valid = set(cooking_methods) | {"fish-shellfish"}
+    problems, wired = [], 0
+    for path, fm in _published_recipes():
+        if not fm.get("internal_temp_ref"):
+            if fm.get("cooking_methods"):
+                problems.append(f"{path.name}: `cooking_methods:` with no internal_temp_ref")
+            continue
+        wired += 1
+        if fm.get("cooking_methods") not in valid:
+            problems.append(f"{path.name}: `cooking_methods: {fm.get('cooking_methods')}` is not one of {sorted(valid)}")
+    assert wired, "no recipe has an internal_temp_ref: this test checked nothing"
     assert not problems, "\n  ".join(problems)
 
 
@@ -644,22 +821,17 @@ def test_temperatures_written_into_method_text_match_the_data(internal_temperatu
             problems.append(f"{path.name}: links to #doneness with no internal_temp_ref")
             continue
 
-        node = internal_temperatures
-        for key in ref.split("."):
-            node = node.get(key) if isinstance(node, dict) else None
-        if fm.get("doneness"):
-            node = (node or {}).get("doneness", {}).get(fm["doneness"])
+        node, _ = resolve_ref(internal_temperatures, ref)
         if not node:
             continue                    # other tests own an unresolvable ref
 
+        # Any figure the node holds is fair to quote: a step may name the
+        # out-at for one way of cooking and the rests-to for another level.
         allowed = set()
-        for k in ("out_at", "rested", "endpoint", "target", "tender_at"):
-            lo, hi = node.get(f"{k}_min"), node.get(f"{k}_max")
-            if lo is not None:
-                allowed.add((lo, hi))
+        for _, pair in _pairs(node):
+            allowed.add((pair[0], pair[1] if pair[1] is not None else pair[0]))
 
-        for step in fm.get("method") or []:
-            text = step.get("step") if isinstance(step, dict) else str(step)
+        for text in _recipe_steps(fm):
             if "#doneness" not in text:
                 continue
             # A linked step carries both kinds of temperature ("roast at
@@ -667,128 +839,13 @@ def test_temperatures_written_into_method_text_match_the_data(internal_temperatu
             # them apart: an oven temperature says "fan" (MANUAL §5) and an
             # internal one never does.
             for lo, hi in _re.findall(r"(\d+)\s*[–-]\s*(\d+)\s*°C(?!\s*fan)", text):
-                if (float(lo), float(hi)) not in allowed:
+                if (int(lo), int(hi)) not in allowed:
                     problems.append(
                         f"{path.name}: step says {lo}–{hi}°C beside its "
                         f"#doneness link, but {ref} offers "
                         f"{sorted(allowed) or 'nothing'}"
                     )
 
-    assert not problems, "\n  ".join(problems)
-
-
-# The nodes whose doneness levels include figures that do not clear the
-# guidance cited for them. A specification, named explicitly: this list decides
-# whether a chart warns anybody.
-#
-# Beef, lamb, steak and venison are absent on purpose: UK guidance treats a
-# pink whole cut as fine, so there is no line to draw. Tuna's risk is parasites
-# and sourcing, which a threshold on a temperature axis cannot express.
-SAFETY_THRESHOLDS = {
-    ("fish", "salmon"): 63,
-    ("pork", "roasting"): 70,
-    ("ham", "fresh"): 70,
-}
-
-
-def test_hazardous_spectra_carry_a_drawable_threshold(internal_temperatures):
-    """A doneness level below the cited guidance must never render unqualified.
-
-    The threshold is a figure on the data node (`safety_min`, with its label
-    and summary), so every chart drawing that node draws the warning. Without
-    it a recipe page offers a level under the benchmark as one of several
-    equal options.
-    """
-    missing = []
-    for path, expected in SAFETY_THRESHOLDS.items():
-        node = internal_temperatures
-        for key in path:
-            node = node.get(key, {})
-        ref = ".".join(path)
-        if node.get("safety_min") != expected:
-            missing.append(f"{ref}: safety_min is {node.get('safety_min')!r}, expected {expected}")
-        if not node.get("safety_label"):
-            missing.append(f"{ref}: no safety_label, so the line would be unlabelled")
-        if not node.get("safety_summary"):
-            missing.append(f"{ref}: no safety_summary — shading says 'below the line' "
-                           f"but not which levels clear it")
-    assert not missing, "\n  ".join(missing)
-
-
-def test_a_threshold_actually_excludes_something(internal_temperatures):
-    """A threshold no level falls below is decoration, and worse, it implies the
-    page checked and found nothing wrong. Each threshold must exclude at least
-    one doneness level and leave at least one clearing it — a line everything
-    fails is a broken figure, not a warning.
-    """
-    def reaches(spec):
-        """The highest temperature this level gets to, rested or out-at.
-
-        "Clears the guidance" is about the temperature the food reaches, not
-        the one it comes out at: a level can come out under the benchmark and
-        rest above it. Comparing out-at figures alone understates what clears.
-        """
-        return max(spec.get("rested_max") or 0, spec.get("out_at_max") or 0)
-
-    problems = []
-    for path in SAFETY_THRESHOLDS:
-        node = internal_temperatures
-        for key in path:
-            node = node.get(key, {})
-        limit = node.get("safety_min")
-        levels = node.get("doneness") or {}
-        below = [n for n, s in levels.items() if reaches(s) < limit]
-        clears = [n for n, s in levels.items() if reaches(s) >= limit]
-        ref = ".".join(path)
-        if not below:
-            problems.append(f"{ref}: nothing falls below {limit}°C — why is the line there?")
-        if not clears:
-            problems.append(f"{ref}: NO level clears {limit}°C — the figure or the levels are wrong")
-    assert not problems, "\n  ".join(problems)
-
-
-def test_the_safety_zone_shares_the_bars_coordinate_space():
-    """The shaded zone must be measured against the same thing the bars are.
-
-    The zone is positioned on .tc-plot and a bar on .tc-track. If the track is
-    narrower than the plot, one percentage means two places and the threshold
-    line draws left of its own figure, under-stating the hazard (#1327).
-
-    Checked in the source: the track spans the whole row (`grid-column:
-    1 / -1`), and the zone and its label measure from the plot's edge at 100%.
-    """
-    scss = (pathlib.Path(__file__).resolve().parent.parent
-            / "_sass" / "food" / "_temperature-chart.scss")
-    if not scss.exists():
-        pytest.skip("the chart stylesheet has gone")
-    text = scss.read_text(encoding="utf-8")
-
-    def block(selector):
-        start = text.index(selector + " {")
-        return text[start:text.index("\n}", start)]
-
-    def declarations(selector, *props):
-        return " ".join(
-            line.strip() for line in block(selector).splitlines()
-            if line.strip().startswith(props)
-        )
-
-    problems = []
-    track = declarations(".tc-track", "grid-column:")
-    if "grid-column: 1 / -1" not in track:
-        problems.append(
-            f".tc-track no longer spans every column of its row ({track!r}). The "
-            f"zone on .tc-plot and the bars on .tc-track then measure against "
-            f"different widths, and a °C figure lands in two different places."
-        )
-    for selector in (".tc-unsafe", ".tc-threshold-label"):
-        geometry = declarations(selector, "left:", "width:")
-        if "100%" not in geometry or re.search(r"left:\s*calc\([^)]*rem", geometry):
-            problems.append(
-                f"{selector} measures from something other than the plot's own "
-                f"edge at the plot's own width: {geometry!r}. The bars measure "
-                f"against the track, which is the whole row; so must this."
-            )
     assert not problems, "\n  ".join(problems)
 
 
@@ -824,16 +881,18 @@ NO_TEMPERATURE_BECAUSE = {
     "pancetta-white-bean-stew": "pancetta is cured and diced, not a cut cooked to a temperature",
     "smoked-mackerel-pate": "the mackerel arrives smoked; nothing is cooked",
     "mini-chicken-pot-pies": "the chicken goes in already cooked (leftover roast)",
-    "toad-in-the-hole": "sausages; pork.roasting is loin and leg joints, "
-                        "pork.slow_cooked is shoulder and belly, and neither is "
-                        "a thing you probe — found by the star_ingredient net, "
-                        "which the free-text one had been missing",
+    "toad-in-the-hole": "sausages; pork.joint is loin and leg joints, "
+                        "slow_cooked is whole shoulder and belly, and neither is "
+                        "a thing you probe",
 
     # A cut the data doesn't cover: each names a real gap in
     # internal_temperatures.yml.
-    "cumin-mint-lamb-skewers": "grilled shoulder chunks; lamb.roasting is joints and "
-                               "lamb.slow_cooked is a whole shoulder, neither is this",
+    "cumin-mint-lamb-skewers": "grilled shoulder chunks; lamb.joint is joints and "
+                               "slow_cooked is a whole shoulder, neither is this",
     "chicken-a-la-king": "diced breast in a sauce; no figure for pieces",
+    "venison-chicken-liver-armagnac-terrine-pistachios":
+        "a layered terrine of chicken mousseline, livers and venison; the "
+        "method probes its own 70°C centre, and no entry covers a terrine",
 
     # A cut where the figure exists and does not apply: right about the cut and
     # useless in the method, because no step probes anything. A braise of any
@@ -851,14 +910,16 @@ NO_TEMPERATURE_BECAUSE = {
                 "it falls off the bone, and no step probes anything — "
                 "beef.tough_cuts is right about the cut and irrelevant to the "
                 "method",
-    # The same kind. If a probe step is ever added, wire ham.cured in and take
-    # this out.
-    "sticky-marmalade-ham": "a whole gammon cooked covered for about 5 hrs then "
-                            "glazed; done by time, and no step probes anything — "
-                            "ham.cured is right about the cut and irrelevant to "
-                            "the method",
-    "treacle-glazed-roast-gammon": "a gammon poached for 2½ hrs then glazed; done "
-                                   "by time, and no step probes anything",
+    "slow-cooked-duck-legs-confit": "confit; done when tender, and no step probes anything",
+    "duck-leg-barley-casserole": "legs braised for hours; a braise takes no temperature",
+    "sticky-oxtail-stew": "oxtail pieces braised; a braise takes no temperature",
+    "miso-ginger-braised-pork-belly": "belly braised in pieces; a braise takes no temperature",
+    "slow-cooked-beef-short-ribs-red-wine": "short ribs braised under foil; done when they fall "
+                                            "off the bone, and no step probes anything",
+
+    # Too thin to probe: cooked by thickness and by eye.
+    "pan-fried-mackerel-fillets-beetroot-fennel": "thin fillets, pan-fried in minutes; too thin to probe",
+    "sole-meuniere": "thin fillets, pan-fried in minutes; too thin to probe",
 }
 
 
@@ -921,11 +982,23 @@ def test_chart_anchors_point_at_sections_that_exist(internal_temperatures):
 
     broken = []
     for path, node in _walk(internal_temperatures):
-        anchor = node.get("chart_anchor")
-        if anchor and anchor not in ids:
-            broken.append(f"{'.'.join(path)}: chart_anchor {anchor!r} — "
-                          f"the page has {sorted(i for i in ids if i != 'top')}")
+        anchors = [node.get("chart_anchor")] + list((node.get("chart_anchors") or {}).values())
+        for anchor in filter(None, anchors):
+            if anchor not in ids:
+                broken.append(f"{'.'.join(path)}: chart anchor {anchor!r} — "
+                              f"the page has {sorted(i for i in ids if i != 'top')}")
     assert not broken, "\n  ".join(broken)
+
+
+def test_a_cut_with_its_own_chart_is_a_way_of_cooking_its_node_has(internal_temperatures):
+    """`chart_anchors` maps a way of cooking to its own chart's id; a key the
+    node does not cook that way is a link no recipe can reach."""
+    stray = []
+    for path, node in _walk(internal_temperatures):
+        for cooking in node.get("chart_anchors") or {}:
+            if cooking not in (node.get("out_at") or {}):
+                stray.append(f"{'.'.join(path)}: chart_anchors names {cooking!r}")
+    assert not stray, "\n  ".join(stray)
 
 
 def test_every_figure_a_recipe_can_point_at_has_a_chart_anchor(internal_temperatures):
@@ -937,9 +1010,11 @@ def test_every_figure_a_recipe_can_point_at_has_a_chart_anchor(internal_temperat
     figure can be named in a recipe's internal_temp_ref, so it needs one.
     """
     orphans = []
-    for path, node in _walk(internal_temperatures):
-        has_figure = any(k in node for k in ("doneness", "endpoint", "target", "tender_at"))
-        if has_figure and not node.get("chart_anchor"):
+    for path, node in _figure_nodes(internal_temperatures):
+        lineage = [internal_temperatures]
+        for key in path:
+            lineage.append(lineage[-1][key])
+        if not any(isinstance(n, dict) and n.get("chart_anchor") for n in lineage):
             orphans.append(".".join(path))
     assert not orphans, (
         "these nodes hold a figure a recipe can point at, but no chart_anchor, "

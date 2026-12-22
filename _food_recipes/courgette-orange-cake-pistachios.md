@@ -1,6 +1,7 @@
 ---
 title: "Courgette and Orange Cake with Pistachios"
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
@@ -27,7 +28,7 @@ ingredient_groups:
     - amount: "60 ml"
       item: oil
     - amount: "120 g"
-      item: low- or zero-fat plain yoghurt
+      item: low- or zero-fat natural yoghurt
     - amount: "3 large"
       item: eggs
     - amount: "200 g"
@@ -40,8 +41,8 @@ ingredient_groups:
       item: "bicarbonate of soda"
     - amount: "1 tsp"
       item: baking powder
-    - amount: ½ tsp
-      item: salt
+    - amount: "½ tsp"
+      item: "salt, to taste"
   - name: "orange and cream cheese icing"
     items:
     - amount: "90 g"
@@ -51,7 +52,7 @@ ingredient_groups:
     - amount: "½"
       item: "orange, zested"
     - amount: "2 tsp"
-      item: orange juice
+      item: "freshly squeezed orange juice"
     - item: "a few tbsp chopped roasted pistachios, to top"
 method_groups:
   - name: "cake"

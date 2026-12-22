@@ -55,6 +55,7 @@ load_conf() {
   MAIN_PUSH_REPOS=""
   PR_ONLY_REPOS=""
   NESTED_DIRS=""
+  TOKEN_ALSO_REACHES=""
   conf="$(conf_path)"
   conf_name="${conf##*/}"
   [ -f "$conf" ] || refuse "$conf is missing"
@@ -81,6 +82,7 @@ load_conf() {
       MAIN_PUSH_REPOS) MAIN_PUSH_REPOS="$value" ;;
       PR_ONLY_REPOS) PR_ONLY_REPOS="$value" ;;
       NESTED_DIRS) NESTED_DIRS="$value" ;;
+      TOKEN_ALSO_REACHES) TOKEN_ALSO_REACHES="$value" ;;
       *) refuse "$conf_name:unknown key '$key'" ;;
     esac
   done < "$conf"
@@ -93,7 +95,10 @@ load_conf() {
     '' | -* | *[!A-Za-z0-9-]*) refuse "$conf_name:GH_AGENT_USER '$GH_AGENT_USER' is not a GitHub account name" ;;
   esac
   [ -n "$GH_REPOS" ] || refuse "$conf_name:GH_REPOS is empty"
-  for repo in $GH_REPOS; do
+  # TOKEN_ALSO_REACHES: repos the human means the token to reach beyond these
+  # (a classic token reaches all the account can); only the token check reads
+  # it, and no wrapper may reach them.
+  for repo in $GH_REPOS $TOKEN_ALSO_REACHES; do
     case "$repo" in
       -* | .* | *[!A-Za-z0-9._-]*) refuse "$conf_name:'$repo' is not a repository name" ;;
     esac

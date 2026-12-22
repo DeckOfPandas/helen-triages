@@ -340,6 +340,46 @@ def test_a_food_qq_line_is_formatted_and_keeps_its_marker(food, before, after):
     )
 
 
+CITRUS_BEFORE = '''---
+title: "Citrus Test"
+meta:
+  rewritten: false
+  awaiting_fix: false
+  proofread: false
+ingredient_groups:
+  - name: ""
+    items:
+    - amount: "2 tbsp"
+      item: "lemon juice"
+    - amount: "1 tbsp"
+      item: "fresh lime juice, plus wedges to serve"
+    - amount: "100 ml"
+      item: "blood orange juice"
+    - amount: "50 ml"
+      item: "bottled lemon juice"
+    - amount: "1"
+      item: "orange, zest and juice"
+    - amount: "2 tbsp"
+      item: "yuzu juice"
+    - amount: "1 tbsp"
+      item: "QQ lemon juice"
+---
+'''
+
+
+def test_citrus_juice_becomes_freshly_squeezed_and_nothing_else_moves(food):
+    """DECISIONS §5: a measured citrus juice is "freshly squeezed", unless the
+    line says bottled. A whole fruit, yuzu and a QQ line are left alone."""
+    path = food / "citrus.md"
+    path.write_text(CITRUS_BEFORE, encoding="utf-8")
+    run_food(food, "--apply", "--only", "citrus")
+    want = CITRUS_BEFORE.replace(
+        '"lemon juice"', '"freshly squeezed lemon juice"').replace(
+        '"fresh lime juice, plus', '"freshly squeezed lime juice, plus').replace(
+        '"blood orange juice"', '"freshly squeezed blood orange juice"')
+    assert path.read_text(encoding="utf-8") == want
+
+
 def test_a_food_qq_claude_line_is_still_held_to_house_style(food):
     """The one QQ shape the pass may edit, and it must still edit it.
 
@@ -368,6 +408,15 @@ def test_food_prose_outside_a_qq_is_still_fixed(food):
         "it is untouched the skip has swallowed the whole file:\n"
         + "\n".join(l for l in got.split("\n") if "no more" in l)
     )
+
+
+def test_accents_reach_link_text_and_never_the_link_target():
+    """An accented slug is a different address: `../potato-rösti/` is a 404."""
+    line = 'tagline: "Lovely with [potato rosti](../potato-rosti/), or plain rosti."'
+    got, changed = tidy_drafts.fix_accents(line, Path("x.md"))
+    assert got == ('tagline: "Lovely with [potato rösti](../potato-rosti/), '
+                   'or plain rösti."'), got
+    assert changed == ["rosti -> rösti"], changed
 
 
 # ---- The unit space (DECISIONS §5) ----
@@ -417,14 +466,52 @@ def test_unit_spacing_fixes_an_amount_an_item_and_prose(food):
     run_food(food, "--apply")
     got = path.read_text(encoding="utf-8")
 
+    # "3cm chunks" is spaced by `units`, then hyphenated by `cm`.
     for want in ('amount: "40 g"',
-                 'item: "pork shoulder, in 3 cm chunks"',
+                 'item: "pork shoulder, in 3-cm chunks"',
                  'dissolved in 100 ml water',
                  '"Use 15 ml of it and keep the rest."'):
         assert want in got, (
             f"{want!r} is missing, so the unit space did not land there:\n"
             + got
         )
+
+
+CM_BEFORE = '''---
+title: "Test Recipe"
+meta:
+  rewritten: false
+  awaiting_fix: false
+  proofread: false
+tagline: "A test"
+source: "Adapted from Somebody"
+source_type: person
+serves: "4"
+ingredient_groups:
+  - name: ""
+    items:
+    - amount: "1"
+      item: "celery stick, cut into 1 cm slices"
+    - amount: "2 cm piece"
+      item: "fresh ginger"
+method:
+  - "QQ original Grease a 20 cm sandwich tin."
+  - "QQ Claude Grease a 20 cm sandwich tin. Roll it 1 cm thick, 2 cm apart."
+---
+'''
+
+
+def test_cm_hyphenates_a_measurement_before_a_noun_and_spares_a_qq(food):
+    """"1 cm slices" -> "1-cm slices"; "1 cm thick" and an amount stay open,
+    and a `QQ original` line keeps the source's words."""
+    path = food / "test-recipe.md"
+    path.write_text(CM_BEFORE, encoding="utf-8")
+    run_food(food, "--only", "cm", "--apply")
+    got = path.read_text(encoding="utf-8")
+    assert 'item: "celery stick, cut into 1-cm slices"' in got, got
+    assert 'amount: "2 cm piece"' in got, got
+    assert '"QQ original Grease a 20 cm sandwich tin."' in got, got
+    assert '"QQ Claude Grease a 20-cm sandwich tin. Roll it 1 cm thick, 2 cm apart."' in got, got
 
 
 def test_unit_spacing_matches_the_longest_unit_first(food):

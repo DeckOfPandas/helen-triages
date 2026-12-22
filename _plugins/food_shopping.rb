@@ -62,12 +62,15 @@ module HelenTriages
           portions = portions_for(doc)
           doc.data["portions"] = portions
           doc.data["whole_recipes"] = whole_recipes?(doc)
+          # `half_steps: true` is Helen's word that the recipe scales by halves
+          # all the way up (DECISIONS §8.2), so no judge is asked.
+          doc.data["half_steps"] = doc.data["whole_recipes"] && doc.data["half_steps"] == true
           doc.data["half_recipe"] = doc.data["whole_recipes"] &&
-            HelenTriages::HalfRecipe.judge(
+            (doc.data["half_steps"] || HelenTriages::HalfRecipe.judge(
               doc.data["ingredient_groups"], doc.data["made"], portions,
               site.data.dig("food", "scaling", "half_recipe"),
               site.data.dig("food", "scaling", "half_step_measures")
-            )["ok"]
+            )["ok"])
           doc.data["shopping"] = shopping_for(doc)
           counted += 1
         end

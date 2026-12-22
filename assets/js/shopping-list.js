@@ -85,12 +85,13 @@
   }
 
   /* Units that never take a plural: symbols (`ml`, `tbsp`), `each`, the bare
-     count, and the size adjectives standing in for a noun ("4 medium"). Words
-     that do pluralise are absent on purpose; unitLabel's rule handles them. */
+     count, and the size adjectives standing in for a noun ("4 medium", "4
+     thick" slices of brioche). Words that do pluralise are absent on purpose;
+     unitLabel's rule handles them. */
   var SYMBOL_UNITS = {
     ml: true, g: true, cl: true, l: true, oz: true, each: true, '': true,
     kg: true, tsp: true, tbsp: true, cm: true, mm: true,
-    large: true, small: true, medium: true
+    large: true, small: true, medium: true, thick: true, thin: true
   };
 
   /* Singular at one or less: "½ bunch", "¼ handful", "1 dash"; plural above
@@ -283,14 +284,14 @@
     var min = 0;
     var max = 0;
     var priced = 0;
-    var unpriced = 0;
+    var names = [];
     asList(rows).forEach(function (row) {
       if (row && row.price) {
         min += row.price.min;
         max += row.price.max;
         priced += 1;
       } else if (row) {
-        unpriced += 1;
+        names.push(row.label);
       }
     });
     if (!priced) return null;
@@ -299,9 +300,34 @@
       max: max,
       exact: Math.abs(max - min) < 0.005,
       priced: priced,
-      unpriced: unpriced,
+      unpriced: names.length,
+      unpricedNames: names,
       text: moneyText(min, max)
     };
+  }
+
+  /* The line under a shopping list's total that says what it leaves out,
+     naming the lines (#1523): "2 lines have no price (kombu, saffron)". ''
+     where everything is priced. Both indexes draw it. */
+  function unpricedLine(sum) {
+    var n = sum && sum.unpriced;
+    if (!n) return '';
+    var names = (sum.unpricedNames || []).filter(Boolean);
+    return n + (n === 1 ? ' line has no price' : ' lines have no price') +
+      (names.length ? ' (' + names.join(', ') + ')' : '');
+  }
+
+  /* A total and that line, as two lines of `el`. Text only, so a name is
+     never markup. */
+  function drawTotal(el, text, sum) {
+    el.textContent = text;
+    var line = unpricedLine(sum);
+    if (!line) return;
+    el.appendChild(document.createElement('br'));
+    var span = document.createElement('span');
+    span.className = 'shopping-list-unpriced';
+    span.textContent = line;
+    el.appendChild(span);
   }
 
   /* Only an amount written exactly `(top)` is a top; any other unquantified
@@ -395,13 +421,17 @@
     if (lo === null) return { unit: String(unit || '') };
     var hi = numberFrom(match[5], match[6]);
 
+    // "(about 2 kg each)" is a per-item size and "(… total)" a sum; neither
+    // word is part of the unit (DECISIONS §5).
+    var tail = /^(.*?)\s+(each|total)$/.exec(match[7]);
     var split = {
       unit: match[1],
       lo: lo,
       hi: hi !== null && hi > lo ? hi : null,
-      unit2: foldUnit(match[7])
+      unit2: foldUnit(tail ? tail[1] : match[7])
     };
     if (match[2]) split.about = true;
+    if (tail && tail[2] === 'each') split.each = true;
     return split;
   }
 
@@ -696,6 +726,8 @@
   var api = {
     build: build,
     total: total,
+    unpricedLine: unpricedLine,
+    drawTotal: drawTotal,
     moneyText: moneyText,
     moneyHtml: moneyHtml,
     parseAmount: parseAmount,

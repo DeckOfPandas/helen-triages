@@ -16,8 +16,7 @@ ingredient_groups:
     - amount: "100 g"
       item: cream cheese
     - amount: "45 ml"
-      item: lemon juice
-    - item: plenty of salt and pepper
+      item: "freshly squeezed lemon juice"
 method:
   - Just whizz it all until blended.
   - Season to taste. Some people add paprika.
@@ -25,6 +24,7 @@ method:
 method_short:
   - ""
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

@@ -11,14 +11,12 @@ star_ingredient: "chocolate"
 tags: ["extras", "fiddly and fun"]
 ingredient_groups:
   - items:
-    - amount: "150 ml"
-      item: double cream, with a good pinch of salt
     - amount: "150 g"
       item: "dark chocolate, 70% cacao"
+    - amount: "150 ml"
+      item: double cream, with a good pinch of salt
     - amount: "1 tbsp"
       item: unsalted butter
-    - item: extra salt, to taste
-      note: to bring out the chocolate flavour
     - item: other flavourings, to taste
     - amount: "2 tbsp"
       item: icing sugar, optional
@@ -54,6 +52,7 @@ notes:
   - label: "Examples of how much this makes"
     text: "Enough to glaze an 8-inch single-layer cake; to drip a tall 6-inch or 8-inch cake; for a thick filling for one 8-inch cake; to top a 16-cm square Millionaire's shortbread; to ice 12 cupcakes; or as the base for 16 luxury truffles."
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

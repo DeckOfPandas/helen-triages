@@ -9,9 +9,10 @@
 #   "4–6 waffles, depending..."  count, base 4: a range starts from its lower end
 #   "64+ tiny macarons"          count 64, and the `+` is kept
 #   "one 8-inch cake"            count 1, a number word; the 8 is never the count
+#   "enough marinade for 4 portions of fish"   count 4 of portions
 #   "1 dozen mince pies"         count 1 of "dozen mince pies"
-#   "950 ml", "approx. 75 g"     a measure: scales by whole recipes
-#   "Some", "about 8", "9 or 16", "1.5 litres"   nil: the portions box stays
+#   "950 ml", "about 1.5 l"      a measure: scales by whole recipes
+#   "Some", "about 8", "9 or 16", "1–2 l"   nil: the portions box stays
 
 module HelenTriages
   module FoodYield
@@ -21,6 +22,9 @@ module HelenTriages
     # alternative. "4–6 waffles, depending on your waffle iron" is waffles;
     # "1 large jar, or several small ones" is a large jar.
     THING_END = /\s*(?:,|\(|;|\s—\s|\s-\s|\sor\s)/
+
+    # "enough <thing> for": a bare "Enough for one pie" names no thing, and stays unread.
+    ENOUGH = /\A(enough\s+\S.*?\s+for)\s+(?=\S)/i
 
     module_function
 
@@ -34,8 +38,14 @@ module HelenTriages
       return nil if rest.empty?
 
       prefix = ""
+      # "enough marinade for 4 portions of fish": the words up to "for" stay
+      # put before the box, and the count after them scales.
+      if (m = ENOUGH.match(rest))
+        prefix = m[1]
+        rest = m.post_match
+      end
       approx = Array(vocab["approx_words"]).map(&:to_s).sort_by { |w| -w.length }
-      unless approx.empty?
+      unless approx.empty? || !prefix.empty?
         pattern = /\A(#{approx.map { |w| Regexp.escape(w) }.join("|")})(?=\s)\s+/i
         if (m = pattern.match(rest))
           prefix = m[1]
@@ -48,13 +58,13 @@ module HelenTriages
 
       measure = leading_measure(rest, Array(vocab["measures"]))
       if measure
-        # One figure, a whole one. A range of a volume or a decimal litre returns
-        # nil and is not read.
-        return nil unless low == high && low == low.to_i && low >= 1
+        # One figure: "1.5 l" as written. A range of a measure is not read.
+        return nil unless low == high && low.positive?
+        figure = low == low.to_i ? low.to_i : low
         return {
-          "kind" => "measure", "base" => low.to_i, "low" => low.to_i,
-          "high" => low.to_i, "prefix" => prefix, "unit" => measure,
-          "box" => low.to_i.to_s
+          "kind" => "measure", "base" => figure, "low" => figure,
+          "high" => figure, "prefix" => prefix, "unit" => measure,
+          "box" => figure.to_s
         }
       end
 

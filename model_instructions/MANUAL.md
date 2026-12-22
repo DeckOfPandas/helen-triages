@@ -64,7 +64,7 @@ All in `model_instructions/` unless a path is given.
 ## 1. How to run it
 
 ```
-python3 scripts/verify.py    # every check below, in one command -- prefer this
+python3 scripts/verify.py    # every check below, drafts included; not a pre-push step (§10)
 python3 -m pytest            # content and structure; one session at a time
 sh scripts/pytest.sh tests/<file>.py    # part of it, without a prompt
 node --test                  # the JS suite (§10: CI globs tests/js/*.test.js)
@@ -112,7 +112,9 @@ merging anything that touches a slug-keyed entry.
 `python3 scripts/check_food_tags.py` is a report and is deliberately not in
 `verify.py`. It lists food recipes whose tags or star disagree with their
 title, from `tag_hints` in `_data/food/taxonomy.yml`. It writes nothing and
-fails nothing; `--drafts` is the list to have open while proofreading.
+fails nothing; `--drafts` is the list to have open while proofreading, and
+the ingest finishing pass (`.claude/commands/ingest.md`) folds its hints for a
+new batch into the questions for Helen.
 
 **One `pytest` at a time.** Two runs share one `.jekyll-cache` and one `tmp/`.
 (The gate fixtures named `zzz-gate-…` are written into a copy of the tree by
@@ -486,6 +488,9 @@ only by typing its URL. `test_site_nav_links_resolve_to_real_pages` inverts
 for such a link rather than skipping it — it must point at a page that is
 unpublished — so clearing either flag alone goes red.
 `grep local_only _data/sites.yml` shows whether any link carries it now.
+A page script can be gated the same way: the methods page hands cook-timer.js
+Kitchen Notes' URL only where `show_local_reference_links` is set, and
+`test_no_published_page_links_to_kitchen_notes` holds production to it.
 
 #### Guards
 
@@ -569,7 +574,8 @@ code, so do not quote the banned call in a comment.
 
 ```yaml
 title: "Lemony Cavolo Nero and Butter Bean Soup"
-meta:                            # exactly these three, in this order -- §4.0.
+meta:                            # exactly these four, in this order -- §4.0.
+  made_before: false             # Helen's; true or the recipe does not publish
   rewritten: false               # A draft's second key; a published recipe
   awaiting_fix: false            # keeps the order it was promoted in
   proofread: false
@@ -615,7 +621,7 @@ checked.
 | `serves` xor `makes`; `method` xor `method_groups` | `test_serves_xor_makes`, `test_method_xor_method_groups` |
 | Top-level scalar strings are double-quoted | `SCALAR_STRING_FIELDS`; `/tidy-drafts` fixes it mechanically |
 | Members of `main_ingredients` and `tags` are quoted | `test_main_ingredients_entries_are_quoted`, `test_tags_entries_are_quoted` (`tests/test_taxonomy.py`, and again over drafts) |
-| `meta:` is `rewritten`, `awaiting_fix`, `proofread`, in that order, real booleans, nothing else | `test_meta_block_is_exactly_the_three_flags_in_order` |
+| `meta:` is `made_before`, `rewritten`, `awaiting_fix`, `proofread`, in that order, real booleans, nothing else | `test_meta_block_is_exactly_the_four_flags_in_order`; a draft's `made_before` by `test_meta_block_complete` |
 | A draft's `meta:` sits directly under `title:`; `tidy_drafts.py --site food --only order --apply` moves it | `test_meta_sits_directly_under_the_title` (`tests/test_drafts.py`) |
 | A draft's `main_ingredients` name its herbs (bay included), citrus, cream and wine, and a bake's flour, butter, eggs and sugar, bar garnishes, washes, options and alternatives (DECISIONS §6) | `test_main_ingredients_name_what_the_dish_tastes_of` (`tests/test_drafts.py`) |
 | A `main_ingredients` entry is singular or plural as its ingredient list is, and every plural has an alias making it one chip with its singular (§6) | `test_main_ingredients_use_the_lists_own_number`, `test_no_ingredient_is_two_chips_by_number` (`tests/test_taxonomy.py`) |
@@ -623,12 +629,18 @@ checked.
 | Retired keys stay retired | `RETIRED`, which says what replaced each |
 | `serves:` opens with a number, or `makes:` with a count `food_yield.rb` reads (a draft's `QQ` excepted) | `tests/test_food_shopping.py` |
 
-`meta.claude_rewritten` (optional) may sit alongside the three on a draft
+`meta.claude_rewritten` (optional) may sit after `rewritten` on a draft
 only: it records that Claude took a tidy-up pass, not that the recipe is
-rewritten. `RETIRED` and the tombstone beside
-`test_claude_rewritten_is_a_real_boolean` record the retired `cooked_before`
-promotion gate and how to restore it. Do not resurrect a retired key for a
-gap it used to paper over.
+rewritten. Do not resurrect a retired key for a gap it used to paper over.
+
+**`made_before` says Helen has cooked it.** It is hers to set, like
+`rewritten` and `proofread`; an ingest writes `false`. On food it is a leg of
+the publish gate (`_plugins/publish_gate.rb`): a published recipe she sets
+`false` leaves the live site. Locally, the food index's `untried` pill, beside
+`hide drafts`, narrows the list to rows whose `made_before` is not `true`
+(`data-untried`, written only under `site.show_drafts`) and composes with every
+filter, so `festive` plus `untried` is the Christmas test pool. No row badge
+(#562). DECISIONS §4.
 
 **`source_type` is required alongside `source`.**
 `model_instructions/SOURCE_ATTRIBUTION_SPEC.md` is the contract and
@@ -1130,13 +1142,18 @@ regardless.
   result (it makes people gasp at the table). Either, both or neither. Slow
   is not fiddly.
 - `bakes` is a baked good out of the oven, not anything that merely goes in
-  it. `sweet snack` is individual pieces eaten by hand outside a meal, not
+  it. `sweet treat` is individual pieces eaten by hand outside a meal, not
   slices of something else.
+- The snack tags are three: `nibbles` (savoury, bite-sized, passed round with
+  drinks at a party), `savoury snack` (small, for one or two between meals,
+  hot or cold) and `sweet treat`. Pairs that never sit together are
+  `tag_hints: clashes` in `_data/food/taxonomy.yml`, which
+  `scripts/check_food_tags.py` reports, at ingest and on request.
 
 **`main` — this could be dinner — is the one tag with a rule behind its
-proposal.** Never with `dessert`, `sweet snack`, `ice cream`, `drinks` or
+proposal.** Never with `dessert`, `sweet treat`, `ice cream`, `drinks` or
 `nibbles`. A recipe with none of those and none of `bakes`, `extras`, `side`,
-`starter`, `breakfast`, `hot snack` is a main. With one of that second six
+`starter`, `breakfast`, `savoury snack` is a main. With one of that second six
 it is a question to Helen — except that savoury pancakes are breakfast or a
 snack, never dinner. A frittata, baked eggs, a vegetable fritter or a griddle
 cake may be a main, and is asked.
@@ -1309,7 +1326,7 @@ The rulings behind every rule here are in DECISIONS §8.2.
 | `assets/js/ingredient-ticks.js`, `_sass/food/_ingredient-ticks.scss` | the recipe page's TICK BOXES OFF / ON switch and a box per ingredient line, hung left of the line so none moves (#1504) |
 | `assets/js/ingredient-units.js` | the IMPERIAL / METRIC switch, on a recipe with an amount in `oz`, `lb`, `fl oz` or `pint` (`isImperial` in `food-scale.js`) |
 | `_sass/food/_ingredient-switches.scss` | both switches' look and the row they share |
-| `assets/js/food-hints.js`, `assets/js/recipe-hints.js`, `_data/food/ingredient_hints.yml`, `_sass/food/_ingredient-hints.scss` | the stock and spice hints, a ship-key box behind a ringed i on an ingredient line |
+| `assets/js/food-hints.js`, `assets/js/recipe-hints.js`, `_data/food/ingredient_hints.yml`, `_sass/food/_ingredient-hints.scss` | the ingredient hints (stock, spices, vanilla, pastes), a ship-key box behind a ringed i on an ingredient line |
 | `assets/js/filters.js` | the shopping list's DOM half: the rows, their words, the painting |
 
 A tick box is the first child of its `<li>`, and `recipe-scale.js` steps over
@@ -1320,9 +1337,9 @@ The two switches are one design, `button.ingredient-switch[role=switch]`: a
 word, a track and a word, the chosen word bold, the state in `aria-checked`.
 The track is placed on the capitals' middle with the `cap` unit, not by
 flex centring, whose line-box middle sits low and differs between Chromium
-and WebKit. They share one row, `.ingredient-switches`, which whichever
-script runs first makes; where both do not fit, the metric switch takes a
-line of its own, and neither breaks inside itself. Ticking on turns the
+and WebKit. They share one block, `.ingredient-switches`, which whichever
+script runs first makes, ticks first: each switch has a line of its own at
+every width, and neither breaks inside itself. Ticking on turns the
 track and its ON word the raw hot pink. The metric switch converts nothing itself:
 it calls `HTF.recipeScale.setMetric`, and `recipe-scale.js` redraws every
 amount with `scaleAmount(..., {metric: true})`, so metric holds at any scale
@@ -1416,13 +1433,18 @@ figures the recipe's own page uses, so the two step alike.
   batches.
 - **The thing made is said once.** Where the title already names it (the
   yield's last word found in the title, singular against singular) the noun is
-  dropped. Where it does not, the noun follows the title, and the title's own
-  last word before any " with …" goes singular if it is a plain plural
-  (`singularHead`): "batch of 16 … Brownie squares".
+  dropped; a hyphened title word counts by its parts too, so "Sacher-Torte"
+  names a torte. Where it does not, the noun follows the title's own noun,
+  which goes singular if it is a plain plural (`singularHead`), and comes
+  before any " with …" (`thingAfterHead`): "batch of 16 … Brownie squares",
+  "batch of 30 Potato Cake pieces with Smoked Salmon …".
 - **A yield of one named thing is not a batch.** Named by the title, the row
   is `×` and the title, which is not made plural. Not named, a container
-  (`yields.container_words`) goes first with "of" and anything else follows
-  the title, plural above one.
+  (`yields.container_words`, a bowl or a tin, never a cake) goes first with
+  "of", "× 24-cm trifle bowl of Blackberry Syllabub …", and anything else
+  follows the title, plural above one.
+- **An "enough <thing> for" yield follows the name** as written: "batch of
+  Sticky Soy …, enough marinade for 4 portions of fish".
 - **It needs the noun**, so a `makes:` that opens with a number names the
   thing (`"16 bars"`, never `"16"`). A bare count has nothing to print and its
   row is "batch of" the title.
@@ -1489,7 +1511,15 @@ recipe's scale: portions wanted over portions made, or the batch count.
   rounding: ⅔ prints only for exactly two thirds. Under ⅛ tsp is "a pinch",
   on the recipe page and the list alike (`totalText`).
 - **Ranges, tildes, brackets.** Both ends of `30–50 g` scale; `~` is kept; a
-  bracket that restates the quantity scales with it (`1 tbsp (6 g)`).
+  bracket that restates the quantity scales with it (`1 tbsp (6 g)`). On a
+  count, the written count says what the bracket is. One thing's bracket is
+  its size: scaled up it stays and says "each" (`1 (about 2 kg)` ×2 is "2
+  (about 2 kg each)"); scaled down it is a share (`1 large (about 400 g)` ×½
+  is "½ large (about 200 g)"). Several things' bracket is a total and says so
+  scaled (`2 (about 300 g)` ×2 is "4 (about 600 g total)"), unless it ends
+  "each", which never scales and is dropped at exactly one. A spoon's bracket
+  is never "each" or "total". On the list a size "each" adds up only with the
+  same size (`splitParenthetical`, `markTotal`, `isOne`).
 - **A line with no amount is counted, not summed**: `×3`, or `some (×2)`.
 
 **What the numbers did not reach is named under the rows**: `(Not scaled:
@@ -1592,7 +1622,9 @@ no price. DECISIONS §8.2.
   it was priced; never zero.
 - **What shows**: each row's price (`.shopping-list-price`), the total under
   the rows (`.shopping-list-total`, "roughly £M (£X–£Y)", or "from £X — n
-  lines have no price"), and after each recipe's sentence one portion of a
+  lines have no price", with a quieter second line naming them, "n lines
+  have no price (a, b)": `HTF.shoppingList.drawTotal`, on both indexes), and
+  after each recipe's sentence one portion of a
   `serves:` recipe or one batch of a `makes:` one (`.shopping-list-cost`),
   priced from the recipe as written and fixed whatever the box says.
 - **The recipe page** says the same figure in the drink page's footer
@@ -1683,7 +1715,9 @@ word with no plural.
 derived figure: a typed number goes to the nearest whole recipe.
 
 `food_yield.rb` reads only the start of the `makes:` line, after an optional
-word from `yields.approx_words`:
+word from `yields.approx_words`, or after an "enough <thing> for" lead-in
+(`ENOUGH`), which stays before the box as `prefix`. A bare "Enough for one
+pie" names no thing and is not read.
 
 | `makes:` | ×1 | ×2 |
 |---|---|---|
@@ -1692,7 +1726,9 @@ word from `yields.approx_words`:
 | `64+ tiny macarons` | `64+` tiny macarons | `128+` |
 | `one 8-inch cake` — a number word | `1` × 8-inch cake | `2` × 8-inch cakes |
 | `1 dozen mince pies` | `1` dozen mince pies | `2` dozen mince pies |
+| `enough marinade for 4 portions of fish` | enough marinade for `4` portions of fish | … for `8` portions of fish |
 | `950 ml`, `approx. 75 g` — a measure | `950` ml | `1900` ml |
+| `about 1.5 l` — a decimal measure | about `1.5` l | about `3` l |
 | `1 batch — <Helen's words>` | `1` batch | `2` batches; ×½ reads `½` batch |
 | `1 batch, about 100 g` — a measure after the thing (`also`) | `1` batch, about 100 g | `2` batches, about 200 g |
 | `Some`, `Plenty for two people`, `about 8`, `9 or 16` | not read: no box | |
@@ -1732,10 +1768,13 @@ a range of one (`yieldBox`: 5 is `2–3`, `125 ml` is `62–63 ml`, `64+` is
 - `halvable` is about ingredients: a yield of `1 jar` still does not halve.
 - A sprig, a bunch, and every `half_step_counts` word are counts to the judge.
 - A recipe loses its half step through a rule, never by being named.
+- **`half_steps: true`** in a `makes:` recipe's front matter is Helen's word
+  that it scales by halves throughout: no judge is asked, and the steps are
+  ½, 1, 1½, 2 … (`about 1.5 l` steps 0.75, 1.5, 2.25 l). It is hers to set.
 - `tests/test_food_yield.py` names the published recipes offered a half
   step, and fails a published `makes:` it cannot read.
 
-#### The stock and spice hints
+#### The ingredient hints
 
 The cocktails' ship key (§9.13), in food's colours (DECISIONS §8.2): a small
 ringed i, set as a superscript after an ingredient line, opens a modal
@@ -1757,13 +1796,30 @@ then, so it follows the scaler and the metric switch.
   M&S concentrate 4 tsp chicken, 5 tsp beef, per pint. Knorr is the only
   fish stock.
 - **Ground spices:** a spice in `match` and not `unless`, in tsp or tbsp, one
-  spice to the line, gets its weight (USDA FoodData Central's level teaspoon)
-  and what whole spice to weigh out and grind. By weight, not by seeds,
-  sticks or pods. Ginger adds the classic fresh figure, 1 tbsp grated per
-  ¼ tsp ground; nutmeg adds how much of a nutmeg (one grates to about
-  2½ tsp). Spices with no whole form (paprika, blends) get none.
+  spice to the line, gets its weight (USDA FoodData Central's level
+  teaspoon), and nothing else. USDA has no ground figure for cumin,
+  coriander, fennel or fenugreek, so theirs is the seed's weight per tsp:
+  near enough for weighing seeds to grind, and Helen kept it. Ginger adds the
+  classic fresh figure, 1 tbsp grated per ¼ tsp ground; nutmeg adds how much
+  of a nutmeg (one grates to about 2½ tsp). Paprika and blends get none.
+- **Whole spices** (#1528): seeds by the spoon get their weight and the
+  ground spoonfuls they grind to, "About 2.1 g, or 1 tsp ground cumin"; a
+  counted nutmeg gets its weight (4.5 g each, the Indian Institute of Spices
+  Research's mean of 23 accessions) and its grated teaspoons. Black
+  peppercorns are USDA's 2.9 g per tsp whole. Only sourced figures:
+  cinnamon sticks, cardamom pods, cloves, mace and allspice berries had none
+  better than a seller's, so they get no hint.
+- **Vanilla** (#1517): 1 tsp vanilla bean paste = 1 tsp extract = 1 pod. A
+  line gets the forms it does not already name; pods to the nearest half.
+  Essence, vanilla sugar and ice cream get none.
+- **Fresh and paste** (#1528), both ways round, from the jars: ginger and
+  galangal 1 tsp = a 1 cm piece (Bart); garlic 1 tsp = 1 clove (Very Lazy).
+  Lemongrass is Helen's, 1 stalk = 1–2 tsp, the cook to choose: no UK jar
+  states a stalk. Root in cm or inches, cloves and stalks counted; from 6 tsp
+  the paste reads in tbsp. A line naming two pastes gets none.
 
-`tests/test_ingredient_hints.py` holds the data's shape and the six brands;
+`tests/test_ingredient_hints.py` holds the data's shape, the six brands and
+the rulings' figures;
 `tests/test_browser_smoke.py` opens a stock hint, closes it, scales, and
 opens it again.
 
@@ -1815,7 +1871,103 @@ parser), `food-index-startup.test.js` (the wiring and the batch rows, §10.2),
 reaching both pages), `tests/test_food_shopping.py` (the data),
 `tests/test_food_yield.py`, `tests/test_rendered_pages.py`.
 
-### 8.9 The shortlist view on both indexes
+### 8.9 Shortlists
+
+**Food has named shortlists; cocktails keep one list per browser.** Both
+live in `localStorage` in one browser, with no account (DECISIONS §8.3).
+
+#### Food: named lists, a cook list, a shopping list
+
+**The store is `HTF.lists`** (`assets/js/shortlists-store.js`), one key,
+`htf-lists-food-v1`. It deletes food's older keys by name on load and never
+touches cocktails'. Its `core` is pure, so `tests/js/shortlists-store.test.js`
+needs no browser. A list has an id (`l<n>`, never reused), a name unique
+regardless of case, its recipes in the order they were added, and its
+shopping ticks. Each recipe has its portions and a `cooking` flag: on the
+list's cook list, or still in the running. A `makes:` recipe stores
+batches, and `HTF.listsView` converts them for the scaler. A recipe is
+known by its address, then by its slug, so a draft that moves or is
+published stays on its lists.
+
+**Adding.** Every `.btn-shortlist` (index rows, recipe pages) is
+`shortlist-picker.js`'s:
+- The button reads "+ shortlist" or "✓ 2 lists"; on a recipe page on one
+  list, "✓ <list name>".
+- It opens a picker: one tick box per list, "+ new list", and "all
+  shortlists →".
+- With no lists, one tap makes "Shortlist" holding the recipe.
+- `?into=<id>` is the "adding to" mode: a bar names the list, and each
+  button ticks the recipe on or off it.
+
+The index has a "shortlists" link (`[data-shortlists-link]`) counting lists,
+and no shortlisted view.
+
+**The shortlists page** (`food/shortlists.html`, `shortlists-page.js`) is
+decided by its address:
+- **The overview** shows every list with its cook list. Lists can be
+  arranged here, and nowhere else.
+- **A list's page** (`?list=<id>`) shows its recipes as cards. A card has a
+  "cook" tick box, portions and remove. A tick changes the card in place, so
+  nothing moves. A removed recipe leaves a slot with "undo".
+- **A shared link** shows what it holds and keeps nothing until "keep
+  these".
+
+There are no list colours.
+
+**On a recipe page opened from a list** (`?list=<id>`, `recipe-lists.js`):
+- a "← <list>" link goes back to the list;
+- the scaler shows and saves that list's portions;
+- the list page's own "cook" box, labelled with the list's name, sits at
+  the end of the scaler's row.
+
+Opened any other way, a note under the scaler ("in 2 lists") opens the
+picker. **No string builds a possessive from a list name.**
+
+**The shopping list** (`food/shortlists-shopping.html`, `shopping-page.js`)
+is for the cook lists: every list's, one list's at `?list=<id>`, or a shared
+link's.
+- Its words and figures are `HTF.foodShoppingRows`'s. Each line is one tick
+  target: the amount, then the name. Totals that share a unit are added;
+  the rest are joined with " + ", and an amount with no figure reads "some".
+- "2 recipes ▾" ("2 ▾" on a phone) opens which recipes use the line, and
+  from which lists.
+- A line shows one price ("from £x" when partial). The total is rough:
+  whole pounds, tens from £100, thousands commas, then the count of unpriced
+  lines.
+- The last group, "check the cupboard", holds the shelf-stable things in
+  `_data/food/cupboard.yml` (whole-word `terms`, minus `never`), sorted
+  alphabetically. `_data/food/pantry.yml` is a different list, for the
+  index.
+- Ticks are kept per scope (each list, and everything). **Any change to a
+  recipe's portions or cook list, from any page, unticks its lines.** The
+  store notes the recipe in `changed`, and the shopping page's
+  `lists.settle()` unticks its line keys in every scope before drawing.
+  Only the shopping page knows which lines are a recipe's.
+- A shared link's ticks last the visit.
+
+**Links and backup** (`HTF.listsShare`, `shortlists-share.js`).
+- A link is the address of the page it was copied from, plus
+  `?shortlist=slug,…&portions=…&cook=0,1&list=Name`. Reading also accepts
+  the older `&cooking=`.
+- "share or back up" on the overview copies every list as a block, one
+  "Name: link" line per list. "show links" shows the block where there is
+  no clipboard.
+- "bring in" pastes a link or a block and shows what would be kept. When no
+  incoming name clashes, the preview says once "all new, added at the end".
+  A clashing list can be renamed, merged into the list it clashes with (that
+  list's portions win) or skipped.
+- On the shopping page, "keep these" opens the shortlists page with
+  `&keep=1`, which asks at once.
+- **A link from before the shortlists page** (`food/?shortlist=…`) opens the
+  shopping list with every recipe it names on the cook list.
+  `?shortlist=1` opens every cook list's.
+
+Tests: `tests/js/shortlists-store.test.js`, `shortlists-view.test.js`,
+`shortlists-share.test.js` and `food-shopping-rows.test.js`;
+`tests/test_shortlists.py` holds the slugs unique, the key in one place,
+the old keys removed by name, and the pages' labels and wiring.
+
+#### Cocktails: one list, a view on the index
 
 **`shortlisted (N)` is a view, not a facet.** Pressing it on clears every
 other filter and shows the whole shortlist. Setting any filter, or choosing a
@@ -1824,14 +1976,14 @@ whole collection; typing into a box without choosing keeps it. `clear all`
 turns it off. The rule is two functions in `assets/js/filter-state.js`,
 `enterShortlistView` and `reconcileShortlistView`, the second run at the top
 of every `update()`/`apply()`; `tests/js/shortlist-view.test.js` generates the
-cases from both field tables. Why it does not compose: DECISIONS §8.3.
+cases. Why it does not compose: DECISIONS §8.3.
 
-**`?shortlist=1` enters it on both indexes**, by calling the same
-`enterShortlistView()` the button calls, so the two doors land in one state.
-It runs after the other query blocks and replaces them, and drops the
-remembered scroll with the remembered list. The `see shortlist (N)` link
-beside a page's shortlist pill (`_includes/page-actions.html`) points there,
-ends `#results`, and is shown only while N is above zero.
+**`?shortlist=1` enters it**, by calling the same `enterShortlistView()` the
+button calls, so the two doors land in one state. It runs after the other
+query blocks and replaces them, and drops the remembered scroll with the
+remembered list. The `see shortlist (N)` link beside a drink's shortlist
+pill (`_includes/page-actions.html`) points there, ends `#results`, and is
+shown only while N is above zero.
 
 **`?shortlist=slug,slug` is a shortlist someone sent. The index shows it and
 saves none of it.**
@@ -1844,20 +1996,19 @@ saves none of it.**
   view goes.
 - The note `[data-shared-shortlist]` says how many and names any slug nothing
   answers to. `shortlisted (N)` is not lit; pressing it shows your own list.
-- The shopping list is open and totals the link's recipes as written. A number
-  typed into a box is saved, as that recipe's count.
+- The shopping list is open and totals the link's drinks as written.
 - **"keep these"** merges the list in (`HTF.shortlist.addAll`) and shows
   yours.
 
-**The link is the whole panel** at the foot of each index, "Share or save the
+**The link is the whole panel** at the foot of the index, "Share or save the
 shortlist" (`[data-shortlist-export-panel]`, shown only while something is
 shortlisted). `shortlist-export.js` builds `[data-shortlist-share]` from
 `shortlistQuery` and `slugOf`. There is no JSON export, no restore and no
-clear button, and a link carries no portions or glasses.
+clear button, and a link carries no glasses.
 
 Tests: `tests/js/shortlist-share.test.js` (the store),
-`filter-state.test.js` (the grammar), and both index startup harnesses (the
-wiring).
+`filter-state.test.js` (the grammar), and the cocktail index's startup
+harness (the wiring).
 
 ## 9. Cocktails
 
@@ -2100,7 +2251,10 @@ second source (§9.2.1).
 ### 9.2.1 Ingesting from photographs — the second source
 
 Helen photographs book pages and a session transcribes them; `/ingest`
-(§11.0.3) is the procedure. Four rules bind every ingest:
+(§11.0.3) is the procedure. A batch arriving as a zip in `tmp/inbox/` is
+opened with `python3 scripts/unzip_inbox.py "tmp/inbox/<name>.zip"
+tmp/<folder>`: the container has no `unzip`, and the script refuses any path
+that would land outside its new folder. Four rules bind every ingest:
 
 - **Resolve every recipe by opening its photo.** Do not infer a batch's
   contents from its folder; batches hold pages from several books and
@@ -3609,9 +3763,11 @@ Four related cocktails after the footer.
 - **The first three cards are the top three; the fourth is the candidate a
   quarter of the way down the ranking** (never above fourth), so a cluster of
   alike drinks, the tiki ones above all, cannot fill the row with each other.
-- It is Liquid in the layout, not a plugin. Liquid cannot sort by a computed
-  number, so each candidate becomes a `mood~generics~title~url` string, each
-  count written as `99 - n`, sorted as text.
+- **`_plugins/related_lists.rb` ranks, once per build; the layout renders.**
+  Each candidate is a `mood~generics~title~url` string, each count written as
+  `99 - n`, sorted as text with Liquid's own `sort_natural` comparison, and
+  the page reads its sorted list as `page.related_ranked`. In Liquid this was
+  a loop over every drink on every page, most of a build's time.
 - `test_the_related_picks_are_the_scripts_picks_in_the_scripts_order` holds
   every built page, food and drink, to its script's picks in its script's
   order.
@@ -3637,8 +3793,9 @@ modifier for this page** (DECISIONS §9.13). Four is the count because the row
 wraps two and two.
 
 The section is hidden in `make it` and in print. The heading text is final.
-Food's row of the same name is its own markup and scoring in
-`_layouts/recipe.html`, with `scripts/related_recipes.py` as its mirror: three
+Food's row of the same name is its own markup in `_layouts/recipe.html` and
+its own scoring in `_plugins/related_lists.rb` (`page.related_entries`), with
+`scripts/related_recipes.py` as its mirror: three
 recipes, ranked by the same star ingredient, then more shared mood tags, then
 more shared other tags plus main ingredients, then shared non-larder
 ingredients, larder staples, and title.
@@ -3649,8 +3806,9 @@ recipe it links to, or that links to it, outside the ingredient lines
 When either recipe links the other in an ingredient line, that is a
 component, not a pairing, and the pair never shows: five-spice powder lists
 nothing it is used in, and the chai tea and its spice powder skip each other
-although the powder's tagline links the tea. Nothing is stored: the
-layout searches the recipes for `](../<slug>/)`, so a promoted draft's links
+although the powder's tagline links the tea. Nothing is stored:
+`_plugins/related_lists.rb` searches the recipes for `](../<slug>/)` at
+build time (`page.goes_with_entries`), so a promoted draft's links
 appear by themselves, and a pairing no recipe states needs another source
 when it comes. The rows are `_includes/food/recipe-row.html`, the related row's own markup;
 `test_every_link_between_recipes_shows_on_the_page_it_points_at` holds every
@@ -3739,6 +3897,14 @@ modules and each module's docstring says what it covers. The rule for a red
   alone), live in `tests/conftest.py`.** A module that needs a built page asks
   for one of them. A session fixture imported into a second module is a second
   definition that builds again, so never define another.
+- **What a build costs is how many pages it lays out.** The related lists are
+  ranked once per build (`_plugins/related_lists.rb`, §9.13), not per page.
+  Jekyll renders even an `output: false` document, so
+  `_plugins/unwritten_docs.rb` strips the layout from every document that is
+  not written: a production build lays out only what publishes, and a local
+  build, which writes the drafts, lays out every one.
+  A fixture build of the local config that reads no draft passes
+  `drafts=False` to `built_with_fixtures`.
 - **A test that needs throwaway pages adds its files to the one shared fixture
   build**: `_in_the_fixture_build({...})` at import in
   `tests/test_rendered_pages.py`, then ask for `fixture_site`. It is a
@@ -3794,18 +3960,26 @@ holds the workflow to this.
   fails one in neither set. Per-draft parametrised tests need no entry: with
   no drafts they are never created, which is why a green run without the
   clones says nothing about drafts.
-- **CI has no browser.** `tests/test_browser_smoke.py` runs the production
+- **CI has a browser.** `tests/test_browser_smoke.py` runs the production
   build in headless Chromium: both indexes, a recipe and a drink, at 360 and
-  1280. It skips on whether Chromium **launches**, never on whether playwright
-  imports, because CI installs the binding and no browser. The `chromium`
-  fixture is the one probe
+  1280. The workflow installs Chromium before pytest and sets
+  `HT_REQUIRE_BROWSER=1` on it, so a failed install is a red run.
+  Elsewhere the test skips on whether Chromium **launches**, never on whether
+  playwright imports. The `chromium` fixture is the one probe
   (`test_every_browser_test_goes_through_the_launch_probe`), and `conftest.py`
   prints "Not evidence about a real browser" after any run where it skipped.
-  `HT_REQUIRE_BROWSER=1` turns the skip into a failure; the workflow should
-  set it in the same edit that installs Chromium.
+- **CI also runs `scripts/check_glass_regen.py` and
+  `scripts/build_ingest_vocab.py --check`**, verify.py's two checks that read
+  no drafts. `test_ci_is_the_whole_gate_for_the_live_site` holds the
+  workflow to the browser and both checks.
 
-**Before pushing anything CI will run, simulate it**: run the full suite
-without the two drafts clones.
+**Before a push, run the tests for what you changed, and nothing more**
+(DECISIONS §10). CI runs everything that can judge the live site on the PR,
+and a red PR cannot merge. Read the PR's checks once they finish:
+
+    sh scripts/gh-read.sh repos/DeckOfPandas/helen-triages/commits/<branch>/check-runs --jq .check_runs
+
+`test` is the one that counts; `build` and `deploy` are skipped on a PR.
 
 #### When `main` is not green
 
@@ -3823,12 +3997,12 @@ is not a green result.
   That is benign: the newer run carries the older merge, or Helen re-runs it
   in the Actions tab. Each pull request has its own group, `pr-<number>`, and
   never touches the deploy queue.
-- **An invalid workflow file stops every deploy.** GitHub runs no jobs and
-  `test` never reports. `main` has no branch rules, so GitHub still lets a
-  pull request merge, red or silent: the suite gates the deploy, never the
-  merge, and a PR's checks are read by eye before Helen merges it. The way out
-  is a pull request that repairs the workflow: a `pull_request` run reads the
-  file from the PR's own branch, so the corrected copy runs and reports.
+- **An invalid workflow file stops every deploy and every merge.** GitHub
+  runs no jobs, so `test`, a required check on `main`'s ruleset, never
+  reports and no pull request can merge without bypassing the ruleset. The
+  way out is a pull request that
+  repairs the workflow: a `pull_request` run reads the file from the PR's own
+  branch, so the corrected copy runs and reports.
 - **A Dependabot PR opened while CI was broken does not re-run on its own, and
   closing and reopening it does nothing.** Comment `@dependabot rebase`.
 - **The live site is rolled back with a revert PR** (DECISIONS §12). It
@@ -5067,33 +5241,35 @@ while the print button still is.
 
 #### The shortlist pair: `_includes/page-actions.html`
 
-`.page-actions`: a button that changes this page and a link to another, and
-they are deliberately not drawn alike.
+`.page-actions`: on a drink page a button that changes this page and a link
+to another, deliberately not drawn alike; on a recipe page the button alone.
 
 - **`.btn-shortlist`** is a pill, the index's `.btn-shortlist-only` shape,
   bordered in `$color-border` on `$color-surface`; hover and on take the
-  border to `currentColor`, so the site's own state colours drive it.
-- **`.btn-see-shortlist`** is a plain quiet-caps link in the same face as
-  print and pdf: "see shortlist (N)", word first, no arrow. It links to the
-  index with `?shortlist=1#results` (§8.9). N is the store's count
-  (`data-shortlist-total`, from `HTF.shortlist.count()`), not the page's.
-  **It stays hidden while N is 0**; `paintCounts()` in `shortlist.js`
-  decides on every change.
-- Both ship `hidden` and `shortlist.js` reveals them: a control that
-  silently fails is worse than no control.
+  border to `currentColor`, so the site's own state colours drive it. On
+  food it is `shortlist-picker.js`'s: "+ shortlist", "✓ <list name>" on one
+  list, "✓ 2 lists" on more, and it opens the picker (§8.9).
+- **`.btn-see-shortlist`**, cocktails only, is a plain quiet-caps link in
+  the same face as print and pdf: "see shortlist (N)", word first, no arrow.
+  It links to the index with `?shortlist=1#results` (§8.9). N is the
+  store's count (`data-shortlist-total`, from `HTF.shortlist.count()`), not
+  the page's. **It stays hidden while N is 0**; `paintCounts()` in
+  `shortlist.js` decides on every change.
+- Both ship `hidden` and a script reveals them: a control that silently
+  fails is worse than no control.
 
 **Where it sits** is "the first line under the rule that closes the head, at
 the right" on both sites. On a drink page that is the right-hand end of the
 READ IT / MAKE IT line (`.cocktail-controls`). On a recipe it is the
 right-hand end of the INGREDIENTS line (`.recipe-section-heading-row`; the
 head's hairline is `<hr class="recipe-head-rule">`). Below 600px both put
-the pair on a line of its own: the toggle then the pair on a drink page, the
-pair then INGREDIENTS on a recipe. The shape never depends on the width or
+the control on a line of its own: the toggle then the pair on a drink page,
+the pill then INGREDIENTS on a recipe. The shape never depends on the width or
 the count.
 
-**Trap:** SEE SHORTLIST and PDF are `<a>`s inside the article, so food's
-prose-link rule is `article.recipe a:not(.badge, .btn-see-shortlist,
-.btn-pdf)`. A new furniture link must join that exclusion or it takes the
+**Trap:** pdf and the picker's "all shortlists" link are `<a>`s inside the
+article, so food's prose-link rule is `article.recipe a:not(.badge, .shortlists-link,
+.btn-pdf, .tc-row-link)`. A new furniture link must join that exclusion or it takes the
 link colour. The same rule beats a chrome class borrowed into the article: a
 bare class loses to it silently, which is what `.not-found-ways` exists for.
 
@@ -5199,14 +5375,16 @@ correct rather than unfinished.
 
 `food/reference/` holds two built pages:
 
-- `internal-temperatures.html`, the charts.
+- `internal-temperatures.html`, the charts, then **The official line** and the
+  **References**.
 - `cooking-methods-and-timings.html`, a weight-to-schedule calculator, plus
-  the fish and shellfish lists, which are on the page but not of it (nothing
-  to schedule from; the page says "Not cooked by time.").
+  the fish and shellfish lists, which are on the page but not of it ("Cook by
+  thickness and temperature, not weight.").
 
 `cooking-methods-prose-archive.html` is committed but not built
-(`published: false`): the sourcing notes for the timings, kept verbatim.
-Read it before assuming a timing is unsourced.
+(`published: false`): the old sourcing notes for the timings, kept verbatim.
+The evidence for every figure today is `model_instructions/RECORD.md`; read
+it before changing a figure, and before assuming one is unsourced.
 
 The pages are look-up material for someone who already cooks, not a peer of
 the two sites, which is why the footer links are the only way in.
@@ -5214,44 +5392,123 @@ the two sites, which is why the footer links are the only way in.
 **Page pattern:** `.recipe` / `.recipe-body-content`, the same wrapper as
 `about.html`. Neither page holds a `<table>`.
 
-**The charts page.** Every figure is a div-based chart drawn by
-`_includes/food/temp_row.html` from the data.
+**The charts page.** Every chart is drawn from the data by
+`_includes/food/temp_node.html`, one node at a time.
 
-- A row is its label and its figure on one line and the bar right under them
-  at the column's full width, with the air below the bar so it groups with
-  its own label (`$tc-bar-gap-below`), the same at every width.
-- Each ALL-chart row is a link up to its section: `temp_row.html` and
-  `temp_span.html` take an `anchor`, the node's `chart_anchor`. The label's
-  `::after` covers the row above the bars, so hovering anywhere on the row
-  turns the label hot pink; at rest it keeps its ink.
-- A section's cross-links (`.tc-crosslink`) each take their own line.
-- A figure is the two numbers its bar is drawn from, never the data's
-  display string, so no row says where to probe.
-- A gridline sits on every multiple of five: the tens, which the ticks
-  label, in `$color-border`, and the fives between them paler. They are
-  generated from `$tc-min` / `$tc-max` in `_sass/food/_temperature-chart.scss`.
-- There is no hover text, no note under a chart and no key entry for the
-  shaded zone (its own label names the figure).
-- The contents list is a row of one-word chips that wraps.
-- The slow-cooked cuts are one section, `#slow-cooked-cuts`; a node's
-  `chart_anchor` in the data says which section it belongs to.
-- Each protein section links into the calculator with `?protein=`, because
-  two views of one dataset must point at each other. Salmon's link is
+- **One chart, one cut; its bars are always ways of cooking it.** Each
+  animal has one chip and one h2; a cut with its own chart (steak,
+  Wellington, rack, loin, tenderloin, fresh ham, gammon, tuna, and poultry's
+  three, duck breast among them) has an h3 in the methods page's group-heading style (`.ct-group-name`),
+  so one heading style means one thing on both pages. A cut's own chart id is
+  its node's `chart_anchors`, and a recipe's "more temperatures" link goes
+  there.
+- A doneness is a head line (its name alone), then one line per way of
+  cooking: the way's word (`hot`, `low`), its out-at bar, and its figure as
+  **"out-at → rests-to"**, the figure you act on first. A chart of one way
+  leaves the word out (its h3 names it). One open **rests-to box** spans the
+  lines, because every way of cooking rests to the same figure. A dotted line
+  runs from a bar to the box where they do not touch.
+- **The bars are told apart without colour**: first way solid, second
+  striped (`.tc-k1`, `.tc-k2`; `.tc-k3`, pale with an edge, is unused while no
+  chart has three), and the word beside each says it too. Each chart has its
+  own key (`temp_key.html`).
+- Poultry has no doneness levels, so its charts have a row per cut; a leg
+  is "leg", never "thigh". Chicken and turkey's breast row draws three ways
+  (hot, low, `low_blast_end`), and "Breast, held at 65°C" is
+  `poultry.breast_held_65`, its figure ending in the node's `held`; its
+  `held_line` draws the row's own dashed mark at 65°C, "FSA 65°C, 10 min",
+  across that row only (wherever the row is drawn; never on the All chart). A single
+  figure (`tender`, or `at_least` / `best`) is a head and one bar. A level a
+  cut is not cooked to is a word row (`temp_aside.html`): venison's "Well
+  done: braise it instead".
+- Every mark measures from one plot column, inset by `--tc-l` (the words) and
+  `--tc-r` (the figures) on `.tc`; below 600px both are zero, the word and
+  figure share a line and the bar runs full width beneath. Bars, box,
+  gridlines, the official line and the axis ticks all use it, and
+  `test_every_mark_shares_the_plots_coordinate_space` holds them to it.
+  Below 600px the heads, words and figures are painted in the chart's ground
+  (`--tc-ground`, tinted inside a recipe's box), so the gridlines, hatching
+  and official line show only in the bar lane.
+- **The official line** (`temp_official.html`) comes from the node's
+  `official`: `all` is the FSA 70°C line with everything below it hatched;
+  `rolled` is the line and its label alone (whole joints may be pink;
+  rolled ones should not); `us_fish` is "USDA 63°C", hatched, on every fish
+  chart. The UK has no fish figure, so nothing calls that line FSA. `rolled` goes only on joints
+  that can be rolled (beef roasting joints, lamb leg, venison haunch). A
+  recipe page draws `all` and `us_fish`, never `rolled`.
+- The ALL chart (`temp_all.html`, `mode="both"`) is computed from the nodes,
+  a row each in the page's order: the out-at span over every way of cooking
+  as a bar, the rests-to span as a box, and each row a link up to its
+  section (#1501). A row may take in more nodes (`also`, `also2`): the
+  chicken or turkey breast spans the off-bird and held routes, "Poultry
+  legs, on their own" chicken's and duck's.
+- There is no hover text, no note under a chart and no asterisk.
+- The contents list is a row of one-word chips that wraps and sticks.
+- Each protein section links into the calculator with `?protein=`; fish's is
   `?protein=fish`, which `cook-timer.js` reads as the dropdown's fish entry.
+- The references are `_data/food/temperature_references.yml`, grouped by
+  `section`. An entry with `check_title` has a title nobody has yet read off
+  the live page.
 
-**The methods page.** `assets/js/cook-schedule.js` is the pure schedule
-maths and `assets/js/cook-timer.js` the page wiring.
+**The methods page.** `assets/js/cook-schedule.js` is the pure maths and
+temperature lines, `assets/js/cook-timer.js` the page wiring.
 
-- The WHAT dropdown and the weight box are one stacked form; the weight
-  hides when the dropdown says fish.
-- The calculator writes one section per cut group (the data's `group`),
-  each a list of method blocks. A block runs the outcome and the time on
-  its first line, the method's name under them, then the oven setting, a
-  line per stage.
-- The protein heading's text is rewritten by `cook-timer.js`, so it carries
-  `data-last-line-rule="skip"` (§13.1).
-- The fish and shellfish are definition lists, one entry per fish, its forms
-  as lines, hand-written in the page.
+- **One control panel**: WHAT, WEIGHT and DONENESS, and a link to that
+  animal's charts ("beef temperature charts →"). No heading above the
+  methods. The doneness buttons are only the levels the chosen animal's
+  methods reach, none for an animal with none; the choice survives a change
+  of animal where the new one has the level.
+- Each method block's left column is the outcome as its title (punched,
+  uppercase, violet), the method's name, then the oven stages. The right
+  column is one line per temperature instruction, the figure to act on bold
+  in `$color-sparkling-spirulina-dark` (the one text-safe blue): "out at
+  46–48°C → rest to 54–57°C", "→ finishes at" after a blast; a whole bird
+  has a "breast" line and a "leg out at 75°C or more" line; a duck or goose
+  "leg out at 75°C or more, best 79–82°C"; a `slow_cooked` row "tender at
+  90–95°C"; a row with no `temp_ref` "until fork-tender"; a level a row has
+  no figure for, "not advised for well done". Under them, small, the timing
+  (`CS.timingLines`): "start checking at 1h25m · about 1h55m in all · rest
+  15–20m", then "rough guide" where the row's `confidence` is low (the page
+  ships `confidence` for it). The rest is the temperature node's `rest`
+  (minutes or a pair; a map by way of cooking or by bird); 0, the red-meat
+  low-then-blast joints, reads "carve at once", and a node without
+  one shows none. The space before each "·" cannot break, so a wrapped
+  line never starts with a dot, and a range keeps its dash and its unit
+  (`keepUnits`) on oven and timing lines. Start checking is
+  three quarters of the shortest main cook, unless the row sets
+  `check_from` or `check_from_per_kg`; a relative row starts where its base
+  does, times its percentage; a row's `then_` minutes are in the total,
+  never in the check. A level a row has no rate for uses the nearest lower
+  level it has, so a check comes early and the total says "for medium"; a
+  row whose only total is for one level says so with `total_for` ("about
+  2h55m–3h20m for well done"). Times under 30 minutes round to the minute,
+  longer ones to five.
+- Each block is two columns on desktop, the right one a fixed share so a
+  long timing line wraps inside it; below 600px it reads outcome, name,
+  oven, then the temperatures and timing.
+- A part cooked apart has its own line: `temp_ref` may be a map,
+  `{breast: poultry.crown.hot_oven, legs: poultry.chicken_leg}`, each part's
+  lines named by its key and every one opening "out at" ("legs out at
+  80–90°C", from the chart's own tender figure, so the pages cannot drift).
+  Each whole bird (chicken, turkey, duck, goose) has a "Jointed bird" group
+  under its "Whole bird, roasting methods", one `shape: parts` row whose
+  `parts` each get a time line (`CS.partTimes`): a rate at `weight_share` of
+  the bird's weight (turkey's crown, at `carcass_shares.yml`'s
+  `crown_share`, rounded to 0.1 kg), a fixed total, or `lead_min`–`lead_max`
+  on the part before. The rest goes on the first part's line, and a part
+  with low `confidence` says "rough guide". Each crown is its own WHAT choice (`chicken_crown` and
+  so on), where the weight box is the crown's: one row, group "Crown,
+  roasted", no method name. A row with `measured_on` adds "timing measured on
+  …" when the weight is outside `weight_min`–`weight_max`; a `weight_range`
+  without it is not a measured band and shows nothing. Every whole bird's leg
+  line is "leg out at 75°C or more, best 79–82°C". A `disputed` row,
+  with no figure at all, says "no reliable time yet · go by the probe" (lamb
+  breast is the one today). Both low-and-slow-then-blast birds point at
+  `poultry.whole.low_blast_end`, "Low oven, hot blast at end" in the key.
+- A row's `kitchen_note` names an entry on Kitchen Notes, and its name links
+  there only where that page builds (§2.5);
+  `test_a_kitchen_note_names_an_entry_on_the_page` checks the anchor.
+- The fish and shellfish are definition lists, hand-written in the page.
 
 **Trap:** a method block's vertical padding is declared on the `.ct-methods
 li` reset in `_sass/food/_timings.scss`, because that rule out-specifies
@@ -5261,97 +5518,99 @@ The layouts are Helen's choices from candidates pages (DECISIONS §14).
 
 ### The data layer — two datasets
 
-**`_data/food/internal_temperatures.yml`** is the single source for out-at
-temperatures, endpoints and carryover. It is vocabulary-layer data. **"Out
-at", never "pull at"**, in anything a reader sees.
+**`_data/food/internal_temperatures.yml`** is the single source for every
+temperature. **"Out at", never "pull at"**, in anything a reader sees. Every
+figure is a `[min, max]` pair, `max` null for "and up"; the pages format it
+(`temp_deg.html`, `degrees()`), so there is no second display copy. A node
+stores **`rests_to`** (what to carve at: a map of levels, or one pair),
+**`out_at`** per way of cooking (the `cookings` vocabulary gives each its
+word and key entry) and **`carryover`** per way. All three are stored, and
+`test_carryover_agrees_with_out_at_and_rests_to` holds them within 2°C.
+A whole bird has a `breast` with those and a `leg` with `at_least` / `best`,
+both of which must pass. `confidence` and `sources` are for the maintainer.
 
-Every figure is numeric and also a display string, because the strings
-carry words a number cannot ("74–75°C in the thigh"). The recipe's doneness
-section and the calculator's "Done at" print the string; the charts print
-the numbers. The file's header lists the four node shapes (an endpoint with
-carryover, a `doneness` map of levels with carryover, `tender_at` alone, a
-`target` with carryover); a consumer checks which keys exist on the node it
-resolved rather than assuming a shape from the protein.
-`tests/test_reference_data.py` holds the invariants, the axis bounds, the
-safety-threshold spec and note integrity.
+A **ref** is a dot-path to a node, optionally ending in a way of cooking:
+`beef.joint.hot_oven`. Methods rows and recipes use the same form, and
+`resolve_ref` in `tests/test_reference_data.py`, the recipe layout and
+`lookup()` in `cook-schedule.js` resolve it alike.
 
-`safety_min` / `safety_label` / `safety_summary` on a node shade the chart
-below cited guidance. `git grep -n safety_min _data/food/` lists the nodes
-that carry them.
-
-**`_data/food/cooking_methods.yml`** is the source of truth and is edited by
-hand. Its header documents the row schema; `shape` is the field that
-matters, because a timing is not always a formula, and a calculator that
-averaged the non-formula shapes into a confident time would be worse than
-none. Every method row carries `oven` (a list of short stage lines) and
-`outcome`, and the page renders both. Steak, fish and shellfish are absent
-on purpose: they have no timings.
+**`_data/food/cooking_methods.yml`** is edited by hand. Its header documents
+the row schema; `shape` matters most, because a timing is not always a
+formula, and a calculator that averaged the non-formula shapes into a
+confident time would be worse than none. Every row carries `temp_ref`
+(null for a fork test), `oven` (short stage lines) and `outcome`. A row that
+starts hot and times the rest per kg adds the hot start in `flat_add`;
+`test_a_hot_start_is_counted_in_the_total` holds it. Steak, fish and
+shellfish are absent on purpose: they have no timings.
 
 **Trap:** `scripts/build_cooking_methods.py` and
 `scripts/build_cooking_methods_prose.py` are migration tools pinned to an
-old commit. **Do not re-run them**: the data has been hand-edited since and
-a re-run destroys it. Each refuses, run or imported, unless the data file
-still opens with its `# GENERATED` header, which it no longer does.
+old commit. **Do not re-run them**: each refuses unless the data file still
+opens with its `# GENERATED` header, which it no longer does.
 
 ### Recipe wiring
 
-`internal_temp_ref` in a recipe's front matter is a dot-path into the
-temperatures data (`beef.tender_roast`); `doneness` picks a level where the
-node has levels. The resolved figure renders **below Notes, at
-`#doneness`**, never in the metadata grid, and the Cook line carries a link
-to it. **A live number can only render somewhere the layout controls**:
-front matter is never Liquid-templated.
+`internal_temp_ref` in a recipe's front matter is a ref (above); `doneness`
+picks a level where the node has levels. Without a way of cooking in the
+ref, the recipe's chart draws every way the node has. The chart renders
+**below Notes, at `#doneness`**, under the heading "Doneness", never in the
+metadata grid, and the Cook line links to it, with the recipe's level marked
+"this recipe". Where the node has no levels, `temp_this_recipe` marks the
+way: a way of cooking marks its line (the turkey's `hot_oven`), and
+`held_65` adds the breast held at 65°C as a marked row (the cockerel). A
+node's `chart_label` heads its single row ("Breast" on a crown). Under the
+chart, "more … temperatures →" goes to the node's chart and "cook it another
+way →" to the methods page at the recipe's `cooking_methods:` entry (a key in
+`cooking_methods.yml`, or `fish-shellfish`), which every wired recipe has.
+Where that entry is a key in `cooking_methods.yml` (never fish, which the
+page lists but does not weigh), a line under the scaler says "See cooking
+methods and timings to cook a different weight", linking to the same entry.
+
+**A step says its temperature one way**: "until the middle reads [42–44°C for
+medium rare]", the figure itself the link to `#doneness`, the level inside
+the link where the node has levels ("[at least 75°C]", "[70°C]" where it has
+none). No "check the chart", no "internal temperature of", and no link to the
+methods page in a step: `test_a_step_says_its_temperature_one_way`. **A live
+number can only render somewhere the layout controls**: front matter is
+never Liquid-templated, so a figure typed into a step is checked against
+its node by `test_temperatures_written_into_method_text_match_the_data`.
 
 It is opt-in per recipe, and **a recipe that should be wired and is not is a
 test failure**:
 `test_every_recipe_with_a_known_protein_has_a_temperature_or_a_reason`
 demands a ref or an entry in `NO_TEMPERATURE_BECAUSE`
 (`tests/test_reference_data.py`). The reasons are of three kinds: the
-protein is not the dish; the data has no figure for that cut (the honest
-gaps, such as diced or sliced chicken; whole breasts, legs and thighs take
-`poultry.chicken`); and a braise of any meat, or another figure that is right about the cut and
-useless in the method, because no step probes anything. Drafts are exempt.
-`test_internal_temp_ref_resolves` (`tests/test_front_matter.py`) catches a
-mistyped path, which Liquid otherwise renders as no section at all.
+protein is not the dish; the data has no figure for that cut (diced or
+sliced chicken, grilled chunks); and a braise, confit or thin fillet, where
+the figure is useless because no step probes anything. Drafts are exempt.
 
 ### Fact-checking status
 
-Every figure has been checked at least once against real sources. The
-sources are in each node's `sources` string in the temperatures data and in
-the prose archive page; neither built page prints them.
+Every figure carries its `sources`, ids in `temperature_references.yml`, and
+its evidence is argued in `model_instructions/RECORD.md`.
 
 - If a timing looks suspiciously fast, suspect a per-500g figure read as
-  per-kg first: that error has been found and corrected systematically
-  once.
-- **A "checked once… remove once confirmed" note in the data is Helen's own
-  scaffolding**, not an error to fix.
-- **Pork's "medium" and fresh ham's "hint of pink" do not clear the FSA's
-  pork figure, and are deliberately not "corrected".** Whether to serve pork
-  pink is Helen's call; the `safety_*` shading is how the page says so.
-
-### The timings calculator and doneness
-
-Very few methods have the `by_doneness` shape, so there is no page-level
-rare/medium control (a control that usually does nothing reads as broken);
-both figures render on those methods' blocks. `resolve()` in
-`cook-schedule.js` returns a `levels` array alongside `lo` / `hi`, additive,
-in data order.
+  per-kg first.
+- **Pink pork, duck and rolled joints stay on the charts, and are
+  deliberately not "corrected".** The official line shows the rule; whether
+  to follow it is the reader's call, and Helen's words under The official
+  line say whom she would not serve them to.
 
 ### What's not done
 
 - The temperatures data has no figure for pieces (diced, thighs in a
   sauce) or for grilled chunks; the recipes that would need one are the
   "cut the data doesn't cover" entries in `NO_TEMPERATURE_BECAUSE`.
-- Almost nothing links a recipe to the methods page. Temperatures are wired
-  both ways; a link into the calculator is hand-written in a method step
-  (`?protein=`), and nearly no recipe has one.
+- A recipe links to the methods page only from under its chart ("cook it
+  another way →", from `cooking_methods:`), never from a step.
 
 ### The cocktails reference layer
 
 `cocktails/reference/` holds two pages, both in the footer's cocktails
 column. A page is shipped or held back with two halves of one switch, set
 and cleared in one commit: `published: false` on the page and `local_only:
-true` on its `sites.yml` entry (§2.5). Nothing is marked `local_only` today.
+true` on its `sites.yml` entry (§2.5). No cocktails page is held back today;
+food's Kitchen Notes is.
 
 **The test for a page here** is that it answers a question the cards moved
 to the reader, not that it reprints a vocabulary. A bare list of the rum

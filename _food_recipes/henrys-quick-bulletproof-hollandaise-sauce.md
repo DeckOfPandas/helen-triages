@@ -11,19 +11,17 @@ star_ingredient:
 tags: ["extras", "fiddly and fun"]
 ingredient_groups:
   - items:
-    - amount: "8 oz"
-      item: unsalted butter
+    - amount: "4 large"
+      item: egg yolks
     - amount: "1 tbsp"
       item: apple cider vinegar
     - amount: "3 tbsp"
       item: freshly squeezed lemon juice
       note: "so much better with fresh juice that it's not worth making this sauce without it"
-    - amount: "4 large"
-      item: egg yolks
-    - item: salt
-    - item: ground black pepper
+    - amount: "8 oz"
+      item: unsalted butter
 method:
-  - "Whisk the egg yolks until thicker and paler, then season with the salt and pepper. Go easy on the salt if you're serving this over something already salty like bacon or ham."
+  - "Whisk the egg yolks until thicker and paler, then season with salt and pepper. Go easy on the salt if you're serving this over something already salty like bacon or ham."
   - "Heat the acids until boiling briskly, then dribble very slowly into the egg yolks while whisking continuously."
   - Melt the butter in another pan until it starts to froth, but if it boils you've gone too far.
   - step: "Dribble the butter very slowly into the yolk/acid mixture while still whisking, until the mixture thickens."
@@ -36,6 +34,7 @@ notes:
     text: If you know how to reheat this reliably then please let me know...because my heart hopes this isn't impossible in spite of my small novel below. 
 
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

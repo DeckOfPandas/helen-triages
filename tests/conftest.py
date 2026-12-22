@@ -467,8 +467,8 @@ def _report_browser_skips(write, skipped):
     write("Not evidence about a real browser:", bold=True)
     write(f"  {n} browser smoke test{'s' if n != 1 else ''} skipped -- "
           f"{sorted(set(reasons))[0]}")
-    write("  Locally: sh scripts/browser/install.sh. CI installs no browser "
-          "until the workflow does (#1200).")
+    write("  Locally: sh scripts/browser/install.sh. CI installs Chromium "
+          "and runs these on every PR.")
 
 
 @pytest.fixture(scope="session")
@@ -614,6 +614,29 @@ SPELLINGS = {
     r"\bbain marie\b": "bain-marie",
     r"\brice wine vinegar\b": "rice vinegar",
     r"\bbaking soda\b": "bicarbonate of soda",
+    # One name for one product: Helen's rulings (DECISIONS §5).
+    r"\bsea salt flakes\b": "flaked sea salt",
+    r"\bflaky (?:sea )?salt\b": "flaked sea salt",
+    # Same grain and the same weight by the spoon (DECISIONS §5).
+    r"\btable salt\b": "fine sea salt",
+    r"\bmaldon (?:sea )?salt(?: flakes)?\b": "flaked sea salt",
+    r"\b(?:red|dried) chill?i flakes\b": "chilli flakes",
+    r"\bred pepper flakes\b": "chilli flakes",
+    r"\ball-purpose flour\b": "plain flour",
+    r"\bplain yoghurt\b": "natural yoghurt",
+    r"\bfull-fat milk\b": "whole milk",
+    r"\bhalf-fat crème fraîche\b": "low-fat crème fraîche",
+    r"\b(?:soft light|light soft) brown sugar\b": "light brown soft sugar",
+    r"\b(?:soft dark|dark soft) brown sugar\b": "dark brown soft sugar",
+    r"\bextra virgin\b": "extra-virgin",
+    r"\bflatleaf\b": "flat-leaf",
+    r"\bbouillon cubes?\b": "stock cube",
+    r"\bwholewheat\b": "wholemeal",
+    # One order for one either-or (DECISIONS §5).
+    r"\bsheets? (?:of )?ready-rolled puff pastry\b": "ready-rolled puff pastry sheet",
+    r"\blog of soft goat's cheese\b": "soft goat's cheese log",
+    r"\bclotted cream or crème fraîche\b": "crème fraîche or clotted cream",
+    r"\bfine polenta or cornmeal\b": "fine cornmeal or polenta",
 }
 
 DEGREELESS_TEMPERATURE = re.compile(r"\b(\d{2,3})\s*(?:oC|C\b)(?!\w)")

@@ -8,13 +8,13 @@ prep_time: "10 mins"
 cook_time: "20–25 mins"
 main_ingredients: ["dark chocolate", "unsalted butter", "eggs", "golden granulated sugar", "plain flour"]
 star_ingredient: "chocolate"
-tags: ["bakes", "sweet snack"]
+tags: ["bakes", "sweet treat"]
 ingredient_groups:
   - items:
     - amount: "300 g"
-      item: unsalted butter
-    - amount: "300 g"
       item: "dark chocolate, 70% cacao"
+    - amount: "300 g"
+      item: unsalted butter
     - amount: "5 large"
       item: eggs
     - amount: "450 g"
@@ -24,7 +24,7 @@ ingredient_groups:
     - amount: "200 g"
       item: plain flour
     - amount: "1 tsp"
-      item: salt
+      item: "salt, to taste"
       note: "don't be shy with the salt"
 method:
   - Melt the chocolate over a bain-marie, then stir in the butter until totally melted and glossy.
@@ -44,6 +44,7 @@ method_short:
     * Bake 160°C fan 20–25 mins until just cracked and doesn't wobble
     * Cool in the tin >30 mins
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

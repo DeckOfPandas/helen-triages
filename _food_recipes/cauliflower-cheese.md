@@ -17,10 +17,10 @@ ingredient_groups:
       item: salted butter
     - amount: "60 g"
       item: plain flour
-    - amount: "600 ml"
-      item: whole milk
     - amount: "1 tbsp"
       item: English mustard powder
+    - amount: "600 ml"
+      item: whole milk
     - item: "flavourings like curry powder, Worcestershire sauce etc to taste"
     - amount: "100 g"
       item: "mature Cheddar cheese, grated"
@@ -36,7 +36,7 @@ method:
   - "Boil the cauliflower florets for 4–5 mins until just tender. Drain and refresh in iced water, then drain again and lay out in an oven dish."
   - step: "Make the roux: melt the butter gently, then stir in the flour and mustard powder for a smooth paste. Then add the milk a little at a time, stirring/whisking continuously until completely smooth and almost shiny."
     note: "Each of these stages takes longer than you think."
-  - "Bring to the boil, then simmer for a few minutes, stirring continuously, until it thickens. Remove from the heat, add the English mustard powder, then any other flavourings (curry powder, Worcestershire sauce etc). Season with salt and pepper."
+  - "Bring to the boil, then simmer for a few minutes, stirring continuously, until it thickens. Remove from the heat, then add any other flavourings (curry powder, Worcestershire sauce etc). Season with salt and pepper."
   - Grate the three cheeses together. Add half to the roux pan and stir until fully melted. Pour the sauce over the cauliflower.
   - "Add the breadcrumbs and thyme to the other half of the cheese, then tip evenly over the cauliflower dish."
   - Bake at 180°C fan for about 20 mins until the topping is crisp and the sauce is bubbling.
@@ -53,6 +53,7 @@ notes:
   - label: "Make ahead"
     text: "To make ahead, assemble the thing completely up to the point of baking, and keep it covered in the fridge for a day. Bake it straight from cold and give it an extra 10 mins in the oven."
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true

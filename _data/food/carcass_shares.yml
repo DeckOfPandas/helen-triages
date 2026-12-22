@@ -1,0 +1,14 @@
+# Each bird's parts as a share of its gutted weight. crown_share is what the
+# methods page uses: a jointed row's crown is timed at that share of the
+# bird's weight. legs is thigh and drumstick; crown is the bird with its legs
+# off, wings and back on (derived: 100% less legs, less the neck where the
+# study counted it); breast is breast on the bone, a shop crown, for
+# reference only. Sources: temperature_references.yml, section Weights.
+crown_share: 0.67
+confidence: medium
+sources: [W1, W2, W3]
+birds:
+  chicken: {legs: "~30%", crown: "~65–70%", breast: "~35%"}
+  turkey:  {legs: "~29–33%", crown: "~65%", breast: "~33–37%"}
+  duck:    {legs: "~25%", crown: "~70%", breast: "~31%"}
+  goose:   {legs: "~26%", crown: "~65–70%", breast: "~31%"}

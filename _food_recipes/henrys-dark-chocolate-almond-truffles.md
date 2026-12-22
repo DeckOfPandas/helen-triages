@@ -8,7 +8,7 @@ prep_time: "20 mins plus time to set"
 cook_time: "5 mins"
 main_ingredients: ["dark chocolate", "ground almonds", "salted butter", "icing sugar"]
 star_ingredient: "chocolate"
-tags: ["make-ahead", "nibbles", "sweet snack", "fiddly and fun"]
+tags: ["make-ahead", "sweet treat", "fiddly and fun"]
 ingredient_groups:
   - items:
     - amount: "175 g"
@@ -39,6 +39,7 @@ notes:
   - label: "dusting"
     text: "Every time I've dusted them with icing sugar then re-fridged, they suck the icing sugar in, making their surfaces look all weird. I now tend to leave them to their own devices, and dust as close to gifting as I can get away with."
 meta:
+  made_before: true
   rewritten: true
   awaiting_fix: false
   proofread: true
