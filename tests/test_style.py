@@ -1029,28 +1029,34 @@ def test_size_word_is_with_the_count_not_the_item(recipe):
 
 
 # --- a second measure belongs in the amount -----------------------------------
-# DECISIONS §5. The scaler reads only the amount, so a quantity in the item,
-# bracketed or a comma clause of its own, never moves. "about 150 g each",
+# DECISIONS §5. The scaler and the shopping list read only the amount, so a
+# quantity in the item (bracketed, or a comma clause of its own) or a note
+# that is only a quantity never reaches them; "each" marks a per-item size.
 # "(or 400 g frozen)" and "(about 60 ml juice)" say something else and stay.
 _NUM = r"(?:\d+(?:\.\d+)?[½¼¾⅓⅔]?|[½¼¾⅓⅔])"
 _RANGE = rf"{_NUM}(?:\s*[–-]\s*{_NUM})?"
 _QTY = rf"{_RANGE}\s*(?:g|kg|ml|l|litres?|oz|lb|fl oz|tsp|tbsp|cups?)\b"
 _ABOUT = r"(?:about|approx\.?|around|roughly|weighing)?\s*"
+_TAIL = r"(?:\s+in total|\s+each)?"
 _ITEM_MEASURE = re.compile(
     rf"\(\s*{_ABOUT}{_QTY}(?:\s+\d+\s*oz)?(?:\s*/\s*{_QTY}(?:\s+\d+\s*oz)?)?"
-    rf"(?:\s+in total)?\s*\)"
-    rf"|(?:^|,)\s*{_ABOUT}{_QTY}(?:\s+in total)?\s*(?=,|$)")
+    rf"{_TAIL}\s*\)"
+    rf"|(?:^|,)\s*{_ABOUT}{_QTY}{_TAIL}\s*(?=,|$)")
+_NOTE_MEASURE = re.compile(rf"^\s*{_ABOUT}{_QTY}{_TAIL}\s*$")
 
 
 def test_weight_is_in_the_amount_not_the_item(recipe):
     bad = [str(item.get("item")) for group in recipe.fm.get("ingredient_groups") or []
            for item in (group.get("items") or [])
-           if isinstance(item, dict) and _ITEM_MEASURE.search(str(item.get("item", "")))]
+           if isinstance(item, dict)
+           and (_ITEM_MEASURE.search(str(item.get("item", "")))
+                or _NOTE_MEASURE.match(str(item.get("note") or "")))]
     assert not bad, (
-        f"{where(recipe)} writes a measure in the item, where the scaler never "
-        f"moves it: {bad!r}. Put it in the amount's bracket: amount: \"1 bunch "
-        f"(about 25 g)\", item: \"fresh dill\"; amount: \"1 tsp (6 g)\", item: "
-        f"\"fine sea salt\"."
+        f"{where(recipe)} writes a measure in the item or its note, where the "
+        f"scaler never moves it: {bad!r}. Put it in the amount's bracket: "
+        f"amount: \"1 bunch (about 25 g)\", item: \"fresh dill\"; amount: "
+        f"\"1 tsp (6 g)\"; a size per item says so: amount: \"2 (about 150 g "
+        f"each)\", item: \"burrata\"."
     )
 
 
