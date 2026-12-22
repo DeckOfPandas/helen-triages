@@ -40,13 +40,13 @@ from conftest import FRONT_MATTER  # noqa: E402  (the cross-recipe links, below)
 # builds read those directories, and so does a concurrent pytest (#1153).
 # The copy carries whatever drafts collections the machine has; `.git`, the
 # caches and the tooling directories are left out.
-_COPY_IGNORE = shutil.ignore_patterns(
-    ".git", "tmp", "_site", "node_modules", ".claude", "__pycache__",
-    ".pytest_cache", ".jekyll-cache")
+_COPY_IGNORE = (".git", "tmp", "_site", "node_modules", ".claude", "__pycache__",
+                ".pytest_cache", ".jekyll-cache")
+DRAFTS_COLLECTIONS = ("_food_drafts", "_cocktail_drafts")
 
 
 @contextlib.contextmanager
-def built_with_fixtures(name, files, local=False):
+def built_with_fixtures(name, files, local=False, drafts=True):
     """Build the site from a copy of the tree, plus `files`.
 
     `files` maps a repo-relative path to its text. Yields the output directory;
@@ -54,15 +54,19 @@ def built_with_fixtures(name, files, local=False):
 
     Production config alone unless `local=True`, which adds `_config_local.yml`
     for a question only the local build can answer: the production gate removes
-    a held-back dish before the index renders (#1201).
+    a held-back dish before the index renders (#1201). A local build renders
+    every draft through its layout, about a minute, so `drafts=False` leaves
+    them out of the copy for a test that reads none.
     """
     _require_bundler()
     src = ROOT / "tmp" / f"_fixture_src_{name}"
     out = ROOT / "tmp" / f"_fixture_out_{name}"
     shutil.rmtree(src, ignore_errors=True)
     shutil.rmtree(out, ignore_errors=True)
+    ignore = _COPY_IGNORE if drafts else _COPY_IGNORE + DRAFTS_COLLECTIONS
     try:
-        shutil.copytree(ROOT, src, ignore=_COPY_IGNORE, symlinks=True)
+        shutil.copytree(ROOT, src, ignore=shutil.ignore_patterns(*ignore),
+                        symlinks=True)
         for relpath, text in files.items():
             target = src / relpath
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -783,9 +787,11 @@ def local_fixture_site():
 
     A second fixture build, because `draft` beside `magic bag` exists only
     where the gate is skipped. Its own files only: the shared build's gate
-    fixtures would all publish locally.
+    fixtures would all publish locally. No drafts: the test reads its own
+    dishes and one published recipe.
     """
-    with built_with_fixtures("local", MAGIC_BAG_MARK_FILES, local=True) as out:
+    with built_with_fixtures("local", MAGIC_BAG_MARK_FILES, local=True,
+                             drafts=False) as out:
         yield out
 
 
