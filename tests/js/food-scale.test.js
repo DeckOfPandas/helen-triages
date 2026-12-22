@@ -382,12 +382,12 @@ test('a weight in the amount\'s bracket scales with it, whatever the amount is',
   assert.strictEqual(scaleAmount('1 (about 600 g)', 2, WORDS).many, true);
 });
 
-test('a size "each" never scales; the count does (DECISIONS §5)', () => {
-  assert.strictEqual(at('1 (about 2 kg each)', 1, WORDS), '1 (about 2 kg each)');
+test('a size "each" never scales, and is said only of more than one (DECISIONS §5)', () => {
+  assert.strictEqual(at('1 (about 2 kg each)', 1, WORDS), '1 (about 2 kg)');
   assert.strictEqual(at('1 (about 2 kg each)', 2, WORDS), '2 (about 2 kg each)');
   assert.strictEqual(at('1 (about 5–5.5 kg each)', 3, WORDS), '3 (about 5–5.5 kg each)');
   assert.strictEqual(at('2 (about 150 g each)', 2, WORDS), '4 (about 150 g each)');
-  assert.strictEqual(at('2 (about 150 g each)', 0.5, WORDS), '1 (about 150 g each)');
+  assert.strictEqual(at('2 (about 150 g each)', 0.5, WORDS), '1 (about 150 g)');
 });
 
 test('a scaled count says its bracket is a total, and only then (DECISIONS §5)', () => {

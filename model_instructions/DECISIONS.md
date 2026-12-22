@@ -998,8 +998,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   ("or 400 g frozen", "about 60 ml juice") stays in the item. **A size per
   item says "each" and never scales**: *"if you're cooking two turkeys you
   want "2 x [weight]", not to add the weights together. This is different to
-  cucumbers."* So `"1 (about 2 kg each)"` doubles to "2 (about 2 kg each)",
-  and a plain bracket on a count is a total, which says so once there are
+  cucumbers."* So `"1 (about 2 kg each)"` doubles to "2 (about 2 kg each)";
+  at one the page drops the word: *"when we only have 1 whole thing, we
+  don't need to say "each""*. The source keeps it, to tell a size from a total.
+  A plain bracket on a count is a total, which says so once there are
   several: *"how about we say "2 large (about 800 g total) cucumber"?"*;
   *"this version is more correct, so this is the new design"*. A spoon's
   bracket is the same amount, never a total. On the shopping list "each"

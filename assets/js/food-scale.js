@@ -209,11 +209,15 @@
   }
 
   /* "2 large (about 800 g total)": a scaled sum says so, where a bare bracket
-     would read as the size of one (DECISIONS §5). */
-  function markTotal(paren, unit, shown, factor) {
-    if (paren && !paren.each && factor !== 1 && shown > 1 && isCount(unit)) {
-      paren.total = true;
+     would read as the size of one. "each" is said only of more than one:
+     "1 (about 2 kg)", "2 (about 2 kg each)" (DECISIONS §5). */
+  function markTotal(paren, unit, shownLo, shownHi, factor) {
+    if (!paren) return;
+    if (paren.each) {
+      if (shownLo === 1 && shownHi === 1) paren.each = false;
+      return;
     }
+    if (factor !== 1 && shownHi > 1 && isCount(unit)) paren.total = true;
   }
 
   /**
@@ -240,7 +244,7 @@
     var unitWritten = split.lo === undefined ? parsed.unit : split.unit;
     var metric = !!(options && options.metric);
     var paren = split.lo === undefined ? null : scaledParen(split, factor, metric);
-    markTotal(paren, unitWritten,
+    markTotal(paren, unitWritten, parsed.quantity * factor,
       (parsed.max === undefined ? parsed.quantity : parsed.max) * factor, factor);
 
     /* A stepped measure is matched on the unit without its bracket, and the

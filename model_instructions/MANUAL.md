@@ -1501,7 +1501,8 @@ recipe's scale: portions wanted over portions made, or the batch count.
 - **Ranges, tildes, brackets.** Both ends of `30–50 g` scale; `~` is kept; a
   bracket that restates the quantity scales with it (`1 tbsp (6 g)`). A
   bracket ending "each" is a per-item size and never scales: `1 (about 2 kg
-  each)` ×2 is "2 (about 2 kg each)", and on the list it adds up only with
+  each)` ×2 is "2 (about 2 kg each)" and ×1 "1 (about 2 kg)", since "each" is
+  said only of more than one; on the list it adds up only with
   the same size. A count's plain bracket is a total and says so once it
   counts more than one: `1 large (about 400 g)` ×2 is "2 large (about 800 g
   total)". A spoon's never does (`splitParenthetical`, `markTotal`).

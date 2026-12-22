@@ -346,7 +346,8 @@ amount `"1 large (about 400 g)"`, item `"cucumber"`, and neither is a note
 that is only a quantity. **A size per item says "each"**, so the page keeps
 it when the count changes: "2 lemon soles, about 300 g each" is amount `"2
 (about 300 g each)"`, item `"lemon soles"`, and a whole bird or joint is
-amount `"1 (about 2 kg each)"`. A bracket without "each" is the total of
+amount `"1 (about 2 kg each)"`: the page drops "each" while there is only one,
+but the source keeps it. A bracket without "each" is the total of
 everything counted. "approx", "around" and "roughly" are "about". A measure
 that says more ("or 400 g frozen", "about 60 ml juice") stays in the item.
 

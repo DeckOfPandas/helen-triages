@@ -893,7 +893,7 @@ test('things of a size "each" total only with things of the same size (DECISIONS
   assert.strictEqual(textOf([
     ing('1 (about 2 kg each)', 'gammon joint', 'other'),
     ing('1 (about 3 kg each)', 'gammon joint', 'other')
-  ], 'gammon joint'), '1 (about 2 kg each) + 1 (about 3 kg each)');
+  ], 'gammon joint'), '1 (about 2 kg) + 1 (about 3 kg)');
   assert.strictEqual(textOf([ing('1 (about 2 kg each)', 'whole duck', 'other', 3)],
     'whole duck'), '3 (about 2 kg each)');
 });

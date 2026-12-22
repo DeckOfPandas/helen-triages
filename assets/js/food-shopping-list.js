@@ -613,6 +613,10 @@
           }
         }
         if (total.paren && total.paren.count) total.paren.total = total.hi > 1;
+        // "each" is said only of more than one (DECISIONS §5).
+        if (total.paren && total.paren.each && total.lo === 1 && total.hi === 1) {
+          total.paren.each = false;
+        }
         return {
           used: used,
           unit: unit,
