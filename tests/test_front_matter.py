@@ -845,6 +845,17 @@ ADJUDICATED_REWRITES = {
             "the agent's typo fixes rode in the same commit. Covered by her "
             "standing grant under 026f3224, which she confirmed that day."
         ),
+        "b9a0e695": (
+            "4-promote/quick-pickled-cucumber.md, 2026-12-21: Helen's own "
+            "rewrite and flag, made in the agent's worktree and committed for "
+            "her with the agent's answers to her questions; covered by her "
+            "standing grant under 026f3224."
+        ),
+        "1a323227": (
+            "4-promote/nigellas-spiced-orange-roast-turkey.md, 2026-12-21: "
+            "Helen's own rewrite and flag, committed for her unchanged; "
+            "covered by her standing grant under 026f3224."
+        ),
     },
     "_food_recipes": {
         "2d97c96a": (
