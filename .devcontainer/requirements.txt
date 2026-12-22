@@ -3,4 +3,4 @@
 # Playwright binding come from the kit's Dockerfile.
 
 # YAML, for the data and front-matter tests.
-pyyaml==6.0.3
+pyyaml==6.0.5
