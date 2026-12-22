@@ -886,3 +886,11 @@ test('the recipe page scales "4 thick" to "8 thick", a size and not a unit', () 
   assert.strictEqual(scaleAmount('4 thick', 2).text, '8 thick');
   assert.strictEqual(scaleAmount('3 thin', 2).text, '6 thin');
 });
+
+test('a worded amount with a bracket is one thing with its size (DECISIONS §5)', () => {
+  const o = { halfStep: ['handful', 'pinch'] };
+  assert.strictEqual(at('a large handful (about 15 g)', 1, o), 'a large handful (about 15 g)');
+  assert.strictEqual(at('a large handful (about 15 g)', 2, o), '2 large handfuls (about 15 g each)');
+  assert.strictEqual(at('a large handful (about 15 g)', 0.5, o), '½ large handful (about 8 g)');
+  assert.strictEqual(at('a large handful', 2, o), '2 large handfuls');
+});

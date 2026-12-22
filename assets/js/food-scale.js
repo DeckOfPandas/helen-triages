@@ -241,6 +241,16 @@
     var parsed = parseAmount(written);
     if (!parsed) {
       // "pinch", "a handful", "small handful": the measure and nothing else.
+      // "a large handful (about 15 g)" is one thing with its size, as "1 (…)" is.
+      var worded = splitParenthetical(written);
+      if (worded.lo !== undefined) {
+        var steppedWord = eitherStep(worded.unit, factor, options, '\\s*$');
+        if (!steppedWord.scaled) return { text: written, scaled: false };
+        if (factor > 1) worded = Object.assign({}, worded, { each: true });
+        steppedWord.text += ' ' + parenText(
+          scaledParen(worded, factor, !!(options && options.metric)));
+        return steppedWord;
+      }
       return eitherStep(written, factor, options, '\\s*$');
     }
 
