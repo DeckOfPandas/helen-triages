@@ -3884,6 +3884,13 @@ modules and each module's docstring says what it covers. The rule for a red
   alone), live in `tests/conftest.py`.** A module that needs a built page asks
   for one of them. A session fixture imported into a second module is a second
   definition that builds again, so never define another.
+- **What a build costs is its recipe and drink pages.** Each runs the related
+  lists over its whole collection. Jekyll renders even an `output: false`
+  document, so `_plugins/unwritten_docs.rb` strips the layout from every
+  document that is not written: a production build lays out only what
+  publishes, and a local build, which writes the drafts, lays out every one.
+  A fixture build of the local config that reads no draft passes
+  `drafts=False` to `built_with_fixtures`.
 - **A test that needs throwaway pages adds its files to the one shared fixture
   build**: `_in_the_fixture_build({...})` at import in
   `tests/test_rendered_pages.py`, then ask for `fixture_site`. It is a
