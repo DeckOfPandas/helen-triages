@@ -346,8 +346,7 @@
 
   /* "2 lemons", not "2 lemon": the item's leading noun goes plural, found as
      `singularItem` finds it. Only a noun on `count_nouns` in
-     _data/food/scaling.yml, passed in, whose plural is regular (`s`, or `es`
-     after a sibilant): a general rule gets "thymes" and "gooses" wrong. */
+     _data/food/scaling.yml, passed in: a general rule gets "thymes" wrong. */
   function pluralItem(text, countNouns) {
     var written = String(text === undefined || text === null ? '' : text);
     var match = /^(\s*)([^,(]*?)(\s*(?:[,(][\s\S]*)?)$/.exec(written);
@@ -360,7 +359,7 @@
     var words = head.split(' ');
     var noun = words[words.length - 1];
     if ((countNouns || []).indexOf(noun) === -1) return written;
-    words[words.length - 1] = noun + (/(?:s|x|z|ch|sh)$/.test(noun) ? 'es' : 's');
+    words[words.length - 1] = unitLabel(noun, 2);
     return match[1] + words.join(' ') + after + match[3];
   }
 

@@ -12,9 +12,10 @@
 #                total_for, the only level the total is sourced for
 # temp_ref       a ref into internal_temperatures.yml, null for a fork test,
 #                or a map of parts; kitchen_note, a Kitchen Notes anchor
-# `oven`: a line per stage; low `confidence` shows "rough guide".
+# `oven`: a line per stage; low `confidence`, "rough guide"; `noun`, for prose.
 chicken:
   label: Chicken (whole)
+  noun: chicken
   chart_anchor: chicken-and-turkey
   methods:
   - id: standard_constant_roast
@@ -178,6 +179,7 @@ chicken:
     sources: [M22, M24]
 turkey:
   label: Turkey (whole)
+  noun: turkey
   chart_anchor: chicken-and-turkey
   methods:
   - id: standard_constant_roast
@@ -354,6 +356,7 @@ turkey:
 
 goose:
   label: Goose (whole)
+  noun: goose
   chart_anchor: duck-and-goose
   methods:
   - id: high_heat_start_then_reduce
@@ -474,6 +477,7 @@ goose:
     sources: [M27, M29]
 duck:
   label: Duck (whole)
+  noun: duck
   chart_anchor: duck-and-goose
   methods:
   - id: standard_constant_roast
@@ -623,6 +627,7 @@ duck:
     sources: [M25]
 chicken_crown:
   label: Chicken crown
+  noun: chicken crown
   chart_anchor: chicken-and-turkey
   methods:
   - id: crown_roast
@@ -646,6 +651,7 @@ chicken_crown:
 
 turkey_crown:
   label: Turkey crown
+  noun: turkey crown
   chart_anchor: chicken-and-turkey
   methods:
   - id: crown_roast
@@ -673,6 +679,7 @@ turkey_crown:
 
 duck_crown:
   label: Duck crown
+  noun: duck crown
   chart_anchor: duck-and-goose
   methods:
   - id: crown_roast
@@ -692,6 +699,7 @@ duck_crown:
 
 goose_crown:
   label: Goose crown
+  noun: goose crown
   chart_anchor: duck-and-goose
   methods:
   - id: crown_roast
@@ -715,6 +723,7 @@ goose_crown:
 
 beef:
   label: Beef
+  noun: beef
   chart_anchor: beef-tender-roasting-cuts
   methods:
   - id: standard_constant_roast
@@ -935,6 +944,7 @@ beef:
     sources: [M16]
 pork:
   label: Pork
+  noun: pork
   chart_anchor: pork
   methods:
   - id: standard_constant_roast_lean_loin_no_crackling
@@ -1116,6 +1126,7 @@ pork:
     sources: [M1]
 lamb:
   label: Lamb
+  noun: lamb or mutton
   chart_anchor: lamb
   methods:
   - id: standard_constant_roast
@@ -1308,6 +1319,7 @@ lamb:
     confidence: low
 ham:
   label: Ham
+  noun: ham or gammon
   chart_anchor: ham
   methods:
   - id: high_heat_start_then_reduce_plain
@@ -1509,6 +1521,7 @@ ham:
     confidence: low
 venison:
   label: Venison
+  noun: venison
   chart_anchor: venison-tender-roasting-cuts
   methods:
   - id: haunch_high_heat_start_then_reduce

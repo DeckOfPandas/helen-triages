@@ -97,6 +97,7 @@ argument and the rules each field is read by.
 - 2026-11-19 · §4 · a 2-lb loaf tin is written "2-lb (900 g) loaf tin, about 25 x 12.5 x 8 cm".
 - 2026-11-19 · §4 · a teaspoon is 5 ml and a tablespoon 15 ml, on both sites.
 - 2026-10-29 · §4 · an unheaded first ingredient group is named for the dish or its main component, unasked.
+- 2026-12-22 · §4 · #1561 · a recipe whose dish is one whole bird or joint uses makes:, not serves:.
 - 2026-10-28 · §4 · makes: is written as a count of a named thing.
 - 2026-11-03 · §4 · a dessert, cake or bake makes the thing, sized from its tin, with the source's slices in brackets.
 - 2026-10-08 · §4 · Helen's own recipes are source: "Henry", source_type: person, and her own version of a regional dish is "Henry, Alsace-style".
@@ -895,7 +896,7 @@ argument and the rules each field is read by.
 - 2026-11-05 · §13 · #1462 · A2 — the cocktails site's description is exactly "The right drink in your hand.", full stop included.
 - 2026-09-07 · §13 · #783 · the footer's columns sit under the sides of the main page container.
 - 2026-09-14 · §13 · #1005 · a recipe page and a drink page carry the same controls; the scaler and "if you liked this" are on both.
-- 2026-09-14 · §13 · #1005 · food scales by portions; drinks scale by whole recipes.
+- 2026-09-14 · §13 · #1005 · food scales by portions, or by the thing made; drinks scale by whole recipes.
 - 2026-09-28 · §13 · #1090 · related recipes rank by the same star ingredient, then shared mood tags, then shared other tags plus main ingredients, then shared real ingredients, larder staples, and A–Z.
 - 2026-09-14 · §13 · every action is in Courier capitals, on both sites.
 - 2026-09-15 · §13 · #1086 · below 600px the recipe's SERVES / PREP / COOK boxes stack.

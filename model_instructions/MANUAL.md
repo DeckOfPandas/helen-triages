@@ -695,6 +695,8 @@ takes `proofread` down with it.
   20-cm cake (about 10 slices)", "16 biscuits", "about 300 ml", "1 batch"); a
   dessert, cake or bake counts the whole thing, sized from its tin, with any
   slices the source gives in brackets, which the scaler ignores (DECISIONS §4);
+  one whole bird or joint counts itself ("1 turkey", "1 leg of lamb"), never
+  "1 turkey, about 5 kg", whose weight would double with the count;
   `ruby scripts/food_yield.rb "<line>"` says how one reads. `makes:` is never
   read as people however numeric it looks: 950 ml is not 950 portions. A
   draft's yield may be `QQ`, Helen's question, and has no scaler until she
@@ -1531,10 +1533,10 @@ then lists the recipes whose line was not scaled, as links
 **A row that is one bare count agrees with its number** — "2 lemons", "½
 lemon" (`countedLabel`). A spelling some recipe on the row wrote is used
 first. A form nobody wrote is made only for a noun on `count_nouns`: the last
-word of the name, with a regular plural. Rows with a unit, mixed rows, a name
+word of the name, with a plural `unitLabel` can make. Rows with a unit, mixed rows, a name
 opening with a by-eye measure, and a name that is a choice or a phrase are
 left alone. **Do not widen it to "any last word"**: that is wrong for about a
-quarter of real names ("sprigs thyme", "goose", a name cut at its comma).
+quarter of real names ("sprigs thyme", a name cut at its comma).
 
 **A stepped measure is bought in whole ones, rounded up, and the row says
 what the recipes call for.** This applies to every word on the three lists in
@@ -1725,6 +1727,7 @@ pie" names no thing and is not read.
 | `about 8 pancakes` | about `8` pancakes | about `16` pancakes |
 | `64+ tiny macarons` | `64+` tiny macarons | `128+` |
 | `one 8-inch cake` — a number word | `1` × 8-inch cake | `2` × 8-inch cakes |
+| `1 turkey`, `1 leg of lamb` — a whole bird or joint, never ×½ | `1` turkey | `2` turkeys, `2` legs of lamb |
 | `1 dozen mince pies` | `1` dozen mince pies | `2` dozen mince pies |
 | `enough marinade for 4 portions of fish` | enough marinade for `4` portions of fish | … for `8` portions of fish |
 | `950 ml`, `approx. 75 g` — a measure | `950` ml | `1900` ml |
@@ -1770,7 +1773,8 @@ a range of one (`yieldBox`: 5 is `2–3`, `125 ml` is `62–63 ml`, `64+` is
 - A recipe loses its half step through a rule, never by being named.
 - **`half_steps: true`** in a `makes:` recipe's front matter is Helen's word
   that it scales by halves throughout: no judge is asked, and the steps are
-  ½, 1, 1½, 2 … (`about 1.5 l` steps 0.75, 1.5, 2.25 l). It is hers to set.
+  ½, 1, 1½, 2 … (`about 1.5 l` steps 0.75, 1.5, 2.25 l). It is hers to set,
+  and a test refuses it on one whole thing ("1 turkey").
 - `tests/test_food_yield.py` names the published recipes offered a half
   step, and fails a published `makes:` it cannot read.
 
@@ -5564,7 +5568,8 @@ way →" to the methods page at the recipe's `cooking_methods:` entry (a key in
 `cooking_methods.yml`, or `fish-shellfish`), which every wired recipe has.
 Where that entry is a key in `cooking_methods.yml` (never fish, which the
 page lists but does not weigh), a line under the scaler says "See cooking
-methods and timings to cook a different weight", linking to the same entry.
+methods and timings to cook a different weight of turkey", linking to the same
+entry and ending in its `noun:`.
 
 **A step says its temperature one way**: "until the middle reads [42–44°C for
 medium rare]", the figure itself the link to `#doneness`, the level inside

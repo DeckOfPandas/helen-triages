@@ -41,7 +41,7 @@
 
   /* Irregular plurals, folded to the singular so `dash` and `dashes` total as
      one. The empty unit is a bare count and stays empty. */
-  var UNIT_PLURALS = { dashes: 'dash', drops: 'drop', cubes: 'cube', leaves: 'leaf' };
+  var UNIT_PLURALS = { dashes: 'dash', drops: 'drop', cubes: 'cube', leaves: 'leaf', geese: 'goose' };
 
   /* The last word of a unit is the noun being counted (`2 heaped tbsp`,
      `2 x 400 g cans`); the words before it never change. A parenthetical is
@@ -107,7 +107,8 @@
     var word = lastWord(unit);
     if (SYMBOL_UNITS[word]) return unit;
 
-    // `leaf` -> `leaves`, the one unit here that does not take a suffix.
+    // `leaf` -> `leaves` and `goose` -> `geese`: the two that take no suffix.
+    if (word === 'goose') return replaceLastWord(unit, 'geese');
     if (/f$/.test(word)) return replaceLastWord(unit, word.replace(/f$/, 'ves'));
     if (word !== unit) return replaceLastWord(unit, pluralise(word));
 

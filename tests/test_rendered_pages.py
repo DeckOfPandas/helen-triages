@@ -275,13 +275,13 @@ def test_a_cut_with_its_own_chart_links_to_it(site):
 
 _WEIGHT_LINE = re.compile(
     r'class="recipe-scale-weight">See <a href="[^"]*/food/reference/cooking-methods-and-timings/'
-    r'\?protein=([a-z-]+)">cooking methods and timings</a> to cook a different weight\.')
+    r'\?protein=([a-z_-]+)">cooking methods and timings</a> to cook a different weight([^<]*)</p>')
 
 
 def test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler(site):
     """Every recipe whose `cooking_methods:` is a calculator entry says where
-    to cook a different weight, at that entry; fish, which the page lists but
-    never weighs, and an unwired recipe say nothing (DECISIONS §5)."""
+    to cook a different weight of that entry's `noun`; fish, which the page
+    lists but never weighs, and an unwired recipe say nothing (DECISIONS §5)."""
     entries = yaml.safe_load(
         (ROOT / "_data" / "food" / "cooking_methods.yml").read_text(encoding="utf-8"))
     checked = {"with": 0, "without": 0}
@@ -292,7 +292,10 @@ def test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler(site):
         fm = yaml.safe_load(md.read_text(encoding="utf-8").split("---")[1]) or {}
         found = _WEIGHT_LINE.findall(built.read_text(encoding="utf-8"))
         if fm.get("cooking_methods") in entries:
-            assert found == [fm["cooking_methods"]], f"{md.stem}: {found}"
+            entry = fm["cooking_methods"]
+            assert found == [(entry, f" of {entries[entry]['noun']}.")], (
+                f"{md.stem}: the line under the scaler should link ?protein={entry} and "
+                f"end \"a different weight of {entries[entry]['noun']}.\"; it has {found}")
             checked["with"] += 1
         else:
             assert not found, f"{md.stem} links a weight it cannot look up: {found}"

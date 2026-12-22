@@ -557,6 +557,14 @@ No live ruling. The layering, its helpers and the traps met building it are in `
 - **2026-10-29 — an unheaded first ingredient group is named for the dish or
   its main component, unasked.** Helen: *"hopefully this would be obvious,
   like "for the beef", or "for the pie"?"* The name is read after "For the".
+- **2026-12-22, #1561 — a recipe whose dish is one whole bird or joint uses
+  `makes:`, not `serves:`.** Helen: *"I am very much against telling people how
+  much to eat, that is, how big a serving size is"*. So `makes: "1 turkey"`,
+  `"1 leg of lamb"`; the weight stays in the ingredient's bracket. The scaler
+  counts birds: *"if the user wants to cook two 6-kg birds then great. But if
+  they want to cook a 7-kg bird, they need to look up the cooking time as
+  prompted."* Never half of one. Which recipes move is hers to choose; whether
+  a serving estimate appears at all is open on the issue.
 - **2026-10-28 — `makes:` is written as a count of a named thing.** Helen:
   *"Make the test suite support our current design. 16 slices, 2 X-in cakes,
   9 biscuits."* The recipe page counts the thing made and the shopping list
@@ -1017,7 +1025,9 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   chicken in a stew or grilled chicken breasts, but do for a turkey crown, a
   duck leg, a pork shoulder"*. So a recipe whose `cooking_methods:` is a
   calculator entry says "See cooking methods and timings to cook a different
-  weight". `test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler`.
+  weight of turkey", the entry's `noun:`: *""turkey" in my example should be
+  replaced with whatever the feature protein is, just to be super clear!"*
+  Lamb reads "lamb or mutton" and ham "ham or gammon". `test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler`.
 - **2026-11-11 — numbers in prose: words up to ten, numerals from 11.**
   Helen: *"numbers up to ten in prose are written out, and numbers 11 and
   above are numerals. When numbers are behaving like "2 cm" or "5 g" then
@@ -5939,9 +5949,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   controls; the scaler and "if you liked this" are on both.** Helen: *"Yes."*
   Back, shortlist, see shortlist, print, pdf; read it / make it stays
   cocktails'. Where they sit is the ruling of 2026-09-30, #1210.
-- **2026-09-14, #1005 — food scales by portions; drinks scale by whole
-  recipes.** Helen: *"Portions. Things like '2 large' can scale, surely, then
-  let's add a note to bitters and handfuls"*.
+- **2026-09-14, #1005 — food scales by portions, or by the thing made; drinks
+  scale by whole recipes.** Helen: *"Portions. Things like '2 large' can scale,
+  surely, then let's add a note to bitters and handfuls"*. A `makes:` recipe
+  counts what it makes (§8.2, #1286), one whole bird or joint included (§4,
+  #1561).
 - **2026-09-28, #1090 — related recipes rank by the same star ingredient,
   then shared mood tags, then shared other tags plus main ingredients, then
   shared real ingredients, larder staples, and A–Z.** Helen: *"That's a great

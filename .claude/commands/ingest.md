@@ -362,7 +362,8 @@ else has already done (MANUAL §9.1).
   or bake makes the thing, sized from its tin, with the source's slices in
   brackets**: `"one 20-cm cake (about 10 slices)"`, `"one 900-g loaf (8–10
   slices)"`; with no slices given, `"one 23-cm cake"`. Never portions as the
-  count (DECISIONS §4). **`makes:` is
+  count (DECISIONS §4). **A dish that is one whole bird or joint makes that**:
+  `"1 turkey"`, `"1 leg of lamb"`, its weight in the ingredient's bracket. **`makes:` is
   never read as people** however numeric it looks. **Where the source gives
   no figure, the yield is `"QQ"`**, with a suggested figure on her list (for a
   bake, the thing its tin makes: `"one 20-cm cake"`): never a guessed number in the
