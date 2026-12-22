@@ -1932,6 +1932,11 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   Helen: *"replace "Saved on <list> · cook this" / "On <list>'s cook list ·
   put back" with the list page's own "cook" checkbox, labelled with the list
   name, beside the scaler."* The scaler saves that list's portions.
+- **2026-12-22, #1561 — a recipe that moves from `serves:` to `makes:`
+  converts its saved numbers.** Helen: *"stored portions ÷ the recipe's old
+  base portions, rounded to the nearest whole, minimum 1."* So a turkey for 8
+  saved at 8 or 10 portions is one turkey, and at 16 is two. The same goes for
+  links and backups, a session's reading. The recipe carries `old_portions:`.
 - **2026-12-17, #1521 — a link opens the page it was copied from, carries the
   cook list, and saves nothing until "keep these".** Helen: *"A link opens
   the page it was copied from."* and *"Read both &cooking= and &cook= in

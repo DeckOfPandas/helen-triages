@@ -41,8 +41,36 @@
     if (recipe && state.changed.indexOf(recipe) === -1) state.changed.push(recipe);
   }
 
+  // `made`: the number counts what the recipe makes, not portions (inMade).
+  function newItem(recipe, count, cooking, made) {
+    var item = { recipe: recipe, portions: clampPortions(count), cooking: cooking === true };
+    if (made === true) item.made = true;
+    return item;
+  }
+
   function itemCopy(item) {
-    return { recipe: item.recipe, portions: item.portions, cooking: item.cooking === true };
+    return newItem(item.recipe, item.portions, item.cooking, item.made);
+  }
+
+  function hasMoved(old, recipe) {
+    return Number(old && old[slugOf(recipe)]) > 0;
+  }
+
+  /* A recipe that moved from `serves:` to `makes:` says what it served in
+     `old_portions:`, and `old` maps its slug to that. A number saved before
+     the move is portions, so it is divided once, to the nearest whole and
+     never below one; `made` on the item says it has been. */
+  function inMade(old, recipe, count) {
+    if (!hasMoved(old, recipe)) return clampPortions(count);
+    return Math.max(1, Math.round(clampPortions(count) / Number(old[slugOf(recipe)])));
+  }
+
+  // Before a save: every number in a state already counts what is made.
+  function markMade(state, old) {
+    state.lists.forEach(function (list) {
+      list.items.forEach(function (item) { if (hasMoved(old, item.recipe)) item.made = true; });
+    });
+    return state;
   }
 
   function cleanName(name) {
@@ -105,7 +133,7 @@
     var list = find(next, id);
     if (!list || !recipe) return next;
     var at = indexOfRecipe(list, recipe);
-    if (on && at === -1) list.items.push({ recipe: recipe, portions: clampPortions(defaultPortions), cooking: false });
+    if (on && at === -1) list.items.push(newItem(recipe, defaultPortions, false));
     if (!on && at !== -1) {
       if (list.items[at].cooking) noteChange(next, list.items[at].recipe);
       list.items.splice(at, 1);
@@ -182,7 +210,7 @@
     var list = find(next, id);
     if (!list || !item || !item.recipe || indexOfRecipe(list, item.recipe) !== -1) return next;
     var at = before ? indexOfRecipe(list, before) : -1;
-    var kept = { recipe: item.recipe, portions: clampPortions(item.portions), cooking: item.cooking === true };
+    var kept = itemCopy(item);
     if (at === -1) list.items.push(kept);
     else list.items.splice(at, 0, kept);
     if (kept.cooking) noteChange(next, kept.recipe);
@@ -306,7 +334,7 @@
       ids.push(list.id);
       (plan.items || []).forEach(function (item) {
         if (item && item.recipe && indexOfRecipe(list, item.recipe) === -1) {
-          list.items.push({ recipe: item.recipe, portions: clampPortions(item.portions), cooking: item.cooking === true });
+          list.items.push(itemCopy(item));
           if (item.cooking === true) noteChange(next, item.recipe);
         }
       });
@@ -319,8 +347,9 @@
   // recipe held twice (a draft and its published self) is kept once, in the
   // first place, at its published address, cooking if either was.
 
-  function fromRecord(raw) {
+  function fromRecord(raw, old) {
     var state = empty();
+    var rescaled = [];
     if (!raw || typeof raw !== 'object' || !Array.isArray(raw.lists)) return state;
     var biggest = 0;
     raw.lists.forEach(function (rawList) {
@@ -334,7 +363,11 @@
         var on = item.cooking === true;
         var at = indexOfRecipe(list, item.recipe);
         if (at === -1) {
-          list.items.push({ recipe: item.recipe, portions: clampPortions(item.portions), cooking: on });
+          var moved = item.made !== true && hasMoved(old, item.recipe);
+          var count = moved ? inMade(old, item.recipe, item.portions) : item.portions;
+          list.items.push(newItem(item.recipe, count, on, moved || item.made));
+          // 10 portions of a recipe for 8 is one turkey: a different amount to buy.
+          if (moved && on && count * old[slugOf(item.recipe)] !== clampPortions(item.portions)) rescaled.push(item.recipe);
           return;
         }
         var kept = list.items[at];
@@ -348,6 +381,7 @@
     state.next = Math.max(biggest + 1, Number(raw.next) || 0);
     state.ticked = strings(raw.ticked);
     state.changed = strings(raw.changed);
+    rescaled.forEach(function (recipe) { noteChange(state, recipe); });
     return state;
   }
 
@@ -369,7 +403,8 @@
     slugOf: slugOf, resolve: resolve,
     moveList: moveList,
     setTicked: setTicked, ticked: ticked, untick: untick, settle: settle,
-    freeName: freeName, bringIn: bringIn
+    freeName: freeName, bringIn: bringIn,
+    inMade: inMade, markMade: markMade
   };
 
   // --- storage: the one place the key is named ----------------------------------
@@ -389,6 +424,13 @@
 
   var state = null;
 
+  // { slug: old portions } for this build's moved recipes (_layouts/default.html).
+  var OLD_PORTIONS = {};
+  try {
+    var meta = document.querySelector('meta[name="old-portions"]');
+    OLD_PORTIONS = (meta && JSON.parse(meta.getAttribute('content'))) || {};
+  } catch (e) { /* nothing converts */ }
+
   function load() {
     if (state) return state;
     var raw = null;
@@ -396,12 +438,12 @@
       (OLD_KEYS[HTF.site] || []).forEach(function (key) { localStorage.removeItem(key); });
       raw = JSON.parse(localStorage.getItem(KEY));
     } catch (e) { /* no lists, and the page works */ }
-    state = fromRecord(raw);
+    state = fromRecord(raw, OLD_PORTIONS);
     return state;
   }
 
   function save(next) {
-    state = next;
+    state = markMade(next, OLD_PORTIONS);
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
     } catch (e) { /* this visit still has it; tomorrow will not */ }
@@ -441,6 +483,10 @@
     untick: function (scope, rowKeys) { save(untick(load(), scope, rowKeys)); },
     settle: function (keysOf) { if (load().changed.length) save(settle(load(), keysOf)); },
     freeName: function (name) { return freeName(load(), name); },
+    // For a link: whether a recipe's number takes the `made` mark, and what a
+    // number without it comes to.
+    hasMoved: function (recipe) { return hasMoved(OLD_PORTIONS, recipe); },
+    inMade: function (recipe, count) { return inMade(OLD_PORTIONS, recipe, count); },
     // The ids written to, in the plans' order.
     bringIn: function (plans) {
       var outcome = bringIn(load(), plans);

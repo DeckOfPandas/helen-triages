@@ -287,6 +287,7 @@ argument and the rules each field is read by.
 - 2026-12-18 · §8.3 · #1521 · the words: "cook list", no second person, and no possessive built from a list name.
 - 2026-12-18 · §8.3 · #1521 · on food the shortlist pill names its one list, and no "see your shortlists" link sits beside it.
 - 2026-12-18 · §8.3 · #1521 · a recipe page opened from a list carries the list page's own "cook" box, labelled with the list's name, beside the scaler.
+- 2026-12-22 · §8.3 · #1561 · a recipe that moves from serves: to makes: converts its saved numbers.
 - 2026-12-17 · §8.3 · #1521 · a link opens the page it was copied from, carries the cook list, and saves nothing until "keep these".
 - 2026-12-17 · §8.3 · #1521 · an old /food/?shortlist=… link opens the shopping list with every recipe it names on the cook list.
 - 2026-09-10 · §8.3 · #918 · on the cocktail index, shortlisted is a view, not a filter: it never combines with another filter.

@@ -3768,3 +3768,17 @@ def test_the_brine_formula_and_example_are_in_the_page_text(site):
     assert form and "hidden" in form.group(0), (
         "the brine calculator must ship hidden: brine-calculator.js shows it, so "
         "with JavaScript off there is no form that does nothing")
+
+def test_food_pages_carry_what_each_moved_recipe_served(site):
+    """`old_portions:` reaches the lists store by slug (MANUAL §8.9). Lose it
+    and a turkey saved at 8 portions becomes 8 turkeys, with no error."""
+    found = re.search(r'<meta name="old-portions" content="([^"]*)">', page(site, "/food/shortlists/"))
+    assert found, "the food pages no longer carry <meta name=\"old-portions\">"
+    carried = json.loads(html_module.unescape(found.group(1)))
+    wanted = {}
+    for md in sorted((ROOT / "_food_recipes").glob("*.md")):
+        fm = yaml.safe_load(md.read_text(encoding="utf-8").split("---")[1]) or {}
+        if "old_portions" in fm:
+            wanted[md.stem] = fm["old_portions"]
+    missing = {slug: n for slug, n in wanted.items() if carried.get(slug) != n}
+    assert not missing, f"moved recipes the page does not carry, or carries wrongly: {missing}"
