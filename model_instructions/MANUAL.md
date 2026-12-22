@@ -5474,6 +5474,9 @@ line links to it, with the recipe's level marked "this recipe". Under the
 chart, "more … temperatures →" goes to the node's chart and "cook it another
 way →" to the methods page at the recipe's `cooking_methods:` entry (a key in
 `cooking_methods.yml`, or `fish-shellfish`), which every wired recipe has.
+Where that entry is a key in `cooking_methods.yml` (never fish, which the
+page lists but does not weigh), a line under the scaler says "See cooking
+methods and timings to cook a different weight", linking to the same entry.
 
 **A step says its temperature one way**: "until the middle reads [42–44°C for
 medium rare]", the figure itself the link to `#doneness`, the level inside

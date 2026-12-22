@@ -1009,6 +1009,15 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   size. `test_weight_is_in_the_amount_not_the_item`,
   `test_spoon_leads_its_metric_bracket` and `test_one_thing_is_not_each`, on
   recipes and drafts.
+- **2026-12-22, #1561 — a protein the calculator weighs links to it under
+  the scaler.** Helen: *"To serve more people, I'd either buy a bigger
+  turkey, or cook two"*; *"link to our methods timing calculator page …
+  probably as a line under the scaler to keep the ingredients list clean"*,
+  *"for recipes that cook protein we detail on our page. So don't link for
+  chicken in a stew or grilled chicken breasts, but do for a turkey crown, a
+  duck leg, a pork shoulder"*. So a recipe whose `cooking_methods:` is a
+  calculator entry says "See cooking methods and timings to cook a different
+  weight". `test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler`.
 - **2026-11-11 — numbers in prose: words up to ten, numerals from 11.**
   Helen: *"numbers up to ten in prose are written out, and numbers 11 and
   above are numerals. When numbers are behaving like "2 cm" or "5 g" then

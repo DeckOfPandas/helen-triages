@@ -195,6 +195,12 @@ layout: default
     <p class="recipe-lists-note" data-recipe-lists hidden></p>
   {% endif %}
 
+  {% comment %} A protein the methods page works out by weight; never fish, whose entry
+     there has no weights (DECISIONS §5). {% endcomment %}
+  {% if page.cooking_methods and site.data.food.cooking_methods[page.cooking_methods] %}
+    <p class="recipe-scale-weight">See <a href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein={{ page.cooking_methods }}">cooking methods and timings</a> to cook a different weight.</p>
+  {% endif %}
+
   {% comment %} short_method_enabled (_config.yml) turns off both the toggle and the print
      "In short:" section, whatever page.method_short holds. Gating has_short
      itself means the two go dark together on one flag. {% endcomment %}
