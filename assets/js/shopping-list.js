@@ -421,13 +421,17 @@
     if (lo === null) return { unit: String(unit || '') };
     var hi = numberFrom(match[5], match[6]);
 
+    // "(about 2 kg each)" is a per-item size and "(… total)" a sum; neither
+    // word is part of the unit (DECISIONS §5).
+    var tail = /^(.*?)\s+(each|total)$/.exec(match[7]);
     var split = {
       unit: match[1],
       lo: lo,
       hi: hi !== null && hi > lo ? hi : null,
-      unit2: foldUnit(match[7])
+      unit2: foldUnit(tail ? tail[1] : match[7])
     };
     if (match[2]) split.about = true;
+    if (tail && tail[2] === 'each') split.each = true;
     return split;
   }
 

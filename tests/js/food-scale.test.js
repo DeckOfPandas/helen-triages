@@ -372,7 +372,7 @@ test('a weight in the amount\'s bracket scales with it, whatever the amount is',
   // A weight lives in the amount, never the item, so it moves (DECISIONS §5).
   assert.strictEqual(at('1 bunch (25 g)', 0.5, WORDS), '½ bunch (13 g)');
   assert.strictEqual(at('1 bunch (about 25 g)', 0.5, WORDS), '½ bunch (about 13 g)');
-  assert.strictEqual(at('1 bunch (about 25 g)', 2, WORDS), '2 bunches (about 50 g)');
+  assert.strictEqual(at('1 bunch (about 25 g)', 2, WORDS), '2 bunches (about 50 g total)');
   assert.strictEqual(at('1 (about 600 g)', 0.5, WORDS), '½ (about 300 g)');
   assert.strictEqual(at('2 medium (about 225 g)', 0.5, WORDS), '1 medium (about 113 g)');
   assert.strictEqual(at('8 oz (225 g)', 0.5, WORDS), '4 oz (113 g)');
@@ -380,6 +380,28 @@ test('a weight in the amount\'s bracket scales with it, whatever the amount is',
   // A bare count with a bracket still tells the item its noun is now one.
   assert.strictEqual(scaleAmount('2 (about 300 g)', 0.5, WORDS).one, true);
   assert.strictEqual(scaleAmount('1 (about 600 g)', 2, WORDS).many, true);
+});
+
+test('a size "each" never scales; the count does (DECISIONS §5)', () => {
+  assert.strictEqual(at('1 (about 2 kg each)', 1, WORDS), '1 (about 2 kg each)');
+  assert.strictEqual(at('1 (about 2 kg each)', 2, WORDS), '2 (about 2 kg each)');
+  assert.strictEqual(at('1 (about 5–5.5 kg each)', 3, WORDS), '3 (about 5–5.5 kg each)');
+  assert.strictEqual(at('2 (about 150 g each)', 2, WORDS), '4 (about 150 g each)');
+  assert.strictEqual(at('2 (about 150 g each)', 0.5, WORDS), '1 (about 150 g each)');
+});
+
+test('a scaled count says its bracket is a total, and only then (DECISIONS §5)', () => {
+  assert.strictEqual(at('1 large (about 400 g)', 1, WORDS), '1 large (about 400 g)');
+  assert.strictEqual(at('1 large (about 400 g)', 2, WORDS), '2 large (about 800 g total)');
+  assert.strictEqual(at('2 (about 300 g)', 1, WORDS), '2 (about 300 g)');
+  assert.strictEqual(at('2 (about 300 g)', 2, WORDS), '4 (about 600 g total)');
+  // Down to one, the bracket is that one's size again.
+  assert.strictEqual(at('2 (about 300 g)', 0.5, WORDS), '1 (about 150 g)');
+  // A spoon and its grams are one amount said twice, never a total.
+  assert.strictEqual(at('1 tsp (6 g)', 2, WORDS), '2 tsp (12 g)');
+  assert.strictEqual(at('2 tbsp (30 ml)', 2, WORDS), '4 tbsp (60 ml)');
+  assert.strictEqual(at('1 cup (180 g)', 2, WORDS), '2 cups (360 g)');
+  assert.strictEqual(at('8 oz (225 g)', 2, WORDS), '16 oz (450 g)');
 });
 
 test('the index shopping list buys whole ones, and quotes this page\'s own figure beside them', () => {

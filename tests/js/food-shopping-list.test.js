@@ -884,3 +884,30 @@ test('"thick" and "thin" are sizes, like "large": never pluralised', () => {
   assert.strictEqual(textOf([ing('4 thick slices', 'brioche', 'other', 2)], 'brioche'), '8 thick slices',
     'a written noun still takes its plural');
 });
+
+test('things of a size "each" total only with things of the same size (DECISIONS §5)', () => {
+  assert.strictEqual(textOf([
+    ing('1 (about 2 kg each)', 'whole duck', 'other'),
+    ing('1 (about 2 kg each)', 'whole duck', 'other')
+  ], 'whole duck'), '2 (about 2 kg each)');
+  assert.strictEqual(textOf([
+    ing('1 (about 2 kg each)', 'gammon joint', 'other'),
+    ing('1 (about 3 kg each)', 'gammon joint', 'other')
+  ], 'gammon joint'), '1 (about 2 kg each) + 1 (about 3 kg each)');
+  assert.strictEqual(textOf([ing('1 (about 2 kg each)', 'whole duck', 'other', 3)],
+    'whole duck'), '3 (about 2 kg each)');
+});
+
+test('a count\'s bracket says "total" once it adds up more than one (DECISIONS §5)', () => {
+  assert.strictEqual(textOf([ing('1 large (about 400 g)', 'cucumber', 'produce')],
+    'cucumber'), '1 large (about 400 g)');
+  assert.strictEqual(textOf([
+    ing('1 large (about 400 g)', 'cucumber', 'produce'),
+    ing('1 large (about 400 g)', 'cucumber', 'produce', 2)
+  ], 'cucumber'), '3 large (about 1.2 kg total)');
+  // A spoon and its grams are one amount said twice.
+  assert.strictEqual(textOf([
+    ing('1 tsp (6 g)', 'fine sea salt', 'cupboard'),
+    ing('1 tsp (6 g)', 'fine sea salt', 'cupboard')
+  ], 'fine sea salt'), '2 tsp (12 g)');
+});

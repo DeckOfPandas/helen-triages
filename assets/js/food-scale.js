@@ -185,17 +185,35 @@
   }
 
   /* The bracket that restates an amount, scaled by the same factor:
-     "(about 25 g)" x½ is "(about 12.5 g)". */
+     "(about 25 g)" x½ is "(about 12.5 g)". A per-item size never scales:
+     "1 (about 2 kg each)" x2 is "2 (about 2 kg each)" (DECISIONS §5). */
   function scaledParen(split, factor, metric) {
     var pcanon = foldFor(split.unit2, metric);
     var pf = pcanon ? pcanon.factor : 1;
+    var by = split.each ? 1 : factor;
     var paren = {
       unit: pcanon ? pcanon.unit : split.unit2,
-      lo: split.lo * factor * pf,
-      hi: (split.hi === null ? split.lo : split.hi) * factor * pf
+      lo: split.lo * by * pf,
+      hi: (split.hi === null ? split.lo : split.hi) * by * pf
     };
     if (split.about) paren.about = true;
+    if (split.each) paren.each = true;
     return paren;
+  }
+
+  /* A count ("2", "1 large", "1 bunch") as opposed to a measure: its bracket
+     is a sum of several things once there are several of them. */
+  var SPOON = /^(?:tsp|tbsp|cups?)$/;
+  function isCount(unit) {
+    return !foldFor(unit, true) && !SPOON.test(unit);
+  }
+
+  /* "2 large (about 800 g total)": a scaled sum says so, where a bare bracket
+     would read as the size of one (DECISIONS §5). */
+  function markTotal(paren, unit, shown, factor) {
+    if (paren && !paren.each && factor !== 1 && shown > 1 && isCount(unit)) {
+      paren.total = true;
+    }
   }
 
   /**
@@ -222,6 +240,8 @@
     var unitWritten = split.lo === undefined ? parsed.unit : split.unit;
     var metric = !!(options && options.metric);
     var paren = split.lo === undefined ? null : scaledParen(split, factor, metric);
+    markTotal(paren, unitWritten,
+      (parsed.max === undefined ? parsed.quantity : parsed.max) * factor, factor);
 
     /* A stepped measure is matched on the unit without its bracket, and the
        bracket is scaled exactly beside it: "1 bunch (25 g)" halves to
