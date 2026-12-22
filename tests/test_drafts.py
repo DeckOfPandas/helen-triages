@@ -150,6 +150,7 @@ NOT_FOR_DRAFTS = {
         "wiring a temperature is wasted work until Helen has cooked it "
         "(MANUAL 14); the test catches each draft on the day it is promoted",
     "test_doneness_names_a_real_level": "same reasoning as internal_temp_ref",
+    "test_temp_this_recipe_names_something_its_chart_draws": "same reasoning as internal_temp_ref",
     "test_no_recipe_says_cooking_temperatures":
         "0 drafts; about a published page's own cross-link wording",
     "test_title_and_slug_dont_diverge":
@@ -675,6 +676,18 @@ def test_citrus_is_measured_not_squeezed(draft):
     _st.test_citrus_is_measured_not_squeezed(draft)
 
 
+def test_weight_is_in_the_amount_not_the_item(draft):
+    _st.test_weight_is_in_the_amount_not_the_item(draft)
+
+
+def test_spoon_leads_its_metric_bracket(draft):
+    _st.test_spoon_leads_its_metric_bracket(draft)
+
+
+def test_one_thing_is_not_each(draft):
+    _st.test_one_thing_is_not_each(draft)
+
+
 def test_citrus_juice_is_freshly_squeezed(draft):
     _st.test_citrus_juice_is_freshly_squeezed(draft)
 
@@ -805,3 +818,7 @@ def test_drink_links_resolve_in_drafts(draft):
         f"{where_draft(draft)} links to drink(s) {broken}, which exist in "
         f"neither _cocktail_recipes/ nor _cocktail_drafts/."
     )
+
+
+def test_half_steps_is_true_on_a_makes_recipe(draft):
+    _st.test_half_steps_is_true_on_a_makes_recipe(draft)

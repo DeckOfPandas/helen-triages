@@ -1028,25 +1028,67 @@ def test_size_word_is_with_the_count_not_the_item(recipe):
     )
 
 
-# --- a weight belongs in the amount -------------------------------------------
-# DECISIONS §5. The scaler reads only the amount, so a bracket in the item
-# that is nothing but a quantity never moves. "(about 150 g each)", "(or
-# 400 g frozen)" and "(about 60 ml juice)" say something else and stay.
+# --- a second measure belongs in the amount -----------------------------------
+# DECISIONS §5. The scaler and the shopping list read only the amount, so a
+# quantity in the item (bracketed, or a comma clause of its own) or a note
+# that is only a quantity never reaches them; "each" marks a per-item size.
+# "(or 400 g frozen)" and "(about 60 ml juice)" say something else and stay.
 _NUM = r"(?:\d+(?:\.\d+)?[½¼¾⅓⅔]?|[½¼¾⅓⅔])"
-_QTY = rf"{_NUM}(?:\s*[–-]\s*{_NUM})?\s*(?:g|kg|ml|l|litres?|oz|lb|fl oz)"
-_ITEM_WEIGHT = re.compile(
-    rf"\(\s*(?:about|approx\.?|around|roughly|weighing)?\s*{_QTY}"
-    rf"(?:\s+\d+\s*oz)?(?:\s*/\s*{_QTY}(?:\s+\d+\s*oz)?)?(?:\s+in total)?\s*\)")
+_RANGE = rf"{_NUM}(?:\s*[–-]\s*{_NUM})?"
+_QTY = rf"{_RANGE}\s*(?:g|kg|ml|l|litres?|oz|lb|fl oz|tsp|tbsp|cups?)\b"
+_ABOUT = r"(?:about|approx\.?|around|roughly|weighing)?\s*"
+_TAIL = r"(?:\s+in total|\s+each)?"
+_ITEM_MEASURE = re.compile(
+    rf"\(\s*{_ABOUT}{_QTY}(?:\s+\d+\s*oz)?(?:\s*/\s*{_QTY}(?:\s+\d+\s*oz)?)?"
+    rf"{_TAIL}\s*\)"
+    rf"|(?:^|,)\s*{_ABOUT}{_QTY}{_TAIL}\s*(?=,|$)")
+_NOTE_MEASURE = re.compile(rf"^\s*{_ABOUT}{_QTY}{_TAIL}\s*$")
 
 
 def test_weight_is_in_the_amount_not_the_item(recipe):
     bad = [str(item.get("item")) for group in recipe.fm.get("ingredient_groups") or []
            for item in (group.get("items") or [])
-           if isinstance(item, dict) and _ITEM_WEIGHT.search(str(item.get("item", "")))]
+           if isinstance(item, dict)
+           and (_ITEM_MEASURE.search(str(item.get("item", "")))
+                or _NOTE_MEASURE.match(str(item.get("note") or "")))]
     assert not bad, (
-        f"{where(recipe)} writes a weight in the item, where the scaler never "
-        f"moves it: {bad!r}. Put it in the amount's bracket: amount: \"1 bunch "
-        f"(about 25 g)\", item: \"fresh dill\"."
+        f"{where(recipe)} writes a measure in the item or its note, where the "
+        f"scaler never moves it: {bad!r}. Put it in the amount's bracket: "
+        f"amount: \"1 bunch (about 25 g)\", item: \"fresh dill\"; amount: "
+        f"\"1 tsp (6 g)\"; a size per item says so: amount: \"2 (about 150 g "
+        f"each)\", item: \"burrata\"."
+    )
+
+
+# A spoon or cup leads and the metric figure is its bracket (DECISIONS §5).
+_METRIC_BEFORE_SPOON = re.compile(
+    rf"^(?:about\s+)?{_RANGE}\s*(?:g|kg|ml|l)\s*"
+    rf"\(\s*(?:about\s+)?{_RANGE}\s*(?:tsp|tbsp|cups?)\s*\)$")
+
+
+_ONE_EACH = re.compile(r"^1(?:\s+[a-z]+)?\s*\([^)]*\beach\)$")
+
+
+def test_one_thing_is_not_each(recipe):
+    """One counted thing's bracket is already its size; the scaler says
+    "each" when there are more (DECISIONS §5)."""
+    bad = [str(item.get("amount")) for group in recipe.fm.get("ingredient_groups") or []
+           for item in (group.get("items") or [])
+           if isinstance(item, dict) and _ONE_EACH.match(str(item.get("amount", "")).strip())]
+    assert not bad, (
+        f"{where(recipe)} says \"each\" of one thing: {bad!r}. Write "
+        f"\"1 (about 2 kg)\"; the page says \"2 (about 2 kg each)\" when scaled."
+    )
+
+
+def test_spoon_leads_its_metric_bracket(recipe):
+    bad = [str(item.get("amount")) for group in recipe.fm.get("ingredient_groups") or []
+           for item in (group.get("items") or [])
+           if isinstance(item, dict)
+           and _METRIC_BEFORE_SPOON.match(str(item.get("amount", "")).strip())]
+    assert not bad, (
+        f"{where(recipe)} puts the metric figure before the spoon: {bad!r}. "
+        f"The spoon leads: amount: \"1 tsp (6 g)\", not \"6 g (1 tsp)\"."
     )
 
 
@@ -1337,4 +1379,15 @@ def test_ingredient_group_names_do_not_repeat_for_the(recipe):
         f"the': {bad!r}. The layout already adds it, so this renders as 'For "
         f"the for the ...'. Name the group for its part alone, or prefix it "
         f"'variation: ' if it is optional (#329)."
+    )
+
+
+def test_half_steps_is_true_on_a_makes_recipe(recipe):
+    """`half_steps:` is Helen's word that a `makes:` recipe scales by halves
+    throughout (DECISIONS §8.2): only `true`, and only beside `makes:`."""
+    if "half_steps" not in recipe.fm:
+        return
+    assert recipe.fm["half_steps"] is True and recipe.fm.get("makes"), (
+        f"{where(recipe)} has `half_steps: {recipe.fm['half_steps']!r}`; it is "
+        f"either `true` on a recipe with `makes:`, or absent."
     )

@@ -9,13 +9,14 @@ cook_time: "2 hrs 30 mins for a 5-kg bird"
 main_ingredients: ["turkey", "salted butter", "lemon", "fresh parsley", "garlic cloves", "streaky bacon", "bay leaves"]
 star_ingredient: "poultry"
 internal_temp_ref: poultry.whole
+temp_this_recipe: hot_oven
 cooking_methods: turkey
 tags: ["festive", "showstopper", "main", "knife and fork"]
 ingredient_groups:
   - name: "turkey"
     items:
-    - amount: "1"
-      item: "free-range turkey (ideally Norfolk Black or Bronze), about 5–5.5 kg"
+    - amount: "1 (about 5–5.5 kg)"
+      item: "free-range turkey (ideally Norfolk Black or Bronze)"
     - amount: "2"
       item: "onions, peeled and halved"
     - amount: "1"
@@ -60,6 +61,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

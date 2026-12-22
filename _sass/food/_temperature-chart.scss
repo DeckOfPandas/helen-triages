@@ -128,6 +128,8 @@ $tc-gridlines: ();
 }
 
 .tc-row-label {
+  // Painted over the gridlines where a long label runs into the plot.
+  position: relative;
   font-family: $font-headings;
   font-size: 0.78rem;
   letter-spacing: 0.04em;
@@ -170,8 +172,35 @@ $tc-gridlines: ();
   }
 }
 
+// A held route's note is a line of its own, kept whole: where the figure
+// column is narrow it runs left, over the empty top of the scale.
+.tc-held {
+  display: flex;
+  justify-content: flex-end;
+
+  > span { white-space: nowrap; }
+}
+
 // A line is its three cells laid straight into the grid above.
 .tc-line { display: contents; }
+
+// On a phone the words and figures sit on lines of their own across the plot,
+// so they carry the chart's ground: the gridlines, the hatching and the
+// official line show only in the bar lane. --tc-ground is the ground under
+// the chart, tinted inside a recipe's box.
+.tc { --tc-ground: #{$color-bg}; }
+
+@media (max-width: $tc-narrow) {
+  .tc-head,
+  .tc-word,
+  .tc-fig {
+    position: relative;
+    background: var(--tc-ground);
+  }
+
+  .tc-word,
+  .tc-fig { align-self: stretch; }
+}
 
 .tc-word {
   grid-column: 1;
@@ -332,6 +361,47 @@ $tc-gridlines: ();
   white-space: nowrap;
 }
 
+// A row's own official mark (`held_line`): the official line's dash, the
+// height of that row's lines only, labelled just above it, so it cannot read
+// as a chart-wide line. Placed like the rests-to box, in the plot's area.
+.tc-row-official {
+  position: absolute;
+  grid-column: 2 / 3;
+  grid-row: 1 / span var(--n);
+  top: -3px;
+  bottom: -3px;
+  left: calc((var(--t) - #{$tc-min}) / #{$tc-max - $tc-min} * 100%);
+  width: 0;
+  border-left: 2px dashed rgba($color-text, 0.45);
+  pointer-events: none;
+
+  @media (max-width: $tc-narrow) {
+    grid-column: 1 / -1;
+    grid-row: 2 / span var(--n2);
+  }
+}
+
+.tc-row-official-label {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 1px;
+  padding: 0 $space-xs 0 2px;
+  font-family: $font-headings;
+  font-size: 0.62rem;
+  letter-spacing: $letter-spacing-label;
+  text-transform: uppercase;
+  color: $color-clear-text;
+  white-space: nowrap;
+  background: var(--tc-ground);
+}
+
+// On a phone the figure sits above the bar in two lines, the second starting
+// near the mark, so the label rises to the first.
+@media (max-width: $tc-narrow) {
+  .tc-row-official-label { bottom: calc(100% + 0.76rem * 1.3); }
+}
+
 // --- The axis ----------------------------------------------------------------
 .tc-axis {
   margin-top: $space-xs;
@@ -397,6 +467,8 @@ $tc-gridlines: ();
   padding: $space-lg $space-xl $space-md $space-xl;
   background-color: rgba($color-box-tint, $box-tint-opacity);
   border-radius: $radius-sm;
+
+  .tc { --tc-ground: #{color.mix($color-box-tint, $color-bg, $box-tint-opacity * 100%)}; }
 }
 
 .doneness-label {
@@ -423,9 +495,20 @@ $tc-gridlines: ();
   text-align: right;
 }
 
+// Each link whole; on a phone each on its own line, without the dot.
+.doneness-more-link { white-space: nowrap; }
+
+@media (max-width: $tc-narrow) {
+  .doneness-more-dot { display: none; }
+  .doneness-more-link { display: block; }
+  .doneness-more-link + .doneness-more-link,
+  .doneness-more-dot + .doneness-more-link { margin-top: $space-xxs; }
+}
+
 // The recipe's own suggestion is marked in place on the scale, not pulled out
 // into its own box, so its distance from the other levels stays visible.
-.tc-head--suggested + .tc-lines .tc-out-at {
+.tc-head--suggested + .tc-lines .tc-out-at,
+.tc-line--this .tc-out-at {
   // A ring rather than a different hue: same quantity, same meaning.
   box-shadow: 0 0 0 2px $color-bg, 0 0 0 4px rgba($color-blinging-blackberry, 0.45);
 }

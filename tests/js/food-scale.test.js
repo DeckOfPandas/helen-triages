@@ -372,7 +372,7 @@ test('a weight in the amount\'s bracket scales with it, whatever the amount is',
   // A weight lives in the amount, never the item, so it moves (DECISIONS §5).
   assert.strictEqual(at('1 bunch (25 g)', 0.5, WORDS), '½ bunch (13 g)');
   assert.strictEqual(at('1 bunch (about 25 g)', 0.5, WORDS), '½ bunch (about 13 g)');
-  assert.strictEqual(at('1 bunch (about 25 g)', 2, WORDS), '2 bunches (about 50 g)');
+  assert.strictEqual(at('1 bunch (about 25 g)', 2, WORDS), '2 bunches (about 25 g each)');
   assert.strictEqual(at('1 (about 600 g)', 0.5, WORDS), '½ (about 300 g)');
   assert.strictEqual(at('2 medium (about 225 g)', 0.5, WORDS), '1 medium (about 113 g)');
   assert.strictEqual(at('8 oz (225 g)', 0.5, WORDS), '4 oz (113 g)');
@@ -380,6 +380,35 @@ test('a weight in the amount\'s bracket scales with it, whatever the amount is',
   // A bare count with a bracket still tells the item its noun is now one.
   assert.strictEqual(scaleAmount('2 (about 300 g)', 0.5, WORDS).one, true);
   assert.strictEqual(scaleAmount('1 (about 600 g)', 2, WORDS).many, true);
+});
+
+test('a size "each" never scales, and is said only of more than one (DECISIONS §5)', () => {
+  assert.strictEqual(at('1 (about 2 kg each)', 1, WORDS), '1 (about 2 kg)');
+  assert.strictEqual(at('1 (about 2 kg each)', 2, WORDS), '2 (about 2 kg each)');
+  assert.strictEqual(at('1 (about 5–5.5 kg each)', 3, WORDS), '3 (about 5–5.5 kg each)');
+  assert.strictEqual(at('2 (about 150 g each)', 2, WORDS), '4 (about 150 g each)');
+  assert.strictEqual(at('2 (about 150 g each)', 0.5, WORDS), '1 (about 150 g)');
+});
+
+test('one counted thing\'s bracket is its size, so more of them are that size each (DECISIONS §5)', () => {
+  assert.strictEqual(at('1 (about 2 kg)', 1, WORDS), '1 (about 2 kg)');
+  assert.strictEqual(at('1 (about 2 kg)', 2, WORDS), '2 (about 2 kg each)');
+  assert.strictEqual(at('1 (about 5–5.5 kg)', 3, WORDS), '3 (about 5–5.5 kg each)');
+  assert.strictEqual(at('1 large (about 400 g)', 2, WORDS), '2 large (about 400 g each)');
+  // A share of the one thing is a share of its size.
+  assert.strictEqual(at('1 large (about 400 g)', 0.5, WORDS), '½ large (about 200 g)');
+});
+
+test('several counted things\' bracket is their total, and says so once scaled (DECISIONS §5)', () => {
+  assert.strictEqual(at('2 (about 300 g)', 1, WORDS), '2 (about 300 g)');
+  assert.strictEqual(at('2 (about 300 g)', 2, WORDS), '4 (about 600 g total)');
+  // Down to one, the bracket is that one's size again.
+  assert.strictEqual(at('2 (about 300 g)', 0.5, WORDS), '1 (about 150 g)');
+  // A spoon and its grams are one amount said twice, never a total.
+  assert.strictEqual(at('1 tsp (6 g)', 2, WORDS), '2 tsp (12 g)');
+  assert.strictEqual(at('2 tbsp (30 ml)', 2, WORDS), '4 tbsp (60 ml)');
+  assert.strictEqual(at('1 cup (180 g)', 2, WORDS), '2 cups (360 g)');
+  assert.strictEqual(at('8 oz (225 g)', 2, WORDS), '16 oz (450 g)');
 });
 
 test('the index shopping list buys whole ones, and quotes this page\'s own figure beside them', () => {
@@ -856,4 +885,25 @@ test('#1286: a reading the box cannot use gives no mode at all', () => {
 test('the recipe page scales "4 thick" to "8 thick", a size and not a unit', () => {
   assert.strictEqual(scaleAmount('4 thick', 2).text, '8 thick');
   assert.strictEqual(scaleAmount('3 thin', 2).text, '6 thin');
+});
+
+test('a worded amount with a bracket is one thing with its size (DECISIONS §5)', () => {
+  const o = { halfStep: ['handful', 'pinch'] };
+  assert.strictEqual(at('a large handful (about 15 g)', 1, o), 'a large handful (about 15 g)');
+  assert.strictEqual(at('a large handful (about 15 g)', 2, o), '2 large handfuls (about 15 g each)');
+  assert.strictEqual(at('a large handful (about 15 g)', 0.5, o), '½ large handful (about 8 g)');
+  assert.strictEqual(at('a large handful', 2, o), '2 large handfuls');
+});
+
+test('half_steps: a litre yield steps by half a recipe throughout (DECISIONS §8.2)', () => {
+  const mode = yieldMode({ kind: 'measure', base: 1.5, unit: 'l', prefix: 'about' }, true, true);
+  const up = [];
+  let n = 1.5;
+  for (let i = 0; i < 3; i++) { n = mode.step(n, 1); up.push(mode.box(n)); }
+  assert.deepStrictEqual(up, ['2.25', '3', '3.75']);
+  assert.strictEqual(mode.box(mode.step(1.5, -1)), '0.75');
+  assert.strictEqual(mode.box(mode.step(0.75, -1)), '0.75');
+  assert.strictEqual(mode.box(mode.clamp(2)), '2.25');
+  const plain = yieldMode({ kind: 'measure', base: 950, unit: 'ml' }, true);
+  assert.strictEqual(plain.box(plain.step(950, 1)), '1900');
 });

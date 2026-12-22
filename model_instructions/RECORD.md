@@ -35,6 +35,7 @@ All temperatures are °C and all ovens are fan. "Out at" is the reading when it 
 | Beef Wellington, 180 fan | 12 | Medium | 33 to 42-45, so +9-12 in 10-15 min (T5); about +14 (T6) |
 | Rack of lamb, about 200 fan | 13 | Medium | 41 to about 54 (T13) |
 | Chicken breast on the bird | 5 | Medium-high | +5.6, measured (T14) |
+| Chicken or turkey breast, low oven then a blast | 4 (3-5), out at 68-70 | Low | The blast ends the cook, so nearer the hot oven's 5 than the low oven's 3. Helen, 18 December 2026 |
 | Salmon, gentle oven | 3-4 | Medium | +4.1 at 129 fan (T1); +1.6 to 3.4 at about 75 fan (T15); both measured |
 | Salmon, 170 fan and up | about 8 | Medium | +10.6 at 198 fan on a 314 g piece, measured (T1) |
 
@@ -215,7 +216,7 @@ Soak only traditional dry-cured hams such as York: 24-48 hours in cold water.
 |---|---|---|---|
 | Chicken, standard | 180 fan, 40 min/kg + 20 | Keep | Medium-high |
 | Chicken, high-heat start | 220 fan 20 min, then 180; same rate | Keep | High |
-| Chicken, low and slow | **withdraw the 90-105 min/kg rate** | Change | High that it's wrong |
+| Chicken, low and slow | **38-50 min/kg, check at 60 min**, not 90-105 (about double a tested recipe) | Change | Low: T14, 60-90 min for 1.6-1.8 kg at about 157 fan, preheated much hotter, so a cold start may run longer |
 | Chicken, roasting bag | **160 fan**, 28-41 min/kg | Change | Medium-high |
 | Chicken, foil-tented or wrapped | no source | Unsourced | Low |
 | Chicken, spatchcocked | 220 fan, 40-45 min for 1.5-2 kg | Unsourced | Low-medium |

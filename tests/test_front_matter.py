@@ -118,6 +118,29 @@ def test_internal_temp_ref_resolves(recipe, internal_temperatures):
     )
 
 
+def test_temp_this_recipe_names_something_its_chart_draws(recipe, internal_temperatures):
+    """`temp_this_recipe` marks the recipe's way on a chart with no levels: a
+    way of cooking the node (or a whole bird's breast) has, or `held_65` on a
+    crown or a whole chicken or turkey. Anything else marks nothing, silently.
+    """
+    from test_reference_data import resolve_ref
+    this = recipe.fm.get("temp_this_recipe")
+    if this is None:
+        return
+    ref = recipe.fm.get("internal_temp_ref")
+    assert ref, f"{where(recipe)} sets `temp_this_recipe` with no `internal_temp_ref`."
+    node, _ = resolve_ref(internal_temperatures, ref)
+    assert node is not None, f"{where(recipe)}: `internal_temp_ref: {ref}` doesn't resolve."
+    if this == "held_65":
+        assert ref.startswith(("poultry.crown", "poultry.whole")) and "duck" not in ref, (
+            f"{where(recipe)}: `held_65` is chicken and turkey breast; {ref} is not.")
+        return
+    ways = (node.get("out_at") or {}) | ((node.get("breast") or {}).get("out_at") or {})
+    assert this in ways, (
+        f"{where(recipe)} sets `temp_this_recipe: {this}`, which {ref} doesn't draw. "
+        f"It has: {sorted(ways)} (or held_65).")
+
+
 # --- duplicate YAML keys are silent data loss ------------------------------
 
 class _StrictLoader(yaml.SafeLoader):
@@ -414,7 +437,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 #   2. move it in a commit of its own, quoting her grant in the message;
 #   3. move it before the next agent edit, or it covers that too.
 # Grants made on parallel branches need the merge commit with both behind it.
-BASELINE_COMMIT = "31b3fbd9"   # the crab filo cups and the Christmas chutney, Helen's grant; 57bf6c54 and every earlier grant behind it
+BASELINE_COMMIT = "c183726f"   # five second measures into the amount, Helen's grants; 57bf6c54 and every earlier grant behind it
 AGENT_TRAILER = "co-authored-by: claude"
 
 
@@ -844,6 +867,17 @@ ADJUDICATED_REWRITES = {
             "Helen moved her published recipe back to drafts, flag and all; "
             "the agent's typo fixes rode in the same commit. Covered by her "
             "standing grant under 026f3224, which she confirmed that day."
+        ),
+        "b9a0e695": (
+            "4-promote/quick-pickled-cucumber.md, 2026-12-21: Helen's own "
+            "rewrite and flag, made in the agent's worktree and committed for "
+            "her with the agent's answers to her questions; covered by her "
+            "standing grant under 026f3224."
+        ),
+        "1a323227": (
+            "4-promote/nigellas-spiced-orange-roast-turkey.md, 2026-12-21: "
+            "Helen's own rewrite and flag, committed for her unchanged; "
+            "covered by her standing grant under 026f3224."
         ),
     },
     "_food_recipes": {

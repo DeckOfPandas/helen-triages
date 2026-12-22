@@ -986,13 +986,38 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   Helen, of the mackerel's dill halved: *"half a bunch"*. It was "½ bunches".
   Above one is plural ("1½ bunches"). One rule for every unit on both sites:
   `unitLabel` in `assets/js/shopping-list.js`.
-- **2026-11-05 — a weight goes in the amount's bracket, never the item.**
-  Asked whether "fresh dill (approx 25 g)" should scale by the scaler reading
-  item text or by moving the weight, Helen chose *"Move into the amount"*:
-  amount `"1 bunch (about 25 g)"`, item `"fresh dill"`. "approx", "around"
-  and "roughly" become "about". A bracket that says more ("about 150 g
-  each", "or 400 g frozen", "about 60 ml juice") stays in the item.
-  `test_weight_is_in_the_amount_not_the_item` (`tests/test_style.py`).
+- **2026-12-21 — a second measure goes in the amount's bracket, spoon first.**
+  Helen chose *"Move into the amount"* for "fresh dill (approx 25 g)" on
+  2026-11-05, and on 2026-12-21, shown that "6 g fine sea salt, about 1 tsp"
+  scales to "12 g …, about 1 tsp": *"Please make that the rule, and correct
+  at ingestion"*, and of the order, *"Spoon first. And enforce please."* So
+  amount `"1 bunch (about 25 g)"`, item `"fresh dill"`; amount `"1 tsp (6 g)"`,
+  never `"6 g (1 tsp)"`; a cup leads its grams as a spoon does. Neither a
+  bracket nor a comma clause in the item, nor a note, may be only a quantity.
+  "approx", "around" and "roughly" become "about". A measure that says more
+  ("or 400 g frozen", "about 60 ml juice") stays in the item. **The written
+  count says what the bracket is.** *"if you're cooking two turkeys you want
+  "2 x [weight]", not to add the weights together."* One counted thing's
+  bracket is its size, and *"we don't want "each" in an ingredient line when
+  we request 1 whole bird. We want to add the "each" when the scaler moves to
+  2x"*: `"1 (about 2 kg)"` doubles to "2 (about 2 kg each)", and a cucumber
+  to "2 large (about 400 g each)" (*"who buys cucumber by weight!"*). Several
+  things' bracket is their total, and says so scaled: `"2 (about 300 g)"`
+  doubles to "4 (about 600 g total)". Several of a size say "each" in the
+  source: `"2 (about 150 g each)"`. A spoon's bracket is the same amount,
+  never a total. On the shopping list sizes "each" add up only with the same
+  size. `test_weight_is_in_the_amount_not_the_item`,
+  `test_spoon_leads_its_metric_bracket` and `test_one_thing_is_not_each`, on
+  recipes and drafts.
+- **2026-12-22, #1561 — a protein the calculator weighs links to it under
+  the scaler.** Helen: *"To serve more people, I'd either buy a bigger
+  turkey, or cook two"*; *"link to our methods timing calculator page …
+  probably as a line under the scaler to keep the ingredients list clean"*,
+  *"for recipes that cook protein we detail on our page. So don't link for
+  chicken in a stew or grilled chicken breasts, but do for a turkey crown, a
+  duck leg, a pork shoulder"*. So a recipe whose `cooking_methods:` is a
+  calculator entry says "See cooking methods and timings to cook a different
+  weight". `test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler`.
 - **2026-11-11 — numbers in prose: words up to ten, numerals from 11.**
   Helen: *"numbers up to ten in prose are written out, and numbers 11 and
   above are numerals. When numbers are behaving like "2 cm" or "5 g" then
@@ -1468,6 +1493,12 @@ No live ruling. The layering, its helpers and the traps met building it are in `
 
 ### §8.2 The food shopping list and its scaler — #801, built 2026-09-07
 
+- **2026-12-22 — a recipe Helen says scales linearly steps by halves.** Of
+  the clementine syllabub: *"let's say 1.5 l, and yes please teach the scaler
+  about it. This recipe scales literally linearly... Let's allow 0.75 l,
+  1.5 l, 2.25 l and so on."* So `half_steps: true` skips the half judge and
+  steps by half a recipe throughout, and a measure yield may be a decimal
+  ("about 1.5 l"), shown as one. Only Helen sets the flag.
 - **2026-09-07, #801 — the food index has cocktails' shopping list and
   scaler.** Helen: *"add scaler and shopping list feature to food recipe
   shortlist page. This can be copied directly from the food page — I would
@@ -6260,12 +6291,41 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   leg and rack; venison, haunch, loin and rack; pork, joints and tenderloin.
   Each animal keeps one chip and one h2; the sub-charts' h3s wear the methods
   page's group-heading style, *"so one heading style means one thing on both
-  pages"*. Poultry is two charts with a row per cut (chicken and turkey; duck
-  and goose), no note under either. The rolled line, "Rolled joints: FSA 70°C",
+  pages"*. Poultry is three charts with a row per cut (chicken and turkey;
+  duck and goose; duck breast, which loses its own h2 so the POULTRY chip
+  covers it), no note under any. A leg is "leg", never "thigh" (2026-12-21). The rolled line, "Rolled joints: FSA 70°C",
   goes only on joints that can be rolled. A chart's two ways of cooking are
   one violet, solid then striped (her pick of three candidates). A bar's figure reads "out-at → rests-to" and the doneness
   name sits alone: *"The figure you act on comes first everywhere."* The ALL
   chart is the out-at span as a bar and the rests-to span as a box.
+- **2026-12-18 — a bird whose breast and legs want different temperatures is
+  jointed before it cooks, never roasted whole with the crown taken off
+  early.** Kitchen Notes: *"The breast wants to come out at 68°C and the legs
+  want 80–90°C. In one oven, they won't both get what they want."* Turkey's
+  methods gain "Jointed: crown and legs cooked separately", outcome "Breast and
+  legs both at their best": *"The outcome says what you get, not what you
+  do."* Its lines read "breast out at …" and "legs out at 80–90°C": *"Every
+  temperature line starts with the same verb."* Each part has its own
+  approximate time, moving with the weight (Helen, 2026-12-20): the crown's by
+  its rate at two thirds of the bird, and the legs' as the crown's plus their
+  30–45 min head start, since there is no published per-kilo rate for legs
+  alone (M20, M21). Chicken, duck and goose have a jointed row too, from
+  their own sources. Its name links to Kitchen Notes where that page builds,
+  in text colour.
+- **2026-12-20 — a crown is its own WHAT choice, where the weight is the
+  crown's; a whole bird's weight is the whole bird's.** Helen's brief: the
+  turkey crown read the box as the crown's weight beside rows reading it as
+  the bird's, *"which makes no sense."* Chicken, turkey, duck and goose crowns
+  each get one row, reading "out at …" with no "breast". A jointed crown is
+  two thirds of the bird (`carcass_shares.yml`, W1–W3), rounded to 0.1 kg, so
+  a 6 kg turkey is a 4 kg crown and stays below the 4 kg step. The turkey
+  crown checks at three quarters of its time, not a fixed 90 min. A timing
+  measured on a band of weights names the band when the weight is outside
+  it, and keeps its times.
+  `test_no_method_takes_the_crown_off_a_roasting_bird`.
+- **2026-12-18 — Kitchen Notes' equilibrium brine has a calculator, in half-gram
+  steps.** Helen: *"I have good scales."* The formula and worked example stay
+  in the page's text, so it works with JavaScript off.
 - **2026-12-18 — a recipe step says its temperature one way, and never links
   to the methods page.** "until the middle reads [42–44°C for medium rare]":
   the figure is the link, and the level sits inside it where there is one,
@@ -6279,8 +6339,21 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   violet; its temperature lines are whole instructions ("out at 46–48°C →
   rest to 54–57°C", "breast …" and "leg …" where they differ), the out-at
   part bold in a darkened cerulean, so no note under a group heading: *"every
-  line now says what its numbers mean."* Then, small, "start checking at …
-  · about … in all".
+  line now says what its numbers mean."* Then, small, the timing, which
+  ends with the rest and, where the timing's confidence is low, "rough
+  guide" (2026-12-21): "start checking at 1h25m · about 1h55m in all · rest
+  15–20m". A rest is shown only where a source gives one. On a phone the
+  block reads outcome, method, oven, then temperatures and timing.
+- **2026-12-21 — chicken and turkey breast may be taken to 63°C and held at
+  65°C or above for 10 minutes.** It is the FSA's own alternative to 70°C for
+  2 minutes, so The official line says both, and the chart has a "Breast,
+  held at 65°C" row. The cockerel crown cooks that way, and its chart marks
+  that row "this recipe"; a recipe whose node has no levels marks its way
+  of cooking instead (`temp_this_recipe`).
+- **2026-12-21 — the 63°C fish line is the USDA's, labelled "USDA 63°C", on
+  every fish chart.** The official line: *"Fish has no UK temperature
+  advisory. The 63°C line is from the USDA."* Source S8, the USDA FSIS
+  chart.
 - **2026-12-17 — duck legs have their own figure, not the whole bird's.**
   Helen: *"74–75°C is safe but tough."* `poultry.duck_leg` is tender at
   79–82°C; a confit or a casserole takes none, being a braise.
@@ -6430,10 +6503,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   back, and its code is gone.** Helen: *"delete all please. That was all a poor
   idea on my part -- this site is not a friend!!!!"* The site says what to
   cook and how long it takes; it does not plan the cook's day.
-- **Undated — every cooking time on the timings page is rounded to the nearest
-  five minutes.** Helen: *"let's round cooking times to the nearest 5 mins to
-  preserve sanity."* `round5` in `cook-schedule.js`. A figure like "1h37m" is
-  false precision for a roast, and nobody sets a timer to it.
+- **2026-12-21 — a cooking time on the timings page rounds to five minutes,
+  and under 30 minutes to the minute.** Helen, earlier: *"let's round cooking
+  times to the nearest 5 mins to preserve sanity."* A figure like "1h37m" is
+  false precision for a roast; but a venison loin's 7–10 minutes rounded to
+  fives says nothing. `round5` in `cook-schedule.js`.
 - **Undated, #412 — fish and shellfish is an entry in the timings dropdown
   that replaces the calculator with a static section.** Helen: *"Not cooked by
   time."* It is not a protein with a rate per kilo, so picking it hides the
@@ -6490,8 +6564,9 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   compared by what the cook gets.** Helen: *"summarising the cooking options
   by user need... the method name then the description of the chicken you
   get."* `outcome:` in `cooking_methods.yml`, held by
-  `test_every_method_has_a_short_outcome`. Since 2026-10-10 the page prints it
-  first in each block.
+  `test_every_method_has_a_short_outcome`, at seven words at most (Helen,
+  2026-12-18, for "Breast and legs both at their best"). Since 2026-10-10 the
+  page prints it first in each block.
 - **2026-08-14 — no test sums a method's timings against `cook_time`; the
   nudge to the temperature chart is the answer.** Helen: *"if a recipe
   contains complicated meat, a nudge to the temperature chart should catch

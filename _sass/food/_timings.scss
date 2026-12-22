@@ -40,8 +40,20 @@
 }
 
 .ct-field--doneness,
-.ct-chart-line {
+.ct-chart-line,
+.brine-calc-result {
   grid-column: 1 / -1;
+}
+
+// Kitchen Notes' brine calculator wears the same panel. It stays hidden until
+// its script runs, and `display: grid` above would otherwise show it.
+.brine-calc[hidden] { display: none; }
+
+// The salt to weigh out: a figure you act on.
+.brine-calc-result {
+  margin: 0;
+  font-family: $font-label;
+  font-weight: 600;
 }
 
 .ct-chart-line {
@@ -192,21 +204,21 @@ article.recipe .recipe-body-content .ct-methods {
 
 // One method, as a block. Two faces, one job each: Courier for the outcome
 // and the method's name (labels), Plex Mono for the temperatures, times and
-// oven stages (figures you act on).
-//
-// The right column spans all three rows, so its four lines cannot push the
-// name and the oven stages down. Below 600px it cannot have a column to
-// itself, so it takes a row of its own under the outcome.
+// oven stages (figures you act on). The right column spans all three rows
+// and has a fixed share of the width, so a long timing line wraps inside it.
+// Below 600px it reads like the desktop: outcome, name, oven, then the
+// temperatures and timing.
 .ct-method {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
   grid-template-areas: "outcome time" "name time" "oven time";
   column-gap: $space-lg;
   row-gap: $space-xs;
   border-bottom: 1px solid $color-border;
 
   @media (max-width: 600px) {
-    grid-template-areas: "outcome outcome" "time time" "name name" "oven oven";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "outcome" "name" "oven" "time";
   }
 }
 
@@ -235,6 +247,13 @@ article.recipe .recipe-body-content .ct-methods {
   line-height: 1.4;
 }
 
+// A name that links to Kitchen Notes (local builds only) looks like every
+// other row's name: the link's colour and weight are the body's, not the row's.
+article.recipe .recipe-body-content .ct-method-name a {
+  color: inherit;
+  font-weight: inherit;
+}
+
 .ct-method-time {
   grid-area: time;
   align-self: start;
@@ -245,7 +264,7 @@ article.recipe .recipe-body-content .ct-methods {
   @media (max-width: 600px) {
     justify-self: start;
     text-align: left;
-    margin-bottom: $space-sm;
+    margin-top: $space-xs;
   }
 }
 
@@ -336,4 +355,8 @@ article.recipe .recipe-body-content .ct-methods {
   font-size: 0.7rem;
   color: $color-clear-text;
   margin-top: $space-xs;
+}
+
+.ct-check + .ct-check {
+  margin-top: 0;
 }

@@ -105,6 +105,7 @@ permalink: /food/reference/internal-temperatures/
       <div class="tc-plot">
         {% include food/temp_official.html kind=t.venison.joint.official %}
         {% include food/temp_node.html node=t.venison.joint cookings="hot_oven,low_oven" %}
+        {% include food/temp_aside.html label="Well done" text="braise it instead" %}
       </div>
       {{ axis }}
     </div>
@@ -114,6 +115,7 @@ permalink: /food/reference/internal-temperatures/
     <div class="tc">
       <div class="tc-plot">
         {% include food/temp_node.html node=t.venison.joint cookings="loin" %}
+        {% include food/temp_aside.html label="Well done" text="braise it instead" %}
       </div>
       {{ axis }}
     </div>
@@ -123,6 +125,7 @@ permalink: /food/reference/internal-temperatures/
     <div class="tc">
       <div class="tc-plot">
         {% include food/temp_node.html node=t.venison.joint cookings="rack" %}
+        {% include food/temp_aside.html label="Well done" text="braise it instead" %}
       </div>
       {{ axis }}
     </div>
@@ -150,8 +153,7 @@ permalink: /food/reference/internal-temperatures/
       {{ axis }}
     </div>
 
-    {% comment %} A fresh ham is a pork leg, so its chart is pork's, with medium named the
-       way ham's recipes say it. {% endcomment %}
+    {% comment %} A fresh ham is a pork leg, so its chart is pork's. {% endcomment %}
 
     <h2 class="recipe-section-heading" id="ham"><span class="section-heading-text section-heading-text--reference">Ham</span></h2>
     <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=ham">cooking methods and timings &rarr;</a></p>
@@ -161,7 +163,7 @@ permalink: /food/reference/internal-temperatures/
     <div class="tc">
       <div class="tc-plot">
         {% include food/temp_official.html kind=t.pork.joint.official %}
-        {% include food/temp_node.html node=t.pork.joint cookings="hot_oven,low_oven" rename_from="medium" rename_to="Hint of pink" %}
+        {% include food/temp_node.html node=t.pork.joint cookings="hot_oven,low_oven" %}
       </div>
       {{ axis }}
     </div>
@@ -183,11 +185,12 @@ permalink: /food/reference/internal-temperatures/
     <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=chicken">cooking methods and timings &rarr;</a></p>
 
     <h3 class="ct-group-name" id="chicken-and-turkey"><span class="ct-group-title">Chicken and turkey</span></h3>
-    {% include food/temp_key.html cookings="hot_oven,low_oven" %}
+    {% include food/temp_key.html cookings="hot_oven,low_oven,low_blast_end" %}
     <div class="tc">
       <div class="tc-plot">
         {% include food/temp_official.html kind=t.poultry.whole.official %}
-        {% include food/temp_node.html node=t.poultry.whole.breast cookings="hot_oven,low_oven" label="Breast, on the bird" %}
+        {% include food/temp_node.html node=t.poultry.whole.breast cookings="hot_oven,low_oven,low_blast_end" label="Breast, on the bird" %}
+        {% include food/temp_node.html node=t.poultry.breast_held_65 cookings="hot_oven" label="Breast, held at 65°C" %}
         {% include food/temp_node.html node=t.poultry.whole.leg label="Leg, on the bird" %}
         {% include food/temp_node.html node=t.poultry.crown cookings="hot_oven,low_oven" label="Crown" %}
         {% include food/temp_node.html node=t.poultry.chicken_breast cookings="hot_oven,low_oven" label="Breast, cooked on its own" %}
@@ -197,16 +200,18 @@ permalink: /food/reference/internal-temperatures/
     </div>
 
     <h3 class="ct-group-name" id="duck-and-goose"><span class="ct-group-title">Duck and goose</span></h3>
+    {% include food/temp_key.html cookings="hot_oven" %}
     <div class="tc">
       <div class="tc-plot">
         {% include food/temp_official.html kind=t.poultry.whole_duck_or_goose.official %}
-        {% include food/temp_node.html node=t.poultry.whole_duck_or_goose.thigh label="Thigh, on the bird" %}
+        {% include food/temp_node.html node=t.poultry.whole_duck_or_goose.thigh label="Leg, on the bird" %}
         {% include food/temp_node.html node=t.poultry.duck_leg label="Legs, on their own" %}
+        {% include food/temp_node.html node=t.poultry.duck_or_goose_crown cookings="hot_oven" label="Crown, pink" %}
       </div>
       {{ axis }}
     </div>
 
-    <h2 class="recipe-section-heading" id="duck-breast"><span class="section-heading-text section-heading-text--reference">Duck breast</span></h2>
+    <h3 class="ct-group-name" id="duck-breast"><span class="ct-group-title">Duck breast</span></h3>
     {% include food/temp_key.html cookings="pan" %}
     <div class="tc">
       <div class="tc-plot">
@@ -235,6 +240,7 @@ permalink: /food/reference/internal-temperatures/
     {% include food/temp_key.html cookings="hot_oven_or_pan,gentle_oven" %}
     <div class="tc">
       <div class="tc-plot">
+        {% include food/temp_official.html kind=t.fish.white_fish.official %}
         {% include food/temp_node.html node=t.fish.white_fish cookings="hot_oven_or_pan,gentle_oven" label="White fish" %}
         {% include food/temp_node.html node=t.fish.swordfish cookings="hot_oven_or_pan" label="Swordfish" %}
         {% include food/temp_node.html node=t.fish.monkfish cookings="hot_oven_or_pan" label="Monkfish" %}
@@ -245,6 +251,7 @@ permalink: /food/reference/internal-temperatures/
     <h3 class="ct-group-name" id="fish-tuna"><span class="ct-group-title">Tuna</span></h3>
     <div class="tc">
       <div class="tc-plot">
+        {% include food/temp_official.html kind=t.fish.tuna.official %}
         {% include food/temp_node.html node=t.fish.tuna cookings="" %}
       </div>
       {{ axis }}
@@ -267,9 +274,9 @@ permalink: /food/reference/internal-temperatures/
     {% include food/temp_all.html mode="both" %}
 
     <h2 class="recipe-section-heading" id="official-line"><span class="section-heading-text section-heading-text--reference">The official line</span></h2>
-    <p>UK advice is to cook these right through, to 70°C in the middle for 2 minutes: rolled joints, pork, duck and other poultry, and mince.</p>
+    <p>UK advice is to cook these right through, to 70°C in the middle for 2 minutes (or 65°C held for 10 minutes): rolled joints, pork, duck and other poultry, and mince.</p>
     <p>I like some of them pink. I don’t serve them that way to anyone very young, very old, pregnant or immunocompromised.</p>
-    <p>Fish has no UK number: the 63°C line is American. Freeze wild fish first if you’re serving it raw or pink.</p>
+    <p>Fish has no UK temperature advisory. The 63°C line is from the USDA. Freeze wild fish first if you’re serving it raw or pink.</p>
     <p>It is advised by the NHS to avoid eating venison and goose during pregnancy.</p>
 
     {% comment %} Grouped by `section`, in the order the sections first appear. {% endcomment %}

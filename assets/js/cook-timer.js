@@ -34,19 +34,23 @@
      has it, so beef rare to lamb stays rare. */
   var chosen = null;
 
-  /* A range may break only at its dash. */
-  function spanHtml(lo, hi) {
-    return CS.span(lo, hi).split(" – ").map(function (half) {
-      return "<span class='ct-t'>" + half + "</span>";
-    }).join(" – ");
+  /* Kitchen Notes builds only locally, so the page names its URL only there
+     (MANUAL §2.5); without it a row's name stays plain text. */
+  var notesUrl = root.getAttribute("data-kitchen-notes");
+
+  function nameHtml(method) {
+    if (!method.name) return "";
+    if (!notesUrl || !method.kitchen_note) return method.name;
+    return "<a href='" + notesUrl + "#" + method.kitchen_note + "'>" + method.name + "</a>";
   }
 
   /* One method as a block: outcome, name and oven stages on the left; on the
-     right one line per temperature instruction, then when to start checking
-     and the estimated time on one small line. */
-  function methodHtml(method, kg, doneness, all) {
+     right one line per temperature instruction, then the timing lines
+     (CS.timingLines). `bird` is the protein key's first word, for a rest
+     kept by bird. */
+  function methodHtml(method, kg, doneness, all, bird) {
     var oven = [].concat(method.oven).map(function (line) {
-      return "<span class='ct-oven-line'>" + line + "</span>";
+      return "<span class='ct-oven-line'>" + CS.keepUnits(line) + "</span>";
     }).join("");
     var temps = (CS.tempLines(TEMPS, method.temp_ref, doneness) || []).map(function (l) {
       return "<span class='ct-temp'>" +
@@ -54,18 +58,14 @@
         (l.act ? "<b class='ct-temp-act'>" + l.act + "</b>" : "") + l.rest +
       "</span>";
     }).join("");
-    var r = CS.resolve(method, kg, doneness, all);
-    var check = CS.checkFrom(method, kg, doneness, all);
-    var when = check === null
-      ? "go by the probe"
-      : "start checking at <span class='ct-t'>" + CS.hhmm(check) + "</span>" +
-        (r.ok ? " · <span class='ct-t'>about " + spanHtml(r.lo, r.hi) + " in all</span>" : "");
+    var lines = CS.timingLines(TEMPS, method, kg, doneness, all, bird);
+    var when = lines.join("</span><span class='ct-check'>");
     return "<li class='ct-method'>" +
       "<span class='ct-method-outcome'>" + method.outcome + "</span>" +
       "<span class='ct-method-time'>" + temps +
         "<span class='ct-check'>" + when + "</span>" +
       "</span>" +
-      "<span class='ct-method-name'>" + method.name + "</span>" +
+      (method.name ? "<span class='ct-method-name'>" + nameHtml(method) + "</span>" : "") +
       "<span class='ct-method-oven'>" + oven + "</span>" +
     "</li>";
   }
@@ -102,12 +102,13 @@
     }
 
     var protein = METHODS[els.protein.value];
+    var bird = els.protein.value.split("_")[0];
     var kg = parseFloat(els.weight.value);
 
     /* Relative, not root-relative: JS has no `relative_url`. "Chicken (whole)"
-       names its charts "chicken". */
+       and "Chicken crown" name their charts "chicken". */
     els.chartLink.href = "../internal-temperatures/#" + protein.chart_anchor;
-    els.chartLink.textContent = protein.label.replace(/ \(.*\)$/, "").toLowerCase() +
+    els.chartLink.textContent = protein.label.replace(/ \(.*\)$| crown$/, "").toLowerCase() +
       " temperature charts \u2192";
     drawDoneness(CS.levelsFor(TEMPS, protein.methods));
     els.methods.innerHTML = "";
@@ -132,7 +133,7 @@
     });
     els.methods.innerHTML = groups.map(function (group) {
       var items = ordered.filter(function (m) { return m.group === group; })
-        .map(function (m) { return methodHtml(m, kg, chosen, protein.methods); }).join("");
+        .map(function (m) { return methodHtml(m, kg, chosen, protein.methods, bird); }).join("");
       return "<section class='ct-group'>" + groupHtml(group) +
         "<ul class='ct-methods'>" + items + "</ul></section>";
     }).join("");
@@ -155,7 +156,7 @@
 
   /* ?protein=beef from the charts; ?protein=fish or fish-shellfish (a
      recipe's `cooking_methods:`) is the fish entry. */
-  var wanted = (location.search.match(/[?&]protein=([a-z-]+)/) || [])[1];
+  var wanted = (location.search.match(/[?&]protein=([a-z_-]+)/) || [])[1];
   if (wanted === "fish" || wanted === FISH_KEY) els.protein.value = FISH_KEY;
   else if (wanted && METHODS[wanted]) els.protein.value = wanted;
 

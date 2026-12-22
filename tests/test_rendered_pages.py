@@ -212,7 +212,7 @@ def test_only_tough_cuts_are_labelled_tender_at(site):
     html = page(site, "/food/reference/internal-temperatures/")
     labelled = sorted(l for l, figs in rows(html) if any(f.startswith("tender at") for f in figs))
     assert labelled == ["Beef, lamb, pork, venison", "Legs and thighs, on their own",
-                        "Legs, on their own", "Slow-cooked"], labelled
+                        "Legs, on their own", "Poultry legs, on their own", "Slow-cooked"], labelled
 
 
 # --- the official line ---------------------------------------------------------
@@ -267,6 +267,33 @@ def test_a_cut_with_its_own_chart_links_to_it(site):
     there and not to the roasting joints' chart above it."""
     html = page(site, "/food/recipes/gordon-ramsays-two-half-wellingtons/")
     assert "internal-temperatures/#beef-wellington" in chart_of(html)
+
+
+_WEIGHT_LINE = re.compile(
+    r'class="recipe-scale-weight">See <a href="[^"]*/food/reference/cooking-methods-and-timings/'
+    r'\?protein=([a-z-]+)">cooking methods and timings</a> to cook a different weight\.')
+
+
+def test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler(site):
+    """Every recipe whose `cooking_methods:` is a calculator entry says where
+    to cook a different weight, at that entry; fish, which the page lists but
+    never weighs, and an unwired recipe say nothing (DECISIONS §5)."""
+    entries = yaml.safe_load(
+        (ROOT / "_data" / "food" / "cooking_methods.yml").read_text(encoding="utf-8"))
+    checked = {"with": 0, "without": 0}
+    for md in sorted((ROOT / "_food_recipes").glob("*.md")):
+        built = site / "food" / "recipes" / md.stem / "index.html"
+        if not built.exists():
+            continue
+        fm = yaml.safe_load(md.read_text(encoding="utf-8").split("---")[1]) or {}
+        found = _WEIGHT_LINE.findall(built.read_text(encoding="utf-8"))
+        if fm.get("cooking_methods") in entries:
+            assert found == [fm["cooking_methods"]], f"{md.stem}: {found}"
+            checked["with"] += 1
+        else:
+            assert not found, f"{md.stem} links a weight it cannot look up: {found}"
+            checked["without"] += 1
+    assert checked["with"] >= 10 and checked["without"] >= 10, checked
 
 
 def test_exactly_one_level_is_marked_as_the_recipes_own(site):
@@ -477,8 +504,8 @@ def test_every_icon_partial_class_has_a_styled_base(site):
 
 
 def test_every_chart_line_draws_its_bar(site):
-    """Every line with a figure to act on draws its bar ("not advised" and a
-    bare "rests to" draw none), and every head is followed by a block that
+    """Every line with a figure to act on draws its bar ("not advised", a
+    bare "rests to" and venison's "braise it instead" draw none), and every head is followed by a block that
     draws something. The salmon recipe's ref names no way of cooking, so its
     chart draws every way the node has."""
     for url in ("/food/reference/internal-temperatures/", "/food/recipes/roast-beef-fillet/",
@@ -488,7 +515,7 @@ def test_every_chart_line_draws_its_bar(site):
         lines = chart_lines(fragment)
         assert lines, f"{url}: no chart lines"
         barless = [fig for track, fig in lines
-                   if not fig.startswith(("not advised", "rests to")) and 'class="tc-out-at"' not in track]
+                   if not fig.startswith(("not advised", "rests to", "braise it instead")) and 'class="tc-out-at"' not in track]
         assert not barless, f"{url}: these figures have no bar: {barless}"
         heads = len(re.findall(r'class="tc-head', fragment))
         blocks = len(re.findall(r'class="tc-lines', fragment))
@@ -3681,3 +3708,57 @@ def test_only_a_fruit_is_ever_marked_with_a_part(site):
             if last not in fruits:
                 problems.append(f"{url}: {ing['n']!r} marked {ing.get('pt')}")
     assert not problems, "not a fruit, and marked as one:\n  " + "\n  ".join(problems)
+
+
+# --- Kitchen Notes stays local (MANUAL §2.5) ----------------------------------
+
+KITCHEN_NOTES = "food/reference/kitchen-notes"
+
+
+def test_kitchen_notes_has_no_production_url_or_sitemap_entry(prod_site):
+    """Kitchen Notes is `published: false`, so production writes no page and
+    lists none in the sitemap. Flipping the flag alone publishes it."""
+    page = prod_site / KITCHEN_NOTES / "index.html"
+    assert not page.exists(), (
+        f"{page.relative_to(prod_site)} is in the PRODUCTION build: Kitchen Notes "
+        f"has to stay unpublished until Helen picks it up. Check `published: false` "
+        f"on food/reference/kitchen-notes.html.")
+    sitemap = prod_site / "sitemap.xml"
+    assert sitemap.exists(), "no sitemap.xml in the production build: nothing to check"
+    assert "kitchen-notes" not in sitemap.read_text(encoding="utf-8"), (
+        "sitemap.xml lists Kitchen Notes, which production must not publish")
+
+
+def test_no_published_page_links_to_kitchen_notes(prod_site):
+    """No production page names Kitchen Notes: not a link, and not the
+    methods page's `data-kitchen-notes`, which cook-timer.js turns into one."""
+    named = [str(f.relative_to(prod_site)) for f in sorted(prod_site.rglob("*.html"))
+             if "kitchen-notes" in f.read_text(encoding="utf-8", errors="replace")]
+    assert not named, (
+        "these production pages name Kitchen Notes, which production never builds, "
+        "so the link 404s. Gate it on `site.show_local_reference_links`:\n  "
+        + "\n  ".join(named))
+
+
+def test_the_methods_page_links_kitchen_notes_locally(site):
+    """Locally the methods page hands cook-timer.js the Kitchen Notes URL, so
+    a row with a `kitchen_note` links its name there."""
+    html = (site / "food/reference/cooking-methods-and-timings/index.html").read_text(encoding="utf-8")
+    assert 'data-kitchen-notes="/helen-triages/food/reference/kitchen-notes/"' in html, (
+        "the local methods page carries no data-kitchen-notes, so no row's name "
+        "links to Kitchen Notes even where that page builds")
+
+
+def test_the_brine_formula_and_example_are_in_the_page_text(site):
+    """The brine method works with JavaScript off: the formula and the worked
+    example are server-rendered text, outside the calculator, which ships
+    hidden and only adds to them."""
+    html = (site / KITCHEN_NOTES / "index.html").read_text(encoding="utf-8")
+    text = re.sub(r"<form\b.*?</form>", "", html, flags=re.S)
+    for words in ("Weigh the meat and the water together and multiply by 1–1.25%",
+                  "5 kg of turkey plus 4 litres of water is 9 kg → 90–112.5 g of salt"):
+        assert words in text, f"Kitchen Notes' brine text lost {words!r}, outside the calculator"
+    form = re.search(r"<form\b[^>]*data-brine-calculator[^>]*>", html)
+    assert form and "hidden" in form.group(0), (
+        "the brine calculator must ship hidden: brine-calculator.js shows it, so "
+        "with JavaScript off there is no form that does nothing")

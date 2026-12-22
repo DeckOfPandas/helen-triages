@@ -185,17 +185,43 @@
   }
 
   /* The bracket that restates an amount, scaled by the same factor:
-     "(about 25 g)" x½ is "(about 12.5 g)". */
+     "(about 25 g)" x½ is "(about 12.5 g)". A per-item size never scales:
+     "1 (about 2 kg each)" x2 is "2 (about 2 kg each)" (DECISIONS §5). */
   function scaledParen(split, factor, metric) {
     var pcanon = foldFor(split.unit2, metric);
     var pf = pcanon ? pcanon.factor : 1;
+    var by = split.each ? 1 : factor;
     var paren = {
       unit: pcanon ? pcanon.unit : split.unit2,
-      lo: split.lo * factor * pf,
-      hi: (split.hi === null ? split.lo : split.hi) * factor * pf
+      lo: split.lo * by * pf,
+      hi: (split.hi === null ? split.lo : split.hi) * by * pf
     };
     if (split.about) paren.about = true;
+    if (split.each) paren.each = true;
     return paren;
+  }
+
+  /* A count ("2", "1 large", "1 bunch") as opposed to a measure: its bracket
+     is a sum of several things once there are several of them. */
+  var SPOON = /^(?:tsp|tbsp|cups?)$/;
+  function isCount(unit) {
+    return !foldFor(unit, true) && !SPOON.test(unit);
+  }
+
+  function isOne(parsed) {
+    return parsed.quantity === 1 && (parsed.max === undefined || parsed.max === 1);
+  }
+
+  /* "2 large (about 800 g total)": a scaled sum says so, where a bare bracket
+     would read as the size of one. "each" is said only of more than one:
+     "1 (about 2 kg)", "2 (about 2 kg each)" (DECISIONS §5). */
+  function markTotal(paren, unit, shownLo, shownHi, factor) {
+    if (!paren) return;
+    if (paren.each) {
+      if (shownLo === 1 && shownHi === 1) paren.each = false;
+      return;
+    }
+    if (factor !== 1 && shownHi > 1 && isCount(unit)) paren.total = true;
   }
 
   /**
@@ -215,13 +241,30 @@
     var parsed = parseAmount(written);
     if (!parsed) {
       // "pinch", "a handful", "small handful": the measure and nothing else.
+      // "a large handful (about 15 g)" is one thing with its size, as "1 (…)" is.
+      var worded = splitParenthetical(written);
+      if (worded.lo !== undefined) {
+        var steppedWord = eitherStep(worded.unit, factor, options, '\\s*$');
+        if (!steppedWord.scaled) return { text: written, scaled: false };
+        if (factor > 1) worded = Object.assign({}, worded, { each: true });
+        steppedWord.text += ' ' + parenText(
+          scaledParen(worded, factor, !!(options && options.metric)));
+        return steppedWord;
+      }
       return eitherStep(written, factor, options, '\\s*$');
     }
 
     var split = splitParenthetical(parsed.unit);
     var unitWritten = split.lo === undefined ? parsed.unit : split.unit;
     var metric = !!(options && options.metric);
+    /* One counted thing's bracket is its size: more of them are that size
+       each, "1 (about 2 kg)" x2 is "2 (about 2 kg each)" (DECISIONS §5). */
+    if (split.lo !== undefined && factor > 1 && isOne(parsed) && isCount(unitWritten)) {
+      split = Object.assign({}, split, { each: true });
+    }
     var paren = split.lo === undefined ? null : scaledParen(split, factor, metric);
+    markTotal(paren, unitWritten, parsed.quantity * factor,
+      (parsed.max === undefined ? parsed.quantity : parsed.max) * factor, factor);
 
     /* A stepped measure is matched on the unit without its bracket, and the
        bracket is scaled exactly beside it: "1 bunch (25 g)" halves to
@@ -373,16 +416,17 @@
   var MAX_MULTIPLE = 99;
 
   /* A MODE is what the wiring asks for; recipe-scale.js holds no arithmetic:
-     `base` (the figure the recipe is written for; factor = value / base),
-     `clamp(n)` (a typed or stepped value made into one the box can hold),
-     `step(n, d)` (one press of minus or plus), `box(n)` (what the input
-     shows), `word(n)` (what follows it, or null to leave the markup alone).
-     A `makes:` recipe steps in whole recipes (#1286); a typed figure goes to
-     the nearest whole multiple. Below one recipe only ×½ exists, and only
-     where the build allows it (`half`, from _plugins/food_half_recipe.rb). */
-  function wholeRecipes(base, box, word, half) {
+     `base` (factor = value / base), `clamp(n)` (a typed or stepped value made
+     into one the box can hold), `step(n, d)` (one press of minus or plus),
+     `box(n)` (what the input shows), `word(n)` (what follows it, or null).
+     A `makes:` recipe steps in whole recipes (#1286), a typed figure to the
+     nearest. Below one only ×½ exists, where the build allows it (`half`,
+     _plugins/food_half_recipe.rb). `halves` (`half_steps:`, DECISIONS §8.2)
+     steps by half a recipe throughout. */
+  function wholeRecipes(base, box, word, half, halves) {
     function multiple(n) {
       var m = n / base;
+      if (halves) return Math.min(MAX_MULTIPLE, Math.max(0.5, Math.round(m * 2) / 2));
       if (half && m < 0.75) return 0.5;
       return Math.min(MAX_MULTIPLE, Math.max(1, Math.round(m)));
     }
@@ -391,6 +435,7 @@
       clamp: function (n) { return multiple(n) * base; },
       step: function (n, delta) {
         var m = multiple(n);
+        if (halves) return Math.min(MAX_MULTIPLE, Math.max(0.5, m + delta / 2)) * base;
         if (m === 0.5) return (delta > 0 ? 1 : 0.5) * base;
         if (m === 1 && delta < 0) return (half ? 0.5 : 1) * base;
         return (m + delta) * base;
@@ -465,9 +510,10 @@
    *
    * @param {Object} spec - `page.made`, as _plugins/food_yield.rb wrote it
    * @param {boolean} [half] - the build's verdict that x½ is offered
+   * @param {boolean} [halves] - the recipe steps by halves throughout
    * @returns {Object|null} a mode (see above), or null for a spec it cannot use
    */
-  function yieldMode(spec, half) {
+  function yieldMode(spec, half, halves) {
     if (!spec || !(Number(spec.base) > 0)) return null;
     var base = Number(spec.base);
 
@@ -475,16 +521,19 @@
     if (spec.kind === 'measure') {
       var unit = shoppingList.foldUnit(String(spec.unit || ''));
       /* Half of an odd measure is shown as a range of one, like a count:
-         125 ml halved reads "62–63 ml". */
-      return wholeRecipes(base, yieldBox,
-        function (n) { return unitLabel(unit, n); }, half);
+         125 ml halved reads "62–63 ml". A measure written with a decimal
+         ("1.5 l") keeps decimals: 0.75, 2.25. */
+      var measureBox = base === Math.floor(base) ? yieldBox
+        : function (n) { return String(Math.round(n * 100) / 100); };
+      return wholeRecipes(base, measureBox,
+        function (n) { return unitLabel(unit, n); }, half, halves);
     }
 
     // A count. The `+` of "64+" travels with the figure.
     var more = spec.plus ? '+' : '';
     return wholeRecipes(base,
       function (n) { return yieldBox(n) + more; },
-      function (n) { return thingText(spec, n); }, half);
+      function (n) { return thingText(spec, n); }, half, halves);
   }
 
   return {

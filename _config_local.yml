@@ -48,12 +48,12 @@ show_costs: true
 show_drafts: true
 
 # Build pages whose front matter says `published: false`: food's
-# cooking-methods prose archive. Jekyll's own flag; production does not
-# declare it, so such a page has no URL and no sitemap entry there.
+# cooking-methods prose archive and Kitchen Notes. Jekyll's own flag;
+# production does not declare it, so such a page has no URL and no sitemap
+# entry there.
 unpublished: true
 
 # Draw footer reference links marked `local_only` in _data/sites.yml: the
 # second half of `unpublished` above, since a page that does not build in
 # production must not be linked from there. Must stay out of _config.yml.
-# No entry is marked today; the key stays for the next reference page.
 show_local_reference_links: true

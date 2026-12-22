@@ -1,16 +1,18 @@
 # Cooking methods, edited by hand; never re-run scripts/build_cooking_methods*.py
 # (DECISIONS §14). Sourcing prose: cooking-methods-prose-archive.html (#400).
-# `shape`: rate (rate_min/max min per kg, plus flat_add, which includes any
-# hot start), total (fixed), by_doneness (a rate per level), relative (the
-# first `rate` row in its group, so that row leads it), disputed (no figure).
-# then_min/max   minutes after the main cook (a rest before a blast, a glaze):
-#                in the total, never in "start checking at"
+# `shape`: rate (rate_min/max min per kg, plus flat_add, or flat_add_over
+# above flat_add_over_kg), total (fixed), by_doneness (a rate per level),
+# relative (the group's first `rate` row), disputed (no figure), parts.
+# then_min/max   minutes after the main cook: in the total, never the check
 # check_from     minutes, or check_from_per_kg: overrides "start checking at",
-#                which is otherwise three quarters of the shortest time
-# temp_ref       a ref into internal_temperatures.yml (its header says how);
-#                null for a fork test
-# `oven` is one short line per stage; `confidence` and `sources` are for the
-# maintainer. Steak, fish and shellfish carry no timings.
+#                otherwise three quarters of the shortest time
+# parts          shape parts, a jointed row: one time per part (a rate at
+#                weight_share of the bird, a total, or lead_ minutes on the last)
+# measured_on    the band the timing was measured on, named outside it;
+#                total_for, the only level the total is sourced for
+# temp_ref       a ref into internal_temperatures.yml, null for a fork test,
+#                or a map of parts; kitchen_note, a Kitchen Notes anchor
+# `oven`: a line per stage; low `confidence` shows "rough guide".
 chicken:
   label: Chicken (whole)
   chart_anchor: chicken-and-turkey
@@ -54,8 +56,8 @@ chicken:
     sources: [M10]
   - id: low_and_slow_high_heat_blast_at_end
     name: Low and slow, high-heat blast at end
-    shape: disputed
-    timing: No reliable rate; go by the probe
+    shape: rate
+    timing: ~38–50 min/kg (T14, 60–90 min for 1.6–1.8 kg at about 157°C fan)
     group: Whole bird, roasting methods
     covering: Uncovered until final blast
     temp_change: One step up near the end
@@ -64,8 +66,14 @@ chicken:
     - 150–160°C fan for most of cook
     - 220°C fan for last 15–20 min
     oven_basis: inferred
-    notes: Very juicy meat; skin crisps at the very end rather than throughout
-    temp_ref: poultry.whole.low_oven
+    rate_min: 38
+    rate_max: 50
+    check_from: 60
+    weight_min: 1.6
+    weight_max: 1.8
+    measured_on: 1.6–1.8 kg birds
+    notes: Very juicy meat; skin crisps at the very end rather than throughout. T14's oven was preheated much hotter, so a cold start may run longer.
+    temp_ref: poultry.whole.low_blast_end
     confidence: low
     sources: [T14]
   - id: foil_tented_roast
@@ -132,9 +140,42 @@ chicken:
     oven_basis: inferred
     total_min: 40
     total_max: 40
+    weight_min: 1.5
+    weight_max: 2
+    measured_on: 1.5–2 kg birds
     notes: Much faster and more even than trussed roasting; not "whole" in shape but often grouped with whole-bird methods
     temp_ref: poultry.whole.hot_oven
     confidence: low
+  - id: jointed_crown_and_legs
+    name: "Jointed: crown and legs cooked separately"
+    shape: parts
+    timing: Crown 40–50 min, legs 50–55 min, in together
+    group: Jointed bird
+    outcome: Breast and legs both at their best
+    oven:
+    - "Crown and legs: 200°C fan for 15 min, then 170–180°C fan"
+    - Both go in together
+    oven_basis: stated
+    weight_min: 1.6
+    weight_max: 2
+    measured_on: 1.6–2 kg birds
+    parts:
+    - part: crown
+      check_from: 30
+      total_min: 40
+      total_max: 50
+    - part: legs
+      when: in with the crown
+      total_min: 50
+      total_max: 55
+      confidence: low
+    notes: Crown as M22 (1.3 kg, 15 min at 200°C fan, then 30 at 170°C fan). Legs as M24 (10 min at 200°C fan, then 40 at 180°C fan).
+    temp_ref:
+      breast: poultry.crown.hot_oven
+      legs: poultry.chicken_leg
+    kitchen_note: jointing-poultry
+    confidence: medium
+    sources: [M22, M24]
 turkey:
   label: Turkey (whole)
   chart_anchor: chicken-and-turkey
@@ -232,6 +273,7 @@ turkey:
     weight_range: 4.5–5.5 kg
     weight_min: 4.5
     weight_max: 5.5
+    measured_on: 4.5–5.5 kg birds
     rate_min: 20
     rate_max: 24
     notes: Faster and more even than open roasting — but this is the fastest of the enclosed methods, not the fastest thing on the page
@@ -256,7 +298,7 @@ turkey:
     rate_min: 38
     rate_max: 50
     notes: Very tender, but a long commitment
-    temp_ref: poultry.whole.low_oven
+    temp_ref: poultry.whole.low_blast_end
     confidence: medium
   - id: spatchcocked
     name: Spatchcocked
@@ -269,36 +311,47 @@ turkey:
     oven:
     - 210°C fan
     oven_basis: inferred
-    weight_range: 5–6.5 kg
-    weight_min: 5
+    weight_range: 4.5–6.5 kg
+    weight_min: 4.5
     weight_max: 6.5
+    measured_on: 4.5–6.5 kg birds
     rate_min: 13
     rate_max: 16
-    notes: Rarely done above ~6.5 kg — too large to lie flat in most ovens
+    notes: Rarely done above ~6.5 kg — too large to lie flat in most ovens. M30 gives 60–75 min for 4.5–5.4 kg, about 13–14 min/kg.
     temp_ref: poultry.whole.hot_oven
     confidence: medium
-  - id: crown_roast
-    name: Crown (legs off)
-    shape: rate
-    timing: ~20 min/kg + 70 min
-    group: Whole bird, roasting methods
-    covering: Foil over the breast if it browns too fast
-    temp_change: One small step up at the end
-    outcome: Breast only, easiest carving
+    sources: [M30]
+  - id: jointed_crown_and_legs
+    name: "Jointed: crown and legs cooked separately"
+    shape: parts
+    timing: Crown at two thirds of the bird's weight, ~20 min/kg + 70 min (+ 90 above 4 kg); legs in 30–45 min before it
+    group: Jointed bird
+    outcome: Breast and legs both at their best
     oven:
-    - 170°C fan
-    - 180°C fan for last 30 min
+    - "Crown: 170°C fan, 180°C fan for the last 30 min"
+    - "Legs: same oven, in 30–45 min before the crown"
     oven_basis: inferred
-    weight_range: 1–4 kg
-    weight_min: 1
-    weight_max: 4
-    rate_min: 20
-    rate_max: 20
-    flat_add: 70
-    notes: Above 4 kg, add 90 min instead of 70.
-    temp_ref: poultry.crown.hot_oven
+    parts:
+    - part: crown
+      weight_share: 0.67
+      rate_min: 20
+      rate_max: 20
+      flat_add: 70
+      flat_add_over_kg: 4
+      flat_add_over: 90
+    - part: legs
+      when: in first
+      lead_min: 30
+      lead_max: 45
+      confidence: low
+    notes: The crown is timed as the turkey crown row, at two thirds of the bird (carcass_shares.yml). No published per-kilo rate for legs on their own; the sources agree only that they go in first (M20 to 60°C before the breast, M21 about 30 min ahead).
+    temp_ref:
+      breast: poultry.crown.hot_oven
+      legs: poultry.chicken_leg
+    kitchen_note: jointing-poultry
     confidence: medium
-    sources: [M12]
+    sources: [M12, M10, T21, M20, M21, W1, W2, W3]
+
 goose:
   label: Goose (whole)
   chart_anchor: duck-and-goose
@@ -359,6 +412,7 @@ goose:
     weight_range: 3.5–6.5 kg
     weight_min: 3.5
     weight_max: 6.5
+    measured_on: 3.5–6.5 kg birds
     rate_min: 30
     rate_max: 33
     notes: Both UK guides cover the goose for most of the roast; the skin crisps once the foil is off
@@ -374,7 +428,7 @@ goose:
     group: Whole bird, roasting methods
     covering: Uncovered during roast
     temp_change: None
-    outcome: Traditional, crispest skin
+    outcome: Crispest skin
     oven:
     - Steam or simmer briefly first
     - 180–200°C fan
@@ -387,6 +441,37 @@ goose:
     notes: Traditional method — renders fat and tightens skin before roasting
     temp_ref: poultry.whole_duck_or_goose
     confidence: low
+  - id: jointed_crown_and_legs
+    name: "Jointed: crown and legs cooked separately"
+    shape: parts
+    timing: Legs covered 1h at 130°C fan, then the crown on top, 30 min at 210°C fan and on at 130°C fan
+    group: Jointed bird
+    outcome: Pink breast, tender legs
+    oven:
+    - "Legs: covered, 130°C fan for 1h"
+    - "Crown: on top of the legs, 210°C fan for 30 min, then 130°C fan"
+    oven_basis: stated
+    weight_min: 4.5
+    weight_max: 5
+    measured_on: 4.5–5 kg birds
+    parts:
+    - part: crown
+      when: in after 1h
+      check_from: 45
+      total_min: 60
+      total_max: 65
+    - part: legs
+      when: in first
+      total_min: 150
+      total_max: 150
+      aside: finishing as the crown rests
+    notes: M27 for the method. M29 cross-checks the legs (140°C fan, covered, 2 hours); its crown goes to 75°C, well done, not pink.
+    temp_ref:
+      breast: poultry.duck_or_goose_crown.hot_oven
+      legs: poultry.duck_leg
+    kitchen_note: jointing-poultry
+    confidence: medium
+    sources: [M27, M29]
 duck:
   label: Duck (whole)
   chart_anchor: duck-and-goose
@@ -419,7 +504,7 @@ duck:
     group: Whole bird, roasting methods
     covering: Uncovered
     temp_change: One step down
-    outcome: Fast crisp skin
+    outcome: Crisp skin, moist meat
     oven:
     - 220°C fan for 15–20 min
     - 180°C fan for the rest
@@ -504,8 +589,130 @@ duck:
     oven_basis: inferred
     total_min: 140
     total_max: 145
+    weight_min: 1.8
+    weight_max: 2.2
+    measured_on: 2 kg birds
     temp_ref: poultry.whole_duck_or_goose
     confidence: medium
+  - id: jointed_crown_and_legs
+    name: "Jointed: crown and legs cooked separately"
+    shape: parts
+    timing: Legs 1h45m at 130°C fan, then the crown 25–35 min at 200°C fan beside them
+    group: Jointed bird
+    outcome: Pink breast, tender legs
+    oven:
+    - "Legs: 130°C fan for 1h45m"
+    - "Crown: 200°C fan for 25–35 min; legs stay in"
+    oven_basis: stated
+    parts:
+    - part: crown
+      when: in when the legs are tender
+      check_from: 20
+      total_min: 25
+      total_max: 35
+    - part: legs
+      when: in first
+      total_min: 130
+      total_max: 140
+    notes: From M25, the legs at 130°C fan for 1h45m until pull-apart tender, then the oven up to 200°C fan for the crown.
+    temp_ref:
+      breast: poultry.duck_or_goose_crown.hot_oven
+      legs: poultry.duck_leg
+    kitchen_note: jointing-poultry
+    confidence: medium
+    sources: [M25]
+chicken_crown:
+  label: Chicken crown
+  chart_anchor: chicken-and-turkey
+  methods:
+  - id: crown_roast
+    shape: total
+    timing: 40–50 min for a 1–1.3 kg crown
+    group: Crown, roasted
+    outcome: Breast only, easiest carving
+    oven:
+    - 200°C fan for 15 min
+    - 170–180°C fan for the rest
+    oven_basis: stated
+    weight_min: 1
+    weight_max: 1.3
+    measured_on: 1–1.3 kg crowns
+    total_min: 40
+    total_max: 50
+    notes: M22 roasts a 1.3 kg crown 15 min at 200°C fan, then 30 at 170°C fan; M23 takes one out at 70°C after 30–35 min at 180°C fan.
+    temp_ref: poultry.crown.hot_oven
+    confidence: medium
+    sources: [M22, M23]
+
+turkey_crown:
+  label: Turkey crown
+  chart_anchor: chicken-and-turkey
+  methods:
+  - id: crown_roast
+    shape: rate
+    timing: ~20 min/kg + 70 min, + 90 min above 4 kg
+    group: Crown, roasted
+    outcome: Breast only, easiest carving
+    oven:
+    - 170°C fan
+    - 180°C fan for last 30 min
+    oven_basis: stated
+    covering: Foil over the breast if it browns too fast
+    weight_range: 1–5 kg
+    weight_min: 1
+    weight_max: 5
+    measured_on: 1–5 kg crowns
+    rate_min: 20
+    rate_max: 20
+    flat_add: 70
+    flat_add_over_kg: 4
+    flat_add_over: 90
+    temp_ref: poultry.crown.hot_oven
+    confidence: medium
+    sources: [M12, M10]
+
+duck_crown:
+  label: Duck crown
+  chart_anchor: duck-and-goose
+  methods:
+  - id: crown_roast
+    shape: total
+    timing: 25–35 min
+    group: Crown, roasted
+    outcome: Pink breast, easiest carving
+    oven:
+    - 200°C fan
+    oven_basis: stated
+    total_min: 25
+    total_max: 35
+    notes: M25 roasts the crown about 30 min at 200°C fan plus a few minutes' glazing, to 60°C for pink; M26 gives 20–35 min at 200°C by size, to a core of 58–62°C.
+    temp_ref: poultry.duck_or_goose_crown.hot_oven
+    confidence: medium
+    sources: [M25, M26]
+
+goose_crown:
+  label: Goose crown
+  chart_anchor: duck-and-goose
+  methods:
+  - id: crown_roast
+    shape: total
+    timing: 60–65 min, crowns from 4.5–5 kg geese
+    group: Crown, roasted
+    outcome: Pink breast, easiest carving
+    oven:
+    - 210°C fan for 30 min
+    - 130°C fan for the rest
+    oven_basis: stated
+    weight_min: 3
+    weight_max: 3.4
+    measured_on: crowns from 4.5–5 kg geese
+    total_min: 60
+    total_max: 65
+    notes: M27 gives 30 min at 210°C fan, then 30–35 at 130°C fan to 55°C in the breast, and a 30 min rest in foil. M28 roasts breasts at 200°C fan for 50–60 min to at least 65°C. The band is the geese's weight; their crowns are about two thirds of it.
+    temp_ref: poultry.duck_or_goose_crown.hot_oven
+    confidence: medium
+    sources: [M27, M28]
+
 beef:
   label: Beef
   chart_anchor: beef-tender-roasting-cuts
@@ -514,7 +721,7 @@ beef:
     name: Standard constant roast
     shape: by_doneness
     timing: ~40 min/kg + 20 min for rare, ~50 min/kg + 25 min for medium
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: None
     outcome: Reliable default
@@ -541,7 +748,7 @@ beef:
     name: High-heat sear, then reduce
     shape: by_doneness
     timing: ~33 min/kg (rare) to 44 min/kg (medium), after a 20 min sear
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: One step down
     outcome: Crusted outside
@@ -570,7 +777,7 @@ beef:
     name: Low-temp roast (reverse method)
     shape: rate
     timing: ~55–75 min/kg (moderate confidence — see note)
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: None
     outcome: Evenest colour throughout
@@ -586,7 +793,7 @@ beef:
     name: Low-temp roast, rest, then hot blast
     shape: rate
     timing: ~55–75 min/kg, then rest and blast
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: One step up at the end
     outcome: Even, with a crust
@@ -606,7 +813,10 @@ beef:
     name: Beef Wellington, 400 g
     shape: total
     timing: ~25–35 min total, per 400 g Wellington
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    weight_min: 0.4
+    weight_max: 0.4
+    measured_on: one 400 g Wellington
+    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
     covering: In its pastry
     temp_change: None
     outcome: Pink fillet, crisp pastry
@@ -760,6 +970,7 @@ pork:
     rate_max: 70
     notes: A bone-in leg with crackling runs much slower than lean loin. Published rates are for well done; medium gets there sooner
     flat_add: 30
+    total_for: well_done
     check_from_per_kg: 40
     temp_ref: pork.joint.hot_oven
     confidence: medium
@@ -1115,6 +1326,7 @@ ham:
     rate_max: 70
     notes: Crisps skin/crackling early if scored
     flat_add: 30
+    total_for: well_done
     check_from_per_kg: 40
     temp_ref: pork.joint.hot_oven
     confidence: medium
