@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Little bites of lovely."
 source: "Henry, after Waitrose's crab and avocado croustades"
 source_type: person
