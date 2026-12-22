@@ -150,7 +150,7 @@ poultry:
       out_at: {hot_oven: [68, 68], low_oven: [70, 70], low_blast_end: [68, 70]}
       # The blast ends the cook, so the rise is nearer the hot oven's: 3–5.
       carryover: {hot_oven: 5, low_oven: 3, low_blast_end: 4}
-    leg:
+    leg:                      # on the bird, held below chicken_leg's by the breast (DECISIONS §14)
       at_least: 75
       best: [79, 82]
       note: "Take it out AT the figure; no rise to count on."
@@ -183,6 +183,7 @@ poultry:
     out_at: {hot_oven: [67, 67], low_oven: [69, 69]}
     confidence: medium
     sources: [T1]
+  # Off the bird, higher than whole.leg for tenderness: why we joint (DECISIONS §14).
   chicken_leg:                # thighs, drumsticks, whole legs
     chart_anchor: chicken-and-turkey
     official: all
