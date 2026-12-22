@@ -129,6 +129,47 @@ def test_a_kit_change_arrives_and_project_files_stay(project, kit):
     assert "Nothing to sync" in sync(project, kit).stdout
 
 
+def _drop_a_hook(kit: Path) -> str:
+    """Drop the kit's first guard from its hooks folder and from the settings that wire it."""
+    hook = sorted((kit / ".claude" / "hooks").glob("guard-*.py"))[0]
+    settings_path = kit / ".claude" / "kit" / "settings.kit.json"
+    settings = json.loads(settings_path.read_text())
+    for group in settings["hooks"]["PreToolUse"]:
+        group["hooks"] = [h for h in group["hooks"] if not h["command"].endswith(f'/hooks/{hook.name}"')]
+    settings_path.write_text(json.dumps(settings, indent=2) + "\n")
+    hook.unlink()
+    subprocess.run(["python3", "tools/kit/build.py"], cwd=kit, check=True, capture_output=True)
+    commit_all(kit)
+    return f".claude/hooks/{hook.name}"
+
+
+def test_a_dropped_hook_stays_a_placeholder_for_one_sync(project, kit):
+    path = _drop_a_hook(kit)
+    done = sync(project, kit)
+    assert done.returncode == 0, done.stderr
+    assert "placeholders" in done.stdout and f"`{path}`" in done.stdout
+    run = subprocess.run(["python3", path], cwd=project, input="{}", capture_output=True, text=True)
+    assert run.returncode == 0, "a placeholder must allow, or running sessions are locked out"
+    lock = json.loads((project / ".claude" / "kit" / "kit.lock").read_text())
+    assert lock["placeholders"] == [path] and path not in lock["files"]
+
+    done = sync(project, kit)
+    assert done.returncode == 0, done.stderr
+    assert "now deleted" in done.stdout and not (project / path).exists()
+    assert "placeholders" not in json.loads((project / ".claude" / "kit" / "kit.lock").read_text())
+    assert "Nothing to sync" in sync(project, kit).stdout
+
+
+def test_a_hook_the_kit_ships_again_replaces_its_placeholder(project, kit):
+    path = _drop_a_hook(kit)
+    original = git(kit, "show", f"HEAD~1:{path}")
+    assert sync(project, kit).returncode == 0
+    git(kit, "revert", "--no-edit", "HEAD")
+    done = sync(project, kit)
+    assert done.returncode == 0, done.stderr
+    assert (project / path).read_text() == original
+
+
 def test_an_edited_kit_file_stops_the_sync(project, kit):
     guard = project / ".claude" / "hooks" / "guard-main-branch.py"
     guard.write_text(guard.read_text() + "# local tweak\n")

@@ -47,9 +47,14 @@ project. A project's own rules, and any it sets against these, are in its
   this project's. `gh`, `gh-agent.sh`, `git push` and `curl`/`wget` to GitHub
   ask me first (`ask` rules); a script or inline program that does any of
   them is refused (`guard-github-reach.py`): run the call on its own.
-- **Tests:** one test run at a time, never two. A green run proves only what
-  ran: an empty parametrisation reports as one skip, not as missing tests, so
-  never let a check return early because a scan came back empty.
+- **Tests:** one test run at a time, never two. While working, run the tests
+  for what you changed. **Where CI runs the suite on every PR and gates the
+  merge, a full local run before a push repeats it:** before pushing, run
+  only what CI cannot see (the project's `CLAUDE.md` says what), push, and
+  read the PR's checks once they finish. A long run's output goes to `tmp/`.
+  A green run proves only what ran: an empty parametrisation reports as one
+  skip, not as missing tests, so never let a check return early because a
+  scan came back empty.
 - Visual checks (Playwright on): `node tools/dev/shoot.js <base-url> <label>
   [--engine webkit] [--scheme dark] [--click <text>] [--type <text>] <page>...`
   writes `tmp/shots/` (WebKit is the engine nearest Safari), and

@@ -4,6 +4,8 @@ Taking a real screenshot needs WITH_PLAYWRIGHT=1, so it is not tested here.
 """
 from __future__ import annotations
 
+import json
+import os
 import shutil
 import subprocess
 
@@ -68,19 +70,31 @@ def test_refuses(kit_root, tmp_path, script, args):
     assert "usage" in done.stderr or "must be" in done.stderr, done.stderr
 
 
-@pytest.mark.parametrize("script,args", [
-    ("crop.js", ["http://127.0.0.1:9", "x", "h1"]),
+@pytest.mark.parametrize("script,args,parsed", [
+    ("crop.js", ["http://127.0.0.1:9", "x", "h1"],
+     {"selector": "h1", "page": "", "width": 1280, "engine": "chromium"}),
     ("crop.js", ["http://127.0.0.1:9", "x", ".a b", "about/", "--width", "390", "--engine", "webkit",
-                 "--type-into", "input", "ch"]),
-    ("styles.js", ["http://127.0.0.1:9", "h1", ".", "--props", "font-size,line-height", "--width", "390"]),
-    ("crop.js", ["http://127.0.0.1:9", "x", ".panel", ".", "--click", ".menu-button"]),
-    ("gaps.js", ["http://127.0.0.1:9", "main", "about/", "--width", "390", "--depth", "2"]),
+                 "--type-into", "input", "ch"],
+     {"selector": ".a b", "page": "about/", "width": 390, "engine": "webkit",
+      "typeInto": "input", "text": "ch"}),
+    ("styles.js", ["http://127.0.0.1:9", "h1", ".", "--props", "font-size,line-height", "--width", "390"],
+     {"page": "", "props": ["font-size", "line-height"], "width": 390}),
+    ("crop.js", ["http://127.0.0.1:9", "x", ".panel", ".", "--click", ".menu-button"],
+     {"selector": ".panel", "click": ".menu-button"}),
+    ("gaps.js", ["http://127.0.0.1:9", "main", "about/", "--width", "390", "--depth", "2"],
+     {"root": "main", "page": "about/", "width": 390, "depth": 2}),
+    ("shoot.js", ["http://127.0.0.1:9/", "x", ".", "about/", "--scheme", "dark", "--engine", "webkit"],
+     {"base": "http://127.0.0.1:9", "paths": ["", "about/"], "scheme": "dark", "engine": "webkit"}),
 ])
-def test_accepts(kit_root, tmp_path, script, args):
-    """Past the argument checks: it fails later, on no browser or no server."""
+def test_accepts(kit_root, tmp_path, script, args, parsed):
+    """Accepted, and read as meant. DEV_TOOLS_PARSE_ONLY stops each tool after
+    its argument checks, so no browser launches."""
     done = subprocess.run([NODE, str(kit_root / "tools" / "dev" / script), *args],
-                          cwd=tmp_path, capture_output=True, text=True, timeout=60)
-    assert done.returncode != 2 and "usage" not in done.stderr, done.stderr
+                          cwd=tmp_path, capture_output=True, text=True, timeout=30,
+                          env={**os.environ, "DEV_TOOLS_PARSE_ONLY": "1"})
+    assert done.returncode == 0, done.stderr
+    got = json.loads(done.stdout)
+    assert {k: got.get(k) for k in parsed} == parsed
 
 
 # --- inkbox.py: a PNG's ink bands, standard library only ---------------------------

@@ -13,7 +13,9 @@ The kit's kit/manifest says who owns each path (see its header). A sync
    -- a local edit to a kit file goes to the kit first, it is never overwritten
    -- or if a file the kit newly ships already exists here with other content;
 2. copies every `kit` path, deletes those the kit dropped, writes each missing
-   `project` file from its template and never touches an existing one;
+   `project` file from its template and never touches an existing one. A
+   dropped hook becomes a do-nothing placeholder until the next sync, because
+   a session started before the sync still calls it;
 3. rebuilds the generated files with the new tools/kit/build.py, and rewrites
    kit.lock with the kit's commit and each kit file's sha256;
 4. writes its report to tmp/kit-sync-report.md (the PR description) and prints it.
@@ -47,6 +49,14 @@ REPORT = Path("tmp/kit-sync-report.md")
 DEFAULT_KIT = Path("tmp/kit")
 MANIFEST = Path("kit/manifest")
 KINDS = ("kit", "project", "generated", "kit-repo")
+
+# A running session keeps the hook list it started with, and a hook script
+# that is missing exits 2, which Claude Code reads as a refusal: every tool
+# call fails until a restart. So a hook the kit drops is left as this, which
+# allows everything, and the following sync deletes it.
+HOOKS = ".claude/hooks/"
+PLACEHOLDER = (b'"""A hook the kit no longer ships, left so that sessions started before the\n'
+               b'sync keep working. It allows everything; the next /kit-sync deletes it."""\n')
 
 
 class SyncError(Exception):
@@ -168,6 +178,9 @@ class Plan:
     changed: list[str] = field(default_factory=list)
     replaced: list[str] = field(default_factory=list)             # --adopt only
     removed: list[str] = field(default_factory=list)
+    placeholders: list[str] = field(default_factory=list)        # dropped hooks, left as PLACEHOLDER
+    cleared: list[str] = field(default_factory=list)             # the last sync's placeholders, deleted
+    kept_placeholders: list[str] = field(default_factory=list)   # the last sync's, edited since: kept
     created: dict[str, bytes] = field(default_factory=dict)      # project files to write
     new_env_keys: list[str] = field(default_factory=list)
     watched: dict[str, str] = field(default_factory=dict)        # path -> its kit source's sha256
@@ -176,11 +189,12 @@ class Plan:
 
     def empty(self) -> bool:
         return (self.old_commit == self.new_commit and not self.added and not self.changed
-                and not self.replaced and not self.removed and not self.created
-                and not self.watched_changed)
+                and not self.replaced and not self.removed and not self.placeholders
+                and not self.cleared and not self.created and not self.watched_changed)
 
     def devcontainer_changed(self) -> bool:
-        touched = self.added + self.changed + self.replaced + self.removed + list(self.created)
+        touched = (self.added + self.changed + self.replaced + self.removed + self.placeholders
+                   + list(self.created))
         return any(p.startswith(".devcontainer/") for p in touched)
 
 
@@ -216,6 +230,7 @@ def plan(root: Path, kit: Path, adopt: bool) -> Plan:
     result = Plan(kit_repo=kit_repo_name(kit), old_commit=lock["kit_commit"] if lock else None,
                   new_commit=git(kit, "rev-parse", "HEAD").strip())
     locked = lock["files"] if lock else {}
+    old_placeholders = set(lock.get("placeholders", [])) if lock else set()
 
     edited = [p for p in edited_kit_files(root, lock) if p not in watched] if lock else []
     if edited:
@@ -232,7 +247,7 @@ def plan(root: Path, kit: Path, adopt: bool) -> Plan:
             result.added.append(path)
         elif current == sha256(content):
             continue
-        elif path in locked:
+        elif path in locked or path in old_placeholders:
             result.changed.append(path)
         elif adopt:
             result.replaced.append(path)
@@ -244,8 +259,15 @@ def plan(root: Path, kit: Path, adopt: bool) -> Plan:
             + "".join(f"  {p}\n" for p in collisions)
             + "Rename the project's file, or make it identical to the kit's, then sync.")
 
-    result.removed = sorted(p for p in locked if p not in result.files and p not in watched
-                            and (root / p).is_file())
+    dropped = sorted(p for p in locked if p not in result.files and p not in watched
+                     and (root / p).is_file())
+    result.placeholders = [p for p in dropped if p.startswith(HOOKS)]
+    result.removed = [p for p in dropped if not p.startswith(HOOKS)]
+    for path in sorted(old_placeholders - set(result.files)):
+        if file_hash(root / path) == sha256(PLACEHOLDER):
+            result.cleared.append(path)
+        elif (root / path).is_file():
+            result.kept_placeholders.append(path)
     for path, template in sorted(owned["project"].items()):
         if not (root / path).exists():
             result.created[path] = (kit / (template or path)).read_bytes()
@@ -274,8 +296,10 @@ def apply(root: Path, p: Plan) -> list[str]:
         target = root / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(p.files[path])
-    for path in p.removed:
+    for path in p.removed + p.cleared:
         (root / path).unlink()
+    for path in p.placeholders:
+        (root / path).write_bytes(PLACEHOLDER)
     for path, content in p.created.items():
         target = root / path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -284,6 +308,8 @@ def apply(root: Path, p: Plan) -> list[str]:
             "files": {path: sha256(content) for path, content in sorted(p.files.items())}}
     if p.watched:
         lock["watched"] = dict(sorted(p.watched.items()))
+    if p.placeholders:
+        lock["placeholders"] = sorted(p.placeholders)
     (root / LOCK).parent.mkdir(parents=True, exist_ok=True)
     (root / LOCK).write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
     done = subprocess.run([sys.executable, "tools/kit/build.py"], cwd=root, capture_output=True, text=True)
@@ -312,6 +338,11 @@ def report(p: Plan, rebuilt: list[str] | None, dry_run: bool) -> str:
     section("Changed", p.changed)
     section("Replaced (this project's copy differed from the kit's)", p.replaced)
     section("Removed (the kit no longer ships them)", p.removed)
+    section("Hooks the kit no longer ships, left as do-nothing placeholders: a session "
+            "started before this sync still calls them. The next sync deletes them", p.placeholders)
+    section("The last sync's hook placeholders, now deleted", p.cleared)
+    section("The last sync's hook placeholders, edited since and so kept: "
+            "delete each by hand if nothing uses it", p.kept_placeholders)
     section("Project files created from the kit's templates: fill them in", list(p.created))
     section("Watched files whose kit source changed since the last sync: they are this "
             "project's, so compare each with its source by hand",
