@@ -17,9 +17,8 @@ tags: ["salad", "cheese-tastic", "main", "starter"]
 ingredient_groups:
   - name: "salad"
     items:
-    - amount: "2"
+    - amount: "2 (about 150 g each)"
       item: "burrata"
-      note: "about 150 g each"
     - amount: "150 g"
       item: "fresh cherries, pitted and halved"
     - amount: "a large handful"
