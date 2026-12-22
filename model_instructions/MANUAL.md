@@ -1900,6 +1900,13 @@ the move is divided by it once, to the nearest whole and never below one;
 `made` on the stored item, and `&made=` in a link, mark one already counted.
 Without the key a turkey saved at 8 portions becomes 8 turkeys.
 
+`old_portions:` is temporary: **remove it from 1 July 2027**, once every
+device with saved lists has changed one since the recipe moved (a change to
+any list writes the converted numbers back) and no older link or backup is
+still wanted. Take out the key, the meta tag, `old_portions` in
+`_plugins/food_shopping.rb`, the conversion in `shortlists-store.js` and its
+callers, and their tests, together.
+
 **Adding.** Every `.btn-shortlist` (index rows, recipe pages) is
 `shortlist-picker.js`'s:
 - The button reads "+ shortlist" or "✓ 2 lists"; on a recipe page on one
