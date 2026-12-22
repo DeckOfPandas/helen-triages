@@ -136,8 +136,9 @@ ham:
     out_at:
       roasted: [67, 69]
       steamed_or_simmered: [70, 70]
+    rest: [10, 15]            # M2
     note: "Raw cured gammon, cooked through: at least 70 for 2 minutes. Ready-to-eat ham has no target."
-    confidence: {rests_to: high, out_at: medium}
+    confidence: {rests_to: high, out_at: medium, rest: medium}
     sources: [S1, M2, M4, M5]
 
 poultry:
