@@ -820,5 +820,9 @@ def test_drink_links_resolve_in_drafts(draft):
     )
 
 
+def test_old_portions_is_a_whole_number_on_a_makes_recipe(draft):
+    _st.test_old_portions_is_a_whole_number_on_a_makes_recipe(draft)
+
+
 def test_half_steps_is_true_on_a_makes_recipe(draft):
     _st.test_half_steps_is_true_on_a_makes_recipe(draft)

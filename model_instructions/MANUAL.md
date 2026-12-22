@@ -1893,6 +1893,13 @@ batches, and `HTF.listsView` converts them for the scaler. A recipe is
 known by its address, then by its slug, so a draft that moves or is
 published stays on its lists.
 
+**A recipe that moves from `serves:` to `makes:` keeps the number that opened
+its `serves:`, as `old_portions: 8`.** Every food page carries those by slug
+in `<meta name="old-portions">`. A number saved, linked or backed up before
+the move is divided by it once, to the nearest whole and never below one;
+`made` on the stored item, and `&made=` in a link, mark one already counted.
+Without the key a turkey saved at 8 portions becomes 8 turkeys.
+
 **Adding.** Every `.btn-shortlist` (index rows, recipe pages) is
 `shortlist-picker.js`'s:
 - The button reads "+ shortlist" or "✓ 2 lists"; on a recipe page on one
@@ -1951,8 +1958,8 @@ link's.
 
 **Links and backup** (`HTF.listsShare`, `shortlists-share.js`).
 - A link is the address of the page it was copied from, plus
-  `?shortlist=slug,…&portions=…&cook=0,1&list=Name`. Reading also accepts
-  the older `&cooking=`.
+  `?shortlist=slug,…&portions=…&cook=0,1&made=0,1&list=Name`. Reading also
+  accepts the older `&cooking=`.
 - "share or back up" on the overview copies every list as a block, one
   "Name: link" line per list. "show links" shows the block where there is
   no clipboard.

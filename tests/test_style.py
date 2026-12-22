@@ -1382,6 +1382,18 @@ def test_ingredient_group_names_do_not_repeat_for_the(recipe):
     )
 
 
+def test_old_portions_is_a_whole_number_on_a_makes_recipe(recipe):
+    """`old_portions:` is what a recipe served before it moved to `makes:`,
+    so a shortlist saved in portions can be read (MANUAL §8.9)."""
+    if "old_portions" not in recipe.fm:
+        return
+    old = recipe.fm["old_portions"]
+    assert type(old) is int and old > 0 and recipe.fm.get("makes") and not recipe.fm.get("serves"), (
+        f"{where(recipe)} has `old_portions: {old!r}`; it is the whole number "
+        f"that opened the old `serves:`, unquoted, on a recipe with `makes:`."
+    )
+
+
 def test_half_steps_is_true_on_a_makes_recipe(recipe):
     """`half_steps:` is Helen's word that a `makes:` recipe scales by halves
     throughout (DECISIONS §8.2): only `true`, and only beside `makes:`."""

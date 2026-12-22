@@ -77,7 +77,9 @@
       read.items.forEach(function (item) {
         var url = bySlug[item.slug];
         if (!url) { missing += 1; return; }
-        items.push({ recipe: url, portions: item.portions || shop.defaultCount(url), cooking: item.cooking === true });
+        // A link from before a recipe moved to `makes:` counts portions.
+        var count = item.portions && !item.made ? HTF.lists.inMade(url, item.portions) : item.portions;
+        items.push({ recipe: url, portions: count || shop.defaultCount(url), cooking: item.cooking === true });
       });
       return { name: read.name, items: items, missing: missing };
     }
