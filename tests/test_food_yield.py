@@ -318,6 +318,11 @@ HALF_CASES = {
     "one cake": (_recipe("one 8-inch cake", [("200 g", "flour")]), False, "less than one"),
     "one cake, slices in brackets": (_recipe("one 20-cm cake (about 10 slices)", [("200 g", "flour")]), False, "less than one"),
     "one trifle bowl": (_recipe("one 24-cm trifle bowl (about 15 portions)", [("200 g", "cream")]), False, "less than one"),
+    # One whole bird or joint, with nothing else that would refuse (#1561).
+    "one turkey": (_recipe("1 turkey", [("375 g", "butter")]), False, "less than one"),
+    "one goose, sized": (_recipe("1 goose (about 5 kg)", [("1 tbsp", "salt")]), False, "less than one"),
+    "one leg of lamb": (_recipe("1 leg of lamb", [("200 ml", "stock")]), False, "less than one"),
+    "one gammon joint": (_recipe("one gammon joint", [("60 ml", "treacle")]), False, "less than one"),
     "one jar": (_recipe("1 jar", [("200 g", "sugar")]), False, "less than one"),
     "one dozen": (_recipe("1 dozen mince pies", [("200 g", "flour")]), False, "less than one"),
     "one litre": (_recipe("1 litre", [("200 g", "bones")]), False, "less than one"),
@@ -398,6 +403,27 @@ def test_the_half_step_is_offered_only_where_halving_is_sane(verdicts, name):
     assert reason is None or reason in got["why"], (
         f"{name}: the judge's reason should mention {reason!r}; it gave {got['why']!r}."
     )
+
+
+def test_half_steps_never_halves_one_whole_thing(readings):
+    """`half_steps: true` skips the judge, so on `makes: "1 turkey"` it would
+    offer half a turkey (#1561). It is for a yield that divides: a measure, a
+    batch, or several of a thing."""
+    scanned, halved = 0, []
+    for folder in ("_food_recipes", "_food_drafts"):
+        for path in sorted((ROOT / folder).rglob("*.md")):
+            fm = _front_matter(path)
+            made = readings.get(str(fm.get("makes")))
+            if not made:
+                continue
+            scanned += 1
+            if (fm.get("half_steps") is True and made["kind"] == COUNT
+                    and made["base"] == 1 and made["stem"].split()[-1] != "batch"):
+                halved.append(f"{path.relative_to(ROOT)}: makes {fm['makes']!r}")
+    assert scanned > 30, f"only {scanned} `makes:` recipes were read; the scan is broken."
+    assert not halved, (
+        "`half_steps: true` offers half of one whole thing. Take the flag off:\n  "
+        + "\n  ".join(halved))
 
 
 def test_the_published_recipes_offered_a_half_step_are_the_listed_ones(verdicts):
