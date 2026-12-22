@@ -258,22 +258,22 @@ test('a total sourced only for well done says so when another level is chosen', 
 
 test('a row\'s rest comes from its temperature node, by way of cooking or by bird', () => {
   const temps = {
-    beef: { joint: { out_at: { hot_oven: {}, low_then_blast: {} }, rest: { hot_oven: [15, 20] } } },
+    beef: { joint: { out_at: { hot_oven: {}, low_then_blast: {} }, rest: { hot_oven: [15, 20], low_then_blast: 0 } } },
     poultry: { whole: { breast: { out_at: { hot_oven: [68, 68] } }, rest: { chicken: 15, turkey: [30, 45] } },
                crown: { out_at: { hot_oven: [68, 68] }, rest: { chicken: 15, turkey: 20 } } },
     ham: { gammon: { out_at: { roasted: [67, 69] } } }
   };
   assert.deepStrictEqual(CS.restFor(temps, 'beef.joint.hot_oven', 'beef'), [15, 20]);
-  assert.strictEqual(CS.restText([15, 20]), '15–20m');
-  assert.strictEqual(CS.restFor(temps, 'beef.joint.low_then_blast', 'beef'), null, 'carved straight after the blast');
+  assert.strictEqual(CS.restText([15, 20]), 'rest 15–20m');
+  assert.strictEqual(CS.restText(CS.restFor(temps, 'beef.joint.low_then_blast', 'beef')), 'carve straight away');
   assert.deepStrictEqual(CS.restFor(temps, 'poultry.whole.hot_oven', 'turkey'), [30, 45]);
-  assert.strictEqual(CS.restText(CS.restFor(temps, 'poultry.crown.hot_oven', 'chicken')), '15m');
+  assert.strictEqual(CS.restText(CS.restFor(temps, 'poultry.crown.hot_oven', 'chicken')), 'rest 15m');
   assert.deepStrictEqual(CS.restFor(temps, { breast: 'poultry.crown.hot_oven', legs: 'x' }, 'turkey'), [20, 20],
     'a jointed row rests as its crown');
   assert.strictEqual(CS.restFor(temps, 'ham.gammon.roasted', 'ham'), null, 'nothing sourced, nothing shown');
 });
 
-const text = (html) => html.replace(/<[^>]+>/g, '');
+const text = (html) => html.replace(/<[^>]+>/g, '').replace(/\u00a0/g, ' ');
 const LINE_TEMPS = {
   beef: { joint: { out_at: { hot_oven: {} }, rest: { hot_oven: [15, 20] } } },
   pork: { joint: { out_at: { hot_oven: {} }, rest: { hot_oven: 15 } } }
@@ -298,6 +298,13 @@ test('a well-done-only total names its level, and an untimed row says go by the 
   const breast = { shape: 'disputed', temp_ref: null, confidence: 'low' };
   assert.strictEqual(text(CS.timingLines(LINE_TEMPS, breast, 2, null, [breast], 'lamb')[0]),
     'no reliable time yet · go by the probe');
+});
+
+test('a timing line breaks only after a dot, never before one', () => {
+  const row = { shape: 'rate', rate_min: 40, rate_max: 40, flat_add: 20, temp_ref: 'beef.joint.hot_oven', confidence: 'low' };
+  const html = CS.timingLines(LINE_TEMPS, row, 2, null, [row], 'beef')[0];
+  assert.ok(!/ ·/.test(html), 'a plain space before a dot lets the line start with it');
+  assert.strictEqual((html.match(/\u00a0· /g) || []).length, 3);
 });
 
 test('a jointed row puts the rest on its crown line', () => {

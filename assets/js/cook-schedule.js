@@ -294,9 +294,11 @@
     return Array.isArray(r) ? r : [r, r];
   }
 
-  /* "15–20m", "10m", "45–60m": a rest is short, so it reads in minutes. */
+  /* "rest 15–20m", "rest 10m": a rest is short, so it reads in minutes. A
+     rest of 0 is a joint carved as it comes out: "carve straight away". */
   function restText(pair) {
-    return (pair[0] === pair[1] ? pair[0] : pair[0] + "–" + pair[1]) + "m";
+    if (pair[1] === 0) return "carve straight away";
+    return "rest " + (pair[0] === pair[1] ? pair[0] : pair[0] + "–" + pair[1]) + "m";
   }
 
   /* A range as HTML that may break only at its dash. */
@@ -305,6 +307,10 @@
       return "<span class='ct-t'>" + half + "</span>";
     }).join(" – ");
   }
+
+  /* The timing's separator: the space before the dot cannot break, so a
+     wrapped line ends with the dot and the next starts with the item. */
+  var DOT = "\u00a0· ";
 
   /* A row's timing as HTML lines: when to start checking, the cooking time
      ("in all", or "for well done" where that is the only total), the rest,
@@ -319,7 +325,7 @@
         (level ? " for " + levelName(level).toLowerCase() : " in all") + "</span>";
     };
     var rest = restFor(temps, method.temp_ref, bird);
-    var restBit = rest ? "<span class='ct-t'>rest " + restText(rest) + "</span>" : "";
+    var restBit = rest ? "<span class='ct-t'>" + restText(rest) + "</span>" : "";
     var rough = method.confidence === "low" ? "<span class='ct-t'>rough guide</span>" : "";
     var parts = partTimes(method, kg, doneness, all);
     var lines;
@@ -327,14 +333,14 @@
       lines = parts.map(function (p, i) {
         return p.part + ": " + [p.when, p.check === null ? "" : checking(p.check),
           about(p.lo, p.hi) + (p.aside ? ", " + p.aside : ""),
-          i === 0 ? restBit : "", (p.rough || rough) ? "<span class='ct-t'>rough guide</span>" : ""].filter(Boolean).join(" · ");
+          i === 0 ? restBit : "", (p.rough || rough) ? "<span class='ct-t'>rough guide</span>" : ""].filter(Boolean).join(DOT);
       });
     } else {
       var check = checkFrom(method, kg, doneness, all);
       var r = resolve(method, kg, doneness, all);
-      lines = [check === null ? "no reliable time yet · go by the probe"
+      lines = [check === null ? "no reliable time yet" + DOT + "go by the probe"
         : [checking(check), r.ok ? about(r.lo, r.hi, totalFor(method, doneness, all)) : "",
-           restBit, rough].filter(Boolean).join(" · ")];
+           restBit, rough].filter(Boolean).join(DOT)];
     }
     var band = bandNote(method, kg);
     if (band) lines.push(band);

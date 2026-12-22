@@ -1346,7 +1346,6 @@ ham:
     oven_basis: inferred
     rate_min: 60
     rate_max: 80
-    total_for: well_done
     notes: Very even, tender result
     then_min: 30
     then_max: 35

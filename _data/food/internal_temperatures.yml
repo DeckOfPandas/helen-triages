@@ -6,6 +6,7 @@
 #   carryover  the rise per way of cooking; the suite holds it to the two above
 #   tender / at_least / best   a single figure, not a doneness spectrum
 #   official   the line its chart draws: all | rolled | us_fish | none
+#   rest       minutes, per way of cooking or per bird; 0 is "carve straight away"
 #   chart_anchor   its chart's id on the charts page; chart_anchors, the id of
 #              a cut's own chart (wellington, rack, loin, tenderloin)
 # A ref is a dot-path to a node, optionally ending in a way of cooking:
@@ -61,7 +62,7 @@ beef:
       wellington:     {rare: [38, 40], medium_rare: [42, 44], medium: [48, 50]}
     carryover: {hot_oven: 8, low_oven: 3, low_then_blast: 5, wellington: 12}
     carryover_note: "A big joint resting 45 minutes or more in a hot-oven roast climbs about 10, not 8."
-    rest: {hot_oven: [15, 20], low_oven: [15, 20], wellington: [10, 15]}
+    rest: {hot_oven: [15, 20], low_oven: [15, 20], low_then_blast: 0, wellington: [10, 15]}
     confidence: {rests_to: high, out_at: medium, wellington: medium}
     sources: [T1, T2, T5, T6, T7, T11, T16]
 
@@ -89,7 +90,7 @@ lamb:
       rack:           {rare: [37, 39], medium_rare: [41, 44], medium: [47, 50]}
     carryover: {hot_oven: 10, low_oven: 4, low_then_blast: 5, rack: 13}
     carryover_note: "The leg needs 45–60 minutes of rest to climb the full 10. Carved at 15–20 minutes it has climbed about 6. Well done climbs less, about 8."
-    rest: {hot_oven: [45, 60], low_oven: 30, rack: [10, 15]}
+    rest: {hot_oven: [45, 60], low_oven: 30, low_then_blast: 0, rack: [10, 15]}
     confidence: {rests_to: high, out_at: medium, hot_oven: high, low_oven: low}
     sources: [T3, T4, T10, T13, M15]
 
@@ -123,7 +124,7 @@ pork:
       low_then_blast: {medium: [58, 60], well_done: [68, 70]}
       tenderloin:     {medium: [57, 59], well_done: [67, 69]}
     carryover: {hot_oven: 7, low_oven: 3, low_then_blast: 5, tenderloin: 6}
-    rest: {hot_oven: 15, low_oven: 15, tenderloin: 10}
+    rest: {hot_oven: 15, low_oven: 15, low_then_blast: 0, tenderloin: 10}
     confidence: {rests_to: high, out_at: medium, low_then_blast: low}
     sources: [T1, M3, S1, S4]
 
@@ -171,6 +172,7 @@ poultry:
     out_at: {hot_oven: [63, 63]}
     carryover: {hot_oven: 4}  # 3–5
     held: "held 65°C+ for 10 min"
+    held_line: {temp: 65, label: "FSA 65°C, 10 min"}
     confidence: {safety: high, carryover: medium}
     sources: [S1, S2]
   chicken_breast:             # a breast on its own
