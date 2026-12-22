@@ -890,6 +890,9 @@ NO_TEMPERATURE_BECAUSE = {
     "cumin-mint-lamb-skewers": "grilled shoulder chunks; lamb.joint is joints and "
                                "slow_cooked is a whole shoulder, neither is this",
     "chicken-a-la-king": "diced breast in a sauce; no figure for pieces",
+    "venison-chicken-liver-armagnac-terrine-pistachios":
+        "a layered terrine of chicken mousseline, livers and venison; the "
+        "method probes its own 70°C centre, and no entry covers a terrine",
 
     # A cut where the figure exists and does not apply: right about the cut and
     # useless in the method, because no step probes anything. A braise of any
