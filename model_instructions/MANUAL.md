@@ -3754,9 +3754,11 @@ Four related cocktails after the footer.
 - **The first three cards are the top three; the fourth is the candidate a
   quarter of the way down the ranking** (never above fourth), so a cluster of
   alike drinks, the tiki ones above all, cannot fill the row with each other.
-- It is Liquid in the layout, not a plugin. Liquid cannot sort by a computed
-  number, so each candidate becomes a `mood~generics~title~url` string, each
-  count written as `99 - n`, sorted as text.
+- **`_plugins/related_lists.rb` ranks, once per build; the layout renders.**
+  Each candidate is a `mood~generics~title~url` string, each count written as
+  `99 - n`, sorted as text with Liquid's own `sort_natural` comparison, and
+  the page reads its sorted list as `page.related_ranked`. In Liquid this was
+  a loop over every drink on every page, most of a build's time.
 - `test_the_related_picks_are_the_scripts_picks_in_the_scripts_order` holds
   every built page, food and drink, to its script's picks in its script's
   order.
@@ -3782,8 +3784,9 @@ modifier for this page** (DECISIONS §9.13). Four is the count because the row
 wraps two and two.
 
 The section is hidden in `make it` and in print. The heading text is final.
-Food's row of the same name is its own markup and scoring in
-`_layouts/recipe.html`, with `scripts/related_recipes.py` as its mirror: three
+Food's row of the same name is its own markup in `_layouts/recipe.html` and
+its own scoring in `_plugins/related_lists.rb` (`page.related_entries`), with
+`scripts/related_recipes.py` as its mirror: three
 recipes, ranked by the same star ingredient, then more shared mood tags, then
 more shared other tags plus main ingredients, then shared non-larder
 ingredients, larder staples, and title.
@@ -3794,8 +3797,9 @@ recipe it links to, or that links to it, outside the ingredient lines
 When either recipe links the other in an ingredient line, that is a
 component, not a pairing, and the pair never shows: five-spice powder lists
 nothing it is used in, and the chai tea and its spice powder skip each other
-although the powder's tagline links the tea. Nothing is stored: the
-layout searches the recipes for `](../<slug>/)`, so a promoted draft's links
+although the powder's tagline links the tea. Nothing is stored:
+`_plugins/related_lists.rb` searches the recipes for `](../<slug>/)` at
+build time (`page.goes_with_entries`), so a promoted draft's links
 appear by themselves, and a pairing no recipe states needs another source
 when it comes. The rows are `_includes/food/recipe-row.html`, the related row's own markup;
 `test_every_link_between_recipes_shows_on_the_page_it_points_at` holds every

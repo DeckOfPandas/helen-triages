@@ -359,31 +359,12 @@ layout: default
   {% endif %}
 
   {% comment %} ── Goes with … (#1104) ──
-     Every published recipe that this one links to, or that links to this one,
-     outside its ingredient lines (tagline, method, notes): a dish shows its
-     sides and a side shows its dishes. When either one links the other in an
-     ingredient line, it is a component, not a pairing, and never shows. Links
-     are written `](../<slug>/)`, and `site.food_recipes` is the published set,
-     so a promoted draft's links appear by themselves.
+     Every published recipe this one links to, or that links to it, outside
+     the ingredient lines: a dish shows its sides and a side its dishes. A link
+     in an ingredient line is a component, and that pair never shows. The
+     sorted `title~url` entries come from _plugins/related_lists.rb.
      tests/test_rendered_pages.py holds every link to its row. {% endcomment %}
-  {% capture _link_to_me %}](../{{ page.slug }}/){% endcapture %}
-  {% assign _my_ingredients = page.ingredient_groups | jsonify %}
-  {% capture _my_elsewhere %}{{ page.tagline }}{{ page.method | jsonify }}{{ page.method_groups | jsonify }}{{ page.notes | jsonify }}{% endcapture %}
-  {% assign _goes_with_keys = "" %}
-  {% for _other in site.food_recipes %}
-    {% unless _other.url == page.url %}
-      {% capture _link_to_other %}](../{{ _other.slug }}/){% endcapture %}
-      {% assign _in_ingredients = _other.ingredient_groups | jsonify %}
-      {% capture _elsewhere %}{{ _other.tagline }}{{ _other.method | jsonify }}{{ _other.method_groups | jsonify }}{{ _other.notes | jsonify }}{% endcapture %}
-      {% assign _pairs = false %}
-      {% if _elsewhere contains _link_to_me or _my_elsewhere contains _link_to_other %}{% assign _pairs = true %}{% endif %}
-      {% if _in_ingredients contains _link_to_me or _my_ingredients contains _link_to_other %}{% assign _pairs = false %}{% endif %}
-      {% if _pairs %}
-        {% capture _goes_with_keys %}{{ _goes_with_keys }}{{ _other.title }}~{{ _other.url }};{% endcapture %}
-      {% endif %}
-    {% endunless %}
-  {% endfor %}
-  {% assign _entries = _goes_with_keys | split: ";" | sort_natural %}
+  {% assign _entries = page.goes_with_entries %}
   {% if _entries.size > 0 %}
     <section class="recipe-related-section recipe-linked-section">
       <h2 class="recipe-section-heading">
@@ -401,61 +382,13 @@ layout: default
 
   {% unless _has_body %}{{ _cost_block }}{% endunless %}
 
-  {% comment %} ── If you liked this, how about … (#1090; heading final, #1088) ──
+  {% comment %} ── If you liked this, how about … (heading final) ──
      Ranked by: the same star ingredient, then more shared mood tags, then more
      shared other tags plus main ingredients, then more shared non-larder
      ingredients, then larder staples (_data/food/pantry.yml), then title.
-     DECISIONS §13. Each candidate is one `star~mood~rank~real~larder~title~url`
-     string of fixed-width numbers, sorted as text; scripts/related_recipes.py
-     is the same rule in Python and a test holds the two equal.
-     `site.food_recipes` is already the published set (publish_gate.rb). {% endcomment %}
-  {% assign _mood_tags = site.data.food.taxonomy.tags.mood %}
-  {% assign _pantry = site.data.food.pantry %}
-  {% capture _my_ings %}|{% for _ing in page.main_ingredients %}{{ _ing | downcase }}|{% endfor %}{% endcapture %}
-  {% assign _my_star = page.star_ingredient | default: "" | downcase %}
-  {% assign _related_keys = "" %}
-  {% for _other in site.food_recipes %}
-    {% unless _other.url == page.url %}
-      {% assign _score = 0 %}
-      {% assign _moods = 0 %}
-      {% assign _real = 0 %}
-      {% assign _larder = 0 %}
-      {% for _t in page.tags %}
-        {% if _other.tags contains _t %}
-          {% if _mood_tags contains _t %}
-            {% assign _moods = _moods | plus: 1 %}
-          {% else %}
-            {% assign _score = _score | plus: 1 %}
-          {% endif %}
-        {% endif %}
-      {% endfor %}
-      {% for _ing in _other.main_ingredients %}
-        {% assign _key = _ing | downcase %}
-        {% capture _token %}|{{ _key }}|{% endcapture %}
-        {% if _my_ings contains _token %}
-          {% assign _score = _score | plus: 1 %}
-          {% if _pantry contains _key %}
-            {% assign _larder = _larder | plus: 1 %}
-          {% else %}
-            {% assign _real = _real | plus: 1 %}
-          {% endif %}
-        {% endif %}
-      {% endfor %}
-      {% assign _star = "1" %}
-      {% if _my_star != "" %}
-        {% assign _other_star = _other.star_ingredient | default: "" | downcase %}
-        {% if _other_star == _my_star %}{% assign _star = "0" %}{% endif %}
-      {% endif %}
-      {% if _score > 0 or _moods > 0 or _star == "0" %}
-        {% assign _mrank = 99 | minus: _moods %}
-        {% assign _rank = 999 | minus: _score %}
-        {% assign _rrank = 99 | minus: _real %}
-        {% assign _lrank = 99 | minus: _larder %}
-        {% capture _related_keys %}{{ _related_keys }}{{ _star }}~{{ _mrank }}~{{ _rank }}~{{ _rrank }}~{{ _lrank }}~{{ _other.title }}~{{ _other.url }};{% endcapture %}
-      {% endif %}
-    {% endunless %}
-  {% endfor %}
-  {% assign _related_sorted = _related_keys | split: ";" | sort_natural %}
+     _plugins/related_lists.rb ranks; scripts/related_recipes.py is the same
+     rule in Python, and a test holds the two equal. DECISIONS §13. {% endcomment %}
+  {% assign _related_sorted = page.related_entries %}
 
   {% if _related_sorted.size > 0 %}
     <section class="recipe-related-section">
