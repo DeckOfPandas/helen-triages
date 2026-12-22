@@ -4596,6 +4596,18 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **2026-11-05, #1462 E6 — no downloadable `_site` artifact on PRs.** Helen:
   *"No."* A branch is shown to her on a local server (§13), not as a build to
   download.
+- **2026-12-22, the test-speed audit — CI is the whole gate for the live
+  site; a push is preceded by the tests for what changed, and nothing
+  more.** Helen asked
+  whether a full local run before pushing, then CI's own, was duplication.
+  For everything that can judge the live site, it was: `test` is a required
+  check, so a red PR cannot merge. CI gained Chromium (`HT_REQUIRE_BROWSER`,
+  per #1200) and verify.py's two draft-free checks. The drafts checks are not
+  a pre-push step. Helen: *"I almost don't care about what gets pushed to the
+  drafts repo, a) because it's private on github and never published on my
+  site, but also b) because drafts are drafts and life is too short."* And:
+  *"I'm never waiting on using the site, but I'm ALWAYS waiting while
+  building it!"*, accepting a slower CI for the browser test.
 
 ## §11 Working practices
 

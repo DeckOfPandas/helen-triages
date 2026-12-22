@@ -139,8 +139,12 @@ ruling.
   hook and `conftest.py` both say so. Fetch a clone
   (`sh scripts/git-fetch-agent.sh <dir> <repo>`) immediately before any run
   whose result you will act on. MANUAL §9.1.
-- `python3 scripts/verify.py` is the full check before a push; part of the
-  suite is `sh scripts/pytest.sh tests/<path>`, never `pytest <args>`.
+- **Before a push, run the tests for what you changed, and nothing more:**
+  `sh scripts/pytest.sh tests/<path>`, never `pytest <args>`. CI runs the
+  whole suite, browser included, on the PR, and `test` is a required check,
+  so a red PR cannot merge; read its checks once they finish. The drafts
+  checks are not a pre-push step. `python3 scripts/verify.py` runs everything
+  when you want everything. DECISIONS §10.
 
 ## Writing — replace, never append
 Helen: *"Through this whole project I have begged to delete and replace

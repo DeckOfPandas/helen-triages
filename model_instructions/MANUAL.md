@@ -64,7 +64,7 @@ All in `model_instructions/` unless a path is given.
 ## 1. How to run it
 
 ```
-python3 scripts/verify.py    # every check below, in one command -- prefer this
+python3 scripts/verify.py    # every check below, drafts included; not a pre-push step (§10)
 python3 -m pytest            # content and structure; one session at a time
 sh scripts/pytest.sh tests/<file>.py    # part of it, without a prompt
 node --test                  # the JS suite (§10: CI globs tests/js/*.test.js)
@@ -3939,18 +3939,26 @@ holds the workflow to this.
   fails one in neither set. Per-draft parametrised tests need no entry: with
   no drafts they are never created, which is why a green run without the
   clones says nothing about drafts.
-- **CI has no browser.** `tests/test_browser_smoke.py` runs the production
+- **CI has a browser.** `tests/test_browser_smoke.py` runs the production
   build in headless Chromium: both indexes, a recipe and a drink, at 360 and
-  1280. It skips on whether Chromium **launches**, never on whether playwright
-  imports, because CI installs the binding and no browser. The `chromium`
-  fixture is the one probe
+  1280. The workflow installs Chromium before pytest and sets
+  `HT_REQUIRE_BROWSER=1` on it, so a failed install is a red run.
+  Elsewhere the test skips on whether Chromium **launches**, never on whether
+  playwright imports. The `chromium` fixture is the one probe
   (`test_every_browser_test_goes_through_the_launch_probe`), and `conftest.py`
   prints "Not evidence about a real browser" after any run where it skipped.
-  `HT_REQUIRE_BROWSER=1` turns the skip into a failure; the workflow should
-  set it in the same edit that installs Chromium.
+- **CI also runs `scripts/check_glass_regen.py` and
+  `scripts/build_ingest_vocab.py --check`**, verify.py's two checks that read
+  no drafts. `test_ci_is_the_whole_gate_for_the_live_site` holds the
+  workflow to the browser and both checks.
 
-**Before pushing anything CI will run, simulate it**: run the full suite
-without the two drafts clones.
+**Before a push, run the tests for what you changed, and nothing more**
+(DECISIONS §10). CI runs everything that can judge the live site on the PR,
+and a red PR cannot merge. Read the PR's checks once they finish:
+
+    sh scripts/gh-read.sh repos/DeckOfPandas/helen-triages/commits/<branch>/check-runs --jq .check_runs
+
+`test` is the one that counts; `build` and `deploy` are skipped on a PR.
 
 #### When `main` is not green
 
@@ -3968,12 +3976,12 @@ is not a green result.
   That is benign: the newer run carries the older merge, or Helen re-runs it
   in the Actions tab. Each pull request has its own group, `pr-<number>`, and
   never touches the deploy queue.
-- **An invalid workflow file stops every deploy.** GitHub runs no jobs and
-  `test` never reports. `main` has no branch rules, so GitHub still lets a
-  pull request merge, red or silent: the suite gates the deploy, never the
-  merge, and a PR's checks are read by eye before Helen merges it. The way out
-  is a pull request that repairs the workflow: a `pull_request` run reads the
-  file from the PR's own branch, so the corrected copy runs and reports.
+- **An invalid workflow file stops every deploy and every merge.** GitHub
+  runs no jobs, so `test`, a required check on `main`'s ruleset, never
+  reports and no pull request can merge without bypassing the ruleset. The
+  way out is a pull request that
+  repairs the workflow: a `pull_request` run reads the file from the PR's own
+  branch, so the corrected copy runs and reports.
 - **A Dependabot PR opened while CI was broken does not re-run on its own, and
   closing and reopening it does nothing.** Comment `@dependabot rebase`.
 - **The live site is rolled back with a revert PR** (DECISIONS §12). It
