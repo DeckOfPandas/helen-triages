@@ -341,7 +341,9 @@ GETS_A_HALF_STEP = {
     "ben-jerrys-sweet-cream-base-3", "bens-chocolate-ice-cream",
     # "1 batch": half a batch is offered where every line halves (#1089).
     "caramel", "cherry-glaze",
-    "chocolate-ganache", "delias-classic-pancakes", "five-spice-powder",
+    # `half_steps: true`: Helen's word that it scales by halves (§8.2).
+    "clementine-syllabub-cranberry",
+    "chocolate-ganache", "christmas-chutney-dates-cranberries-clementines", "delias-classic-pancakes", "five-spice-powder",
     "florentines", "gluten-free-crumble-topping", "grandmas-fairy-cakes",
     "henrys-blackberry-gelato-sicilian-style", "henrys-dark-chocolate-almond-truffles",
     "jerrys-chocolate-ice-cream", "macarons", "mixed-spice-powder",
@@ -399,10 +401,13 @@ def test_the_half_step_is_offered_only_where_halving_is_sane(verdicts, name):
 
 
 def test_the_published_recipes_offered_a_half_step_are_the_listed_ones(verdicts):
+    # As _plugins/food_shopping.rb does: `half_steps: true` is offered unjudged.
+    flagged = {"published:" + path.stem for path in (ROOT / "_food_recipes").glob("*.md")
+               if _front_matter(path).get("half_steps") is True}
     offered = {key.split(":", 1)[1] for key, v in verdicts.items()
-               if key.startswith("published:") and v["half"]["ok"]}
+               if key.startswith("published:") and (v["half"]["ok"] or key in flagged)}
     refused = {key.split(":", 1)[1]: v["half"]["why"] for key, v in verdicts.items()
-               if key.startswith("published:") and not v["half"]["ok"]}
+               if key.startswith("published:") and not (v["half"]["ok"] or key in flagged)}
     assert len(offered) + len(refused) > 30, (
         f"only {len(offered) + len(refused)} published `makes:` recipes were "
         f"judged; the scan has stopped finding them."
