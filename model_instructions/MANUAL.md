@@ -488,6 +488,9 @@ only by typing its URL. `test_site_nav_links_resolve_to_real_pages` inverts
 for such a link rather than skipping it — it must point at a page that is
 unpublished — so clearing either flag alone goes red.
 `grep local_only _data/sites.yml` shows whether any link carries it now.
+A page script can be gated the same way: the methods page hands cook-timer.js
+Kitchen Notes' URL only where `show_local_reference_links` is set, and
+`test_no_published_page_links_to_kitchen_notes` holds production to it.
 
 #### Guards
 
@@ -5366,7 +5369,7 @@ the two sites, which is why the footer links are the only way in.
 - **One chart, one cut; its bars are always ways of cooking it.** Each
   animal has one chip and one h2; a cut with its own chart (steak,
   Wellington, rack, loin, tenderloin, fresh ham, gammon, tuna, and poultry's
-  two) has an h3 in the methods page's group-heading style (`.ct-group-name`),
+  three, duck breast among them) has an h3 in the methods page's group-heading style (`.ct-group-name`),
   so one heading style means one thing on both pages. A cut's own chart id is
   its node's `chart_anchors`, and a recipe's "more temperatures" link goes
   there.
@@ -5380,24 +5383,36 @@ the two sites, which is why the footer links are the only way in.
   striped (`.tc-k1`, `.tc-k2`; `.tc-k3`, pale with an edge, is unused while no
   chart has three), and the word beside each says it too. Each chart has its
   own key (`temp_key.html`).
-- Poultry has no doneness levels, so its two charts (chicken and turkey; duck
-  and goose) have a row per cut. A single figure (`tender`, or `at_least` /
-  `best`) is a head and one bar.
+- Poultry has no doneness levels, so its charts have a row per cut; a leg
+  is "leg", never "thigh". Chicken and turkey's breast row draws three ways
+  (hot, low, `low_blast_end`), and "Breast, held at 65°C" is
+  `poultry.breast_held_65`, its figure ending in the node's `held`; its
+  `held_line` draws the row's own dashed mark at 65°C, "FSA 65°C, 10 min",
+  across that row only (wherever the row is drawn; never on the All chart). A single
+  figure (`tender`, or `at_least` / `best`) is a head and one bar. A level a
+  cut is not cooked to is a word row (`temp_aside.html`): venison's "Well
+  done: braise it instead".
 - Every mark measures from one plot column, inset by `--tc-l` (the words) and
   `--tc-r` (the figures) on `.tc`; below 600px both are zero, the word and
   figure share a line and the bar runs full width beneath. Bars, box,
   gridlines, the official line and the axis ticks all use it, and
   `test_every_mark_shares_the_plots_coordinate_space` holds them to it.
+  Below 600px the heads, words and figures are painted in the chart's ground
+  (`--tc-ground`, tinted inside a recipe's box), so the gridlines, hatching
+  and official line show only in the bar lane.
 - **The official line** (`temp_official.html`) comes from the node's
   `official`: `all` is the FSA 70°C line with everything below it hatched;
   `rolled` is the line and its label alone (whole joints may be pink;
-  rolled ones should not); `us_fish` is "US 63°C", hatched. The UK has no
-  fish figure, so nothing calls that line FSA. `rolled` goes only on joints
+  rolled ones should not); `us_fish` is "USDA 63°C", hatched, on every fish
+  chart. The UK has no fish figure, so nothing calls that line FSA. `rolled` goes only on joints
   that can be rolled (beef roasting joints, lamb leg, venison haunch). A
   recipe page draws `all` and `us_fish`, never `rolled`.
 - The ALL chart (`temp_all.html`, `mode="both"`) is computed from the nodes,
-  a row each: the out-at span over every way of cooking as a bar, the rests-to
-  span as a box, and each row a link up to its section (#1501).
+  a row each in the page's order: the out-at span over every way of cooking
+  as a bar, the rests-to span as a box, and each row a link up to its
+  section (#1501). A row may take in more nodes (`also`, `also2`): the
+  chicken or turkey breast spans the off-bird and held routes, "Poultry
+  legs, on their own" chicken's and duck's.
 - There is no hover text, no note under a chart and no asterisk.
 - The contents list is a row of one-word chips that wraps and sticks.
 - Each protein section links into the calculator with `?protein=`; fish's is
@@ -5420,14 +5435,50 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   in `$color-sparkling-spirulina-dark` (the one text-safe blue): "out at
   46–48°C → rest to 54–57°C", "→ finishes at" after a blast; a whole bird
   has a "breast" line and a "leg out at 75°C or more" line; a duck or goose
-  "thigh out at 75°C or more, best 79–82°C"; a `slow_cooked` row "tender at
+  "leg out at 75°C or more, best 79–82°C"; a `slow_cooked` row "tender at
   90–95°C"; a row with no `temp_ref` "until fork-tender"; a level a row has
-  no figure for, "not advised for well done". Under them, small, "start
-  checking at 1h25m · about 1h55m in all". Start checking is three quarters
-  of the shortest main cook, unless the row sets `check_from` or
-  `check_from_per_kg`; a row's `then_` minutes are in the total, never in
-  the check. A level a row has no rate for uses the nearest lower level it
-  has, so a check comes early.
+  no figure for, "not advised for well done". Under them, small, the timing
+  (`CS.timingLines`): "start checking at 1h25m · about 1h55m in all · rest
+  15–20m", then "rough guide" where the row's `confidence` is low (the page
+  ships `confidence` for it). The rest is the temperature node's `rest`
+  (minutes or a pair; a map by way of cooking or by bird); 0, the red-meat
+  low-then-blast joints, reads "carve at once", and a node without
+  one shows none. The space before each "·" cannot break, so a wrapped
+  line never starts with a dot, and a range keeps its dash and its unit
+  (`keepUnits`) on oven and timing lines. Start checking is
+  three quarters of the shortest main cook, unless the row sets
+  `check_from` or `check_from_per_kg`; a relative row starts where its base
+  does, times its percentage; a row's `then_` minutes are in the total,
+  never in the check. A level a row has no rate for uses the nearest lower
+  level it has, so a check comes early and the total says "for medium"; a
+  row whose only total is for one level says so with `total_for` ("about
+  2h55m–3h20m for well done"). Times under 30 minutes round to the minute,
+  longer ones to five.
+- Each block is two columns on desktop, the right one a fixed share so a
+  long timing line wraps inside it; below 600px it reads outcome, name,
+  oven, then the temperatures and timing.
+- A part cooked apart has its own line: `temp_ref` may be a map,
+  `{breast: poultry.crown.hot_oven, legs: poultry.chicken_leg}`, each part's
+  lines named by its key and every one opening "out at" ("legs out at
+  80–90°C", from the chart's own tender figure, so the pages cannot drift).
+  Each whole bird (chicken, turkey, duck, goose) has a "Jointed bird" group
+  under its "Whole bird, roasting methods", one `shape: parts` row whose
+  `parts` each get a time line (`CS.partTimes`): a rate at `weight_share` of
+  the bird's weight (turkey's crown, at `carcass_shares.yml`'s
+  `crown_share`, rounded to 0.1 kg), a fixed total, or `lead_min`–`lead_max`
+  on the part before. The rest goes on the first part's line, and a part
+  with low `confidence` says "rough guide". Each crown is its own WHAT choice (`chicken_crown` and
+  so on), where the weight box is the crown's: one row, group "Crown,
+  roasted", no method name. A row with `measured_on` adds "timing measured on
+  …" when the weight is outside `weight_min`–`weight_max`; a `weight_range`
+  without it is not a measured band and shows nothing. Every whole bird's leg
+  line is "leg out at 75°C or more, best 79–82°C". A `disputed` row,
+  with no figure at all, says "no reliable time yet · go by the probe" (lamb
+  breast is the one today). Both low-and-slow-then-blast birds point at
+  `poultry.whole.low_blast_end`, "Low oven, hot blast at end" in the key.
+- A row's `kitchen_note` names an entry on Kitchen Notes, and its name links
+  there only where that page builds (§2.5);
+  `test_a_kitchen_note_names_an_entry_on_the_page` checks the anchor.
 - The fish and shellfish are definition lists, hand-written in the page.
 
 **Trap:** a method block's vertical padding is declared on the `.ct-methods
@@ -5473,8 +5524,12 @@ opens with its `# GENERATED` header, which it no longer does.
 `internal_temp_ref` in a recipe's front matter is a ref (above); `doneness`
 picks a level where the node has levels. Without a way of cooking in the
 ref, the recipe's chart draws every way the node has. The chart renders
-**below Notes, at `#doneness`**, never in the metadata grid, and the Cook
-line links to it, with the recipe's level marked "this recipe". Under the
+**below Notes, at `#doneness`**, under the heading "Doneness", never in the
+metadata grid, and the Cook line links to it, with the recipe's level marked
+"this recipe". Where the node has no levels, `temp_this_recipe` marks the
+way: a way of cooking marks its line (the turkey's `hot_oven`), and
+`held_65` adds the breast held at 65°C as a marked row (the cockerel). A
+node's `chart_label` heads its single row ("Breast" on a crown). Under the
 chart, "more … temperatures →" goes to the node's chart and "cook it another
 way →" to the methods page at the recipe's `cooking_methods:` entry (a key in
 `cooking_methods.yml`, or `fish-shellfish`), which every wired recipe has.
@@ -5517,15 +5572,16 @@ its evidence is argued in `model_instructions/RECORD.md`.
 - The temperatures data has no figure for pieces (diced, thighs in a
   sauce) or for grilled chunks; the recipes that would need one are the
   "cut the data doesn't cover" entries in `NO_TEMPERATURE_BECAUSE`.
-- Almost nothing links a recipe to the methods page; a link into the
-  calculator is hand-written in a method step (`?protein=`).
+- A recipe links to the methods page only from under its chart ("cook it
+  another way →", from `cooking_methods:`), never from a step.
 
 ### The cocktails reference layer
 
 `cocktails/reference/` holds two pages, both in the footer's cocktails
 column. A page is shipped or held back with two halves of one switch, set
 and cleared in one commit: `published: false` on the page and `local_only:
-true` on its `sites.yml` entry (§2.5). Nothing is marked `local_only` today.
+true` on its `sites.yml` entry (§2.5). No cocktails page is held back today;
+food's Kitchen Notes is.
 
 **The test for a page here** is that it answers a question the cards moved
 to the reader, not that it reprints a vocabulary. A bare list of the rum

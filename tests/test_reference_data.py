@@ -10,6 +10,8 @@ import html
 import pathlib
 import re
 
+import yaml
+
 import pytest
 
 
@@ -110,10 +112,13 @@ def test_every_pair_is_a_pair_the_right_way_round(internal_temperatures):
 def test_every_temperature_fits_on_the_chart_axis(internal_temperatures):
     """A figure off the axis draws its bar off the track, over the row's word.
     The bounds are read from the stylesheet. The lowest figure is lamb rack
-    rare, 37°C, so the axis can start at 35."""
+    rare, 37°C, so the axis can start at 35. A `rest` is minutes, not a
+    temperature."""
     lo, hi = _axis_bounds()
     outside = []
     for path, pair in _pairs(internal_temperatures):
+        if "rest" in path:
+            continue
         for value in pair:
             if value is not None and not (lo <= value <= hi):
                 outside.append(f"{'.'.join(path)} = {value:g}°C")
@@ -201,7 +206,8 @@ OFFICIAL = {
     "beef.joint": "rolled", "lamb.joint": "rolled", "venison.joint": "rolled",
     "pork.joint": "all", "poultry.whole": "all", "poultry.crown": "all",
     "poultry.duck_breast": "all", "poultry.whole_duck_or_goose": "all",
-    "fish.salmon": "us_fish", "steak": "none", "fish.tuna": "none",
+    "fish.salmon": "us_fish", "fish.white_fish": "us_fish", "fish.tuna": "us_fish",
+    "steak": "none", "poultry.breast_held_65": "all",
 }
 
 
@@ -222,7 +228,7 @@ def test_the_official_lines_say_what_the_advice_says(internal_temperatures):
     assert set(lines) == OFFICIAL_KINDS - {"none"}
     assert (lines["all"]["temp"], lines["all"]["shaded"]) == (70, True)
     assert (lines["rolled"]["temp"], lines["rolled"]["shaded"]) == (70, False)
-    assert lines["us_fish"] == {**lines["us_fish"], "temp": 63, "label": "US 63°C", "shaded": True}
+    assert lines["us_fish"] == {**lines["us_fish"], "temp": 63, "label": "USDA 63°C", "shaded": True}
 
 
 def test_no_page_calls_the_fish_line_FSA():
@@ -234,9 +240,14 @@ def test_no_page_calls_the_fish_line_FSA():
     assert not hits, hits
 
 
+# Every level under the line on purpose: tuna is served rare (DECISIONS §14).
+ALL_UNDER_THE_LINE = {"fish.tuna"}
+
+
 def test_a_shaded_line_on_a_spectrum_excludes_something(internal_temperatures):
     """Shading no level falls under is decoration, and implies a check that
-    found nothing; shading every level falls under is a wrong figure."""
+    found nothing; shading every level falls under is a wrong figure, unless
+    the node is named in ALL_UNDER_THE_LINE."""
     lines = internal_temperatures["official_line"]
     problems = []
     for path, node in _spectra(internal_temperatures):
@@ -246,7 +257,7 @@ def test_a_shaded_line_on_a_spectrum_excludes_something(internal_temperatures):
         tops = {lvl: pair[1] or pair[0] for lvl, pair in node["rests_to"].items()}
         if all(t >= line["temp"] for t in tops.values()):
             problems.append(f"{'.'.join(path)}: nothing rests under {line['temp']}")
-        if all(t < line["temp"] for t in tops.values()):
+        if all(t < line["temp"] for t in tops.values()) and ".".join(path) not in ALL_UNDER_THE_LINE:
             problems.append(f"{'.'.join(path)}: nothing clears {line['temp']}")
     assert not problems, "\n  ".join(problems)
 
@@ -286,7 +297,7 @@ import pytest as _pytest  # noqa: E402  (kept local to this appended section)
 
 pytestmark = pytest.mark.food
 
-SHAPES = {"rate", "total", "by_doneness", "relative", "disputed"}
+SHAPES = {"rate", "total", "by_doneness", "relative", "disputed", "parts"}
 
 
 @_pytest.fixture
@@ -348,10 +359,11 @@ def test_relative_methods_can_find_a_base(cooking_methods):
 
 
 def test_every_method_names_its_temperature(cooking_methods, internal_temperatures):
-    """Every row carries `temp_ref`, null only for a fork test. A ref that
-    does not resolve shows nothing rather than erroring, in Liquid and in JS,
-    so the row's lead line just disappears. A node drawn per way of cooking
-    needs the way named, or the row has no out-at to show."""
+    """Every row carries `temp_ref`, null only for a fork test, or a map of
+    parts cooked apart ({breast: ref, leg: ref}). A ref that does not resolve
+    shows nothing rather than erroring, in Liquid and in JS, so the row's lead
+    line just disappears. A node drawn per way of cooking needs the way named,
+    or the row has no out-at to show."""
     bad, nulls = [], 0
     for protein, m in _all_methods(cooking_methods):
         where = f"{protein}/{m['id']}"
@@ -361,11 +373,14 @@ def test_every_method_names_its_temperature(cooking_methods, internal_temperatur
         if m["temp_ref"] is None:
             nulls += 1
             continue
-        node, cooking = resolve_ref(internal_temperatures, m["temp_ref"])
-        if node is None:
-            bad.append(f"{where}: temp_ref {m['temp_ref']!r} doesn't resolve")
-        elif (node.get("out_at") or node.get("breast")) and cooking is None:
-            bad.append(f"{where}: {m['temp_ref']!r} names no way of cooking")
+        refs = m["temp_ref"]
+        refs = refs.items() if isinstance(refs, dict) else [("", refs)]
+        for part, ref in refs:
+            node, cooking = resolve_ref(internal_temperatures, ref or "")
+            if node is None:
+                bad.append(f"{where}: temp_ref {part or ''}{' ' if part else ''}{ref!r} doesn't resolve")
+            elif (node.get("out_at") or node.get("breast")) and cooking is None:
+                bad.append(f"{where}: {ref!r} names no way of cooking")
     assert not bad, "\n  ".join(bad)
     assert nulls <= 5, f"{nulls} rows say 'until fork-tender'; most should have a figure"
 
@@ -539,7 +554,7 @@ def test_every_method_has_a_short_outcome(cooking_methods):
         outcome = m.get("outcome")
         if not outcome:
             problems.append(f"{protein}/{m['id']}: no outcome")
-        elif len(outcome.split()) > 5:
+        elif len(outcome.split()) > 7:     # Helen's cap, DECISIONS §14
             problems.append(f"{protein}/{m['id']}: {len(outcome.split())} words — {outcome!r}")
     assert not problems, "\n  ".join(problems)
 
@@ -593,8 +608,8 @@ def test_every_method_belongs_to_a_declared_group(cooking_methods):
     uses.
     """
     headings = _archive_group_headings()
-    assert len(headings) == 14, (
-        f"expected 14 group headings in the archive, found {len(headings)}"
+    assert len(headings) == 19, (
+        f"expected 19 group headings in the archive, found {len(headings)}"
     )
     declared = set(headings)
     orphans = []
@@ -640,15 +655,75 @@ def test_the_data_file_is_not_empty(cooking_methods):
     Almost every other test here is "for every method…", which is trivially
     true of an empty file, so the shape is asserted before anything about it.
     """
-    assert len(cooking_methods) == 9, (
-        f"expected 9 proteins with timings, found {len(cooking_methods)}: "
+    assert len(cooking_methods) == 13, (
+        f"expected 13 proteins with timings, found {len(cooking_methods)}: "
         f"{sorted(cooking_methods)}"
     )
     total = sum(len(node["methods"]) for node in cooking_methods.values())
-    assert total == 75, (
-        f"expected 75 methods, found {total}: the rows the temperature "
-        f"research settled (model_instructions/RECORD.md)"
+    assert total == 82, (
+        f"expected 82 methods, found {total}: the rows the temperature "
+        f"research settled (model_instructions/RECORD.md), a jointed row per "
+        f"whole bird, and a row per crown"
     )
+
+
+def test_a_jointed_crown_is_timed_at_the_recorded_crown_share(cooking_methods):
+    """A part timed by weight takes its share of the bird from
+    carcass_shares.yml, the sourced figure, never a number of its own."""
+    shares = yaml.safe_load((ROOT / "_data" / "food" / "carcass_shares.yml").read_text(encoding="utf-8"))
+    used, wrong = 0, []
+    for protein, m in _all_methods(cooking_methods):
+        for part in m.get("parts") or []:
+            if "weight_share" in part:
+                used += 1
+                if part["weight_share"] != shares["crown_share"]:
+                    wrong.append(f"{protein}/{m['id']} {part['part']}: {part['weight_share']}")
+    assert used, "no jointed part is timed by weight; turkey's crown should be"
+    assert not wrong, f"not the crown_share {shares['crown_share']}: " + ", ".join(wrong)
+
+
+def test_a_measured_band_has_both_ends(cooking_methods):
+    """The page names a band only when the weight is outside it, so a band
+    with an end missing would never, or always, show."""
+    bad = [f"{p}/{m['id']}" for p, m in _all_methods(cooking_methods)
+           if m.get("measured_on") and not (m.get("weight_min") and m.get("weight_max")
+                                            and m["weight_min"] <= m["weight_max"])]
+    assert not bad, "measured_on without a weight_min–weight_max: " + ", ".join(bad)
+
+
+def test_no_method_takes_the_crown_off_a_roasting_bird(cooking_methods):
+    """Roasting a bird whole, then taking the crown off early to let the legs
+    catch up, is not a method here: a bird is jointed before it cooks, or
+    roasted whole (DECISIONS §14)."""
+    import re as _re
+    early = _re.compile(r"crown\b.{0,40}\b(off|out|remov\w*)\b.{0,20}\b(early|first|before)"
+                        r"|\b(early|first)\b.{0,30}\bcrown\b.{0,20}\b(off|out|remov\w*)", _re.I)
+    hits = []
+    for protein, m in _all_methods(cooking_methods):
+        text = " ".join(str(m.get(k) or "") for k in
+                        ("id", "name", "outcome", "timing", "covering", "notes", "oven"))
+        if _re.search(r"crown.?off|off.?early", m["id"]) or early.search(text):
+            hits.append(f"{protein}/{m['id']}: {m.get('name')!r}")
+    assert not hits, (
+        "these rows roast a bird whole and take the crown off early, which "
+        "Helen has ruled out; joint the bird first instead:\n  " + "\n  ".join(hits))
+
+
+def test_a_kitchen_note_names_an_entry_on_the_page(cooking_methods):
+    """A row's `kitchen_note` is an anchor on Kitchen Notes. A wrong one
+    links locally to the top of that page, and nothing notices."""
+    import re as _re
+    page = (pathlib.Path(__file__).resolve().parent.parent
+            / "food" / "reference" / "kitchen-notes.html").read_text(encoding="utf-8")
+    ids = set(_re.findall(r'id="([^"]+)"', page))
+    bad, named = [], 0
+    for protein, m in _all_methods(cooking_methods):
+        if m.get("kitchen_note"):
+            named += 1
+            if m["kitchen_note"] not in ids:
+                bad.append(f"{protein}/{m['id']}: kitchen_note {m['kitchen_note']!r} is not an id on kitchen-notes.html")
+    assert named, "no method names a kitchen_note: this test checked nothing"
+    assert not bad, "\n  ".join(bad)
 
 
 def _recipe_steps(fm):

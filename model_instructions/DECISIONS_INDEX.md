@@ -955,8 +955,13 @@ argument and the rules each field is read by.
 - 2026-12-17 · §14 · #246 · overturning #246 — the methods page has doneness buttons.
 - 2026-12-17 · §14 · one red-meat scale, and out-at depends on how it is cooked.
 - 2026-12-18 · §14 · one chart, one cut; the bars are always ways of cooking it.
+- 2026-12-18 · §14 · a bird whose breast and legs want different temperatures is jointed before it cooks, never roasted whole with the crown taken off early.
+- 2026-12-20 · §14 · a crown is its own WHAT choice, where the weight is the crown's; a whole bird's weight is the whole bird's.
+- 2026-12-18 · §14 · Kitchen Notes' equilibrium brine has a calculator, in half-gram steps.
 - 2026-12-18 · §14 · a recipe step says its temperature one way, and never links to the methods page.
 - 2026-12-18 · §14 · the methods page's what, weight and doneness are one control panel, with the link to that animal's charts in it.
+- 2026-12-21 · §14 · chicken and turkey breast may be taken to 63°C and held at 65°C or above for 10 minutes.
+- 2026-12-21 · §14 · the 63°C fish line is the USDA's, labelled "USDA 63°C", on every fish chart.
 - 2026-12-17 · §14 · duck legs have their own figure, not the whole bird's.
 - 2026-12-17 · §14 · the temperatures page prints its sources.
 - 2026-08-19 · §14 · #382 · there is no methods tables page and no steak table; fish and shellfish live on the calculator page.
@@ -981,7 +986,7 @@ argument and the rules each field is read by.
 - 2026-10-10 · §14 · the oven setting is a list of short stage lines in the data, and method rows have real air between them.
 - undated · §14 · #244 · Undated, #244 — the timings page answers "how long does this take", not "what time do I put it in".
 - 2026-11-05 · §14 · #1462 · E2 — working backwards from a serving time does not come back, and its code is gone.
-- undated · §14 · Undated — every cooking time on the timings page is rounded to the nearest five minutes.
+- 2026-12-21 · §14 · a cooking time on the timings page rounds to five minutes, and under 30 minutes to the minute.
 - undated · §14 · #412 · Undated, #412 — fish and shellfish is an entry in the timings dropdown that replaces the calculator with a static section.
 - undated · §14 · #243 · Undated, #243 — the finishing temperature sits directly under the protein heading.
 - undated · §14 · #338 #352 · Undated, #338 / #352 — a wired recipe's cook time ends "but check internal temperatures chart", and the words are never "cooking temperatures".
@@ -993,7 +998,7 @@ argument and the rules each field is read by.
 - 2026-10-10 · §14 · a method's two-line time does not push the left column's content down.
 - 2026-08-13 · §14 · the notes in the cooking-methods data keep safety and sources and drop correction history.
 - 2026-08-14 · §14 · the beef closed-oven-off method is not in the cooking methods.
-- 2026-10-10 · §14 · Undated — every cooking method carries a short outcome, so methods are compared by what the cook gets.
+- 2026-12-18 · §14 · Undated — every cooking method carries a short outcome, so methods are compared by what the cook gets.
 - 2026-08-14 · §14 · no test sums a method's timings against cook_time; the nudge to the temperature chart is the answer.
 - undated · §14 · Undated — every oven figure in cooking_methods.yml says "fan"; none is left bare and none names a conventional temperature.
 - 2026-09-06 · §14 · #529 #459 · a cocktails reference page must answer a question the cards stopped answering; a bare list does not pass #459.

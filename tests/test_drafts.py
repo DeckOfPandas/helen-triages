@@ -150,6 +150,7 @@ NOT_FOR_DRAFTS = {
         "wiring a temperature is wasted work until Helen has cooked it "
         "(MANUAL 14); the test catches each draft on the day it is promoted",
     "test_doneness_names_a_real_level": "same reasoning as internal_temp_ref",
+    "test_temp_this_recipe_names_something_its_chart_draws": "same reasoning as internal_temp_ref",
     "test_no_recipe_says_cooking_temperatures":
         "0 drafts; about a published page's own cross-link wording",
     "test_title_and_slug_dont_diverge":
