@@ -291,9 +291,9 @@ else has already done (MANUAL §9.1).
 - **A second measure goes in the amount's bracket, never the item**, so the
   scaler moves it: amount `"1 bunch (about 25 g)"`, item `"fresh dill"`. A
   spoon or cup leads its metric figure: `"1 tsp (6 g)"`, never `"6 g (1
-  tsp)"` or `"fine sea salt, about 1 tsp"`. A size per item says "each":
-  `"2 (about 300 g each)"`, `"1 (about 2 kg each)"` for a whole bird or
-  joint; a bracket without it is a total. "approx" is "about". DECISIONS §5.
+  tsp)"` or `"fine sea salt, about 1 tsp"`. One thing's bracket is its size, with
+  no "each" (`"1 (about 2 kg)"`); several of a size say it (`"2 (about 300 g
+  each)"`); several without it are a total. "approx" is "about". DECISIONS §5.
 - **A spoon amount takes no "of"**: "2 tbsp oil", never "2 tbsp of the
   oil", in every line but a `QQ original`. DECISIONS §5.
 - **The fan oven temperature**, from the printed pair. Check WHICH is the fan

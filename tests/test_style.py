@@ -1066,6 +1066,21 @@ _METRIC_BEFORE_SPOON = re.compile(
     rf"\(\s*(?:about\s+)?{_RANGE}\s*(?:tsp|tbsp|cups?)\s*\)$")
 
 
+_ONE_EACH = re.compile(r"^1(?:\s+[a-z]+)?\s*\([^)]*\beach\)$")
+
+
+def test_one_thing_is_not_each(recipe):
+    """One counted thing's bracket is already its size; the scaler says
+    "each" when there are more (DECISIONS §5)."""
+    bad = [str(item.get("amount")) for group in recipe.fm.get("ingredient_groups") or []
+           for item in (group.get("items") or [])
+           if isinstance(item, dict) and _ONE_EACH.match(str(item.get("amount", "")).strip())]
+    assert not bad, (
+        f"{where(recipe)} says \"each\" of one thing: {bad!r}. Write "
+        f"\"1 (about 2 kg)\"; the page says \"2 (about 2 kg each)\" when scaled."
+    )
+
+
 def test_spoon_leads_its_metric_bracket(recipe):
     bad = [str(item.get("amount")) for group in recipe.fm.get("ingredient_groups") or []
            for item in (group.get("items") or [])

@@ -547,9 +547,13 @@
       var unit = canon ? canon.unit : written;
       var factor = canon ? canon.factor : 1;
 
-      /* Things of a stated size each ("1 (about 2 kg each)") total only with
-         things of the same size: two 2-kg joints are not one 4-kg one. */
-      var key = split.each
+      /* Things of a stated size each total only with things of the same size:
+         two 2-kg joints are not one 4-kg one. One counted thing's bracket is
+         its size, as on the recipe page (DECISIONS §5). */
+      var spoon = /^(?:tsp|tbsp|cups?)$/.test(unit);
+      var perItem = split.lo !== undefined && (split.each || (!canon && !spoon &&
+        scale >= 1 && parsed.quantity === 1 && parsed.max === undefined));
+      var key = perItem
         ? unit + ' (' + split.lo + '–' + split.hi + ' ' + split.unit2 + ' each)'
         : unit;
       if (group.units[key] === undefined) {
@@ -573,7 +577,7 @@
         if (!total.paren) {
           total.paren = { unit: punit, lo: 0, hi: 0 };
         }
-        if (split.each) {
+        if (perItem) {
           total.paren.lo = split.lo * pfactor;
           total.paren.hi = (split.hi === null ? split.lo : split.hi) * pfactor;
           total.paren.each = true;
@@ -583,7 +587,7 @@
           total.paren.hi += (split.hi === null ? split.lo : split.hi) * scale * pfactor;
           if (split.about) total.paren.about = true;
           // A count's bracket adds up the things it counts (DECISIONS §5).
-          if (!canon && !/^(?:tsp|tbsp|cups?)$/.test(unit)) total.paren.count = true;
+          if (!canon && !spoon) total.paren.count = true;
         }
       }
     });

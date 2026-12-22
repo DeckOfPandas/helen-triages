@@ -208,6 +208,10 @@
     return !foldFor(unit, true) && !SPOON.test(unit);
   }
 
+  function isOne(parsed) {
+    return parsed.quantity === 1 && (parsed.max === undefined || parsed.max === 1);
+  }
+
   /* "2 large (about 800 g total)": a scaled sum says so, where a bare bracket
      would read as the size of one. "each" is said only of more than one:
      "1 (about 2 kg)", "2 (about 2 kg each)" (DECISIONS §5). */
@@ -243,6 +247,11 @@
     var split = splitParenthetical(parsed.unit);
     var unitWritten = split.lo === undefined ? parsed.unit : split.unit;
     var metric = !!(options && options.metric);
+    /* One counted thing's bracket is its size: more of them are that size
+       each, "1 (about 2 kg)" x2 is "2 (about 2 kg each)" (DECISIONS §5). */
+    if (split.lo !== undefined && factor > 1 && isOne(parsed) && isCount(unitWritten)) {
+      split = Object.assign({}, split, { each: true });
+    }
     var paren = split.lo === undefined ? null : scaledParen(split, factor, metric);
     markTotal(paren, unitWritten, parsed.quantity * factor,
       (parsed.max === undefined ? parsed.quantity : parsed.max) * factor, factor);

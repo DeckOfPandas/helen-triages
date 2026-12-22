@@ -1499,13 +1499,15 @@ recipe's scale: portions wanted over portions made, or the batch count.
   rounding: ⅔ prints only for exactly two thirds. Under ⅛ tsp is "a pinch",
   on the recipe page and the list alike (`totalText`).
 - **Ranges, tildes, brackets.** Both ends of `30–50 g` scale; `~` is kept; a
-  bracket that restates the quantity scales with it (`1 tbsp (6 g)`). A
-  bracket ending "each" is a per-item size and never scales: `1 (about 2 kg
-  each)` ×2 is "2 (about 2 kg each)" and ×1 "1 (about 2 kg)", since "each" is
-  said only of more than one; on the list it adds up only with
-  the same size. A count's plain bracket is a total and says so once it
-  counts more than one: `1 large (about 400 g)` ×2 is "2 large (about 800 g
-  total)". A spoon's never does (`splitParenthetical`, `markTotal`).
+  bracket that restates the quantity scales with it (`1 tbsp (6 g)`). On a
+  count, the written count says what the bracket is. One thing's bracket is
+  its size: scaled up it stays and says "each" (`1 (about 2 kg)` ×2 is "2
+  (about 2 kg each)"); scaled down it is a share (`1 large (about 400 g)` ×½
+  is "½ large (about 200 g)"). Several things' bracket is a total and says so
+  scaled (`2 (about 300 g)` ×2 is "4 (about 600 g total)"), unless it ends
+  "each", which never scales and is dropped at exactly one. A spoon's bracket
+  is never "each" or "total". On the list a size "each" adds up only with the
+  same size (`splitParenthetical`, `markTotal`, `isOne`).
 - **A line with no amount is counted, not summed**: `×3`, or `some (×2)`.
 
 **What the numbers did not reach is named under the rows**: `(Not scaled:

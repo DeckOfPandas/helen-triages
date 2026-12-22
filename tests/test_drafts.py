@@ -683,6 +683,10 @@ def test_spoon_leads_its_metric_bracket(draft):
     _st.test_spoon_leads_its_metric_bracket(draft)
 
 
+def test_one_thing_is_not_each(draft):
+    _st.test_one_thing_is_not_each(draft)
+
+
 def test_citrus_juice_is_freshly_squeezed(draft):
     _st.test_citrus_juice_is_freshly_squeezed(draft)
 

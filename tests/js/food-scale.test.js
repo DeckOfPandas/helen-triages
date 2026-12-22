@@ -372,7 +372,7 @@ test('a weight in the amount\'s bracket scales with it, whatever the amount is',
   // A weight lives in the amount, never the item, so it moves (DECISIONS §5).
   assert.strictEqual(at('1 bunch (25 g)', 0.5, WORDS), '½ bunch (13 g)');
   assert.strictEqual(at('1 bunch (about 25 g)', 0.5, WORDS), '½ bunch (about 13 g)');
-  assert.strictEqual(at('1 bunch (about 25 g)', 2, WORDS), '2 bunches (about 50 g total)');
+  assert.strictEqual(at('1 bunch (about 25 g)', 2, WORDS), '2 bunches (about 25 g each)');
   assert.strictEqual(at('1 (about 600 g)', 0.5, WORDS), '½ (about 300 g)');
   assert.strictEqual(at('2 medium (about 225 g)', 0.5, WORDS), '1 medium (about 113 g)');
   assert.strictEqual(at('8 oz (225 g)', 0.5, WORDS), '4 oz (113 g)');
@@ -390,9 +390,16 @@ test('a size "each" never scales, and is said only of more than one (DECISIONS �
   assert.strictEqual(at('2 (about 150 g each)', 0.5, WORDS), '1 (about 150 g)');
 });
 
-test('a scaled count says its bracket is a total, and only then (DECISIONS §5)', () => {
-  assert.strictEqual(at('1 large (about 400 g)', 1, WORDS), '1 large (about 400 g)');
-  assert.strictEqual(at('1 large (about 400 g)', 2, WORDS), '2 large (about 800 g total)');
+test('one counted thing\'s bracket is its size, so more of them are that size each (DECISIONS §5)', () => {
+  assert.strictEqual(at('1 (about 2 kg)', 1, WORDS), '1 (about 2 kg)');
+  assert.strictEqual(at('1 (about 2 kg)', 2, WORDS), '2 (about 2 kg each)');
+  assert.strictEqual(at('1 (about 5–5.5 kg)', 3, WORDS), '3 (about 5–5.5 kg each)');
+  assert.strictEqual(at('1 large (about 400 g)', 2, WORDS), '2 large (about 400 g each)');
+  // A share of the one thing is a share of its size.
+  assert.strictEqual(at('1 large (about 400 g)', 0.5, WORDS), '½ large (about 200 g)');
+});
+
+test('several counted things\' bracket is their total, and says so once scaled (DECISIONS §5)', () => {
   assert.strictEqual(at('2 (about 300 g)', 1, WORDS), '2 (about 300 g)');
   assert.strictEqual(at('2 (about 300 g)', 2, WORDS), '4 (about 600 g total)');
   // Down to one, the bracket is that one's size again.

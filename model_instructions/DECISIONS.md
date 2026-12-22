@@ -995,19 +995,20 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   never `"6 g (1 tsp)"`; a cup leads its grams as a spoon does. Neither a
   bracket nor a comma clause in the item, nor a note, may be only a quantity.
   "approx", "around" and "roughly" become "about". A measure that says more
-  ("or 400 g frozen", "about 60 ml juice") stays in the item. **A size per
-  item says "each" and never scales**: *"if you're cooking two turkeys you
-  want "2 x [weight]", not to add the weights together. This is different to
-  cucumbers."* So `"1 (about 2 kg each)"` doubles to "2 (about 2 kg each)";
-  at one the page drops the word: *"when we only have 1 whole thing, we
-  don't need to say "each""*. The source keeps it, to tell a size from a total.
-  A plain bracket on a count is a total, which says so once there are
-  several: *"how about we say "2 large (about 800 g total) cucumber"?"*;
-  *"this version is more correct, so this is the new design"*. A spoon's
-  bracket is the same amount, never a total. On the shopping list "each"
-  sizes add up only with the same size.
-  `test_weight_is_in_the_amount_not_the_item` and
-  `test_spoon_leads_its_metric_bracket`, on recipes and drafts.
+  ("or 400 g frozen", "about 60 ml juice") stays in the item. **The written
+  count says what the bracket is.** *"if you're cooking two turkeys you want
+  "2 x [weight]", not to add the weights together."* One counted thing's
+  bracket is its size, and *"we don't want "each" in an ingredient line when
+  we request 1 whole bird. We want to add the "each" when the scaler moves to
+  2x"*: `"1 (about 2 kg)"` doubles to "2 (about 2 kg each)", and a cucumber
+  to "2 large (about 400 g each)" (*"who buys cucumber by weight!"*). Several
+  things' bracket is their total, and says so scaled: `"2 (about 300 g)"`
+  doubles to "4 (about 600 g total)". Several of a size say "each" in the
+  source: `"2 (about 150 g each)"`. A spoon's bracket is the same amount,
+  never a total. On the shopping list sizes "each" add up only with the same
+  size. `test_weight_is_in_the_amount_not_the_item`,
+  `test_spoon_leads_its_metric_bracket` and `test_one_thing_is_not_each`, on
+  recipes and drafts.
 - **2026-11-11 — numbers in prose: words up to ten, numerals from 11.**
   Helen: *"numbers up to ten in prose are written out, and numbers 11 and
   above are numerals. When numbers are behaving like "2 cm" or "5 g" then
