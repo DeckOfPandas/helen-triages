@@ -1716,6 +1716,7 @@ pie" names no thing and is not read.
 | `1 dozen mince pies` | `1` dozen mince pies | `2` dozen mince pies |
 | `enough marinade for 4 portions of fish` | enough marinade for `4` portions of fish | … for `8` portions of fish |
 | `950 ml`, `approx. 75 g` — a measure | `950` ml | `1900` ml |
+| `about 1.5 l` — a decimal measure | about `1.5` l | about `3` l |
 | `1 batch — <Helen's words>` | `1` batch | `2` batches; ×½ reads `½` batch |
 | `1 batch, about 100 g` — a measure after the thing (`also`) | `1` batch, about 100 g | `2` batches, about 200 g |
 | `Some`, `Plenty for two people`, `about 8`, `9 or 16` | not read: no box | |
@@ -1755,6 +1756,9 @@ a range of one (`yieldBox`: 5 is `2–3`, `125 ml` is `62–63 ml`, `64+` is
 - `halvable` is about ingredients: a yield of `1 jar` still does not halve.
 - A sprig, a bunch, and every `half_step_counts` word are counts to the judge.
 - A recipe loses its half step through a rule, never by being named.
+- **`half_steps: true`** in a `makes:` recipe's front matter is Helen's word
+  that it scales by halves throughout: no judge is asked, and the steps are
+  ½, 1, 1½, 2 … (`about 1.5 l` steps 0.75, 1.5, 2.25 l). It is hers to set.
 - `tests/test_food_yield.py` names the published recipes offered a half
   step, and fails a published `makes:` it cannot read.
 

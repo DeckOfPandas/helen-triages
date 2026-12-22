@@ -42,7 +42,8 @@
     try {
       mode = HTF.foodScale.yieldMode(
         JSON.parse(input.getAttribute('data-made')),
-        input.hasAttribute('data-half-recipe'));
+        input.hasAttribute('data-half-recipe'),
+        input.hasAttribute('data-half-steps'));
     } catch (e) {
       mode = null;
     }

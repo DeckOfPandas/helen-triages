@@ -100,6 +100,8 @@ CASES = {
     "1 litre": dict(kind=MEASURE, base=1, unit="litre"),
     "about 2 kg (3 meals)": dict(kind=MEASURE, base=2, unit="kg"),
     "250 g, enough for approximately 8 ramen dishes": dict(kind=MEASURE, base=250, unit="g"),
+    # A decimal measure, as Helen writes litres: the box holds it as written.
+    "about 1.5 l, serving about 8": dict(kind=MEASURE, base=1.5, unit="l", prefix="about", box="1.5"),
 
     # --- no count at the start: the portions box stays, with its estimate -----
     "Some": None,
@@ -127,8 +129,7 @@ CASES = {
     "12–16": None,
     "around 10": None,
     "9 or 16": None,
-    # --- shapes nobody writes, which the integer box could not hold ----------
-    "1.5 litres": None,
+    # --- shapes nobody writes, which the box could not hold -------------------
     "300–400 ml": None,
     "2.5 loaves": None,
 }
@@ -233,12 +234,11 @@ def test_every_published_makes_line_is_read(readings):
 
 
 def test_every_reading_starts_from_a_whole_number_or_a_range_of_one(readings):
-    """The box is an integer, over every real line, published and drafts.
+    """Every real line, published and drafts, reads to a box the page can show.
 
-    It shows a whole number, or a range of one ("5–6") for a figure on a
-    half. A `makes:` range reads as its lower number, so no real line starts
-    on a half; the half branch holds a reading that ever does to a shape the
-    page can show.
+    A count shows a whole number, or a range of one ("5–6") for a figure on a
+    half; a `makes:` range reads as its lower number, so no real line starts
+    on a half. A measure shows its figure as written: "about 1.5 l" is 1.5.
     """
     problems = []
     for text in sorted(set(PUBLISHED.values()) | set(DRAFTS.values())):
@@ -246,13 +246,16 @@ def test_every_reading_starts_from_a_whole_number_or_a_range_of_one(readings):
         if got is None:
             continue
         base = got["base"]
-        if base < 1 or (base * 2) != int(base * 2):
+        if got["kind"] == MEASURE:
+            if not base > 0 or got["box"] != str(base):
+                problems.append(f"{text!r}: measure {base} shown as {got['box']!r}")
+        elif base < 1 or (base * 2) != int(base * 2):
             problems.append(f"{text!r}: base {base}")
         elif base != int(base) and got["box"] != f"{int(base)}–{int(base) + 1}":
             problems.append(f"{text!r}: base {base} shown as {got['box']!r}")
         elif base == int(base) and got["box"].rstrip("+") != str(int(base)):
             problems.append(f"{text!r}: base {base} shown as {got['box']!r}")
-    assert not problems, "a `makes:` reading the integer box cannot hold:\n  " + "\n  ".join(problems)
+    assert not problems, "a `makes:` reading the box cannot hold:\n  " + "\n  ".join(problems)
 
 
 # ---- The half step: half a recipe, where the numbers halve sanely (§8.2) ----

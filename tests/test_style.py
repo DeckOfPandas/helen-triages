@@ -1380,3 +1380,14 @@ def test_ingredient_group_names_do_not_repeat_for_the(recipe):
         f"the for the ...'. Name the group for its part alone, or prefix it "
         f"'variation: ' if it is optional (#329)."
     )
+
+
+def test_half_steps_is_true_on_a_makes_recipe(recipe):
+    """`half_steps:` is Helen's word that a `makes:` recipe scales by halves
+    throughout (DECISIONS §8.2): only `true`, and only beside `makes:`."""
+    if "half_steps" not in recipe.fm:
+        return
+    assert recipe.fm["half_steps"] is True and recipe.fm.get("makes"), (
+        f"{where(recipe)} has `half_steps: {recipe.fm['half_steps']!r}`; it is "
+        f"either `true` on a recipe with `makes:`, or absent."
+    )

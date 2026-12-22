@@ -11,8 +11,8 @@
 #   "one 8-inch cake"            count 1, a number word; the 8 is never the count
 #   "enough marinade for 4 portions of fish"   count 4 of portions
 #   "1 dozen mince pies"         count 1 of "dozen mince pies"
-#   "950 ml", "approx. 75 g"     a measure: scales by whole recipes
-#   "Some", "about 8", "9 or 16", "1.5 litres"   nil: the portions box stays
+#   "950 ml", "about 1.5 l"      a measure: scales by whole recipes
+#   "Some", "about 8", "9 or 16", "1–2 l"   nil: the portions box stays
 
 module HelenTriages
   module FoodYield
@@ -58,13 +58,13 @@ module HelenTriages
 
       measure = leading_measure(rest, Array(vocab["measures"]))
       if measure
-        # One figure, a whole one. A range of a volume or a decimal litre returns
-        # nil and is not read.
-        return nil unless low == high && low == low.to_i && low >= 1
+        # One figure: "1.5 l" as written. A range of a measure is not read.
+        return nil unless low == high && low.positive?
+        figure = low == low.to_i ? low.to_i : low
         return {
-          "kind" => "measure", "base" => low.to_i, "low" => low.to_i,
-          "high" => low.to_i, "prefix" => prefix, "unit" => measure,
-          "box" => low.to_i.to_s
+          "kind" => "measure", "base" => figure, "low" => figure,
+          "high" => figure, "prefix" => prefix, "unit" => measure,
+          "box" => figure.to_s
         }
       end
 

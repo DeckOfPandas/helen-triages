@@ -1493,6 +1493,12 @@ No live ruling. The layering, its helpers and the traps met building it are in `
 
 ### §8.2 The food shopping list and its scaler — #801, built 2026-09-07
 
+- **2026-12-22 — a recipe Helen says scales linearly steps by halves.** Of
+  the clementine syllabub: *"let's say 1.5 l, and yes please teach the scaler
+  about it. This recipe scales literally linearly... Let's allow 0.75 l,
+  1.5 l, 2.25 l and so on."* So `half_steps: true` skips the half judge and
+  steps by half a recipe throughout, and a measure yield may be a decimal
+  ("about 1.5 l"), shown as one. Only Helen sets the flag.
 - **2026-09-07, #801 — the food index has cocktails' shopping list and
   scaler.** Helen: *"add scaler and shopping list feature to food recipe
   shortlist page. This can be copied directly from the food page — I would

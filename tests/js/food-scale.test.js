@@ -894,3 +894,16 @@ test('a worded amount with a bracket is one thing with its size (DECISIONS §5)'
   assert.strictEqual(at('a large handful (about 15 g)', 0.5, o), '½ large handful (about 8 g)');
   assert.strictEqual(at('a large handful', 2, o), '2 large handfuls');
 });
+
+test('half_steps: a litre yield steps by half a recipe throughout (DECISIONS §8.2)', () => {
+  const mode = yieldMode({ kind: 'measure', base: 1.5, unit: 'l', prefix: 'about' }, true, true);
+  const up = [];
+  let n = 1.5;
+  for (let i = 0; i < 3; i++) { n = mode.step(n, 1); up.push(mode.box(n)); }
+  assert.deepStrictEqual(up, ['2.25', '3', '3.75']);
+  assert.strictEqual(mode.box(mode.step(1.5, -1)), '0.75');
+  assert.strictEqual(mode.box(mode.step(0.75, -1)), '0.75');
+  assert.strictEqual(mode.box(mode.clamp(2)), '2.25');
+  const plain = yieldMode({ kind: 'measure', base: 950, unit: 'ml' }, true);
+  assert.strictEqual(plain.box(plain.step(950, 1)), '1900');
+});

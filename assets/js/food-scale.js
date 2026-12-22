@@ -416,16 +416,17 @@
   var MAX_MULTIPLE = 99;
 
   /* A MODE is what the wiring asks for; recipe-scale.js holds no arithmetic:
-     `base` (the figure the recipe is written for; factor = value / base),
-     `clamp(n)` (a typed or stepped value made into one the box can hold),
-     `step(n, d)` (one press of minus or plus), `box(n)` (what the input
-     shows), `word(n)` (what follows it, or null to leave the markup alone).
-     A `makes:` recipe steps in whole recipes (#1286); a typed figure goes to
-     the nearest whole multiple. Below one recipe only ×½ exists, and only
-     where the build allows it (`half`, from _plugins/food_half_recipe.rb). */
-  function wholeRecipes(base, box, word, half) {
+     `base` (factor = value / base), `clamp(n)` (a typed or stepped value made
+     into one the box can hold), `step(n, d)` (one press of minus or plus),
+     `box(n)` (what the input shows), `word(n)` (what follows it, or null).
+     A `makes:` recipe steps in whole recipes (#1286), a typed figure to the
+     nearest. Below one only ×½ exists, where the build allows it (`half`,
+     _plugins/food_half_recipe.rb). `halves` (`half_steps:`, DECISIONS §8.2)
+     steps by half a recipe throughout. */
+  function wholeRecipes(base, box, word, half, halves) {
     function multiple(n) {
       var m = n / base;
+      if (halves) return Math.min(MAX_MULTIPLE, Math.max(0.5, Math.round(m * 2) / 2));
       if (half && m < 0.75) return 0.5;
       return Math.min(MAX_MULTIPLE, Math.max(1, Math.round(m)));
     }
@@ -434,6 +435,7 @@
       clamp: function (n) { return multiple(n) * base; },
       step: function (n, delta) {
         var m = multiple(n);
+        if (halves) return Math.min(MAX_MULTIPLE, Math.max(0.5, m + delta / 2)) * base;
         if (m === 0.5) return (delta > 0 ? 1 : 0.5) * base;
         if (m === 1 && delta < 0) return (half ? 0.5 : 1) * base;
         return (m + delta) * base;
@@ -508,9 +510,10 @@
    *
    * @param {Object} spec - `page.made`, as _plugins/food_yield.rb wrote it
    * @param {boolean} [half] - the build's verdict that x½ is offered
+   * @param {boolean} [halves] - the recipe steps by halves throughout
    * @returns {Object|null} a mode (see above), or null for a spec it cannot use
    */
-  function yieldMode(spec, half) {
+  function yieldMode(spec, half, halves) {
     if (!spec || !(Number(spec.base) > 0)) return null;
     var base = Number(spec.base);
 
@@ -518,16 +521,19 @@
     if (spec.kind === 'measure') {
       var unit = shoppingList.foldUnit(String(spec.unit || ''));
       /* Half of an odd measure is shown as a range of one, like a count:
-         125 ml halved reads "62–63 ml". */
-      return wholeRecipes(base, yieldBox,
-        function (n) { return unitLabel(unit, n); }, half);
+         125 ml halved reads "62–63 ml". A measure written with a decimal
+         ("1.5 l") keeps decimals: 0.75, 2.25. */
+      var measureBox = base === Math.floor(base) ? yieldBox
+        : function (n) { return String(Math.round(n * 100) / 100); };
+      return wholeRecipes(base, measureBox,
+        function (n) { return unitLabel(unit, n); }, half, halves);
     }
 
     // A count. The `+` of "64+" travels with the figure.
     var more = spec.plus ? '+' : '';
     return wholeRecipes(base,
       function (n) { return yieldBox(n) + more; },
-      function (n) { return thingText(spec, n); }, half);
+      function (n) { return thingText(spec, n); }, half, halves);
   }
 
   return {

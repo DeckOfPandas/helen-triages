@@ -229,6 +229,7 @@ argument and the rules each field is read by.
 - 2026-08-16 · §8 · #281 · an "X or Y" ingredient splits into two picker entries only where both halves are already known ingredients; two joined by a method both count; a citrus fruit covers its juice and …
 - undated · §8 · Undated — gressingham is stripped as a modifier, "five-spice powder" is "five-spice", and to glaze is a trailing phrase.
 - 2026-11-21 · §8 · a qualifier that names no different product is one chip with the plain ingredient; a kind keeps its own.
+- 2026-12-22 · §8.2 · a recipe Helen says scales linearly steps by halves.
 - 2026-09-07 · §8.2 · #801 · the food index has cocktails' shopping list and scaler.
 - 2026-11-03 · §8.2 · #1458 · the food shortlist is costed, on a local build only, as the cocktail one is.
 - 2026-11-03 · §8.2 · #1458 · a recipe's line quotes one portion of a serves: recipe or one batch of a makes: one, and does not move with the box.
