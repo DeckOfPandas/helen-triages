@@ -4763,15 +4763,9 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   worktrees removed the collision. An ask is worth keeping only while the
   thing it guards against is still possible: put that question to any ask
   before proposing another. Merging did not move.
-- **2026-09-08 — never `sed`, the whole tool, no safe form;
-  `guard-sed.py` refuses any command that names it.** Helen's standing rule is
-  "never sed, ever". Her reason, confirmed that day: `sed -i` with a subtly
-  wrong regex silently corrupts a file, with none of the visible diff an Edit
-  call gives her to review, in a project of hand-curated content where that is
-  expensive to notice later. Python in a file does everything sed does. It is
-  a hook because a deny rule matches only a command's first word, so `sed` in
-  the middle of a pipeline walked past it. Deliberately not clever: it does
-  not try to tell a safe sed from an unsafe one.
+- **2026-12-22 — `sed` and `awk` are ordinary commands.** Helen: *"given you
+  run python3, it's a bit token to block sed and awk!"* The container is the
+  boundary, and the kit has no guard on either.
 - **2026-09-08 — every Claude session runs in its own worktree.** Helen:
   *"I'll run Claudes in worktrees going forwards."* `/workspace` is a bind
   mount of her checkout, so a session there has the branch moved under it by
@@ -4987,13 +4981,6 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   cover them. Hence `gh-write.sh` (three writes, a body under `tmp/`, base
   `main`, the three repos), `github-public-status.sh` and `check-link.sh`
   (#1431: one https URL or one localhost one, body to `/dev/null`).
-- **2026-09-15 — never `awk` (nor `gawk`, `mawk`, `nawk`); `guard-awk.py`
-  refuses them as command words.** Helen's README draft listed "Never `awk`
-  (same)" under "Never `sed`" and nothing enforced it. Asked whether she
-  should have a hook: *"I feel like I should"*. The reason is stronger than
-  sed's: awk is an interpreter whose program arrives inline, the opacity
-  refused for `python -c`, and inside it `print > "file"` writes, `system()`
-  runs anything and `gawk -i inplace` edits in place. Use Python in a file.
 - **2026-09-15 — every Bash `description` says what the call reads or writes
   and where, because a prompt nobody reads guards nothing.** Helen pasted back
   a prompt on an allow-listed wrapper and said she had *"stopped reading them

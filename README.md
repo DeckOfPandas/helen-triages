@@ -185,8 +185,6 @@ How I try to achieve these two aims -- work that exists because Claude read my w
 7. At session start, `session-ground-truth.py` reports the branch, whether the tree is clean, position against origin/main, and whether the drafts clones are present. This reduces Claude hassling me. (No network calls, which would be slow, resulting in me turning this feature off again).
 
 8. Misc:
-   - Never `sed` (`guard-sed.py`)
-   - Never `awk` (`guard-awk.py`)
    - Scratch files live only in the project's `tmp/`, never the system `/tmp`, `~`, or job directories (written rule)
    - `blockReadsOutsideWorkingDirectories=true` blocks `Read`, `Grep` and `Glob` outside the project, with two read-only exceptions: `/opt` (the image's Playwright) and `/workspace/.claude/worktrees/` (the other worktrees), because these seem fair enough.
 
