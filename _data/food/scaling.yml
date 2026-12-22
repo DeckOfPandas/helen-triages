@@ -177,10 +177,10 @@ half_recipe:
 # Nouns the index's shopping list may make plural or singular so a counted
 # row's label agrees with its number ("2 lemons", #1297). A spelling some
 # recipe wrote is used first; a made form only for a noun here, because a
-# general plural rule gets "sprigs thyme" and "goose" wrong.
+# general plural rule gets "sprigs thyme" wrong.
 # The last word of an ingredient's name, singular, lowercase, with a regular
-# plural (`s`, or `es` after a sibilant). Not `leaf`, `tomato`, `potato`,
-# `chilli`, `goose`, or anything sold by weight.
+# plural (`s`, or `es` after a sibilant) or one `unitLabel` knows (`goose`).
+# Not `leaf`, `tomato`, `potato`, `chilli`, or anything sold by weight.
 count_nouns:
   - lemon
   - lime
@@ -213,6 +213,13 @@ count_nouns:
   - yolk
   - chicken
   - duck
+  - turkey
+  - goose
+  - crown
+  - joint
+  - rib
+  - loin
+  - shoulder
   - breast
   - thigh
   - leg

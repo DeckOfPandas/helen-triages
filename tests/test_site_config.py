@@ -3511,8 +3511,8 @@ def test_the_index_shopping_list_is_handed_the_count_nouns():
 
     The list is joined onto #shopping-list as `data-count-nouns`, read by
     filters.js and handed to build() as `countNouns`; break a link and the
-    list says "2 lemon". `unitLabel` adds `s` or `es`, so a word whose plural
-    is anything else must not be listed.
+    list says "2 lemon". `unitLabel` adds `s` or `es` and knows "geese", so a
+    word whose plural is anything else must not be listed.
     """
     nouns = yaml.safe_load(read("_data", "food", "scaling.yml")).get("count_nouns")
     assert nouns and {"lemon", "onion", "egg"} <= set(nouns), (
@@ -3526,8 +3526,8 @@ def test_the_index_shopping_list_is_handed_the_count_nouns():
     )
     irregular = sorted(
         n for n in nouns
-        if n.endswith(("y", "i", "f", "s"))
-        or n in {"tomato", "potato", "mango", "goose", "fish", "thyme",
+        if (n.endswith(("y", "i", "f", "s")) and not n.endswith("ey"))
+        or n in {"tomato", "potato", "mango", "fish", "thyme",
                  "butter", "garlic", "anise", "bread", "bacon"})
     assert not irregular, (
         f"these take no plain plural, or are not bought by count: {irregular}. "

@@ -470,7 +470,7 @@ test('an ordinary plural unit folds, and comes back for the page', () => {
   // `1 clove` and `3 cloves` of garlic make one line.
   [['cloves', 'clove'], ['bunches', 'bunch'], ['handfuls', 'handful'],
     ['slices', 'slice'], ['inches', 'inch'], ['stalks', 'stalk'],
-    ['x 400 g cans', 'x 400 g can']].forEach(function (pair) {
+    ['x 400 g cans', 'x 400 g can'], ['geese', 'goose']].forEach(function (pair) {
     assert.strictEqual(SL.foldUnit(pair[0]), pair[1], pair[0]);
     assert.strictEqual(SL.unitLabel(pair[1], 2), pair[0], pair[1]);
     assert.strictEqual(SL.unitLabel(pair[1], 1), pair[1], pair[1]);

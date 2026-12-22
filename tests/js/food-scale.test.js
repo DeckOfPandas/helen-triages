@@ -605,6 +605,32 @@ test('#1286: "one 8-inch cake" is one; two read "2 × 8-inch cakes"', () => {
   assert.strictEqual(reads(pie, 3), '3 pies');
 });
 
+test('#1561: whole birds and joints step 1, 2, 3 and take their own plurals', () => {
+  const one = (stem, rest) => yieldMode({ kind: 'count', base: 1, stem: stem, rest: rest || '',
+    invariable: false, singular: true, times: false, plus: false });
+  [['turkey', '', '2 turkeys'], ['goose', '', '2 geese'],
+    ['leg', ' of lamb', '2 legs of lamb']].forEach(([stem, rest, two]) => {
+    const mode = one(stem, rest);
+    assert.strictEqual(reads(mode, 1), '1 ' + stem + rest);
+    assert.strictEqual(reads(mode, press(mode, 1, 1)), two, `two of "1 ${stem}${rest}"`);
+    assert.strictEqual(press(mode, 1, 1, 2), 3, `${stem}: plus twice is three`);
+    assert.strictEqual(press(mode, 1, -1), 1, `${stem}: minus at one stays at one, never a half`);
+    assert.strictEqual(mode.clamp(1.4), 1, `${stem}: a typed 1.4 is one`);
+  });
+});
+
+test('#1561: two birds are a size each, and the item says birds', () => {
+  const NOUNS = ['turkey', 'goose', 'leg', 'crown'];
+  const two = foodScale.scaleAmount('1 (about 6 kg)', 2);
+  assert.strictEqual(two.text, '2 (about 6 kg each)');
+  assert.strictEqual(two.many, true, 'the item must be told to go plural');
+  [['whole turkey, jointed', 'whole turkeys, jointed'], ['fresh goose', 'fresh geese'],
+    ['bone-in leg of lamb', 'bone-in legs of lamb'],
+    ['cockerel crown (legs removed)', 'cockerel crowns (legs removed)']].forEach(([item, many]) => {
+    assert.strictEqual(foodScale.pluralItem(item, NOUNS), many);
+  });
+});
+
 test('#1286: a dozen stays a dozen -- "1 dozen" doubled is "2 dozen"', () => {
   // "dozen" is invariable: it takes no plural at two.
   const mode = yieldMode({ kind: 'count', base: 1, stem: 'dozen mince pies', rest: '',
