@@ -571,6 +571,17 @@ def test_every_protein_points_at_the_charts(cooking_methods):
     assert not missing, f"no chart_anchor for: {missing}"
 
 
+def test_every_protein_has_a_noun_for_a_sentence(cooking_methods):
+    """The line under a recipe's scaler ends "a different weight of {noun}."
+    (#1561). A missing noun raises nothing: the page reads "weight of ."."""
+    bad = {p: node.get("noun") for p, node in cooking_methods.items()
+           if not isinstance(node.get("noun"), str)
+           or not re.fullmatch(r"[a-z]+(?: [a-z]+)*", node["noun"])}
+    assert not bad, (
+        "every entry in _data/food/cooking_methods.yml needs a `noun:` in "
+        f"lowercase words, as it reads mid-sentence (\"turkey crown\"): {bad}")
+
+
 # --- the prose archive is the declaration of record (#400) -------------------
 # The group names, sourcing prose and outbound links live in
 # food/reference/cooking-methods-prose-archive.html, committed but not built,
