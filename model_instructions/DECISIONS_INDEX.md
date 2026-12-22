@@ -694,6 +694,7 @@ argument and the rules each field is read by.
 - 2026-10-04 · §10 · #1194 · a published drink's note must be a filled label-and-text pair.
 - undated · §10 · Undated — test_ingredient_notes_are_lowercase_fragments flags and never rewrites.
 - 2026-11-05 · §10 · #1462 · E6 — no downloadable _site artifact on PRs.
+- 2026-12-22 · §10 · the test-speed audit — CI is the whole gate for the live site; a push is preceded by the tests for what changed, and nothing more.
 - 2026-11-21 · §11 · every check that can run at ingest does, so its questions come with the batch.
 - 2026-08-12 · §11 · a heading lettering change applies to every heading on the whole site.
 - 2026-08-12 · §11 · #131 #128 · the CSS --modifier class naming is real BEM and stays; the full migration plan is not to be resurrected.

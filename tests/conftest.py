@@ -442,8 +442,8 @@ def _report_browser_skips(write, skipped):
     write("Not evidence about a real browser:", bold=True)
     write(f"  {n} browser smoke test{'s' if n != 1 else ''} skipped -- "
           f"{sorted(set(reasons))[0]}")
-    write("  Locally: sh scripts/browser/install.sh. CI installs no browser "
-          "until the workflow does (#1200).")
+    write("  Locally: sh scripts/browser/install.sh. CI installs Chromium "
+          "and runs these on every PR.")
 
 
 @pytest.fixture(scope="session")
