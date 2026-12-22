@@ -50,7 +50,7 @@
      kept by bird. */
   function methodHtml(method, kg, doneness, all, bird) {
     var oven = [].concat(method.oven).map(function (line) {
-      return "<span class='ct-oven-line'>" + line + "</span>";
+      return "<span class='ct-oven-line'>" + CS.keepUnits(line) + "</span>";
     }).join("");
     var temps = (CS.tempLines(TEMPS, method.temp_ref, doneness) || []).map(function (l) {
       return "<span class='ct-temp'>" +

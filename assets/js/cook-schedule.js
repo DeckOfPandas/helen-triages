@@ -295,9 +295,9 @@
   }
 
   /* "rest 15–20m", "rest 10m": a rest is short, so it reads in minutes. A
-     rest of 0 is a joint carved as it comes out: "carve straight away". */
+     rest of 0 is a joint carved as it comes out: "carve at once". */
   function restText(pair) {
-    if (pair[1] === 0) return "carve straight away";
+    if (pair[1] === 0) return "carve at once";
     return "rest " + (pair[0] === pair[1] ? pair[0] : pair[0] + "–" + pair[1]) + "m";
   }
 
@@ -306,6 +306,13 @@
     return span(lo, hi).split(" – ").map(function (half) {
       return "<span class='ct-t'>" + half + "</span>";
     }).join(" – ");
+  }
+
+  /* A range and its unit never part: "20–30 min", "4.5–5 kg". A word joiner
+     after a range's dash stops a break there. */
+  function keepUnits(text) {
+    return String(text).replace(/(\d)–(\d)/g, "$1–\u2060$2")
+      .replace(/(\d) (mins?|hrs?|hours?|kg|g)\b/g, "$1\u00a0$2");
   }
 
   /* The timing's separator: the space before the dot cannot break, so a
@@ -343,7 +350,7 @@
            restBit, rough].filter(Boolean).join(DOT)];
     }
     var band = bandNote(method, kg);
-    if (band) lines.push(band);
+    if (band) lines.push(keepUnits(band));
     return lines;
   }
 
@@ -380,6 +387,7 @@
     restFor: restFor,
     restText: restText,
     timingLines: timingLines,
+    keepUnits: keepUnits,
     levelsFor: levelsFor,
     proteinOrder: proteinOrder
   };

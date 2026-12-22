@@ -6,7 +6,7 @@
 #   carryover  the rise per way of cooking; the suite holds it to the two above
 #   tender / at_least / best   a single figure, not a doneness spectrum
 #   official   the line its chart draws: all | rolled | us_fish | none
-#   rest       minutes, per way of cooking or per bird; 0 is "carve straight away"
+#   rest       minutes, per way of cooking or per bird; 0 is "carve at once"
 #   chart_anchor   its chart's id on the charts page; chart_anchors, the id of
 #              a cut's own chart (wellington, rack, loin, tenderloin)
 # A ref is a dot-path to a node, optionally ending in a way of cooking:

@@ -5430,9 +5430,10 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   15–20m", then "rough guide" where the row's `confidence` is low (the page
   ships `confidence` for it). The rest is the temperature node's `rest`
   (minutes or a pair; a map by way of cooking or by bird); 0, the red-meat
-  low-then-blast joints, reads "carve straight away", and a node without
+  low-then-blast joints, reads "carve at once", and a node without
   one shows none. The space before each "·" cannot break, so a wrapped
-  line never starts with a dot. Start checking is
+  line never starts with a dot, and a range keeps its dash and its unit
+  (`keepUnits`) on oven and timing lines. Start checking is
   three quarters of the shortest main cook, unless the row sets
   `check_from` or `check_from_per_kg`; a relative row starts where its base
   does, times its percentage; a row's `then_` minutes are in the total,

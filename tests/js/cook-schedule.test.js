@@ -265,7 +265,7 @@ test('a row\'s rest comes from its temperature node, by way of cooking or by bir
   };
   assert.deepStrictEqual(CS.restFor(temps, 'beef.joint.hot_oven', 'beef'), [15, 20]);
   assert.strictEqual(CS.restText([15, 20]), 'rest 15–20m');
-  assert.strictEqual(CS.restText(CS.restFor(temps, 'beef.joint.low_then_blast', 'beef')), 'carve straight away');
+  assert.strictEqual(CS.restText(CS.restFor(temps, 'beef.joint.low_then_blast', 'beef')), 'carve at once');
   assert.deepStrictEqual(CS.restFor(temps, 'poultry.whole.hot_oven', 'turkey'), [30, 45]);
   assert.strictEqual(CS.restText(CS.restFor(temps, 'poultry.crown.hot_oven', 'chicken')), 'rest 15m');
   assert.deepStrictEqual(CS.restFor(temps, { breast: 'poultry.crown.hot_oven', legs: 'x' }, 'turkey'), [20, 20],
@@ -305,6 +305,13 @@ test('a timing line breaks only after a dot, never before one', () => {
   const html = CS.timingLines(LINE_TEMPS, row, 2, null, [row], 'beef')[0];
   assert.ok(!/ ·/.test(html), 'a plain space before a dot lets the line start with it');
   assert.strictEqual((html.match(/\u00a0· /g) || []).length, 3);
+});
+
+test('a number keeps its unit on oven and band lines', () => {
+  assert.strictEqual(CS.keepUnits('220°C fan, uncovered, for last 20–30 min'),
+    '220°C fan, uncovered, for last 20–\u206030\u00a0min');
+  assert.strictEqual(CS.keepUnits('timing measured on 4.5–5 kg birds'), 'timing measured on 4.5–\u20605\u00a0kg birds');
+  assert.strictEqual(CS.keepUnits('Legs: covered, 130°C fan for 1h'), 'Legs: covered, 130°C fan for 1h');
 });
 
 test('a jointed row puts the rest on its crown line', () => {

@@ -210,7 +210,7 @@ article.recipe .recipe-body-content .ct-methods {
 // temperatures and timing.
 .ct-method {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
   grid-template-areas: "outcome time" "name time" "oven time";
   column-gap: $space-lg;
   row-gap: $space-xs;
