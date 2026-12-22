@@ -422,6 +422,7 @@ def test_group_names_are_quoted(recipe):
 # publish gate, so this is a test and not only a written rule.
 # Ancestry, not dates, decides what the baseline exempts: a rebase rewrites
 # dates but not the shape of history.
+import functools
 import pathlib
 import subprocess
 
@@ -684,13 +685,44 @@ def _only_invisible_keys_changed(commit, relpath):
     return changed <= set(INVISIBLE_KEYS)
 
 
-def _rewritten_at(repo, rev, relpath):
+class _Blobs:
+    """One `git cat-file --batch` for a whole history walk.
+
+    A bulk move touches hundreds of files, and a `git show` per file version
+    was thousands of processes a walk.
+    """
+
+    def __init__(self, repo):
+        self.proc = subprocess.Popen(["git", "cat-file", "--batch"], cwd=repo,
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    def text(self, spec):
+        """The file at `rev:path`, or None where there is none.
+
+        Newlines are normalised as `text=True` does: some drafts were
+        committed with CRLF, and FRONT_MATTER matches `\\n` only.
+        """
+        self.proc.stdin.write(spec.encode() + b"\n")
+        self.proc.stdin.flush()
+        header = self.proc.stdout.readline().split()
+        if len(header) != 3 or header[1] != b"blob":
+            return None
+        body = self.proc.stdout.read(int(header[2]))
+        self.proc.stdout.read(1)
+        text = body.decode("utf-8", errors="replace")
+        return text.replace("\r\n", "\n").replace("\r", "\n")
+
+    def close(self):
+        self.proc.stdin.close()
+        self.proc.wait()
+
+
+def _rewritten_at(blobs, rev, relpath):
     """`meta.rewritten` for a file at a revision, or None if unreadable."""
-    result = subprocess.run(["git", "show", f"{rev}:{relpath}"],
-                            cwd=repo, capture_output=True, text=True)
-    if result.returncode != 0:
+    text = blobs.text(f"{rev}:{relpath}")
+    if text is None:
         return None
-    match = FRONT_MATTER.match(result.stdout)
+    match = FRONT_MATTER.match(text)
     if not match:
         return None
     try:
@@ -708,10 +740,24 @@ def _agent_claimed_rewrites(repo, pathspec, adjudicated=frozenset(), created_off
     ADJUDICATED_REWRITES. They are skipped HERE rather than filtered by the
     caller, so that the meta-test can ask this same function with an empty
     set and get the unfiltered truth.
+    """
+    walk = _claimed_rewrites(str(repo), _git_head(repo), pathspec, created_offends)
+    return [f"{sha[:8]}  {relpath}" for sha, relpath in walk
+            if sha[:8] not in adjudicated]
 
-    Narrowed with `-G` before doing any real work: only commits whose DIFF
-    touches a `rewritten:` line are candidates, so this stays a handful of
-    `git show` calls rather than a walk of the whole history.
+
+def _git_head(repo):
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo,
+                          capture_output=True, text=True).stdout.strip()
+
+
+@functools.lru_cache(maxsize=None)
+def _claimed_rewrites(repo, head, pathspec, created_offends):
+    """Every (sha, path) flip, unfiltered; one walk per repo, HEAD and question.
+
+    Keyed on HEAD so a test that commits to a throwaway repo walks it afresh.
+    Narrowed with `-G`: only commits whose DIFF touches a `rewritten:` line
+    are candidates.
     """
     shas = subprocess.run(
         ["git", "log", "--format=%H", f"--grep={AGENT_TRAILER}", "-i",
@@ -719,23 +765,32 @@ def _agent_claimed_rewrites(repo, pathspec, adjudicated=frozenset(), created_off
         cwd=repo, capture_output=True, text=True,
     ).stdout.split()
 
-    offenders = []
-    for sha in shas:
-        for relpath, before in _files_and_befores(repo, sha, pathspec, created_offends):
-            after = _rewritten_at(repo, sha, relpath)
-            if before is not True and before is not None and after is True:
-                if sha[:8] in adjudicated:
+    blobs = _Blobs(repo)
+    try:
+        flips = []
+        for sha in shas:
+            for relpath, source in _files_and_sources(repo, sha, pathspec):
+                # The parent is read only behind a `true`: most files in a
+                # candidate commit never say it.
+                if _rewritten_at(blobs, sha, relpath) is not True:
                     continue
-                offenders.append(f"{sha[:8]}  {relpath}")
-    return offenders
+                if source:
+                    before = _rewritten_at(blobs, f"{sha}^", source)
+                else:
+                    before = False if created_offends else None
+                if before is not True and before is not None:
+                    flips.append((sha, relpath))
+        return tuple(flips)
+    finally:
+        blobs.close()
 
 
-def _files_and_befores(repo, sha, pathspec, created_offends):
-    """Each .md the commit leaves in place, with `meta.rewritten` as it was
-    before (#1482): at the same path, or at the path it moved from -- a
-    rename, or a delete of the same filename in the same commit. A file with
-    no earlier self reads as False where `created_offends` (a drafts repo,
-    where an ingest never writes true) and None elsewhere (a promotion, whose
+def _files_and_sources(repo, sha, pathspec):
+    """Each .md the commit leaves in place, with the path its earlier self had
+    in the parent (#1482): the same path, or the path it moved from -- a
+    rename, or a delete of the same filename in the same commit. None where it
+    has no earlier self; the caller reads that as False in a drafts repo,
+    where an ingest never writes true, and None elsewhere (a promotion, whose
     source is in the other repo)."""
     lines = subprocess.run(
         ["git", "show", "--name-status", "-M", "--format=", sha, "--", pathspec],
@@ -749,16 +804,12 @@ def _files_and_befores(repo, sha, pathspec, created_offends):
         if not relpath.endswith(".md") or status == "D":
             continue
         if status.startswith("R"):
-            before = _rewritten_at(repo, f"{sha}^", row[1])
+            source = row[1]
         elif status == "A":
             source = deleted.get(pathlib.PurePosixPath(relpath).name)
-            if source:
-                before = _rewritten_at(repo, f"{sha}^", source)
-            else:
-                before = False if created_offends else None
         else:
-            before = _rewritten_at(repo, f"{sha}^", relpath)
-        out.append((relpath, before))
+            source = relpath
+        out.append((relpath, source))
     return out
 
 
