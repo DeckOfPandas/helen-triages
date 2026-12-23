@@ -53,7 +53,6 @@ module HelenTriages
       @fruit = fruit_vocabulary(site.data.dig("food", "scaling", "whole_fruit"))
 
       counted = 0
-      old_portions = {}
       COLLECTIONS.each do |key|
         next unless site.collections[key]
         site.collections[key].docs.each do |doc|
@@ -72,16 +71,11 @@ module HelenTriages
               site.data.dig("food", "scaling", "half_recipe"),
               site.data.dig("food", "scaling", "half_step_measures")
             )["ok"])
-          # What a recipe served before it moved to `makes:`, by slug, so a
-          # shortlist saved in portions can be read (MANUAL §8.9).
-          old = doc.data["old_portions"]
-          old_portions[doc.url.split("/").last] = old if old.is_a?(Integer) && doc.data["whole_recipes"]
           doc.data["shopping"] = shopping_for(doc)
           counted += 1
         end
       end
 
-      site.data["food"]["old_portions"] = old_portions
       Jekyll.logger.info "Shopping:", "read #{counted} food recipes"
     end
 
