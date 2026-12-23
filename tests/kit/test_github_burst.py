@@ -71,6 +71,7 @@ def test_each_form_of_creation_is_counted(guard, project, config, command):
 @pytest.mark.parametrize("command", [
     "sh scripts/gh-write.sh comment site 12 tmp/body.md",
     "sh scripts/gh-write.sh pr-body site 12 tmp/body.md",
+    "sh scripts/gh-write.sh issue-body site 12 tmp/body.md",
     "sh scripts/gh-write.sh issue-label site 12 bug",
     "sh scripts/gh-read.sh repos/o/site/pulls --each number,title",
     "sh scripts/gh-agent.sh issue list --repo o/site",
