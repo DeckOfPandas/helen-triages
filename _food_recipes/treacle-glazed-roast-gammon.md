@@ -8,7 +8,8 @@ meta:
 tagline: "A whole gammon joint poached in stout, then toasted with a sticky treacle glaze."
 source: "Adapted from Gordon Ramsay's Ultimate Cookery Course, Gordon Ramsay"
 source_type: book
-serves: "8"
+makes: "1 gammon joint"
+old_portions: 8
 prep_time: "10 mins"
 cook_time: "1¾–2½ hrs poaching, then 20–30 mins roasting"
 internal_temp_ref: ham.gammon.steamed_or_simmered

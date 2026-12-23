@@ -3,7 +3,8 @@ title: "Christmas Roast Turkey with Lemon, Parsley and Garlic"
 tagline: "This is not a dish you get to redo, but how fun to try it anyway."
 source: "Adapted from Christmas, Gordon Ramsay"
 source_type: book
-serves: "8–10"
+makes: "1 turkey"
+old_portions: 8
 prep_time: "30 mins"
 cook_time: "2 hrs 30 mins for a 5-kg bird"
 main_ingredients: ["turkey", "salted butter", "lemon", "fresh parsley", "garlic cloves", "streaky bacon", "bay leaves"]

@@ -717,7 +717,7 @@ argument and the rules each field is read by.
 - 2026-09-02 · §11 · the ingest envelope is an issue Helen pastes into the private repo herself, titled ingest: <slug> and labelled ingest.
 - 2026-10-19 · §11 · an ingest batch reaches Helen as one review page, with what her rulings settle counted rather than asked.
 - 2026-09-07 · §11 · pushing a branch and opening its PR need no ask, in all three repos.
-- 2026-09-08 · §11 · never sed, the whole tool, no safe form; guard-sed.py refuses any command that names it.
+- 2026-12-22 · §11 · sed and awk are ordinary commands — Helen: "given you run python3, it's a bit token to block sed and awk!" The container is the boundary, and the kit has no guard on either.
 - 2026-09-08 · §11 · every Claude session runs in its own worktree.
 - 2026-09-08 · §11 · #852 · a change that spans the public repo and a drafts repo merges drafts-first.
 - 2026-09-09 · §11 · an echo or printf never names a secret, the forms that cannot leak included; guard-token-expansion.py enforces it.
@@ -741,7 +741,6 @@ argument and the rules each field is read by.
 - 2026-11-07 · §11 · #1438 · the kit's guard-github-burst.py enforces the burst rule, with its 5-minute gap between creations.
 - 2026-09-15 · §11 · the account GitHub recorded is read off what a write returns, never assumed.
 - 2026-09-15 · §11 · a command that builds a path at run time gets a committed wrapper, not a prompt.
-- 2026-09-15 · §11 · never awk (nor gawk, mawk, nawk); guard-awk.py refuses them as command words.
 - 2026-09-15 · §11 · every Bash description says what the call reads or writes and where, because a prompt nobody reads guards nothing.
 - 2026-09-15 · §11 · a leading NAME=value before a command is refused by the hook, and committed wrappers make it unnecessary.
 - 2026-09-15 · §11 · an unquoted ( or ) in a Bash command is refused by the hook.

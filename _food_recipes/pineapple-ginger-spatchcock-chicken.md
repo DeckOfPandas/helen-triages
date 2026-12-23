@@ -3,7 +3,8 @@ title: "Pineapple and Ginger Spatchcock Chicken"
 tagline: "Pineapple and ginger instead of the normal pimento and Scotch bonnets in jerk, with Szechuan pepper because we all need to feel something."
 source: "Adapted from delicious. magazine"
 source_type: website
-serves: "6"
+makes: "1 chicken"
+old_portions: 6
 prep_time: "40 mins"
 cook_time: "45 mins"
 main_ingredients: ["whole chicken", "pineapple", "fresh ginger"]
@@ -14,7 +15,7 @@ tags: ["showstopper", "main", "knife and fork"]
 ingredient_groups:
   - name: "chicken"
     items:
-    - amount: "1.5 kg"
+    - amount: "1 (about 1.5 kg)"
       item: "whole chicken"
     - amount: "1"
       item: "pineapple (about 1 kg without the leaves), peeled"

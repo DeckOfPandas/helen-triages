@@ -3,7 +3,8 @@ title: "Indian Mutton Raan Roast"
 tagline: "Prep happens over days, but it's totally worth it."
 source: "Adapted from kitchenofdebjani.com, recipe Debjani Chatterjee Alam"
 source_type: website
-serves: "10"
+makes: "1 leg of mutton"
+old_portions: 10
 prep_time: "30 mins active, plus 20–32 hrs marinating"
 cook_time: "About 3 hrs"
 main_ingredients: ["mutton leg", "plain curd", "mustard oil", "ghee", "onions", "tomatoes", "garam masala powder", "black cardamom pod", "green cardamom pods", "star anise", "cinnamon sticks", "crispy fried onions"]
@@ -14,7 +15,7 @@ tags: ["showstopper", "fiddly and fun", "main", "knife and fork"]
 ingredient_groups:
   - name: "mutton"
     items:
-    - amount: "2.5 kg"
+    - amount: "1 (about 2.5 kg)"
       item: "mutton leg, whole and dressed"
   - name: "marination stage 1"
     items:

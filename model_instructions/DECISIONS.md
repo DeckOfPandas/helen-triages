@@ -563,8 +563,11 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `"1 leg of lamb"`; the weight stays in the ingredient's bracket. The scaler
   counts birds: *"if the user wants to cook two 6-kg birds then great. But if
   they want to cook a 7-kg bird, they need to look up the cooking time as
-  prompted."* Never half of one. Which recipes move is hers to choose; whether
-  a serving estimate appears at all is open on the issue.
+  prompted."* Never half of one. Which recipes move is hers to choose. A
+  sourced estimate for whole birds and crowns, "enough for about QQ–QQ
+  people", comes later, on the methods page and under the scaler; joints get
+  only the link to its per-person table. Neither is built until the figures
+  are sourced.
 - **2026-10-28 — `makes:` is written as a count of a named thing.** Helen:
   *"Make the test suite support our current design. 16 slices, 2 X-in cakes,
   9 biscuits."* The recipe page counts the thing made and the shopping list
@@ -1946,7 +1949,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   converts its saved numbers.** Helen: *"stored portions ÷ the recipe's old
   base portions, rounded to the nearest whole, minimum 1."* So a turkey for 8
   saved at 8 or 10 portions is one turkey, and at 16 is two. The same goes for
-  links and backups, a session's reading. The recipe carries `old_portions:`.
+  links and backups, a session's reading. The recipe carries `old_portions:`,
+  for now: *"record when it can be removed … so it doesn't stay in the front
+  matter for good."* From 1 July 2027, a session's date; MANUAL §8.9 has the
+  conditions and what goes with it.
 - **2026-12-17, #1521 — a link opens the page it was copied from, carries the
   cook list, and saves nothing until "keep these".** Helen: *"A link opens
   the page it was copied from."* and *"Read both &cooking= and &cook= in
@@ -4763,15 +4769,9 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   worktrees removed the collision. An ask is worth keeping only while the
   thing it guards against is still possible: put that question to any ask
   before proposing another. Merging did not move.
-- **2026-09-08 — never `sed`, the whole tool, no safe form;
-  `guard-sed.py` refuses any command that names it.** Helen's standing rule is
-  "never sed, ever". Her reason, confirmed that day: `sed -i` with a subtly
-  wrong regex silently corrupts a file, with none of the visible diff an Edit
-  call gives her to review, in a project of hand-curated content where that is
-  expensive to notice later. Python in a file does everything sed does. It is
-  a hook because a deny rule matches only a command's first word, so `sed` in
-  the middle of a pipeline walked past it. Deliberately not clever: it does
-  not try to tell a safe sed from an unsafe one.
+- **2026-12-22 — `sed` and `awk` are ordinary commands.** Helen: *"given you
+  run python3, it's a bit token to block sed and awk!"* The container is the
+  boundary, and the kit has no guard on either.
 - **2026-09-08 — every Claude session runs in its own worktree.** Helen:
   *"I'll run Claudes in worktrees going forwards."* `/workspace` is a bind
   mount of her checkout, so a session there has the branch moved under it by
@@ -4987,13 +4987,6 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   cover them. Hence `gh-write.sh` (three writes, a body under `tmp/`, base
   `main`, the three repos), `github-public-status.sh` and `check-link.sh`
   (#1431: one https URL or one localhost one, body to `/dev/null`).
-- **2026-09-15 — never `awk` (nor `gawk`, `mawk`, `nawk`); `guard-awk.py`
-  refuses them as command words.** Helen's README draft listed "Never `awk`
-  (same)" under "Never `sed`" and nothing enforced it. Asked whether she
-  should have a hook: *"I feel like I should"*. The reason is stronger than
-  sed's: awk is an interpreter whose program arrives inline, the opacity
-  refused for `python -c`, and inside it `print > "file"` writes, `system()`
-  runs anything and `gawk -i inplace` edits in place. Use Python in a file.
 - **2026-09-15 — every Bash `description` says what the call reads or writes
   and where, because a prompt nobody reads guards nothing.** Helen pasted back
   a prompt on an allow-listed wrapper and said she had *"stopped reading them
