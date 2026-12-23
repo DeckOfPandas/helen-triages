@@ -179,7 +179,7 @@
     var base = location.origin + location.pathname;
     var link = it.list ? share.link(base, it.list) :
       share.link(base, share.cookList(rows().map(function (row) {
-        return { recipe: row.recipe, portions: shop.count(row.recipe, row.portions), made: lists.hasMoved(row.recipe) };
+        return { recipe: row.recipe, portions: shop.count(row.recipe, row.portions) };
       }), 'cook lists'));
     HTF.listsShop.copy(shareBtn, link, announce);
   });
