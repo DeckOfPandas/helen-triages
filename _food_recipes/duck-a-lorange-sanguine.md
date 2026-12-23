@@ -3,7 +3,8 @@ title: "Duck À L'Orange Sanguine"
 tagline: "Makes the whole kitchen sticky, but who cares. Nice with braised chicory and fennel."
 source: "Adapted from delicious. magazine"
 source_type: website
-serves: "4"
+makes: "1 duck"
+old_portions: 4
 prep_time: "30 mins"
 cook_time: "1 hr 20 mins – 1 hr 40 mins, plus 20 mins resting"
 main_ingredients: ["whole duck", "blood oranges", "cavolo nero", "star anise", "white wine", "fresh thyme"]

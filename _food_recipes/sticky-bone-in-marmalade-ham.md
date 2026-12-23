@@ -3,7 +3,8 @@ title: "Sticky Bone-in Marmalade Ham"
 tagline: "Not just for Christmas in our house."
 source: "Adapted from Good Food, recipe John Torode"
 source_type: website
-serves: "10 with leftovers"
+makes: "1 ham"
+old_portions: 10
 prep_time: "30 mins"
 cook_time: "5 hrs 45 mins"
 internal_temp_ref: ham.gammon.steamed_or_simmered
@@ -13,8 +14,8 @@ star_ingredient: "pork"
 tags: ["festive", "make-ahead", "showstopper", "main", "knife and fork"]
 ingredient_groups:
   - items:
-    - amount: "1"
-      item: "raw gammon ham, smoked or unsmoked, approx 5–6 kg with bone in"
+    - amount: "1 (about 5–6 kg)"
+      item: "raw bone-in gammon ham, smoked or unsmoked"
     - amount: "454 g"
       item: jar good quality orange marmalade
     - amount: "300 g"

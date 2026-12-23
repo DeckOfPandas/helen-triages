@@ -563,8 +563,11 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `"1 leg of lamb"`; the weight stays in the ingredient's bracket. The scaler
   counts birds: *"if the user wants to cook two 6-kg birds then great. But if
   they want to cook a 7-kg bird, they need to look up the cooking time as
-  prompted."* Never half of one. Which recipes move is hers to choose; whether
-  a serving estimate appears at all is open on the issue.
+  prompted."* Never half of one. Which recipes move is hers to choose. A
+  sourced estimate for whole birds and crowns, "enough for about QQ–QQ
+  people", comes later, on the methods page and under the scaler; joints get
+  only the link to its per-person table. Neither is built until the figures
+  are sourced.
 - **2026-10-28 — `makes:` is written as a count of a named thing.** Helen:
   *"Make the test suite support our current design. 16 slices, 2 X-in cakes,
   9 biscuits."* The recipe page counts the thing made and the shopping list
@@ -1946,7 +1949,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   converts its saved numbers.** Helen: *"stored portions ÷ the recipe's old
   base portions, rounded to the nearest whole, minimum 1."* So a turkey for 8
   saved at 8 or 10 portions is one turkey, and at 16 is two. The same goes for
-  links and backups, a session's reading. The recipe carries `old_portions:`.
+  links and backups, a session's reading. The recipe carries `old_portions:`,
+  for now: *"record when it can be removed … so it doesn't stay in the front
+  matter for good."* From 1 July 2027, a session's date; MANUAL §8.9 has the
+  conditions and what goes with it.
 - **2026-12-17, #1521 — a link opens the page it was copied from, carries the
   cook list, and saves nothing until "keep these".** Helen: *"A link opens
   the page it was copied from."* and *"Read both &cooking= and &cook= in
