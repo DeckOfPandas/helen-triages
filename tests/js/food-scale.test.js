@@ -620,12 +620,13 @@ test('#1561: whole birds and joints step 1, 2, 3 and take their own plurals', ()
 });
 
 test('#1561: two birds are a size each, and the item says birds', () => {
-  const NOUNS = ['turkey', 'goose', 'leg', 'crown'];
+  const NOUNS = ['turkey', 'goose', 'leg', 'crown', 'ham'];
   const two = foodScale.scaleAmount('1 (about 6 kg)', 2);
   assert.strictEqual(two.text, '2 (about 6 kg each)');
   assert.strictEqual(two.many, true, 'the item must be told to go plural');
   [['whole turkey, jointed', 'whole turkeys, jointed'], ['fresh goose', 'fresh geese'],
     ['bone-in leg of lamb', 'bone-in legs of lamb'],
+    ['raw bone-in gammon ham, smoked or unsmoked', 'raw bone-in gammon hams, smoked or unsmoked'],
     ['cockerel crown (legs removed)', 'cockerel crowns (legs removed)']].forEach(([item, many]) => {
     assert.strictEqual(foodScale.pluralItem(item, NOUNS), many);
   });
