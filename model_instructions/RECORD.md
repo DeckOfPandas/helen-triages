@@ -332,7 +332,7 @@ A single bad bake is not enough. Check first: probe off-centre or near bone, fol
 
 ## 9. Reference list for the page
 
-Every entry was opened on or before 17 December 2026, except M31–M33: their figures were read through a web search on 23 December 2026, not on the pages themselves. † means check the title by eye before publishing.
+Every entry was opened on or before 17 December 2026, except M31–M33, opened on 23 December 2026. † means check the title by eye before publishing.
 
 ### Safety
 
@@ -394,6 +394,6 @@ Every entry was opened on or before 17 December 2026, except M31–M33: their fi
 - M17. River Cottage. *Slow-Roast Beef Brisket.* https://rivercottage.net/recipes/slow-roast-beef-brisket-with-potatoes-and-onions/
 - M18. Knepp. *Venison Haunch Roast with Juniper & Orange Sauce.* https://knepp.co.uk/recipes/venison-haunch-roast-with-juniper-orange-sauce/
 - M19. Monahan's Seafood. *"The Canadian Rule," Explained.* 2010. https://monahansseafood.com/the-canadian-rule-explained/
-- M31. Rose Fooks, GoodTo. *How to cook turkey crown.*† https://goodto.com/food/how-to/how-to-cook-turkey-crown-566585
-- M32. KellyBronze, on Abel & Cole. *Organic KellyBronze Turkey Crown, Large.*† https://www.abelandcole.co.uk/frozen-turkey-crown-large-organic
-- M33. Primavera Kitchen. *Easy Roasted Turkey Leg.*† https://www.primaverakitchen.com/easy-roasted-turkey-leg/
+- M31. Rose Fooks, GoodTo. *How to cook turkey crown.* https://goodto.com/food/how-to/how-to-cook-turkey-crown-566585
+- M32. KellyBronze, on Abel & Cole. *Organic KellyBronze Turkey Crown, Large.* https://www.abelandcole.co.uk/frozen-turkey-crown-large-organic
+- M33. Olivia Ribas, Primavera Kitchen. *Turkey Leg Recipe: Juicy Roasted Leg Quarters, Crispy Skin.* https://www.primaverakitchen.com/easy-roasted-turkey-leg/
