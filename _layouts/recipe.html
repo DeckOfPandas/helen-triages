@@ -340,7 +340,7 @@ layout: default
       <p class="recipe-cost"></p>
     </div>
     <script type="application/json" id="recipe-cost-data">
-{"per":{% if page.whole_recipes %}1{% elsif page.portions %}{{ page.portions }}{% else %}0{% endif %},"batch":{% if page.whole_recipes %}true{% else %}false{% endif %},"units":{{ site.data.food.costs.units | jsonify }},"wholeMeasures":{{ site.data.food.scaling.half_step_measures | concat: site.data.food.scaling.half_step_counts | jsonify }},"quarterMeasures":{{ site.data.food.scaling.quarter_step_measures | jsonify }},"i":[
+{"per":{% if page.whole_recipes %}1{% elsif page.portions %}{{ page.portions }}{% else %}0{% endif %},"batch":{% if page.whole_recipes %}true{% else %}false{% endif %},"made":{{ page.made | jsonify }},"nouns":{{ site.data.food.scaling.count_nouns | jsonify }},"units":{{ site.data.food.costs.units | jsonify }},"wholeMeasures":{{ site.data.food.scaling.half_step_measures | concat: site.data.food.scaling.half_step_counts | jsonify }},"quarterMeasures":{{ site.data.food.scaling.quarter_step_measures | jsonify }},"i":[
 {%- for ing in page.shopping -%}
 {% unless forloop.first %},{% endunless %}{"a":{{ ing.amount | jsonify }},"n":{{ ing.name | jsonify }},"s":{{ ing.aisle | jsonify }}{% if ing.parts %},"pt":{{ ing.parts | jsonify }}{% endif %}{% if ing.fruit %},"f":{{ ing.fruit | jsonify }},"c":{{ ing.count | jsonify }}{% endif %}{% if ing.pointer %},"x":true{% endif %}{% if ing.rate %},"r":{{ ing.rate | jsonify }}{% endif %}}
 {%- endfor -%}

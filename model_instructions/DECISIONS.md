@@ -1574,7 +1574,8 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   price stays one figure, and a "from" figure has no mean. And: *"Let's use
   the same language on both sites: "Roughly X a [glass] in ingredients."
   swapping glass for portion on the food site."* A `makes:` recipe still says
-  "a batch" (her choice, asked).
+  "a batch" (her choice, asked), unless it makes one bird or joint: that cost
+  is of the thing, "a gammon joint" (2026-12-23, #1561).
 - **2026-11-03, #1458 — each recipe page carries a cost line, local only, in
   the drink page's layout.** Helen: *"Please also add a cost line to each
   recipe page. Use the layout from the cocktails site -- the two horizontal

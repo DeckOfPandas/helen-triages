@@ -1619,8 +1619,9 @@ no price. DECISIONS §8.2.
   matcher without a build.
 - **Arithmetic**: `rowCost` in `food-shopping-list.js` multiplies each total
   by its unit's rate, or its family's, with a gram and a millilitre standing
-  in for each other. Unquantified lines and `free` units cost nothing. A
-  total it cannot reach makes the row unpriced, or "from £X" where part of
+  in for each other. A counted thing with no price each is priced by the
+  weight in its bracket: "1 (about 2 kg)" of gammon, sold by the kilo.
+  Unquantified lines and `free` units cost nothing. A total it cannot reach makes the row unpriced, or "from £X" where part of
   it was priced; never zero.
 - **What shows**: each row's price (`.shopping-list-price`), the total under
   the rows (`.shopping-list-total`, "roughly £M (£X–£Y)", or "from £X — n
@@ -1635,7 +1636,9 @@ no price. DECISIONS §8.2.
   otherwise after GOES WITH, above IF YOU LIKED THIS. "Roughly £M (£X–£Y) a
   portion in ingredients.", or "From £X a portion in ingredients, not
   counting n unpriced items (a, b and c)." naming each row it could not price
-  (`unpricedText`; `.recipe-footer`, `.recipe-cost`). The footer,
+  (`unpricedText`; `.recipe-footer`, `.recipe-cost`). A `makes:` recipe says
+  "a batch", or the one bird or joint it makes, "a gammon joint" (`costOf`,
+  by scaling.yml's `count_nouns`). The footer,
   `#recipe-cost-data` and `assets/js/recipe-cost.js` are all behind
   `site.show_costs`; the script calls `recipeCost`, the function the
   shortlist calls, and leaves the footer hidden, rules and all, where
