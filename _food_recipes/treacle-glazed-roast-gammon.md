@@ -10,7 +10,7 @@ source: "Adapted from Gordon Ramsay's Ultimate Cookery Course, Gordon Ramsay"
 source_type: book
 serves: "8"
 prep_time: "10 mins"
-cook_time: "soaking overnight, 1¾–2½ hrs poaching, then 25–30 mins roasting"
+cook_time: "1¾–2½ hrs poaching, then 20–30 mins roasting"
 internal_temp_ref: ham.gammon.steamed_or_simmered
 cooking_methods: ham
 main_ingredients: ["gammon", "stout", "dark brown treacle", "Dijon mustard", "light brown soft sugar", "whole cloves", "cinnamon stick", "bay leaves"]
@@ -20,7 +20,7 @@ ingredient_groups:
   - name: "gammon"
     items:
     - amount: "1 (about 2 kg)"
-      item: "unsmoked, boneless gammon joint, soaked overnight"
+      item: "boneless gammon joint, unsmoked"
     - amount: "1 large"
       item: "onion, peeled and roughly chopped"
     - amount: "1 large"
@@ -51,15 +51,21 @@ ingredient_groups:
 method_groups:
   - name: "gammon"
     steps:
-      - "Drain the gammon and place in a stockpot or large saucepan. Cover with cold water, and bring slowly to the boil, skimming off any froth and scum. Then lower the heat and simmer for a few mins before carefully pouring off the water along with any more froth and scum."
+      - "Most gammon needs no soaking. A traditional dry-cured ham, such as a York ham, gets an overnight soak in cold water."
+      - "Place the gammon in a stockpot or large saucepan. Cover with cold water, and bring slowly to the boil, skimming off any froth and scum. Then lower the heat and simmer for a few mins before carefully pouring off the water along with any more froth and scum."
       - "Add the onion, carrot, leek, cinnamon stick, bay leaves and peppercorns to the pot, then pour in the stout and top up with cold water until the gammon is fully submerged."
-      - "Simmer, partially covered, over a gentle heat until the centre reads [70°C](#doneness), about 1¾–2½ hrs (check from 1½), skimming off any scum as it cooks and topping up with boiling water if needed."
-      - "Remove the gammon from the pot and rest until cool enough to handle."
-      - "Peel the skin off, leaving an even 5 mm layer of fat, then score the fat in a criss-cross diamond pattern at 1.5-cm intervals, studding each diamond with a clove."
-      - "Transfer to a roasting tray."
+      - "Simmer, partially covered, over a gentle heat until the centre reads [70°C](#doneness), skimming off any scum as it cooks and topping up with boiling water if needed. Start checking from 1½ hours; expect 1¾–2½."
+      - "Remove the gammon from the pot."
   - name: "treacle glaze"
     steps:
-      - "Mix together all the glaze ingredients and brush half over the gammon. Roast at 170°C fan for 15 mins, then pour over the rest of the glaze and roast for a further 10–15 mins, basting every 5 mins. Remove from the oven, give the meat a final basting with the pan juices, and leave to rest before carving into thin slices."
+      - "Mix together all the glaze ingredients, then set aside."
+      - "Once the gammon is cool enough to handle, peel off the skin, leaving an even 5 mm layer of fat."
+      - "Heat the oven to 180°C fan."
+      - "Score the fat into 1.5-cm diamonds and stud each with a clove."
+      - "Sit the gammon in a roasting tin. Brush over a third of the glaze, pushing it into the cuts."
+      - step: "Roast uncovered for 20–30 mins, brushing on the rest of the glaze in one or two more coats, until caramelised and glossy."
+        note: "Glazing from fridge-cold? Reheat, covered, until steaming hot first: 30 mins of glazing won't get there."
+      - "Remove from the oven, give the meat a final basting with the pan juices, and leave to rest before carving into thin slices."
 method_short:
   - ""
 notes:
