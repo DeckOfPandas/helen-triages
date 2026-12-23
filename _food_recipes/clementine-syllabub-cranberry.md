@@ -57,28 +57,19 @@ ingredient_groups:
 method_groups:
   - name: "Cranberry and clementine compote (up to five days ahead)"
     steps:
-    - "Warm the juice, sugar and spices until the sugar dissolves."
-    - "Add the cranberries and simmer for 5–8 mins, until about half have burst."
-    - "Stir in the zest, take out the spices, and cool. It thickens a lot as it cools. If it's still loose, reduce for a few more mins so it doesn't bleed into the cream."
-  - name: "Syllabub base (at least an hour ahead, ideally the day before)"
+    - "Warm the juice, sugar and spices until the sugar dissolves. Add the cranberries and simmer for 5–8 mins, until about half have burst."
+    - "Stir in the zest, take out the spices and chill. If it's still loose once cold, reduce it for a few more mins."
+  - name: "Syllabub base and segments (the day before, or at least an hour ahead)"
     steps:
-    - "Stir the clementine zest into the wine, liqueur and lemon juice. Add sugar to taste. Cover and leave in the fridge to infuse for at least an hour, preferably 24."
-    - "Loosen a spoonful or two of the serving curd with a spoonful of the base, for topping. Cover and chill."
-  - name: "Clementine segments (up to a day ahead)"
+    - "Stir the clementine zest into the wine, liqueur and lemon juice, and add sugar to taste. Chill for at least an hour, ideally 24."
+    - "Peel and segment the zested clementines and the 5–6 extra ones. Keep in an airtight box in the fridge."
+  - name: "Syllabub (on the day, or the day before at a push)"
     steps:
-    - "Peel all the clementines, the zested ones too, and separate them into segments. Pick off loose pith but leave the membranes on."
-    - "Keep the segments raw, in an airtight box in the fridge. Set aside the best-looking ones for the top."
-  - name: "Rest of the syllabub (best just before serving, or the day before)"
-    steps:
-    - step: "Whisk the curd into the base until smooth (keeping the loosened topping curd back)."
-      note: "If needed, this will hold for 24 hours, but don't push it."
-    - step: "Pour in the cold cream and whisk slowly. Stop at soft, floppy peaks. Finish by hand."
+    - "Whisk the curd into the base until smooth. Pour in the cold cream and whisk slowly to soft peaks and no further. It goes grainy if over-whisked, so finish by hand."
   - name: "To serve"
     steps:
-    - step: "Spoon the compote into the bottom of the trifle bowl, keeping back a few whole cranberries for the top. Spoon the syllabub over it just before serving."
-    - "Add the segments, except the ones set aside, and stir in the rest of the curd save for the topping. Then fold everything through three or four times only, so the compote comes up through the cream in streaks and pockets."
-    - "Top with the reserved segments and cranberries, and the loosened curd topping."
-    - "Serve with brandy snaps or good shortbread."
+    - "Spoon the compote into the trifle bowl, then the syllabub, most of the segments and most of the serving curd. Fold three or four times only, to leave streaks."
+    - "Top with the rest of the segments and curd, and a few good cranberries. Serve with brandy snaps or good shortbread."
 method_short:
   - ""
 ---
