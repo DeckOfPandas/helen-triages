@@ -438,7 +438,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 #   2. move it in a commit of its own, quoting her grant in the message;
 #   3. move it before the next agent edit, or it covers that too.
 # Grants made on parallel branches need the merge commit with both behind it.
-BASELINE_COMMIT = "d8eb068d"   # whole birds, joints and the two gammons, Helen's grants; 444534bb and 716e219f behind it
+BASELINE_COMMIT = "feef142d"   # the Christmas batch and main's joints and gammons, Helen's grants; 7c06c636 and d8eb068d behind it
 AGENT_TRAILER = "co-authored-by: claude"
 
 
@@ -929,6 +929,12 @@ ADJUDICATED_REWRITES = {
             "4-promote/nigellas-spiced-orange-roast-turkey.md, 2026-12-21: "
             "Helen's own rewrite and flag, committed for her unchanged; "
             "covered by her standing grant under 026f3224."
+        ),
+        "d99e0959": (
+            "4-promote/ potatoes, sprouts and custard, 2026-12-23. Helen's own "
+            "recipes, pasted in; asked if they could be marked rewritten, she "
+            "said yes and asked for help with the wording, then proofread the "
+            "result. Asked, she granted this entry."
         ),
     },
     "_food_recipes": {
