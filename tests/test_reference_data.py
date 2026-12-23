@@ -938,6 +938,8 @@ NO_TEMPERATURE_BECAUSE = {
     "toad-in-the-hole": "sausages; pork.joint is loin and leg joints, "
                         "slow_cooked is whole shoulder and belly, and neither is "
                         "a thing you probe",
+    "cranberry-soy-glazed-cocktail-sausages": "cocktail sausages; too small to "
+                                              "probe, and no entry covers sausages",
 
     # A cut the data doesn't cover: each names a real gap in
     # internal_temperatures.yml.
