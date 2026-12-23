@@ -38,29 +38,6 @@
     display: none;
   }
 
-  // The shortlists' controls (#1521): the picker, the chevron beside a button
-  // while filling a list, the bar that says which, the note under the scaler,
-  // a row's grip, steps and ×, the overview's "+ new list" and "arrange", a
-  // list page's ▾ and its links either side, a shopping line's chevron (an
-  // open breakdown still prints) and the share and import boxes. The back
-  // link is on the furniture line, which prints nothing.
-  .shortlist-picker,
-  .btn-shortlist-more,
-  .shortlist-into-bar,
-  .recipe-lists-note,
-  .reorder-grip,
-  .shortlists-step,
-  .shortlists-remove,
-  .shortlists-overview-actions,
-  .shortlists-crumb-more,
-  .shortlists-menu,
-  .shortlists-pager,
-  .shopping-list-from-toggle,
-  .shortlists-share,
-  .shortlists-shared-actions {
-    display: none;
-  }
-
   // Badges are a browsing affordance, and the page being printed is already
   // chosen.
   .recipe-badges {
