@@ -332,3 +332,11 @@ test('the doneness buttons are only the levels the animal has', () => {
 test('proteinOrder is alphabetical by label', () => {
   assert.deepStrictEqual(CS.proteinOrder({ b: { label: 'Venison' }, a: { label: 'Beef' } }), ['a', 'b']);
 });
+
+test('a link fills in its weight, and a bad one is ignored', () => {
+  const at = (search) => CS.weightFrom(search, 0.3, 15);
+  assert.strictEqual(at('?protein=turkey&weight=5'), 5);
+  assert.strictEqual(at('?weight=3.5&protein=beef'), 3.5);
+  ['', '?protein=turkey', '?weight=', '?weight=big', '?weight=5kg', '?weight=-5',
+    '?weight=0.2', '?weight=16'].forEach((s) => assert.strictEqual(at(s), null, s));
+});

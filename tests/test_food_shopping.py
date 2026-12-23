@@ -238,3 +238,26 @@ def test_never_is_matched_on_the_whole_name_and_stays_short():
         "the `never` list has changed. Everything on it vanishes from every "
         "shopping list silently; adding to it is Helen's call, not a tidy-up."
     )
+
+
+# --- one bird's weight, for the calculator link --------------------------------
+
+def test_a_range_passes_its_lower_weight_to_the_calculator():
+    """`_plugins/food_weight.rb` (#1599): the low end, and only of one weighed thing."""
+    cases = {
+        "1 (about 5–5.5 kg)": "5", "1 (about 3.5–4.5 kg)": "3.5",
+        "1 (about 2 kg)": "2", "1 (6 kg)": "6",
+        "1.2 kg": None, "1 x 800 g": None, "4": None, "2 (about 3 kg)": None,
+        "1 (about 400 g)": None, "": None,
+    }
+    if shutil.which("ruby") is None:
+        if os.environ.get("CI"):
+            pytest.fail("No ruby in CI, so the weight reader is untested.")
+        pytest.skip("no ruby on this machine; the weight reader is Ruby")
+    script = ("require 'json'; require './_plugins/food_weight.rb'; "
+              "puts JSON.generate(ARGV.map { |a| HelenTriages::FoodWeight.low_kg("
+              "[{ 'items' => [{ 'amount' => a.dup.force_encoding('utf-8') }] }]) })")
+    result = subprocess.run(["ruby", "-e", script, *cases], cwd=ROOT,
+                            capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr[-2000:]
+    assert dict(zip(cases, json.loads(result.stdout))) == cases

@@ -72,6 +72,7 @@ module HelenTriages
               site.data.dig("food", "scaling", "half_step_measures")
             )["ok"])
           doc.data["shopping"] = shopping_for(doc)
+          doc.data["joint_kg"] = HelenTriages::FoodWeight.low_kg(doc.data["ingredient_groups"])
           counted += 1
         end
       end

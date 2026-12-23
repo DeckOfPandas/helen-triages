@@ -27,6 +27,15 @@
     return h + "h" + m + "m";
   }
 
+  /* The weight a link asks for (?weight=5), or null: missing, not a plain
+     number, or outside the box's own min and max. */
+  function weightFrom(search, min, max) {
+    var found = /[?&]weight=(\d+(?:\.\d+)?)(?:&|$)/.exec(search || "");
+    if (!found) return null;
+    var kg = parseFloat(found[1]);
+    return kg >= min && kg <= max ? kg : null;
+  }
+
   /* Compared AFTER rounding: 95 and 97 minutes are one answer. An en dash
      with a space each side, which is the string cook-timer.js splits on. */
   function span(lo, hi) {
@@ -387,7 +396,8 @@
     timingLines: timingLines,
     keepUnits: keepUnits,
     levelsFor: levelsFor,
-    proteinOrder: proteinOrder
+    proteinOrder: proteinOrder,
+    weightFrom: weightFrom
   };
 
   if (typeof module !== 'undefined' && module.exports) {

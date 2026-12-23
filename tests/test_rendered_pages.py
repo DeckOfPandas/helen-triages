@@ -275,16 +275,17 @@ def test_a_cut_with_its_own_chart_links_to_it(site):
 
 _WEIGHT_LINE = re.compile(
     r'class="recipe-scale-weight">See <a href="[^"]*/food/reference/cooking-methods-and-timings/'
-    r'\?protein=([a-z_-]+)">cooking methods and timings</a> to cook a different weight([^<]*)</p>')
+    r'\?protein=([a-z_-]+)(?:&amp;weight=([\d.]+))?">cooking methods and timings</a> to cook a different weight([^<]*)</p>')
 
 
 def test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler(site):
     """Every recipe whose `cooking_methods:` is a calculator entry says where
     to cook a different weight of that entry's `noun`; fish, which the page
-    lists but never weighs, and an unwired recipe say nothing (DECISIONS §5)."""
+    lists but never weighs, and an unwired recipe say nothing (DECISIONS §5).
+    One bird's weight goes with it, a range's low end (#1599)."""
     entries = yaml.safe_load(
         (ROOT / "_data" / "food" / "cooking_methods.yml").read_text(encoding="utf-8"))
-    checked = {"with": 0, "without": 0}
+    checked = {"with": 0, "without": 0, "ranges": 0}
     for md in sorted((ROOT / "_food_recipes").glob("*.md")):
         built = site / "food" / "recipes" / md.stem / "index.html"
         if not built.exists():
@@ -293,14 +294,19 @@ def test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler(site):
         found = _WEIGHT_LINE.findall(built.read_text(encoding="utf-8"))
         if fm.get("cooking_methods") in entries:
             entry = fm["cooking_methods"]
-            assert found == [(entry, f" of {entries[entry]['noun']}.")], (
-                f"{md.stem}: the line under the scaler should link ?protein={entry} and "
+            weighed = [str(i["amount"]) for g in fm.get("ingredient_groups") or []
+                       for i in g["items"] if isinstance(i, dict)
+                       and str(i.get("amount", "")).startswith("1 (") and "kg)" in i["amount"]]
+            low = weighed[0][3:].replace("about ", "").split("–")[0].split(" ")[0] if weighed else ""
+            checked["ranges"] += bool(weighed and "–" in weighed[0])
+            assert found == [(entry, low, f" of {entries[entry]['noun']}.")], (
+                f"{md.stem}: the line under the scaler should link ?protein={entry}, weight {low!r}, and "
                 f"end \"a different weight of {entries[entry]['noun']}.\"; it has {found}")
             checked["with"] += 1
         else:
             assert not found, f"{md.stem} links a weight it cannot look up: {found}"
             checked["without"] += 1
-    assert checked["with"] >= 10 and checked["without"] >= 10, checked
+    assert checked["with"] >= 10 and checked["without"] >= 10 and checked["ranges"], checked
 
 
 def test_exactly_one_level_is_marked_as_the_recipes_own(site):
