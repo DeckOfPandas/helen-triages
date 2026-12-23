@@ -5515,8 +5515,9 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   under its "Whole bird, roasting methods", one `shape: parts` row whose
   `parts` each get a time line (`CS.partTimes`): a rate at `weight_share` of
   the bird's weight (turkey's crown, at `carcass_shares.yml`'s
-  `crown_share`, rounded to 0.1 kg), a fixed total, or `lead_min`–`lead_max`
-  on the part before. The rest goes on the first part's line, and a part
+  `crown_share`), a fixed total, or `lead_min`–`lead_max`
+  on the part before. A part's `check_from` gives it its own "start checking
+  at" (turkey's legs, at 1h30m). The rest goes on the first part's line, and a part
   with low `confidence` says "rough guide". Each crown is its own WHAT choice (`chicken_crown` and
   so on), where the weight box is the crown's: one row, group "Crown,
   roasted", no method name. A row with `measured_on` adds "timing measured on

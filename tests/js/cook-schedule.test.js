@@ -197,18 +197,15 @@ test('a jointed bird gives each part its own out-at line, named by its key', () 
 });
 
 const TURKEY_JOINTED = { shape: 'parts', parts: [
-  { part: 'crown', weight_share: 0.67, rate_min: 20, rate_max: 20, flat_add: 70,
-    flat_add_over_kg: 4, flat_add_over: 90 },
-  { part: 'legs', when: 'in first', lead_min: 30, lead_max: 45 }] };
+  { part: 'crown', weight_share: 0.67, rate_min: 15, rate_max: 20, flat_add: 60, flat_add_max: 70 },
+  { part: 'legs', when: 'in first', check_from: 90, lead_min: 30, lead_max: 45 }] };
 
 test('a jointed turkey times its crown at two thirds of the bird\'s weight', () => {
   const [crown, legs] = CS.partTimes(TURKEY_JOINTED, 6, null, [TURKEY_JOINTED]);
-  assert.strictEqual(Math.round(crown.lo), 150, 'a 6 kg bird is a 4 kg crown: 20 × 4 + 70');
-  assert.deepStrictEqual([Math.round(legs.lo), Math.round(legs.hi)], [180, 195],
-    'the legs are the crown plus their 30–45 min head start');
-  assert.strictEqual(legs.check, null, 'only the crown has a check');
-  const big = CS.partTimes(TURKEY_JOINTED, 7.5, null, [TURKEY_JOINTED])[0];
-  assert.strictEqual(Math.round(big.lo), 20 * 5 + 90, 'past a 4 kg crown it adds 90');
+  assert.deepStrictEqual([crown.lo, crown.hi, crown.check].map(Math.round), [120, 150, 90],
+    'a 6 kg bird is a 4 kg crown: 15 × 4 + 60 to 20 × 4 + 70, checked at three quarters');
+  assert.deepStrictEqual([legs.lo, legs.hi, legs.check].map(Math.round), [150, 195, 90],
+    'the legs are the crown plus their 30–45 min head start, with a check of their own');
   assert.strictEqual(CS.resolve(TURKEY_JOINTED, 6, null, []).hi, legs.hi, 'the row lasts as long as its longest part');
 });
 
