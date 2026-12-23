@@ -65,7 +65,8 @@ method_groups:
       - "Sit the gammon in a roasting tin. Brush over a third of the glaze, pushing it into the cuts."
       - step: "Roast uncovered for 20–30 mins, brushing on the rest of the glaze in one or two more coats, until caramelised and glossy."
         note: "Glazing from fridge-cold? Reheat, covered, until steaming hot first: 30 mins of glazing won't get there."
-      - "Remove from the oven, give the meat a final basting with the pan juices, and leave to rest before carving into thin slices."
+      - "Remove from the oven and give the meat a final basting with the pan juices."
+      - "Rest for 10–15 mins before carving. Slice thinly."
 method_short:
   - ""
 notes:
