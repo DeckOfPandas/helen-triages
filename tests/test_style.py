@@ -1106,6 +1106,9 @@ def test_homemade_pastry_has_salt(recipe):
             continue
         items = [str(it.get("item", "")) if isinstance(it, dict) else str(it)
                  for it in (group.get("items") or [])]
+        # A pastry that is only a link is made, and salted, by its own recipe.
+        if items and all(re.fullmatch(r"\[[^\]]+\]\(\.\./[^)]+\)", it) for it in items):
+            continue
         has_salt = any(re.search(r"\bsalt\b", it, re.I) for it in items)
         assert has_salt, (
             f"{where(recipe)} has a homemade pastry group ({name!r}) with no "
