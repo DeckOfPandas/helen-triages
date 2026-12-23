@@ -5483,7 +5483,10 @@ way →" to the methods page at the recipe's `cooking_methods:` entry (a key in
 Where that entry is a key in `cooking_methods.yml` (never fish, which the
 page lists but does not weigh), a line under the scaler says "See cooking
 methods and timings to cook a different weight of turkey", linking to the same
-entry and ending in its `noun:`.
+entry and ending in its `noun:`. A line written `1 (about 5–5.5 kg)` adds
+`&weight=5`, the low end (`_plugins/food_weight.rb`); a bare weight adds
+nothing. `weightFrom` in `cook-schedule.js` ignores a weight that is not a
+number or is outside the box's own limits.
 
 **A step says its temperature one way**: "until the middle reads [42–44°C for
 medium rare]", the figure itself the link to `#doneness`, the level inside

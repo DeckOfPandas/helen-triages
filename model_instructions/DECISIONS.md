@@ -1033,6 +1033,11 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   weight of turkey", the entry's `noun:`: *""turkey" in my example should be
   replaced with whatever the feature protein is, just to be super clear!"*
   Lamb reads "lamb or mutton" and ham "ham or gammon". `test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler`.
+- **2026-12-23, #1599 — that link carries the bird's weight, the low end of a
+  range.** `1 (about 5–5.5 kg)` passes 5. The reason: a reader who doesn't
+  notice checks the meat too early, not too late. The box is filled in and
+  stays editable, with no extra text on the page. A weight that is missing,
+  not a number or outside the box's limits is ignored.
 - **2026-11-11 — numbers in prose: words up to ten, numerals from 11.**
   Helen: *"numbers up to ten in prose are written out, and numbers 11 and
   above are numerals. When numbers are behaving like "2 cm" or "5 g" then

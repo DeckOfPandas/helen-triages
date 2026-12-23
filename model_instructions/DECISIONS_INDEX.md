@@ -159,6 +159,7 @@ argument and the rules each field is read by.
 - 2026-11-05 · §5 · a scaled amount of one or less is singular: "½ bunch".
 - 2026-12-21 · §5 · a second measure goes in the amount's bracket, spoon first.
 - 2026-12-22 · §5 · #1561 · a protein the calculator weighs links to it under the scaler.
+- 2026-12-23 · §5 · #1599 · that link carries the bird's weight, the low end of a range.
 - 2026-11-11 · §5 · numbers in prose: words up to ten, numerals from 11.
 - 2026-11-11 · §5 · a time straight after its verb takes "for".
 - undated · §5 · Undated — "180°C fan" is correct and is not a conversion; what is banned is a second, conventional-oven temperature beside it, and gas marks always.

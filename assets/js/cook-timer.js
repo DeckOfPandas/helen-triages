@@ -160,6 +160,10 @@
   if (wanted === "fish" || wanted === FISH_KEY) els.protein.value = FISH_KEY;
   else if (wanted && METHODS[wanted]) els.protein.value = wanted;
 
+  /* ?weight=5 from a recipe's line under the scaler; still editable. */
+  var asked = CS.weightFrom(location.search, parseFloat(els.weight.min), parseFloat(els.weight.max));
+  if (asked !== null) els.weight.value = asked;
+
   els.doneness.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-level]");
     if (!b) return;
