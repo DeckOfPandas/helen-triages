@@ -22,6 +22,7 @@ method:
   - "Heat the orange juice with the sugar."
   - "When it boils, add the cranberries."
   - "Simmer until soft but still holding their shape — about 5 mins for frozen cranberries, 8–10 mins for fresh. Some will pop, lovely."
+  - "Take off the heat and stir in the orange zest."
 method_short:
   - ""
 notes:
