@@ -8,6 +8,7 @@
 #   sh scripts/gh-write.sh pr-body      <repo> <number> tmp/<body>.md
 #   sh scripts/gh-write.sh comment      <repo> <number> tmp/<body>.md
 #   sh scripts/gh-write.sh issue-create <repo> "<title>" tmp/<body>.md [<label>]
+#   sh scripts/gh-write.sh issue-body   <repo> <number> tmp/<body>.md
 #   sh scripts/gh-write.sh issue-label  <repo> <number> <label>
 #   sh scripts/gh-write.sh label-create <repo> <label> <rrggbb>
 #
@@ -28,7 +29,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 . "$here/_github_conf.sh"
 load_conf
 
-usage="usage: sh scripts/gh-write.sh pr-create <repo> <branch> \"<title>\" tmp/<body>.md | pr-body <repo> <number> tmp/<body>.md | comment <repo> <number> tmp/<body>.md | issue-create <repo> \"<title>\" tmp/<body>.md [<label>] | issue-label <repo> <number> <label> | label-create <repo> <label> <rrggbb>"
+usage="usage: sh scripts/gh-write.sh pr-create <repo> <branch> \"<title>\" tmp/<body>.md | pr-body <repo> <number> tmp/<body>.md | comment <repo> <number> tmp/<body>.md | issue-create <repo> \"<title>\" tmp/<body>.md [<label>] | issue-body <repo> <number> tmp/<body>.md | issue-label <repo> <number> <label> | label-create <repo> <label> <rrggbb>"
 
 check_label() {
   case "$1" in
@@ -144,6 +145,16 @@ case "$action" in
         -f "title=$2" -F "body=@$3" \
         --jq '[.number, .html_url, .user.login] | @tsv'
     fi
+    ;;
+  issue-body)
+    # Replaces the whole body; GitHub keeps the old one in the edit history.
+    [ "$#" -eq 3 ] || refuse "$usage"
+    check_issue_repo "$1"
+    check_number "$2"
+    check_body "$3"
+    set -- sh "$here/gh-agent.sh" api --method PATCH "repos/$GH_OWNER/$1/issues/$2" \
+      -F "body=@$3" \
+      --jq '[.number, .html_url, .user.login, .state] | @tsv'
     ;;
   issue-label)
     [ "$#" -eq 3 ] || refuse "$usage"
