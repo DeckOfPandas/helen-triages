@@ -11,8 +11,8 @@ source_type: book
 makes: "1 turkey"
 old_portions: 8
 prep_time: "45 mins, plus brining and drying"
-cook_time: "3–3¼ hrs for a 6-kg bird, the legs going in 30–45 mins before the crown"
-main_ingredients: ["turkey", "orange", "fresh ginger", "star anise", "allspice berries", "caraway seeds", "white mustard seeds", "parsley", "goose fat"]
+cook_time: "2½–3¼ hrs for a 6-kg bird, the legs going in 30–45 mins before the crown"
+main_ingredients: ["turkey", "orange", "fresh ginger", "star anise", "allspice berries", "caraway seeds", "white mustard seeds", "goose fat"]
 star_ingredient: "poultry"
 internal_temp_ref: poultry.whole
 temp_this_recipe: hot_oven
@@ -84,7 +84,7 @@ method_groups:
     steps:
     - "Take the pieces out of the fridge an hour before they go in. Heat the oven to 170°C fan."
     - "Put the crown and legs in separate tins, with a splash of water in each so the sugary drippings don't burn."
-    - "Brush the legs with some of the goose fat and roast them for 30–45 mins. Then brush the crown and put it in too, for about 2½ hours. Baste both regularly."
+    - "Brush the legs with some of the goose fat, cover them with foil and roast for 30–45 mins. Then brush the crown and put it in too, for 2–2½ hours, checking from 1½. Baste regularly, and take the foil off the legs for the last hour."
     - step: "About 30 mins before the crown is due out, turn the oven up to 180°C fan. Melt the maple syrup into the remaining goose fat over a low heat, and paint it on both."
       note: "The glaze darkens quickly. Tent with foil if it browns too early."
     - "Take each out when it's ready: the crown when the breast reads [68°C](#doneness), the legs at [75°C](#doneness) or more, best at 79–82°C."
