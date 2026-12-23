@@ -70,7 +70,7 @@ ingredient_groups:
       item: "crispy fried onions (piyaj beresta)"
     - amount: "50 ml"
       item: mustard oil
-  - name: "pan sauce"
+  - name: "roasting tin"
     items:
     - amount: "1 tbsp"
       item: ginger paste
@@ -95,7 +95,7 @@ method_groups:
       - "Apply to the mutton leg thoroughly, working it into the slits. Cover with cling film and put it in the fridge overnight, or up to 24 hours."
   - name: "Marination stage 2 (8 hrs before roasting)"
     steps:
-      - "Mix the plain curd, coriander powder, cumin powder, turmeric powder, garam masala powder, sugar, salt, crispy fried onions and mustard oil."
+      - "Mix the plain curd, ginger paste, garlic paste, coriander powder, cumin powder, turmeric powder, garam masala powder, sugar, salt, crispy fried onions and mustard oil."
       - "Apply half to the mutton leg, working it into the slits, and return to the fridge for 8 hours. Keep the remaining marinade in the fridge too."
   - name: "Before roasting"
     steps:

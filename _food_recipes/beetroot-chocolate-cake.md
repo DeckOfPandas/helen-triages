@@ -28,7 +28,7 @@ ingredient_groups:
     - amount: "1 heaped tsp"
       item: baking powder
     - amount: "3 tbsp"
-      item: cocoa powder, 100& cacao
+      item: cocoa powder, 100% cacao
     - item: "crème fraîche or double cream, to serve"
 method:
   - "Melt the chocolate in a bain-marie, then pour in the hot cocoa."

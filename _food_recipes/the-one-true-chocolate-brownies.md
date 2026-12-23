@@ -5,7 +5,7 @@ source: "Adapted from Green & Black's recipe book"
 source_type: book
 makes: "1 edge-brownie tin, the one I made James buy me"
 prep_time: "10 mins"
-cook_time: "20–25 mins"
+cook_time: "25–30 mins"
 main_ingredients: ["dark chocolate", "unsalted butter", "eggs", "golden granulated sugar", "plain flour"]
 star_ingredient: "chocolate"
 tags: ["bakes", "sweet treat"]
@@ -26,6 +26,7 @@ ingredient_groups:
     - amount: "1 tsp"
       item: "salt, to taste"
       note: "don't be shy with the salt"
+    - item: "add-ins of choice, such as cherries, toffees, miniature heroes"
 method:
   - Melt the chocolate over a bain-marie, then stir in the butter until totally melted and glossy.
   - "Beat the eggs, sugar and vanilla extract together until pale, thick and doubled in volume."
@@ -41,7 +42,7 @@ method_short:
        * Eggs 5, sugar 450, vanilla 2 tsp
     * Egg into chocolate
     * Flour 200, salt 1 tsp
-    * Bake 160°C fan 20–25 mins until just cracked and doesn't wobble
+    * Bake 160°C fan 25–30 mins until just cracked and doesn't wobble
     * Cool in the tin >30 mins
 meta:
   made_before: true

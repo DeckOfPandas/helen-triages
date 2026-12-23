@@ -18,6 +18,8 @@ ingredient_groups:
       item: cocoa powder, 100% cacao
     - amount: "8 large"
       item: egg whites
+    - amount: "1 pinch"
+      item: cream of tartar
     - amount: "60 g"
       item: golden caster sugar
 method:
@@ -25,7 +27,7 @@ method:
   - "Wipe the insides of the ramekins upwards with melted salted butter to encourage the soufflés to rise."
   - "Sugar the ramekins by holding each sideways over another one and rotate it until all the sides are coated, knocking off any excess."
   - "Mix the cocoa with 150 ml cold water in a saucepan, then bring to the boil while stirring continuously, boil for 10 seconds, then stir into the melted chocolate."
-  - step: Whisk the egg whites with a tiny pinch of cream of tartar until soft peaks form.
+  - step: Whisk the egg whites with a tiny pinch of cream of tartar until soft peaks form, then whisk in the caster sugar.
     note: "Even a trace of fat will stop the whites whipping up, so wipe the bowl out with lemon juice, then let it air-dry."
   - step: "Using a clean metal spoon, add a blob of egg white to the chocolate mixture and stir well to loosen it, then fold in the rest of the egg whites carefully."
     note: "It's better to undermix than overmix when folding in the egg whites — streaks don't matter."

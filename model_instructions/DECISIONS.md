@@ -619,7 +619,9 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   joins it from the method.** Helen: *"We shouldn't list incidentals. We can
   trust the cook."* The one exception is a source with no ingredient list at
   all. (Replaces 2026-10-08's "an ingredient the method names with a quantity
-  joins the list".)
+  joins the list".) On published recipes too (2026-12-23, #1550): *"We don't
+  need to list things like water, salt, normal oils etc that appear in
+  prose."* Anything else the method names and the list lacks is put to her.
 - **2026-10-10, #1356 — a fat or flour the source lists only for the tin or
   the pan is kept and flagged `incidental: true`, at every ingest.** Put to
   Helen as one reading of #1356: *"Yes, your interpretation of #1356 is

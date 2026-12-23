@@ -38,7 +38,6 @@ ingredient_groups:
       item: grated fresh ginger
     - amount: "½ tsp"
       item: dark brown soft sugar
-    - item: greens like broccoli and pak choi
 method:
   - step: "Combine the marinade ingredients with 2 tbsp water in a large bowl. Pour half of the marinade into a smaller bowl, then add the salmon to the large bowl. Coat thoroughly."
     note: "Large bowl = raw fish-ed bowl, small bowl = clean bowl."
