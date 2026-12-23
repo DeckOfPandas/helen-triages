@@ -227,7 +227,7 @@ Soak only traditional dry-cured hams such as York: 24-48 hours in cold water.
 | Turkey, roasting bag | **160 fan**, 20-24 min/kg for 4.5-5.5 kg | Change | Medium-high |
 | Turkey, low and slow | **145 fan minimum**, unstuffed, 38-50 min/kg | Change | Medium |
 | Turkey, spatchcocked | 210 fan, **13-16 min/kg, 5-6.5 kg birds only** | Change | Medium |
-| Turkey crown | 170 fan, 20 min/kg + 70 up to 4 kg, + 90 above | New | Medium |
+| Turkey crown | 170 fan, **15 min/kg + 60 to 20 min/kg + 70**, at every weight | Change | Medium |
 
 Rest a chicken 15 minutes and a turkey 30-45. Stuffing needs its own 70 for 2 minutes at the centre: allow 30 minutes extra, or bake it separately.
 
@@ -332,7 +332,7 @@ A single bad bake is not enough. Check first: probe off-centre or near bone, fol
 
 ## 9. Reference list for the page
 
-Every entry was opened on or before 17 December 2026. † means check the title by eye before publishing.
+Every entry was opened on or before 17 December 2026, except M31–M33: their figures were read through a web search on 23 December 2026, not on the pages themselves. † means check the title by eye before publishing.
 
 ### Safety
 
@@ -394,3 +394,6 @@ Every entry was opened on or before 17 December 2026. † means check the title 
 - M17. River Cottage. *Slow-Roast Beef Brisket.* https://rivercottage.net/recipes/slow-roast-beef-brisket-with-potatoes-and-onions/
 - M18. Knepp. *Venison Haunch Roast with Juniper & Orange Sauce.* https://knepp.co.uk/recipes/venison-haunch-roast-with-juniper-orange-sauce/
 - M19. Monahan's Seafood. *"The Canadian Rule," Explained.* 2010. https://monahansseafood.com/the-canadian-rule-explained/
+- M31. Rose Fooks, GoodTo. *How to cook turkey crown.*† https://goodto.com/food/how-to/how-to-cook-turkey-crown-566585
+- M32. KellyBronze, on Abel & Cole. *Organic KellyBronze Turkey Crown, Large.*† https://www.abelandcole.co.uk/frozen-turkey-crown-large-organic
+- M33. Primavera Kitchen. *Easy Roasted Turkey Leg.*† https://www.primaverakitchen.com/easy-roasted-turkey-leg/

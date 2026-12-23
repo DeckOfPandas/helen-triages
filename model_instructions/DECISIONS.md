@@ -6350,12 +6350,21 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   turkey crown read the box as the crown's weight beside rows reading it as
   the bird's, *"which makes no sense."* Chicken, turkey, duck and goose crowns
   each get one row, reading "out at …" with no "breast". A jointed crown is
-  two thirds of the bird (`carcass_shares.yml`, W1–W3), rounded to 0.1 kg, so
-  a 6 kg turkey is a 4 kg crown and stays below the 4 kg step. The turkey
+  two thirds of the bird (`carcass_shares.yml`, W1–W3). The turkey
   crown checks at three quarters of its time, not a fixed 90 min. A timing
   measured on a band of weights names the band when the weight is outside
   it, and keeps its times.
   `test_no_method_takes_the_crown_off_a_roasting_bird`.
+- **2026-12-23 — a turkey crown's time is a range between two straight lines,
+  with no weight threshold.** Helen: *"I understand the 4kg cliff edge for the
+  crown cooking time, but that doesn't feel right."* The shortest is 15 min/kg
+  + 60 (GoodTo, M31), the longest 20 min/kg + 70 (British Turkey, M12), whose
+  + 90 above 4 kg is dropped on purpose. This replaces the part of the
+  2026-12-20 crown entry about rounding the crown to 0.1 kg and staying below
+  the 4 kg step. The legs keep their head start, go in covered with foil and
+  have their own check, at 1h30m.
+  `test_a_turkey_crowns_time_rises_smoothly_with_the_bird`,
+  `test_no_method_has_a_weight_threshold`.
 - **2026-12-18 — Kitchen Notes' equilibrium brine has a calculator, in half-gram
   steps.** Helen: *"I have good scales."* The formula and worked example stay
   in the page's text, so it works with JavaScript off.
