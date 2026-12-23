@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "The cake is already sticky and dense, but then adding the treacle topping to it is ridiculous."
 source: "Henry"
 source_type: person
