@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "A turkey brined with orange and whole spices."
 source: "Adapted from Nigella Christmas, Nigella Lawson"
 source_type: book
