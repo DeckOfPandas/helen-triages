@@ -42,6 +42,7 @@
   // "Roughly £4.09 (£2.26–£5.91) a portion in ingredients.", the drink page's
   // sentence; "From £1.43 a batch in ingredients, not counting 1 unpriced
   // item (cockerel carcass)." where some line could not be priced (#1486).
+  // One whole bird or joint is named: "a gammon joint".
   var figure = each.text.replace(/^from /, '');
   var missing = HTF.foodShoppingList.unpricedText(each);
   line.textContent = '';
@@ -51,6 +52,7 @@
   span.textContent = figure;
   line.appendChild(span);
   line.appendChild(document.createTextNode(
-    (data.batch ? ' a batch' : ' a portion') + ' in ingredients' + missing + '.'));
+    ' ' + HTF.foodShoppingList.costOf(data.batch, data.made, data.nouns) +
+    ' in ingredients' + missing + '.'));
   footer.hidden = false;
 })();

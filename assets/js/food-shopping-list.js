@@ -342,9 +342,10 @@
   /* What one row's totals cost (#1458). `rate` is GBP per base unit; `units`
      maps a unit to [family, factor] (_data/food/costs.yml). A unit the rate
      names itself wins; otherwise its family's rate, a weight and a volume
-     standing in for each other at 1 g to 1 ml. Unquantified lines cost
-     nothing, as on the cocktail list. Returns null where nothing could be
-     priced, with `unpriced` saying whether something should have been. */
+     standing in for each other at 1 g to 1 ml. A total with no rate is priced
+     by its bracket: "1 (about 2 kg)" of a thing sold by the kilo. Unquantified
+     lines cost nothing. Returns null where nothing could be priced, with
+     `unpriced` saying whether something should have been. */
   function rowCost(totals, rate, units) {
     var min = 0;
     var max = 0;
@@ -352,23 +353,33 @@
     var unpriced = false;
     if (rate && rate.free) return { min: 0, max: 0, partial: false, free: true };
 
+    // GBP for one of a unit, as [low, high]; null where the rate has none.
+    function perOne(unit) {
+      if (!rate) return null;
+      if (rate[unit]) return rate[unit];
+      var spec = units[unit] || packUnit(unit);
+      if (!spec) return null;
+      var per = rate[spec[0]] ||
+        (spec[0] === 'g' ? rate.ml : null) ||
+        (spec[0] === 'ml' ? rate.g : null);
+      return per ? [per[0] * spec[1], per[1] * spec[1]] : null;
+    }
+
     totals.forEach(function (t) {
-      var spec = units[t.unit] || packUnit(t.unit);
-      var family = spec ? spec[0] : null;
-      if (family === 'free') return;
-      var per = null;
-      var factor = 1;
-      if (rate && rate[t.unit]) {
-        per = rate[t.unit];
-      } else if (rate && family) {
-        per = rate[family] ||
-          (family === 'g' ? rate.ml : null) ||
-          (family === 'ml' ? rate.g : null);
-        factor = spec[1];
+      if ((units[t.unit] || [])[0] === 'free') return;
+      var lo = t.lo;
+      var hi = t.hi;
+      var per = perOne(t.unit);
+      if (!per && t.paren) {
+        // A bracket that sizes each thing counts once per thing; any other is
+        // already the total.
+        per = perOne(t.paren.unit);
+        lo = t.paren.lo * (t.paren.each ? t.lo : 1);
+        hi = t.paren.hi * (t.paren.each ? t.hi : 1);
       }
       if (!per) { unpriced = true; return; }
-      min += t.lo * factor * per[0];
-      max += t.hi * factor * per[1];
+      min += lo * per[0];
+      max += hi * per[1];
       priced = true;
     });
 
@@ -421,6 +432,19 @@
     };
     each.text = moneyText(each);
     return each;
+  }
+
+  /** What a recipe's cost is said to be of: "a portion", or "a batch"; a
+   * yield of one bird or joint names it, "a gammon joint", "a leg of lamb".
+   * @param {boolean} batch - a `makes:` recipe
+   * @param {Object} made - its yield, from _plugins/food_yield.rb
+   * @param {string[]} countNouns - `count_nouns` in scaling.yml */
+  function costOf(batch, made, countNouns) {
+    if (!batch) return 'a portion';
+    var one = made && made.kind === 'count' && made.low === 1 && made.high === 1 && !made.prefix;
+    var noun = one ? String(made.stem).split(' ').pop().toLowerCase() : '';
+    if (!noun || (countNouns || []).indexOf(noun) === -1) return 'a batch';
+    return (/^[aeiou]/i.test(made.stem) ? 'an ' : 'a ') + made.stem + (made.rest || '');
   }
 
   /** ", not counting 2 unpriced items (cockerel carcass and kombu)" for a
@@ -627,6 +651,7 @@
           lo: tidy(total.lo),
           hi: tidy(total.hi),
           approx: total.approx,
+          paren: total.paren,
           text: totalText(total)
         };
       });
@@ -694,7 +719,7 @@
     costTotal: costTotal,
     moneyText: moneyText,
     recipeCost: recipeCost,
-    unpricedText: unpricedText,
+    costOf: costOf, unpricedText: unpricedText,
     totalText: totalText,
     parenText: parenText,
     amountNumber: amountNumber,
