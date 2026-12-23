@@ -350,6 +350,24 @@ references:
   title: 'How Long to Cook a Turkey'
   url: https://www.wellplated.com/how-long-to-cook-a-turkey/
   check_title: false
+- id: M31
+  section: Methods and timings
+  author: Rose Fooks, GoodTo
+  title: 'How to cook turkey crown'
+  url: https://goodto.com/food/how-to/how-to-cook-turkey-crown-566585
+  check_title: false
+- id: M32
+  section: Methods and timings
+  author: KellyBronze, Abel & Cole
+  title: 'Organic KellyBronze Turkey Crown, Large'
+  url: https://www.abelandcole.co.uk/frozen-turkey-crown-large-organic
+  check_title: false
+- id: M33
+  section: Methods and timings
+  author: Olivia Ribas, Primavera Kitchen
+  title: 'Turkey Leg Recipe: Juicy Roasted Leg Quarters, Crispy Skin'
+  url: https://www.primaverakitchen.com/easy-roasted-turkey-leg/
+  check_title: false
 - id: W1
   section: Weights
   author: 'Murawska and Bochno, Journal of Central European Agriculture 9(1): 211–216'

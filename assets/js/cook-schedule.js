@@ -89,19 +89,17 @@
     return null;
   }
 
-  /* A rate's minutes at a weight: per kg, plus flat_add, or flat_add_over
-     once the weight passes flat_add_over_kg. */
+  /* A rate's minutes at a weight: per kg, plus flat_add on the shortest
+     time and flat_add_max, where there is one, on the longest. */
   function rateMinutes(r, kg) {
-    var over = r.flat_add_over_kg && kg > r.flat_add_over_kg;
     return {
-      lo: r.rate_min * kg + (over ? r.flat_add_over : (r.flat_add || 0)),
-      hi: r.rate_max * kg + (over ? r.flat_add_over : (r.flat_add_max || r.flat_add || 0))
+      lo: r.rate_min * kg + (r.flat_add || 0),
+      hi: r.rate_max * kg + (r.flat_add_max || r.flat_add || 0)
     };
   }
 
   /* A jointed row's times, one per part in its `parts` order: a rate at its
-     weight_share of the bird (to 0.1 kg, so a 6 kg turkey's crown is 4 kg,
-     not 4.02 and past the step), a fixed total, or lead_min–lead_max on top of
+     weight_share of the bird, a fixed total, or lead_min–lead_max on top of
      the part before it. Each carries its check (check_from, else three
      quarters of a rate part's shortest time), `when`, `aside` and whether
      its own confidence is low. */
@@ -111,7 +109,7 @@
     method.parts.forEach(function (p) {
       var lo, hi, check = p.check_from || null;
       if (p.rate_min) {
-        var m = rateMinutes(p, Math.round(kg * (p.weight_share || 1) * 10) / 10);
+        var m = rateMinutes(p, kg * (p.weight_share || 1));
         lo = m.lo; hi = m.hi;
         if (!check) check = lo * 0.75;
       } else if (p.total_min) {
