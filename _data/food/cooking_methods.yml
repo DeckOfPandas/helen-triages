@@ -1,7 +1,7 @@
 # Cooking methods, edited by hand; never re-run scripts/build_cooking_methods*.py
 # (DECISIONS §14). Sourcing prose: cooking-methods-prose-archive.html (#400).
-# `shape`: rate (rate_min/max min per kg, plus flat_add, or flat_add_over
-# above flat_add_over_kg), total (fixed), by_doneness (a rate per level),
+# `shape`: rate (rate_min/max min per kg, plus flat_add, or flat_add to
+# flat_add_max), total (fixed), by_doneness (a rate per level),
 # relative (the group's first `rate` row), disputed (no figure), parts.
 # then_min/max   minutes after the main cook: in the total, never the check
 # check_from     minutes, or check_from_per_kg: overrides "start checking at",
@@ -326,33 +326,34 @@ turkey:
   - id: jointed_crown_and_legs
     name: "Jointed: crown and legs cooked separately"
     shape: parts
-    timing: Crown at two thirds of the bird's weight, ~20 min/kg + 70 min (+ 90 above 4 kg); legs in 30–45 min before it
+    timing: Crown at two thirds of the bird's weight, 15 min/kg + 60 min to 20 min/kg + 70 min; legs in 30–45 min before it
     group: Jointed bird
     outcome: Breast and legs both at their best
     oven:
     - "Crown: 170°C fan, 180°C fan for the last 30 min"
     - "Legs: same oven, in 30–45 min before the crown"
+    - "Legs covered with foil, off for the last hour"
     oven_basis: inferred
     parts:
     - part: crown
       weight_share: 0.67
-      rate_min: 20
+      rate_min: 15
       rate_max: 20
-      flat_add: 70
-      flat_add_over_kg: 4
-      flat_add_over: 90
+      flat_add: 60
+      flat_add_max: 70
     - part: legs
       when: in first
+      check_from: 90
       lead_min: 30
       lead_max: 45
       confidence: low
-    notes: The crown is timed as the turkey crown row, at two thirds of the bird (carcass_shares.yml). No published per-kilo rate for legs on their own; the sources agree only that they go in first (M20 to 60°C before the breast, M21 about 30 min ahead).
+    notes: The crown is timed as the turkey crown row, at two thirds of the bird (carcass_shares.yml). No published per-kilo rate for legs on their own; the sources agree only that they go in first (M20 to 60°C before the breast, M21 about 30 min ahead, covered for about 2 hours and then uncovered). Their check is from M33, 70–80 min for 700–900 g leg quarters at 350°F with no foil, and ours are covered.
     temp_ref:
       breast: poultry.crown.hot_oven
       legs: poultry.chicken_leg
     kitchen_note: jointing-poultry
     confidence: medium
-    sources: [M12, M10, T21, M20, M21, W1, W2, W3]
+    sources: [M12, M31, M32, T21, M20, M21, M33, W1, W2, W3]
 
 goose:
   label: Goose (whole)
@@ -656,7 +657,7 @@ turkey_crown:
   methods:
   - id: crown_roast
     shape: rate
-    timing: ~20 min/kg + 70 min, + 90 min above 4 kg
+    timing: 15 min/kg + 60 min to 20 min/kg + 70 min
     group: Crown, roasted
     outcome: Breast only, easiest carving
     oven:
@@ -668,14 +669,14 @@ turkey_crown:
     weight_min: 1
     weight_max: 5
     measured_on: 1–5 kg crowns
-    rate_min: 20
+    rate_min: 15
     rate_max: 20
-    flat_add: 70
-    flat_add_over_kg: 4
-    flat_add_over: 90
+    flat_add: 60
+    flat_add_max: 70
+    notes: The shortest time is M31's uncovered table, which takes the crown out at 60°C, so expect to land above it. The longest is M12's below-4 kg rule at every weight. M32 is 15 min/kg + 45 at 160°C fan, also out at 60°C.
     temp_ref: poultry.crown.hot_oven
     confidence: medium
-    sources: [M12, M10]
+    sources: [M12, M31, M32]
 
 duck_crown:
   label: Duck crown

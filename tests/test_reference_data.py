@@ -693,6 +693,49 @@ def test_a_jointed_crown_is_timed_at_the_recorded_crown_share(cooking_methods):
     assert not wrong, f"not the crown_share {shares['crown_share']}: " + ", ".join(wrong)
 
 
+def test_no_method_has_a_weight_threshold(cooking_methods):
+    """A flat figure that changes at a weight puts a cliff in the timing:
+    100 g more bird, 20 minutes more cooking (DECISIONS §14)."""
+    def threshold_keys(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if "_over" in key:
+                    yield key
+                yield from threshold_keys(value)
+        elif isinstance(node, list):
+            for item in node:
+                yield from threshold_keys(item)
+
+    bad = [f"{p}/{m['id']}: {key}" for p, m in _all_methods(cooking_methods)
+           for key in threshold_keys(m)]
+    assert not bad, "these rows time by a weight threshold:\n  " + "\n  ".join(bad)
+
+
+def test_a_turkey_crowns_time_rises_smoothly_with_the_bird(cooking_methods):
+    """The page's own arithmetic on the real rows, from a 2 to a 12 kg bird:
+    no step up in weight may shorten the crown, or add over 2 minutes."""
+    import json as _json
+    import subprocess as _subprocess
+    jointed = next(m for m in cooking_methods["turkey"]["methods"] if m["shape"] == "parts")
+    script = (
+        "const CS = require('./assets/js/cook-schedule.js');"
+        "const row = JSON.parse(process.argv[1]), out = [];"
+        "for (let i = 20; i <= 120; i++) {"
+        "  const crown = CS.partTimes(row, i / 10, null, [row]).find(p => p.part === 'crown');"
+        "  out.push([i / 10, crown.hi]);"
+        "}"
+        "console.log(JSON.stringify(out));")
+    done = _subprocess.run(["node", "-e", script, _json.dumps(jointed)], cwd=ROOT,
+                           capture_output=True, text=True, timeout=30)
+    assert done.returncode == 0, done.stderr
+    times = _json.loads(done.stdout)
+    assert len(times) == 101
+    bad = [f"{kg} kg: {hi - before:+.1f} min on the step before"
+           for (_, before), (kg, hi) in zip(times, times[1:])
+           if not 0 < hi - before <= 2]
+    assert not bad, "the crown's longest time jumps:\n  " + "\n  ".join(bad)
+
+
 def test_a_measured_band_has_both_ends(cooking_methods):
     """The page names a band only when the weight is outside it, so a band
     with an end missing would never, or always, show."""

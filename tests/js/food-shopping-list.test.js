@@ -915,3 +915,30 @@ test('one counted thing is a size each; several are a total (DECISIONS §5)', ()
     ing('1 tsp (6 g)', 'fine sea salt', 'cupboard')
   ], 'fine sea salt'), '2 tsp (12 g)');
 });
+
+test('a thing counted with its weight in the bracket is priced by that weight', () => {
+  const rate = { g: [0.006, 0.009] };
+  const cost = (amount, scale, r) => costed([
+    { amount, name: 'gammon joint', aisle: 'produce', scale, rate: r || rate }])[0].cost;
+  assert.strictEqual(cost('1 (about 2 kg)', 1).text, '£15.00 (£12.00–£18.00)');
+  assert.strictEqual(cost('1 (about 2 kg)', 2).text, '£30.00 (£24.00–£36.00)', 'two joints, 2 kg each');
+  assert.strictEqual(cost('1 (about 5–6 kg)', 1).text, '£42.00 (£30.00–£54.00)', 'both ends of the weight');
+  assert.strictEqual(cost('2 (about 2 kg each)', 1).text, '£30.00 (£24.00–£36.00)');
+  assert.strictEqual(cost('2 kg', 1).text, '£15.00 (£12.00–£18.00)', 'as when it was only a weight');
+  assert.strictEqual(cost('1 (about 2 kg)', 1, { each: [20, 20] }).text, '£20.00',
+    'a price for one still wins');
+  assert.ok(cost('1', 1).unpriced, 'no weight, no price');
+});
+
+test('a cost is of a portion, a batch, or the one bird or joint a recipe makes', () => {
+  const NOUNS = ['joint', 'goose', 'leg', 'oxtail'];
+  const made = (stem, rest, n) => ({ kind: 'count', low: n || 1, high: n || 1, prefix: '', stem, rest: rest || '' });
+  assert.strictEqual(F.costOf(false, null, NOUNS), 'a portion');
+  assert.strictEqual(F.costOf(true, made('gammon joint'), NOUNS), 'a gammon joint');
+  assert.strictEqual(F.costOf(true, made('leg', ' of lamb'), NOUNS), 'a leg of lamb');
+  assert.strictEqual(F.costOf(true, made('oxtail'), NOUNS), 'an oxtail');
+  assert.strictEqual(F.costOf(true, made('large oven dish'), NOUNS), 'a batch');
+  assert.strictEqual(F.costOf(true, made('batch'), NOUNS), 'a batch');
+  assert.strictEqual(F.costOf(true, made('geese', '', 2), NOUNS), 'a batch');
+  assert.strictEqual(F.costOf(true, null, NOUNS), 'a batch');
+});
