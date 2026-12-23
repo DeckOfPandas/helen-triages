@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "A turkey brined with orange and whole spices."
 source: "Adapted from Nigella Christmas, Nigella Lawson"
 source_type: book
@@ -87,7 +87,7 @@ method_groups:
     - "Brush the legs with some of the goose fat and roast them for 30–45 mins. Then brush the crown and put it in too, for about 2½ hours. Baste both regularly."
     - step: "About 30 mins before the crown is due out, turn the oven up to 180°C fan. Melt the maple syrup into the remaining goose fat over a low heat, and paint it on both."
       note: "The glaze darkens quickly. Tent with foil if it browns too early."
-    - "Take each out when it's ready: the crown when the breast reads [68°C](#doneness), the legs at [75°C or more](#doneness), best at 79–82°C."
+    - "Take each out when it's ready: the crown when the breast reads [68°C](#doneness), the legs at [75°C](#doneness) or more, best at 79–82°C."
     - "Rest, tented with foil, for 30–45 mins, or up to 2 hours. Taste the pan juices before seasoning the gravy."
 notes:
   - label: "Equilibrium brine by weight"
