@@ -9,7 +9,7 @@ tagline: "Everybody has their way, and this is mine."
 source: "Adapted from J. Kenji López-Alt, with overnight chilling added"
 source_type: author
 serves: "8"
-prep_time: "30 mins prep, 10 mins parboiling plus overnight chilling"
+prep_time: "30 mins, plus 10 mins parboiling and overnight chilling"
 cook_time: "65–75 mins roasting"
 main_ingredients: ["Maris Piper potatoes", "duck fat", "garlic cloves", "rosemary"]
 star_ingredient: "root veg"
