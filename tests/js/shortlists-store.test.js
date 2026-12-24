@@ -482,3 +482,59 @@ test('a write that throws still leaves the lists working for this visit', () => 
   assert.strictEqual(page.HTF.lists.all().length, 1, 'the list exists in memory');
   assert.strictEqual(made.error, undefined);
 });
+
+// --- a recipe that moved from serves: to makes: ----------------------------------
+
+const TURKEY = '/food/recipes/christmas-turkey/';
+const saved = (portions, more) => ({ 'htf-lists-food-v1': JSON.stringify({ next: 2, lists: [
+  { id: 'l1', name: 'Christmas', items: [Object.assign({ recipe: TURKEY, portions }, more)], ticked: ['butter'] }] }) });
+
+function bootMoved(initial) {
+  const store = storage(initial);
+  const page = makePage({ 'base-url': '/', 'site-key': 'food', 'old-portions': '{"christmas-turkey":8}' });
+  page.localStorage = store;
+  load(['assets/js/assets.js', 'assets/js/shortlists-store.js'], page);
+  return { lists: page.HTF.lists, store };
+}
+
+test('a turkey saved in portions reads as turkeys: 8 and 10 are one, 16 is two', () => {
+  for (const [portions, turkeys] of [[8, 1], [10, 1], [16, 2], [12, 2], [2, 1], [99, 12]]) {
+    assert.strictEqual(bootMoved(saved(portions)).lists.portions('l1', TURKEY), turkeys,
+      `${portions} portions of a recipe that served 8`);
+  }
+});
+
+test('a converted number is never divided again, through saves and reloads', () => {
+  const first = bootMoved(saved(16));
+  first.lists.setTicked('l1', 'salt', true);
+  const again = bootMoved({ 'htf-lists-food-v1': first.store.read('htf-lists-food-v1') });
+  assert.strictEqual(again.lists.portions('l1', TURKEY), 2, 'two turkeys stay two');
+  again.lists.setPortions('l1', TURKEY, 9);
+  const third = bootMoved({ 'htf-lists-food-v1': again.store.read('htf-lists-food-v1') });
+  assert.strictEqual(third.lists.portions('l1', TURKEY), 9, 'nine turkeys asked for are nine');
+});
+
+test('a turkey added after the move counts turkeys, through a remove and its undo', () => {
+  const { lists, store } = bootMoved({});
+  const id = lists.create('Eve').id;
+  lists.setMember(id, TURKEY, true, 1);
+  lists.setPortions(id, TURKEY, 2);
+  const item = lists.get(id).items[0];
+  lists.setMember(id, TURKEY, false);
+  lists.insertBefore(id, item, null);
+  const again = bootMoved({ 'htf-lists-food-v1': store.read('htf-lists-food-v1') });
+  assert.strictEqual(again.lists.portions(id, TURKEY), 2);
+});
+
+test('a number that had to round unticks its shopping lines; an exact one leaves them', () => {
+  for (const [portions, left] of [[10, []], [16, ['butter']]]) {
+    const { lists } = bootMoved(saved(portions, { cooking: true }));
+    lists.settle(() => ['butter']);
+    assert.deepStrictEqual(plain(lists.ticked('l1')), left, `${portions} portions`);
+  }
+});
+
+test('a recipe that has not moved keeps its number and gains no mark', () => {
+  const { lists } = boot(saved(8));
+  assert.deepStrictEqual(plain(lists.get('l1').items), [{ recipe: TURKEY, portions: 8, cooking: false }]);
+});

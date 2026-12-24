@@ -91,3 +91,15 @@ test('a slug is the last part of a recipe\'s address, whatever folder it sits in
   assert.strictEqual(share.slugOf('/helen-triages/food/recipes/a/b/gougeres/'), 'gougeres');
   assert.strictEqual(share.slugOf('/food/recipes/gougeres/?list=l1'), 'gougeres');
 });
+
+test('a link marks a number that counts what is made; an older link has no mark', () => {
+  const list = share.cookList([
+    { recipe: '/food/recipes/turkey/', portions: 2, made: true }, { recipe: '/food/recipes/b/', portions: 4 }
+  ], 'Eve');
+  const url = share.link(BASE, list);
+  assert.strictEqual(url, BASE + '?shortlist=turkey,b&portions=2,4&cook=1,1&made=1,0&list=Eve');
+  assert.deepStrictEqual(share.read(url).items, [
+    { slug: 'turkey', portions: 2, cooking: true, made: true }, { slug: 'b', portions: 4, cooking: true }]);
+  assert.ok(!('made' in share.read('?shortlist=turkey&portions=8').items[0]),
+    'unmarked, so the page converts its portions');
+});
