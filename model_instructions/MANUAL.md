@@ -5339,7 +5339,7 @@ the two sites, which is why the footer links are the only way in.
 `_includes/food/temp_node.html`, one node at a time.
 
 - **One chart, one cut; its bars are always ways of cooking it.** Each
-  animal has one chip and one h2; a cut with its own chart (steak,
+  animal has one chip and one h2; a cut with its own chart (steak, fillet,
   Wellington, rack, loin, tenderloin, fresh ham, gammon, tuna, and poultry's
   three, duck breast among them) has an h3 in the methods page's group-heading style (`.ct-group-name`),
   so one heading style means one thing on both pages. A cut's own chart id is

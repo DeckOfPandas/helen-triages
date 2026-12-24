@@ -6508,6 +6508,12 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   heading and a bar that follows the scroll: *"The pills in option 1 aren't in
   sightline, and option 3 is annoying!"* A braise's group has none, because
   doneness changes nothing in it.
+- **2026-12-24, #1597 — beef fillet has a temperature chart of its own.**
+  Asked whether fillet should keep the roasting joints' figures or have its
+  own, Helen: *"I think this would be best, yes."* A fillet is thin, so it
+  climbs less on the rest than a big joint: the node is `beef.joint.fillet`,
+  a rise of 5 against the joints' 8, and its chart also draws the low oven,
+  the fillet group's other way of cooking. The evidence is in `RECORD.md`.
 - **2026-11-05, #1462 E2 — working backwards from a serving time does not come
   back, and its code is gone.** Helen: *"delete all please. That was all a poor
   idea on my part -- this site is not a friend!!!!"* The site says what to

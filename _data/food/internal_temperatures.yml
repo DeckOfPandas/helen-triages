@@ -8,7 +8,7 @@
 #   official   the line its chart draws: all | rolled | us_fish | none
 #   rest       minutes, per way of cooking or per bird; 0 is "carve at once"
 #   chart_anchor   its chart's id on the charts page; chart_anchors, the id of
-#              a cut's own chart (wellington, rack, loin, tenderloin)
+#              a cut's own chart (fillet, wellington, rack, loin, tenderloin)
 # A ref is a dot-path to a node, optionally ending in a way of cooking:
 # `beef.joint.hot_oven`. `confidence` and `sources` (references.yml ids) are
 # for the maintainer; no page prints them.
@@ -22,6 +22,7 @@ cookings:
   gentle_oven:         {word: gentle, key: "Gentle oven"}
   low_then_blast:      {word: "low, then blast", key: "Low oven, rest, then a hot blast"}
   low_blast_end:       {word: "low, then blast", key: "Low oven, hot blast at end"}
+  fillet:              {word: fillet, key: "Fillet, seared then oven"}
   wellington:          {word: Wellington, key: "Wellington"}
   rack:                {word: rack, key: "Rack"}
   loin:                {word: loin, key: "Loin, seared then oven"}
@@ -52,19 +53,20 @@ official_line:
 beef:
   joint:
     chart_anchor: beef-tender-roasting-cuts
-    chart_anchors: {wellington: beef-wellington}
+    chart_anchors: {fillet: beef-fillet, wellington: beef-wellington}
     official: rolled
     rests_to: {rare: [50, 52], medium_rare: [54, 57], medium: [60, 63], well_done: [70, null]}
     out_at:
       hot_oven:       {rare: [42, 44], medium_rare: [46, 48], medium: [52, 54], well_done: [62, 64]}
       low_oven:       {rare: [47, 49], medium_rare: [51, 54], medium: [57, 60], well_done: [67, 69]}
       low_then_blast: {rare: [45, 47], medium_rare: [49, 52], medium: [55, 58], well_done: [65, 67]}
+      fillet:         {rare: [45, 47], medium_rare: [49, 52], medium: [55, 58]}
       wellington:     {rare: [38, 40], medium_rare: [42, 44], medium: [48, 50]}
-    carryover: {hot_oven: 8, low_oven: 3, low_then_blast: 5, wellington: 12}
-    carryover_note: "A big joint resting 45 minutes or more in a hot-oven roast climbs about 10, not 8."
-    rest: {hot_oven: [15, 20], low_oven: [15, 20], low_then_blast: 0, wellington: [10, 15]}
-    confidence: {rests_to: high, out_at: medium, wellington: medium}
-    sources: [T1, T2, T5, T6, T7, T11, T16]
+    carryover: {hot_oven: 8, low_oven: 3, low_then_blast: 5, fillet: 5, wellington: 12}
+    carryover_note: "A big joint resting 45 minutes or more in a hot-oven roast climbs about 10, not 8. A fillet is thin: measured rises run from 3 to nearly 8 with the oven's heat."
+    rest: {hot_oven: [15, 20], low_oven: [15, 20], low_then_blast: 0, fillet: [15, 20], wellington: [10, 15]}
+    confidence: {rests_to: high, out_at: medium, fillet: medium, wellington: medium}
+    sources: [T1, T2, T5, T6, T7, T11, T16, M34, M36, M37, M39, M40]
 
 steak:
   chart_anchor: beef-steak

@@ -850,8 +850,9 @@ beef:
         flat_add: 20
         flat_add_max: 30
     notes: A 1 kg centre cut and a 2.6 kg whole fillet are about as thick, so they take about as long. A long thin piece is done sooner.
-    temp_ref: beef.joint.hot_oven
+    temp_ref: beef.joint.fillet
     confidence: medium
+    sources: [M34, M35, M36, M37, M38]
   - id: fillet_low_oven_then_sear
     name: Low oven, then sear (reverse sear)
     shape: total
@@ -872,6 +873,7 @@ beef:
     notes: The sear comes last and takes seconds, so it adds almost nothing to the centre.
     temp_ref: beef.joint.low_oven
     confidence: medium
+    sources: [M39, M40]
   - id: beef_wellington
     name: Beef Wellington, 400 g
     shape: total

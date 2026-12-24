@@ -230,15 +230,15 @@ def official_lines(fragment: str) -> list[tuple[str, str]]:
 def test_the_official_line_renders_where_the_data_says(site):
     """The lines are drawn from the data's `official_line`, not written into
     the markup: shaded for pork and salmon, a bare line on a joint that can
-    be rolled, and none on a cut that cannot (Wellington, rack, loin)."""
+    be rolled, and none on a cut that cannot (fillet, Wellington, rack, loin)."""
     lines = temps()["official_line"]
     ref = page(site, "/food/reference/internal-temperatures/")
     between = lambda a, b: ref[ref.index(f'id="{a}"'):ref.index(f'id="{b}"')]
     salmon = chart_of(page(site, "/food/recipes/teriyaki-salmon/"))
     shaded, rolled = (str(lines["all"]["temp"]), "shaded"), (str(lines["rolled"]["temp"]), "line")
     assert official_lines(between("pork", "ham")) == [shaded, shaded]
-    assert official_lines(between("beef-tender-roasting-cuts", "beef-wellington")) == [rolled]
-    assert official_lines(between("beef-wellington", "lamb")) == []
+    assert official_lines(between("beef-tender-roasting-cuts", "beef-fillet")) == [rolled]
+    assert official_lines(between("beef-fillet", "lamb")) == []
     assert official_lines(between("lamb", "lamb-rack")) == [rolled]
     assert official_lines(between("lamb-rack", "venison-tender-roasting-cuts")) == []
     assert official_lines(between("venison-tender-roasting-cuts", "venison-loin")) == [rolled]
