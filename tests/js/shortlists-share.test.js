@@ -1,105 +1,67 @@
-// HTF.listsShare (assets/js/shortlists-share.js): lists as links and links
-// as lists, with no DOM. MANUAL §8.9.
+// HTF.listsShare (assets/js/shortlists-share.js): the menu as a link, and
+// the older shortlist links read back. MANUAL §8.9.
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert');
-const share = require('../../assets/js/shortlists-share.js');
+const S = require('../../assets/js/shortlists-share.js');
 
-const BASE = 'https://example.org/helen-triages/food/shortlists/';
-const STARTERS = { name: 'Christmas starters & nibbles', items: [
-  { recipe: '/helen-triages/food/recipes/canapes/gougeres/', portions: 12 },
-  { recipe: '/helen-triages/food/recipes/cookies/', portions: 1.5 }
-] };
+const COURSES = [
+  { name: 'christmas eve starters', slugs: ['griddle-cakes', 'soup'] },
+  { name: 'mains & sides: the big one', slugs: ['wellington'] }
+];
 
-test('a list\'s link carries its recipes by slug, their portions in order, and its name', () => {
-  assert.strictEqual(share.link(BASE, STARTERS),
-    BASE + '?shortlist=gougeres,cookies&portions=12,1.5&list=Christmas%20starters%20%26%20nibbles');
+test('a menu link carries the name, the dishes in order with their group breaks, the list names and whether they show', () => {
+  const link = S.menuLink('https://example.test/food/menu/', { name: 'christmas eve', show_list_names: true }, COURSES);
+  assert.ok(link.startsWith('https://example.test/food/menu/?'), `the link should open the menu page, got ${link}`);
+  assert.deepStrictEqual(S.readMenu(link), { name: 'christmas eve', show_list_names: true, courses: COURSES },
+    'reading the link back should give exactly what went in, in order');
 });
 
-test('a block is one "Name: link" line per list, in order, and reads back as it was', () => {
-  const lemons = { name: 'Lemons', items: [] };
-  const text = share.block(BASE, [STARTERS, lemons]);
-  assert.strictEqual(text.split('\n').length, 2);
-  assert.ok(text.startsWith('Christmas starters & nibbles: ' + BASE + '?shortlist='));
-  assert.deepStrictEqual(share.readBlock(text), [
-    { name: 'Christmas starters & nibbles', items: [{ slug: 'gougeres', portions: 12, cooking: false }, { slug: 'cookies', portions: 1.5, cooking: false }] },
-    { name: 'Lemons', items: [] }
-  ]);
+test('a menu link says when list names are hidden, and still carries them', () => {
+  const link = S.menuLink('/food/menu/', { name: '', show_list_names: false }, COURSES);
+  const read = S.readMenu(link);
+  assert.strictEqual(read.show_list_names, false, 'the link should say the names are hidden');
+  assert.strictEqual(read.name, '', 'a menu with no name carries none');
+  assert.deepStrictEqual(read.courses.map((c) => c.name), COURSES.map((c) => c.name),
+    'the names should travel all the same, so the breaks between groups survive');
 });
 
-test('an older link with no portions reads each as null, for the recipe\'s own default', () => {
-  const old = 'Christmas sides: http://localhost:5000/helen-triages/food/?shortlist=roast-potatoes,sprouts&list=Christmas%20sides';
-  assert.deepStrictEqual(share.readBlock(old), [{ name: 'Christmas sides',
-    items: [{ slug: 'roast-potatoes', portions: null, cooking: false }, { slug: 'sprouts', portions: null, cooking: false }] }]);
+test('a list name survives every character a link would mangle', () => {
+  const odd = [{ name: 'fish & chips: 50% off? yes+no/maybe #1 “quoted”', slugs: ['a'] }];
+  const read = S.readMenu(S.menuLink('/food/menu/', { name: 'tea & cake', show_list_names: true }, odd));
+  assert.strictEqual(read.courses[0].name, odd[0].name);
+  assert.strictEqual(read.name, 'tea & cake');
 });
 
-test('an unnamed link is named by its line, or not at all', () => {
-  assert.deepStrictEqual(share.readBlock('Pies: https://x.org/food/?shortlist=a,b'),
-    [{ name: 'Pies', items: [{ slug: 'a', portions: null, cooking: false }, { slug: 'b', portions: null, cooking: false }] }]);
-  assert.strictEqual(share.readBlock('https://x.org/food/?shortlist=a')[0].name, '');
-  assert.strictEqual(share.read('?shortlist=a').name, '');
+test('a link with no dishes, or none of the menu\'s keys, is not a menu', () => {
+  assert.strictEqual(S.readMenu('/food/menu/'), null);
+  assert.strictEqual(S.readMenu('/food/menu/?shortlist=a,b'), null);
+  assert.strictEqual(S.readMenu('/food/menu/?menu=empty&names=1'), null, 'a menu with no course has nothing to show');
 });
 
-test('reading is lenient: odd slugs and repeats dropped, bad portions defaulted, chatter passed over', () => {
-  const text = [
-    'Here you go!',
-    '',
-    'Mine: https://x.org/food/shortlists/?shortlist=a,A,../etc,b&portions=2,9,x,-1&list=Mine',
-    'and that is all'
-  ].join('\n');
-  assert.deepStrictEqual(share.readBlock(text),
-    [{ name: 'Mine', items: [{ slug: 'a', portions: 2, cooking: false }, { slug: 'b', portions: null, cooking: false }] }]);
-  assert.deepStrictEqual(share.readBlock('nothing here'), []);
-  assert.strictEqual(share.read('?list=Lemons'), null, 'no shortlist, no list');
+test('a hand-edited menu link keeps only usable slugs and drops an empty course', () => {
+  const read = S.readMenu('/food/menu/?menu=x&course=mains:ok-slug,Not%20A%20Slug,,ok-slug&course=empty:&course=:lonely');
+  assert.deepStrictEqual(read.courses, [{ name: 'mains', slugs: ['ok-slug'] }, { name: '', slugs: ['lonely'] }],
+    'a bad or repeated slug should be passed over, and a course left with none dropped');
 });
 
-test('a link marks which recipes are on the cook list, and only when any is', () => {
-  const picked = { name: 'Eve', items: [
-    { recipe: '/food/recipes/a/', portions: 2, cooking: false },
-    { recipe: '/food/recipes/b/', portions: 4, cooking: true }
-  ] };
-  const url = share.link(BASE, picked);
-  assert.strictEqual(url, BASE + '?shortlist=a,b&portions=2,4&cook=0,1&list=Eve');
-  assert.deepStrictEqual(share.read(url).items,
-    [{ slug: 'a', portions: 2, cooking: false }, { slug: 'b', portions: 4, cooking: true }]);
-  assert.ok(!share.link(BASE, STARTERS).includes('cook='), 'nothing on the cook list, no `cook`');
+test('a link from the single shortlist reads as its slugs, in order', () => {
+  assert.deepStrictEqual(S.read('?shortlist=dal,scones'),
+    { name: '', items: [{ slug: 'dal', portions: null, cooking: false }, { slug: 'scones', portions: null, cooking: false }] });
 });
 
-test('an older link with no `cook` reads every recipe as in the running', () => {
-  const old = 'Sides: https://x.org/food/shortlists/?shortlist=a,b&portions=2,3&list=Sides';
-  assert.deepStrictEqual(share.readBlock(old)[0].items.map((item) => item.cooking), [false, false]);
-  assert.deepStrictEqual(share.read('?shortlist=a,b,c&cook=1,x').items.map((item) => item.cooking),
-    [true, false, false], 'only a 1 is cooking; a short or odd list leaves the rest in the running');
+test('a link from the named lists that were taken out reads with its portions, cook list, made marks and name', () => {
+  const read = S.read('https://x.test/food/shortlists/?shortlist=dal,turkey&portions=6,2&cook=0,1&made=0,1&list=Boxing%20day');
+  assert.deepStrictEqual(read, { name: 'Boxing day', items: [
+    { slug: 'dal', portions: 6, cooking: false },
+    { slug: 'turkey', portions: 2, cooking: true, made: true }
+  ] });
+  assert.strictEqual(S.read('?shortlist=dal&cooking=1').items[0].cooking, true, 'the older &cooking= should still be read');
 });
 
-test('the shopping list\'s link is every cook-list row, a recipe on two lists added up', () => {
-  const list = share.cookList([
-    { recipe: '/food/a/', portions: 4 }, { recipe: '/food/b/', portions: 1.5 }, { recipe: '/food/a/', portions: 2 }
-  ], 'cook lists');
-  assert.strictEqual(list.name, 'cook lists');
-  assert.deepStrictEqual(list.items.map((item) => [item.recipe, item.portions, item.cooking]),
-    [['/food/a/', 6, true], ['/food/b/', 1.5, true]]);
-  assert.strictEqual(share.link('https://x/s/', list), 'https://x/s/?shortlist=a,b&portions=6,1.5&cook=1,1&list=cook%20lists');
-});
-
-test('a backup written with the older `cooking` still brings its cook list in', () => {
-  assert.deepStrictEqual(share.read('?shortlist=a,b&cooking=0,1').items.map((item) => item.cooking), [false, true]);
-});
-
-test('a slug is the last part of a recipe\'s address, whatever folder it sits in', () => {
-  assert.strictEqual(share.slugOf('/helen-triages/food/recipes/a/b/gougeres/'), 'gougeres');
-  assert.strictEqual(share.slugOf('/food/recipes/gougeres/?list=l1'), 'gougeres');
-});
-
-test('a link marks a number that counts what is made; an older link has no mark', () => {
-  const list = share.cookList([
-    { recipe: '/food/recipes/turkey/', portions: 2, made: true }, { recipe: '/food/recipes/b/', portions: 4 }
-  ], 'Eve');
-  const url = share.link(BASE, list);
-  assert.strictEqual(url, BASE + '?shortlist=turkey,b&portions=2,4&cook=1,1&made=1,0&list=Eve');
-  assert.deepStrictEqual(share.read(url).items, [
-    { slug: 'turkey', portions: 2, cooking: true, made: true }, { slug: 'b', portions: 4, cooking: true }]);
-  assert.ok(!('made' in share.read('?shortlist=turkey&portions=8').items[0]),
-    'unmarked, so the page converts its portions');
+test('"?shortlist=1" names no recipes, and a page with no shortlist key reads as no link', () => {
+  assert.deepStrictEqual(S.read('?shortlist=1').items, [],
+    '"1" means this browser\'s own lists, never a recipe called 1');
+  assert.strictEqual(S.read('?list=x'), null);
 });

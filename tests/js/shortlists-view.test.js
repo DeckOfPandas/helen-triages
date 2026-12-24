@@ -1,196 +1,123 @@
-// HTF.listsView (assets/js/shortlists-view.js): what the shortlists page shows
-// for the lists it is given, with no DOM. MANUAL §8.9.
+// HTF.listsView (assets/js/shortlists-view.js): what the shortlists page and
+// the picker say and show for the lists they are given. MANUAL §8.9.
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert');
-const view = require('../../assets/js/shortlists-view.js');
-const rowsModule = require('../../assets/js/food-shopping-rows.js');
+const V = require('../../assets/js/shortlists-view.js');
 
-const A = '/food/recipes/a/';
-const B = '/food/recipes/b/';
-const COOKIES = '/food/recipes/cookies/';
+// The site has every recipe but the ones named "draft-…".
+const known = (slug) => !/^draft-/.test(slug);
 
-const LISTS = [
-  { id: 'l1', name: 'Christmas starters', items: [{ recipe: A, portions: 4 }, { recipe: B, portions: 6 }] },
-  { id: 'l2', name: 'Lemons', items: [{ recipe: A, portions: 8 }] },
-  { id: 'l3', name: 'Empty', items: [] }
-];
+const r = (slug, flags) => Object.assign({ slug, title: slug }, flags || {});
+const list = (name, recipes, onMenu) => ({ name, on_menu: onMenu !== false, recipes });
 
-test('the overview counts every recipe on every list, and the cost when there is one', () => {
-  assert.strictEqual(view.overviewText(LISTS, 'from £777.29'), '3 recipes on 3 lists · from £777.29');
-  assert.strictEqual(view.overviewText([LISTS[1]], ''), '1 recipe on 1 list');
-  assert.strictEqual(view.listText(LISTS[0], '£86.53'), '2 recipes · £86.53');
-  assert.strictEqual(view.listText(LISTS[2], ''), '0 recipes');
+const STARTERS = list('starters', [r('soup'), r('draft-terrine', { cook: true }), r('cakes', { cook: true })]);
+const MAINS = list('mains', [r('wellington', { cook: true }), r('duck'), r('goose', { cook: true, crossed_out: true })]);
+const IDEAS = list('ideas', [r('ham', { cook: true }), r('turkey')], false);
+const EMPTY = list('puddings', []);
+
+test('a recipe counts on a list while it is not crossed out and the site has it', () => {
+  assert.deepStrictEqual(V.live(MAINS, known).map((x) => x.slug), ['wellington', 'duck'],
+    'a crossed-out recipe should not count');
+  assert.deepStrictEqual(V.live(STARTERS, known).map((x) => x.slug), ['soup', 'cakes'],
+    'nor one the site does not have');
 });
 
-test('a list\'s neighbours are in the reader\'s order, and the ends do not wrap round', () => {
-  const names = (n) => [n.previous && n.previous.name, n.next && n.next.name];
-  assert.deepStrictEqual(names(view.neighbours(LISTS, 'l1')), [null, 'Lemons']);
-  assert.deepStrictEqual(names(view.neighbours(LISTS, 'l2')), ['Christmas starters', 'Empty']);
-  assert.deepStrictEqual(names(view.neighbours(LISTS, 'l3')), ['Lemons', null]);
-  assert.deepStrictEqual(names(view.neighbours(LISTS, 'l99')), [null, null]);
+test('what is cooked is ticked, not crossed out, and on this site', () => {
+  assert.deepStrictEqual(V.cooked(MAINS, known).map((x) => x.slug), ['wellington'],
+    'a crossed-out recipe keeps its tick but is not cooked');
+  assert.deepStrictEqual(V.cooked(STARTERS, known).map((x) => x.slug), ['cakes'],
+    'a recipe the site lacks is left off the menu and the shopping list');
 });
 
-test('a list\'s rows are its recipes in order; everything is every list\'s, a recipe twice if on two', () => {
-  assert.deepStrictEqual(view.rows(LISTS, 'l1').map((r) => [r.list, r.recipe, r.portions]),
-    [['l1', A, 4], ['l1', B, 6]]);
-  assert.deepStrictEqual(view.rows(LISTS, 'everything').map((r) => [r.list, r.recipe, r.portions]),
-    [['l1', A, 4], ['l1', B, 6], ['l2', A, 8]],
-    'every row belongs to one list, so a scaler writes to that list');
-  assert.deepStrictEqual(view.rows(LISTS, 'l99'), [], 'a list that is gone has no rows');
+test('the line under a list on the left counts recipes, or how many are ticked', () => {
+  assert.strictEqual(V.railText(MAINS, known), '1 of 2 ticked to cook');
+  assert.strictEqual(V.railText(list('x', [r('a'), r('b'), r('c')]), known), '3 recipes');
+  assert.strictEqual(V.railText(list('x', [r('a')]), known), '1 recipe');
+  assert.strictEqual(V.railText(EMPTY, known), '0 recipes');
 });
 
-test('counts say recipes, in the singular for one', () => {
-  assert.strictEqual(view.countText(0), '0 recipes');
-  assert.strictEqual(view.countText(1), '1 recipe');
-  assert.strictEqual(view.countText(4), '4 recipes');
+test('the line under the open list counts under the list\'s name what the site lacks', () => {
+  assert.strictEqual(V.countText(STARTERS, known), '2 recipes · 1 ticked to cook · 1 not on this site');
+  assert.strictEqual(V.countText(MAINS, known), '2 recipes · 1 ticked to cook');
+  assert.strictEqual(V.countText(IDEAS, known), '2 recipes · 1 ticked to cook · this list is not on the menu');
 });
 
-test('the overview names the cook lists and asks before putting them all back', () => {
-  assert.strictEqual(view.shoppingLinkText(5), 'shopping list for cook lists (5 recipes)');
-  assert.strictEqual(view.shoppingLinkText(1), 'shopping list for cook lists (1 recipe)');
-  assert.strictEqual(view.resetQuestion(5), 'Put all 5 recipes back in the running?');
-  assert.strictEqual(view.resetQuestion(1), 'Put 1 recipe back in the running?');
+test('the menu is what is ticked to cook on the lists ticked "menu", grouped by list in list order', () => {
+  const courses = V.courses([STARTERS, IDEAS, EMPTY, MAINS], known);
+  assert.deepStrictEqual(courses.map((c) => [c.name, c.recipes.map((x) => x.slug)]),
+    [['starters', ['cakes']], ['mains', ['wellington']]],
+    'a list off the menu, a list with nothing ticked, a crossed-out dish and a recipe the site lacks should all be left out');
 });
 
-// --- the merged shopping list -------------------------------------------------
-
-const RECIPES = {
-  [A]: { p: 4, y: '4', k: 'serves', i: [{ a: '200 g', n: 'plain flour', s: 'cupboard' }] },
-  [B]: { p: 6, y: '6', k: 'serves', i: [{ a: '300 g', n: 'plain flour', s: 'cupboard' }] },
-  [COOKIES]: {
-    p: null, y: '18 cookies', k: 'makes', w: true, h: false,
-    m: { kind: 'count', base: 18, stem: 'cookies', rest: '', box: '18' },
-    i: [{ a: '1', n: 'egg', s: 'dairy' }]
-  }
-};
-const shop = rowsModule.create({
-  recipes: RECIPES, escape: String,
-  buildOptions: { aisles: [{ key: 'cupboard', label: 'cupboard' }, { key: 'dairy', label: 'dairy' }] }
+test('an empty menu says why', () => {
+  assert.strictEqual(V.menuEmptyText([IDEAS], known), 'No list is on the menu. Tick “menu” beside a list.');
+  assert.strictEqual(V.menuEmptyText([EMPTY, list('x', [r('a')])], known), 'Nothing ticked to cook yet.');
+  assert.strictEqual(V.menuEmptyText([MAINS], known), '', 'a menu with a dish on it needs no note');
 });
 
-function totals(rows) {
-  const aisles = shop.build(view.shoppingEntries(rows, shop));
-  const out = {};
-  aisles.forEach((aisle) => aisle.items.forEach((row) => { out[row.label] = row.text; }));
-  return out;
-}
-
-test('a list\'s shopping is its own recipes at its own portions', () => {
-  assert.deepStrictEqual(totals(view.rows(LISTS, 'l1')), { 'plain flour': '500 g' },
-    'A for 4 (200 g) and B for 6 (300 g)');
-  assert.deepStrictEqual(totals(view.rows(LISTS, 'l2')), { 'plain flour': '400 g' },
-    'A for 8 is twice its 200 g');
+test('a shortlist button reads "shortlist", the one list\'s name, or how many lists', () => {
+  assert.deepStrictEqual(V.buttonWords([]), { word: 'shortlist', on: false, name: false });
+  assert.deepStrictEqual(V.buttonWords(['christmas canapes']), { word: 'christmas canapes', on: true, name: true },
+    'on one list the button should name it, as written');
+  assert.deepStrictEqual(V.buttonWords(['a', 'b']), { word: '2 lists', on: true, name: false });
 });
 
-test('everything\'s shopping adds every list, a recipe on two lists counted twice', () => {
-  assert.deepStrictEqual(totals(view.rows(LISTS, 'everything')), { 'plain flour': '900 g' },
-    '200 g + 300 g + 400 g: A is cooked once for each list');
+test('the header link and the link beside the pill count lists', () => {
+  assert.strictEqual(V.headerText(3), 'SHORTLISTS (3)');
+  assert.strictEqual(V.seeText(1), 'see shortlists (1)');
 });
 
-test('a `makes:` recipe\'s portions are batches', () => {
-  const lists = [{ id: 'l1', name: 'Bake', items: [{ recipe: COOKIES, portions: 3 }] }];
-  assert.deepStrictEqual(totals(view.rows(lists, 'l1')), { egg: '3' });
+test('an unticked recipe says how many things it adds to the menu\'s shopping list', () => {
+  assert.strictEqual(V.newThings(['butter', 'eggs', 'flour'], ['butter', 'milk']), 2);
+  assert.strictEqual(V.newThings(['butter', 'butter', 'eggs'], []), 2, 'a thing a recipe uses twice is one new thing');
+  assert.strictEqual(V.addsText(5), 'adds 5 new things');
+  assert.strictEqual(V.addsText(1), 'adds 1 new thing');
+  assert.strictEqual(V.addsText(0), 'adds nothing new');
 });
 
-test('a recipe the page has no data for adds nothing and breaks nothing', () => {
-  const lists = [{ id: 'l1', name: 'L', items: [{ recipe: '/food/recipes/gone/', portions: 2 }, { recipe: A, portions: 4 }] }];
-  assert.deepStrictEqual(totals(view.rows(lists, 'l1')), { 'plain flour': '200 g' });
+test('deleting a list asks in the page, with the count it removes', () => {
+  assert.strictEqual(V.deleteQuestion(MAINS), 'Delete “mains” and take its 3 recipes off it?');
+  assert.strictEqual(V.deleteQuestion(list('x', [r('a')])), 'Delete “x” and take its 1 recipe off it?');
 });
 
-// --- the index's words ----------------------------------------------------------
-
-test('the recipe button says how many lists, or offers to shortlist', () => {
-  assert.deepStrictEqual(plainButton(view.buttonWords(0)), { word: 'shortlist', on: false });
-  assert.deepStrictEqual(plainButton(view.buttonWords(1)), { word: '1 list', on: true });
-  assert.deepStrictEqual(plainButton(view.buttonWords(3)), { word: '3 lists', on: true });
+test('replacing asks first, with the count it removes', () => {
+  assert.strictEqual(V.replaceQuestion(9), 'Replace the 9 lists here with what is in the box?');
+  assert.strictEqual(V.replaceQuestion(1), 'Replace the 1 list here with what is in the box?');
 });
 
-test('the recipe page\'s pill names its one list, and counts two or more', () => {
-  assert.deepStrictEqual(plainButton(view.buttonWords(1, null, 'christmas canapes')), { word: 'christmas canapes', on: true });
-  assert.deepStrictEqual(plainButton(view.buttonWords(2, null, 'christmas canapes')), { word: '2 lists', on: true });
-  assert.deepStrictEqual(plainButton(view.buttonWords(0, null, '')), { word: 'shortlist', on: false });
+test('a bring-in says what came in and what the site lacks, never dropping it silently', () => {
+  assert.strictEqual(V.broughtText(9, false, 0), 'Added 9 lists.');
+  assert.strictEqual(V.broughtText(1, true, 0), 'Replaced with 1 list.');
+  assert.strictEqual(V.broughtText(2, false, 3), 'Added 2 lists. 3 recipes not on this site: kept and greyed.');
+  assert.strictEqual(V.broughtText(2, true, 1), 'Replaced with 2 lists. 1 recipe not on this site: kept and greyed.');
 });
 
-test('in adding-to mode the button names the list and says whether the recipe is on it', () => {
-  assert.deepStrictEqual(plainButton(view.buttonWords(2, { name: 'Lemons', on: false })), { word: 'Lemons', on: false });
-  assert.deepStrictEqual(plainButton(view.buttonWords(2, { name: 'Lemons', on: true })), { word: 'Lemons', on: true });
+test('the move bar says what to do, then how many are going', () => {
+  assert.strictEqual(V.moveText(0), 'Tick the recipes to move, then pick where they go.');
+  assert.strictEqual(V.moveText(1), 'Move 1 recipe to:');
+  assert.strictEqual(V.moveText(4), 'Move 4 recipes to:');
 });
 
-test('the link to the page counts lists, so the number matches the noun', () => {
-  assert.strictEqual(view.linkText(0), 'shortlists');
-  assert.strictEqual(view.linkText(1), '1 shortlist');
-  assert.strictEqual(view.linkText(6), '6 shortlists');
+test('the shopping view counts what it shops for', () => {
+  assert.strictEqual(V.shopCountText(5, 3), '5 recipes ticked to cook, from 3 lists on the menu');
+  assert.strictEqual(V.shopCountText(1, 1), '1 recipe ticked to cook, from 1 list on the menu');
 });
 
-function plainButton(b) { return { word: b.word, on: b.on }; }
-
-test('a refused name says why, naming the list it clashes with as that list spells it', () => {
-  assert.strictEqual(view.nameProblemText('empty', '', LISTS), 'Give the list a name.');
-  assert.strictEqual(view.nameProblemText('clash', 'LEMONS', LISTS), 'There is already a list called “Lemons”.');
+test('a recipe the site lacks is named by its stored title, or failing that its slug in words', () => {
+  assert.strictEqual(V.nameOf({ slug: 'a-draft-recipe', title: 'A Draft Recipe from the Laptop' }), 'A Draft Recipe from the Laptop');
+  assert.strictEqual(V.nameOf({ slug: 'a-draft-recipe', title: '' }), 'a draft recipe');
 });
 
-// --- the recipe page's scaler and a list's portions ------------------------------
-
-test('a serves: recipe\'s scaler and its list hold the same number of portions', () => {
-  assert.strictEqual(view.scalerFromPortions(6, { made: false, base: 4 }), 6);
-  assert.strictEqual(view.portionsFromScaler(6, { made: false, base: 4 }), 6);
-});
-
-test('a makes: recipe\'s list counts batches; its scaler counts the things made', () => {
-  const cookies = { made: true, base: 18 };
-  assert.strictEqual(view.scalerFromPortions(2, cookies), 36, 'two batches of 18 is 36 cookies');
-  assert.strictEqual(view.portionsFromScaler(36, cookies), 2);
-  assert.strictEqual(view.portionsFromScaler(9, cookies), 0.5, 'half a batch is half the things');
-});
-
-test('a note under the scaler says which lists the recipe is on', () => {
-  assert.strictEqual(view.inListsText(0), '');
-  assert.strictEqual(view.inListsText(1), 'in 1 list');
-  assert.strictEqual(view.inListsText(3), 'in 3 lists');
-});
-
-// --- moving -------------------------------------------------------------------
-
-test('a move is announced by place', () => {
-  assert.strictEqual(view.movedText('Christmas starters', 0, 4), 'Christmas starters moved to 1 of 4.');
-  assert.strictEqual(view.movedText('Trifle', 3, 4), 'Trifle moved to 4 of 4.');
-});
-
-test('a list\'s recipes come in the list\'s order on its page and on the overview', () => {
-  const moved = [{ id: 'l1', name: 'Christmas starters', items: [{ recipe: B, portions: 6 }, { recipe: A, portions: 4 }] }];
-  assert.deepStrictEqual(view.rows(moved, 'l1').map((r) => r.recipe), [B, A]);
-  assert.deepStrictEqual(view.rows(moved, 'everything').map((r) => r.recipe), [B, A]);
-});
-
-// --- sharing ------------------------------------------------------------------
-
-test('a link\'s missing recipes are counted in words, and none says nothing', () => {
-  assert.strictEqual(view.missingText(0), '');
-  assert.strictEqual(view.missingText(1), '1 recipe in the link is not on this site, so it is left out.');
-  assert.strictEqual(view.missingText(3), '3 recipes in the link are not on this site, so they are left out.');
-});
-
-test('a name in use offers keep both (under its free name), merge, or leave out', () => {
-  const words = view.clashChoices('Lemons', 'Lemons (2)');
-  assert.strictEqual(words.question, 'There is already a list called “Lemons”.');
-  assert.strictEqual(words.both, 'keep both, this one as “Lemons (2)”');
-  assert.strictEqual(words.merge, 'add its recipes to “Lemons” (portions on “Lemons” stay)');
-  assert.strictEqual(words.skip, 'leave it out');
-});
-
-test('what was brought in is announced, and kept when it came from a link', () => {
-  assert.strictEqual(view.broughtText(0), 'Nothing brought in.');
-  assert.strictEqual(view.broughtText(1, true), 'Kept one list.');
-  assert.strictEqual(view.broughtText(3, false), 'Brought in 3 lists.');
-});
-
-// --- links --------------------------------------------------------------------
-
-test('the browse link carries the list it fills, and a recipe link the list it is opened from', () => {
-  assert.strictEqual(view.intoUrl('/helen-triages/food/', 'l3'), '/helen-triages/food/?into=l3');
-  assert.strictEqual(view.pageUrl('/helen-triages/food/shortlists/', 'l3'), '/helen-triages/food/shortlists/?list=l3');
-  assert.strictEqual(view.listUrl('/helen-triages/food/recipes/a/', 'l1'),
-    '/helen-triages/food/recipes/a/?list=l1');
+test('no string builds a possessive from a list name or uses the second person', () => {
+  const said = [
+    V.railText(MAINS, known), V.countText(IDEAS, known), V.menuEmptyText([IDEAS], known),
+    V.menuEmptyText([EMPTY], known), V.deleteQuestion(MAINS), V.replaceQuestion(2),
+    V.broughtText(2, false, 1), V.moveText(0), V.moveText(2), V.shopCountText(2, 2),
+    V.addsText(2), V.nameProblemText('clash', 'mains'), V.nameProblemText('empty', ''),
+    V.movedText('mains', 0, 3), V.crossedText(2)
+  ].join('\n');
+  assert.doesNotMatch(said, /\byou(r|rs)?\b/i, 'nothing this feature says should use the second person');
+  assert.doesNotMatch(said, /mains[’']s\b/, 'and no possessive should be built from a list name');
 });

@@ -1,6 +1,8 @@
-// shortlists-view.js: what the shortlists page shows for the lists it is
-// given (#1521), as HTF.listsView. No DOM and no storage: loaded as a
-// <script>, and by require() in the tests. Site-agnostic. MANUAL §8.9.
+// shortlists-view.js: what the shortlists page and the picker say and show
+// for the lists they are given, as HTF.listsView. No DOM and no storage:
+// loaded as a <script>, and by require() in the tests. MANUAL §8.9.
+// `known(slug)` is the page's: whether this site has the recipe. One it
+// lacks is kept and shown greyed, and counts nowhere.
 
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) {
@@ -12,185 +14,127 @@
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
 
-  var EVERYTHING = 'everything';
+  function plural(n, word) {
+    return n + ' ' + word + (n === 1 ? '' : 's');
+  }
 
-  function find(lists, id) {
-    for (var i = 0; i < lists.length; i += 1) {
-      if (lists[i].id === id) return lists[i];
+  // Still in the running: not crossed out, and on this site.
+  function live(list, known) {
+    return list.recipes.filter(function (r) { return r.crossed_out !== true && known(r.slug); });
+  }
+
+  // What the menu and the shopping list take from a list.
+  function cooked(list, known) {
+    return live(list, known).filter(function (r) { return r.cook === true; });
+  }
+
+  function missing(list, known) {
+    return list.recipes.filter(function (r) { return !known(r.slug); });
+  }
+
+  function crossed(list) {
+    return list.recipes.filter(function (r) { return r.crossed_out === true; });
+  }
+
+  function railText(list, known) {
+    var all = live(list, known).length;
+    var ticked = cooked(list, known).length;
+    return ticked ? ticked + ' of ' + all + ' ticked to cook' : plural(all, 'recipe');
+  }
+
+  function countText(list, known) {
+    var lacking = missing(list, known).length;
+    return plural(live(list, known).length, 'recipe') + ' · ' + cooked(list, known).length + ' ticked to cook' +
+      (lacking ? ' · ' + lacking + ' not on this site' : '') +
+      (list.on_menu === false ? ' · this list is not on the menu' : '');
+  }
+
+  // The menu's groups: each list ticked "menu" that has something ticked
+  // to cook, in the lists' order, its dishes in the list's order.
+  function courses(lists, known) {
+    return lists.filter(function (list) { return list.on_menu !== false; })
+      .map(function (list) { return { name: list.name, recipes: cooked(list, known) }; })
+      .filter(function (course) { return course.recipes.length; });
+  }
+
+  function menuEmptyText(lists, known) {
+    if (!lists.some(function (list) { return list.on_menu !== false; })) {
+      return 'No list is on the menu. Tick “menu” beside a list.';
     }
-    return null;
+    return courses(lists, known).length ? '' : 'Nothing ticked to cook yet.';
   }
 
-  // One row per recipe per list: a recipe cooked on two lists is cooked twice.
-  function rows(lists, scope) {
-    var chosen = scope === EVERYTHING ? lists : [find(lists, scope)].filter(Boolean);
-    var out = [];
-    chosen.forEach(function (list) {
-      list.items.forEach(function (item) {
-        out.push({ list: list.id, recipe: item.recipe, portions: item.portions, cooking: item.cooking === true });
-      });
+  // A recipe button's word, for the lists it is on. The mark before it is
+  // the stylesheet's; `name` says the word is a list's name, shown as written.
+  function buttonWords(names) {
+    if (!names.length) return { word: 'shortlist', on: false, name: false };
+    if (names.length === 1) return { word: names[0], on: true, name: true };
+    return { word: names.length + ' lists', on: true, name: false };
+  }
+
+  function headerText(n) { return 'SHORTLISTS (' + n + ')'; }
+  function seeText(n) { return 'see shortlists (' + n + ')'; }
+
+  // How many of a recipe's shopping lines the menu's list does not have yet.
+  function newThings(keys, have) {
+    var fresh = [];
+    keys.forEach(function (key) {
+      if (have.indexOf(key) === -1 && fresh.indexOf(key) === -1) fresh.push(key);
     });
-    return out;
+    return fresh.length;
   }
 
-  // The rows the shopping list is made from.
-  function cookingRows(lists, scope) {
-    return rows(lists, scope).filter(function (row) { return row.cooking; });
+  function addsText(n) {
+    return n ? 'adds ' + n + ' new thing' + (n === 1 ? '' : 's') : 'adds nothing new';
   }
 
-  // "3 of 15": on the cook list, of the list's recipes.
-  function ofText(list) {
-    var picked = list.items.filter(function (item) { return item.cooking; }).length;
-    return picked + ' of ' + list.items.length;
+  function deleteQuestion(list) {
+    return 'Delete “' + list.name + '” and take its ' + plural(list.recipes.length, 'recipe') + ' off it?';
   }
 
-  // The overview's way to the shopping list: "shopping list for cook lists (5 recipes)".
-  function shoppingLinkText(n) {
-    return 'shopping list for cook lists (' + countText(n) + ')';
+  function replaceQuestion(n) {
+    return 'Replace the ' + plural(n, 'list') + ' here with what is in the box?';
   }
 
-  // What the overview's reset asks: n is every cook list's recipes.
-  function resetQuestion(n) {
-    return (n === 1 ? 'Put 1 recipe' : 'Put all ' + n + ' recipes') + ' back in the running?';
+  // `lacking`: recipes brought in that this site does not have.
+  function broughtText(n, replaced, lacking) {
+    return (replaced ? 'Replaced with ' : 'Added ') + plural(n, 'list') + '.' +
+      (lacking ? ' ' + plural(lacking, 'recipe') + ' not on this site: kept and greyed.' : '');
   }
 
-  function countText(n) {
-    return n + (n === 1 ? ' recipe' : ' recipes');
+  function moveText(n) {
+    return n ? 'Move ' + plural(n, 'recipe') + ' to:' : 'Tick the recipes to move, then pick where they go.';
   }
 
-  // Under a heading: "80 recipes on 9 lists · from £777.29" on the overview,
-  // "10 recipes · from £86.53" on a list; `cost` is a money text or ''.
-  function overviewText(lists, cost) {
-    return countText(rows(lists, EVERYTHING).length) + ' on ' + lists.length +
-      (lists.length === 1 ? ' list' : ' lists') + (cost ? ' · ' + cost : '');
+  function shopCountText(recipes, lists) {
+    return plural(recipes, 'recipe') + ' ticked to cook, from ' + plural(lists, 'list') + ' on the menu';
   }
 
-  function listText(list, cost) {
-    return countText(list.items.length) + (cost ? ' · ' + cost : '');
-  }
+  function crossedText(n) { return 'remove ' + n + ' crossed out'; }
 
-  // The lists either side of `id`, in the reader's order, or null at an end:
-  // the foot of a list's page never wraps round.
-  function neighbours(lists, id) {
-    var at = -1;
-    lists.forEach(function (list, i) { if (list.id === id) at = i; });
-    return {
-      previous: at > 0 ? lists[at - 1] : null,
-      next: at !== -1 && at < lists.length - 1 ? lists[at + 1] : null
-    };
-  }
-
-  /* The shopping entries for some rows, through a site's shopping-rows
-     instance (`has`, `count`, `scale`, `entries`). */
-  function shoppingEntries(someRows, shop) {
-    var out = [];
-    someRows.forEach(function (row) {
-      if (!shop.has(row.recipe)) return;
-      var n = shop.count(row.recipe, row.portions);
-      out = out.concat(shop.entries(row.recipe, shop.scale(row.recipe, n)));
-    });
-    return out;
-  }
-
-  /* A recipe button's word: how many lists it is on, or, filling one list
-     (`into`: { name, on }), that list's name. `onlyName`, the name of the
-     one list it is on, is the word instead of "1 list" (the recipe page's
-     pill). The mark is the stylesheet's. */
-  function buttonWords(count, into, onlyName) {
-    if (into) return { word: into.name, on: !!into.on };
-    if (!count) return { word: 'shortlist', on: false };
-    if (count === 1 && onlyName) return { word: onlyName, on: true };
-    return { word: count + (count === 1 ? ' list' : ' lists'), on: true };
+  // A recipe this site lacks: the title it was stored with, else its slug.
+  function nameOf(recipe) {
+    return recipe.title || String(recipe.slug).replace(/-/g, ' ');
   }
 
   // The line under a refused name: `problem` is the store's 'empty' or 'clash'.
-  function nameProblemText(problem, name, lists) {
-    if (problem === 'empty') return 'Give the list a name.';
-    var folded = String(name).toLowerCase();
-    var clash = lists.filter(function (l) { return l.name.toLowerCase() === folded; })[0];
-    return 'There is already a list called “' + (clash ? clash.name : name) + '”.';
+  function nameProblemText(problem, name) {
+    if (problem === 'empty') return 'A list needs a name.';
+    return 'There is already a list called “' + name + '”.';
   }
 
-  function linkText(lists) {
-    if (!lists) return 'shortlists';
-    return lists + (lists === 1 ? ' shortlist' : ' shortlists');
-  }
-
-  /* A list keeps portions, batches for a `makes:` recipe; the recipe page's
-     scaler counts portions, or the things made (`scale`: { made, base }). */
-  function scalerFromPortions(portions, scale) {
-    return scale.made ? portions * scale.base : portions;
-  }
-
-  function portionsFromScaler(n, scale) {
-    return scale.made ? n / scale.base : n;
-  }
-
-  function inListsText(count) {
-    if (!count) return '';
-    return 'in ' + count + (count === 1 ? ' list' : ' lists');
-  }
-
-  // Recipes a shared link names that this site does not have.
-  function missingText(n) {
-    if (!n) return '';
-    return n === 1 ? '1 recipe in the link is not on this site, so it is left out.'
-      : n + ' recipes in the link are not on this site, so they are left out.';
-  }
-
-  // The preview's choice for a list whose name is taken: `free` is the name
-  // keeping both would give it.
-  function clashChoices(name, free) {
-    return {
-      question: 'There is already a list called “' + name + '”.',
-      both: 'keep both, this one as “' + free + '”',
-      merge: 'add its recipes to “' + name + '” (portions on “' + name + '” stay)',
-      skip: 'leave it out'
-    };
-  }
-
-  function broughtText(count, kept) {
-    if (!count) return 'Nothing brought in.';
-    var what = count === 1 ? 'one list' : count + ' lists';
-    return (kept ? 'Kept ' : 'Brought in ') + what + '.';
-  }
-
-  // What the live region says after a move; `to` counts from 0.
+  // What the live region says after a keyboard move; `to` counts from 0.
   function movedText(name, to, total) {
     return name + ' moved to ' + (to + 1) + ' of ' + total + '.';
   }
 
-  function withQuery(url, key, value) {
-    return url + (url.indexOf('?') === -1 ? '?' : '&') + key + '=' + encodeURIComponent(value);
-  }
-
   return {
-    EVERYTHING: EVERYTHING,
-    rows: rows,
-    cookingRows: cookingRows,
-    ofText: ofText,
-    shoppingLinkText: shoppingLinkText,
-    resetQuestion: resetQuestion,
-    overviewText: overviewText,
-    listText: listText,
-    neighbours: neighbours,
-    countText: countText,
-    shoppingEntries: shoppingEntries,
-    buttonWords: buttonWords,
-    linkText: linkText,
-    nameProblemText: nameProblemText,
-    scalerFromPortions: scalerFromPortions,
-    portionsFromScaler: portionsFromScaler,
-    inListsText: inListsText,
-    movedText: movedText,
-    missingText: missingText,
-    clashChoices: clashChoices,
-    broughtText: broughtText,
-    intoUrl: function (indexUrl, id) { return withQuery(indexUrl, 'into', id); },
-    // A list's own page: the shortlists page with `?list=<id>`.
-    pageUrl: function (pageUrl, id) { return withQuery(pageUrl, 'list', id); },
-    // The shopping page: every cook list, or with an id one list's.
-    shoppingUrl: function (shoppingUrl, id) { return id ? withQuery(shoppingUrl, 'list', id) : shoppingUrl; },
-    listUrl: function (recipeUrl, id) { return withQuery(recipeUrl, 'list', id); }
+    plural: plural, live: live, cooked: cooked, missing: missing, crossed: crossed,
+    railText: railText, countText: countText, courses: courses, menuEmptyText: menuEmptyText,
+    buttonWords: buttonWords, headerText: headerText, seeText: seeText,
+    newThings: newThings, addsText: addsText,
+    deleteQuestion: deleteQuestion, replaceQuestion: replaceQuestion, broughtText: broughtText,
+    moveText: moveText, shopCountText: shopCountText, crossedText: crossedText,
+    nameOf: nameOf, nameProblemText: nameProblemText, movedText: movedText
   };
 });

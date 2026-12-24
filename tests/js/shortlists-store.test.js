@@ -1,5 +1,5 @@
-// HTF.lists (assets/js/shortlists-store.js): named shortlists, their recipes
-// and portions, and the one place their storage key lives. MANUAL §8.9.
+// HTF.lists (assets/js/shortlists-store.js): food's named shortlists and its
+// menu, their backup, and the one place their storage keys live. MANUAL §8.9.
 'use strict';
 
 const test = require('node:test');
@@ -7,6 +7,8 @@ const assert = require('node:assert');
 const { makePage, load } = require('./stub-dom.js');
 
 const plain = (value) => JSON.parse(JSON.stringify(value));
+// The store runs in its own realm, so its arrays are compared as plain data.
+const same = (actual, expected, message) => assert.deepStrictEqual(plain(actual), plain(expected), message);
 
 function storage(initial) {
   const store = Object.assign(Object.create(null), initial);
@@ -20,521 +22,483 @@ function storage(initial) {
   };
 }
 
-function boot(initial, site) {
+// `old` is the build's { slug: old portions } for recipes that moved to makes:.
+function boot(initial, site, old) {
   const store = storage(initial);
-  const page = makePage({ 'base-url': '/', 'site-key': site || 'food' });
+  const page = makePage({ 'base-url': '/', 'site-key': site || 'food', 'old-portions': JSON.stringify(old || {}) });
   page.localStorage = store;
   load(['assets/js/assets.js', 'assets/js/shortlists-store.js'], page);
   return { lists: page.HTF.lists, core: page.HTF.lists.core, store };
 }
 
-const A = '/food/recipes/a/';
-const B = '/food/recipes/b/';
-const C = '/food/recipes/c/';
+const KEY = 'htf-lists-food-v2';
+const ASIDE = 'htf-lists-aside-food-v1';
 
-// --- names ---------------------------------------------------------------------
+// A state with lists `names`, each holding `slugs`.
+function seeded(core, names, slugs) {
+  let s = core.empty();
+  for (const name of names) {
+    s = core.create(s, name).state;
+    for (const slug of slugs || []) s = core.add(s, name, { slug, title: slug.toUpperCase(), portions: 4 });
+  }
+  return s;
+}
 
-test('a new list keeps its trimmed name and starts empty', () => {
+const slugsOf = (state, name) => state.lists.find((l) => l.name === name).recipes.map((r) => r.slug);
+
+// --- the shape -------------------------------------------------------------------
+
+test('the stored shape is the backup shape, in the order of the file', () => {
   const { core } = boot();
-  const made = core.create(core.empty(), '  Christmas starters  ');
-  assert.strictEqual(made.error, undefined, 'a good name is accepted');
-  assert.deepStrictEqual(plain(made.state.lists),
-    [{ id: made.id, name: 'Christmas starters', items: [], ticked: [] }]);
-  assert.deepStrictEqual(plain(made.state.changed), []);
+  let s = seeded(core, ['starters', 'mains'], ['a', 'b']);
+  s = core.setCook(s, 'mains', 'b', true);
+  s = core.setCrossedOut(s, 'mains', 'a', true);
+  s = core.setOnMenu(s, 'starters', false);
+  s = core.setMenuName(s, 'christmas eve');
+  same(plain(s), {
+    version: 1,
+    menu: { name: 'christmas eve', show_list_names: true },
+    lists: [
+      { name: 'starters', on_menu: false, recipes: [
+        { slug: 'a', title: 'A', portions: 4 }, { slug: 'b', title: 'B', portions: 4 }] },
+      { name: 'mains', on_menu: true, recipes: [
+        { slug: 'a', title: 'A', portions: 4, crossed_out: true },
+        { slug: 'b', title: 'B', portions: 4, cook: true }] }
+    ]
+  }, 'a state should be exactly { version, menu, lists }, each list its name, on_menu and recipes');
+  same(JSON.parse(core.toText(s)), plain(s), 'the backup text should be the state itself, as JSON');
 });
 
-test('an empty or all-space name is refused, saying so', () => {
+// --- names -----------------------------------------------------------------------
+
+test('a new list keeps its trimmed name, starts empty and is on the menu', () => {
+  const { core } = boot();
+  const made = core.create(core.empty(), '  Christmas   starters  ');
+  assert.strictEqual(made.error, undefined, 'a good name should be accepted');
+  assert.strictEqual(made.name, 'Christmas starters', 'the name should be trimmed and its spaces collapsed');
+  same(plain(made.state.lists), [{ name: 'Christmas starters', on_menu: true, recipes: [] }]);
+});
+
+test('an empty or all-space name is refused and nothing is made', () => {
   const { core } = boot();
   for (const name of ['', '   ', null]) {
     const made = core.create(core.empty(), name);
     assert.strictEqual(made.error, 'empty', `"${name}" should be refused as empty`);
-    assert.strictEqual(made.state.lists.length, 0, 'and nothing is made');
+    assert.strictEqual(made.state.lists.length, 0, 'and no list should be made');
   }
 });
 
-test('a clashing name is refused whatever its case, for new lists and renames', () => {
+test('a new list whose name is taken gets a number, whatever the case', () => {
   const { core } = boot();
   let s = core.create(core.empty(), 'Lemons').state;
-  const other = core.create(s, 'Limes');
-  s = other.state;
-  assert.strictEqual(core.create(s, ' lemons ').error, 'clash', 'a new list may not repeat a name');
-  assert.strictEqual(core.rename(s, other.id, 'LEMONS').error, 'clash', 'nor may a rename');
-  assert.strictEqual(core.rename(s, other.id, 'limes').error, undefined,
-    'a list may be renamed to its own name in another case');
-  assert.strictEqual(core.rename(s, other.id, '  ').error, 'empty', 'a rename to nothing is refused');
+  const second = core.create(s, ' lemons ');
+  assert.strictEqual(second.name, 'lemons (2)', 'a second "lemons" should become "lemons (2)"');
+  const third = core.create(second.state, 'LEMONS');
+  assert.strictEqual(third.name, 'LEMONS (3)', 'and a third should become "(3)"');
 });
 
-test('ids are never reused, even after a delete', () => {
+test('a numbered name never exceeds the longest name allowed', () => {
   const { core } = boot();
-  let s = core.create(core.empty(), 'One').state;
-  const firstId = s.lists[0].id;
-  s = core.remove(s, firstId);
-  const again = core.create(s, 'Two');
-  assert.notStrictEqual(again.id, firstId, 'a deleted id must not come back on a new list');
+  const long = 'x'.repeat(core.NAME_MAX);
+  const s = core.create(core.empty(), long).state;
+  const again = core.create(s, long);
+  assert.ok(again.name.endsWith(' (2)'), `the number should be kept, got "${again.name}"`);
+  assert.ok(again.name.length <= core.NAME_MAX, 'and the name cut to make room for it');
 });
 
-// --- membership and portions -------------------------------------------------
-
-test('ticking a recipe into a list sets its portions to the default given', () => {
+test('a rename to another list\'s name is refused; to its own name in new capitals is not', () => {
   const { core } = boot();
-  const made = core.create(core.empty(), 'Lemons');
-  const s = core.setMember(made.state, made.id, A, true, 4);
-  assert.deepStrictEqual(plain(s.lists[0].items), [{ recipe: A, portions: 4, cooking: false }]);
+  const s = seeded(core, ['Lemons', 'Limes']);
+  assert.strictEqual(core.rename(s, 'Limes', 'lemons').error, 'clash', 'two lists may not share a name');
+  const same = core.rename(s, 'Limes', 'LIMES');
+  assert.strictEqual(same.error, undefined, 'a list should be free to change its own capitals');
+  assert.strictEqual(same.state.lists[1].name, 'LIMES');
+  assert.strictEqual(core.rename(s, 'Limes', '  ').error, 'empty', 'an empty name should be refused');
 });
 
-test('a recipe may be on several lists, each with its own portions', () => {
+test('deleting a list takes only that list', () => {
   const { core } = boot();
-  let s = core.empty();
-  const one = core.create(s, 'One'); s = one.state;
-  const two = core.create(s, 'Two'); s = two.state;
-  s = core.setMember(s, one.id, A, true, 4);
-  s = core.setMember(s, two.id, A, true, 4);
-  s = core.setPortions(s, two.id, A, 8);
-  assert.deepStrictEqual(plain(core.listsWith(s, A)), [one.id, two.id]);
-  assert.strictEqual(core.portions(s, one.id, A), 4, 'one list keeps its own number');
-  assert.strictEqual(core.portions(s, two.id, A), 8, 'when the other changes');
+  const s = core.remove(seeded(core, ['a list', 'b list', 'c list'], ['x']), 'B LIST');
+  same(s.lists.map((l) => l.name), ['a list', 'c list'], 'the named list should go and the rest stay in order');
 });
 
-test('unticking removes the recipe from that list only; ticking twice adds once', () => {
+test('lists reorder, and a place past either end is the end', () => {
   const { core } = boot();
-  let s = core.empty();
-  const one = core.create(s, 'One'); s = one.state;
-  const two = core.create(s, 'Two'); s = two.state;
-  s = core.setMember(s, one.id, A, true, 4);
-  s = core.setMember(s, one.id, A, true, 6);
-  assert.strictEqual(s.lists[0].items.length, 1, 'a second tick must not add a second row');
-  assert.strictEqual(core.portions(s, one.id, A), 4, 'nor reset its portions');
-  s = core.setMember(s, two.id, A, true, 4);
-  s = core.setMember(s, one.id, A, false);
-  assert.deepStrictEqual(plain(core.listsWith(s, A)), [two.id]);
+  const s = seeded(core, ['one', 'two', 'three']);
+  same(core.moveList(s, 'three', 0).lists.map((l) => l.name), ['three', 'one', 'two']);
+  same(core.moveList(s, 'one', 99).lists.map((l) => l.name), ['two', 'three', 'one']);
+  same(core.moveList(s, 'two', -5).lists.map((l) => l.name), ['two', 'one', 'three']);
 });
 
-test('portions take halves, and nothing below a half or above 99', () => {
+// --- recipes on a list -------------------------------------------------------------
+
+test('a recipe is added once, at the end, unticked', () => {
   const { core } = boot();
-  const made = core.create(core.empty(), 'L');
-  let s = core.setMember(made.state, made.id, A, true, 1);
-  const cases = [[2.5, 2.5], [2.4, 2.5], [0, 0.5], [-3, 0.5], [500, 99], [NaN, 1], ['6', 6]];
-  for (const [given, kept] of cases) {
-    s = core.setPortions(s, made.id, A, given);
-    assert.strictEqual(core.portions(s, made.id, A), kept, `setPortions(${given}) should keep ${kept}`);
+  let s = seeded(core, ['mains'], ['a']);
+  s = core.add(s, 'mains', { slug: 'b', title: 'Bee', portions: 6 });
+  s = core.add(s, 'mains', { slug: 'a', title: 'A again', portions: 99 });
+  same(plain(s.lists[0].recipes),
+    [{ slug: 'a', title: 'A', portions: 4 }, { slug: 'b', title: 'Bee', portions: 6 }],
+    'a recipe already on the list should be left as it is, and a new one go last');
+});
+
+test('ticking "cook" changes the tick and never the order', () => {
+  const { core } = boot();
+  let s = seeded(core, ['mains'], ['a', 'b', 'c']);
+  s = core.setCook(s, 'mains', 'c', true);
+  s = core.setCook(s, 'mains', 'a', true);
+  same(slugsOf(s, 'mains'), ['a', 'b', 'c'], 'ticking never moves anything');
+  same(s.lists[0].recipes.map((r) => r.cook === true), [true, false, true]);
+  s = core.setCook(s, 'mains', 'a', false);
+  assert.strictEqual('cook' in s.lists[0].recipes[0], false, 'an unticked recipe should carry no cook flag at all');
+});
+
+test('crossing out keeps the recipe where it is, with its tick and portions, and putting back restores it', () => {
+  const { core } = boot();
+  let s = seeded(core, ['mains'], ['a', 'b']);
+  s = core.setCook(s, 'mains', 'a', true);
+  s = core.setPortions(s, 'mains', 'a', 8);
+  s = core.setCrossedOut(s, 'mains', 'a', true);
+  same(plain(s.lists[0].recipes[0]),
+    { slug: 'a', title: 'A', portions: 8, cook: true, crossed_out: true },
+    'a crossed-out recipe should stay first, ticked and at 8');
+  s = core.setCrossedOut(s, 'mains', 'a', false);
+  same(plain(s.lists[0].recipes[0]), { slug: 'a', title: 'A', portions: 8, cook: true },
+    '"put back" should give back exactly what was crossed out');
+});
+
+test('"remove n crossed out" takes every crossed-out recipe and no other', () => {
+  const { core } = boot();
+  let s = seeded(core, ['mains', 'sides'], ['a', 'b', 'c']);
+  s = core.setCrossedOut(s, 'mains', 'a', true);
+  s = core.setCrossedOut(s, 'mains', 'c', true);
+  s = core.setCrossedOut(s, 'sides', 'a', true);
+  s = core.dropCrossedOut(s, 'mains');
+  same(slugsOf(s, 'mains'), ['b'], 'both crossed-out recipes should leave mains');
+  same(slugsOf(s, 'sides'), ['a', 'b', 'c'], 'another list\'s crossed-out recipe should stay');
+});
+
+test('a recipe reorders within its list', () => {
+  const { core } = boot();
+  const s = seeded(core, ['mains'], ['a', 'b', 'c']);
+  same(slugsOf(core.moveRecipe(s, 'mains', 'c', 0), 'mains'), ['c', 'a', 'b']);
+  same(slugsOf(core.moveRecipe(s, 'mains', 'a', 1), 'mains'), ['b', 'a', 'c']);
+});
+
+test('portions are whole or half, at least a half and at most 99', () => {
+  const { core } = boot();
+  let s = seeded(core, ['mains'], ['a']);
+  const at = (n) => core.setPortions(s, 'mains', 'a', n).lists[0].recipes[0].portions;
+  assert.strictEqual(at(0.5), 0.5, 'half a batch is a real amount');
+  assert.strictEqual(at(500), 99, 'an uncapped count prints nonsense, so 99 is the most');
+  assert.strictEqual(at(0), 4, 'zero is no amount: the old number should stay');
+  assert.strictEqual(at('abc'), 4, 'text is no amount: the old number should stay');
+});
+
+// --- moving between lists ------------------------------------------------------------
+
+test('a move carries tick, portions and crossed-out, and lands at the end', () => {
+  const { core } = boot();
+  let s = seeded(core, ['ideas'], ['a', 'b', 'c']);
+  s = core.create(s, 'mains').state;
+  s = core.add(s, 'mains', { slug: 'z', title: 'Z', portions: 2 });
+  s = core.setCook(s, 'ideas', 'a', true);
+  s = core.setPortions(s, 'ideas', 'a', 8);
+  s = core.setCrossedOut(s, 'ideas', 'c', true);
+  s = core.moveTo(s, 'ideas', ['c', 'a'], 'mains');
+  same(slugsOf(s, 'ideas'), ['b'], 'the moved recipes should leave the list they came from');
+  same(plain(s.lists[1].recipes), [
+    { slug: 'z', title: 'Z', portions: 2 },
+    { slug: 'c', title: 'C', portions: 4, crossed_out: true },
+    { slug: 'a', title: 'A', portions: 8, cook: true }
+  ], 'each should arrive after what was there, as it was');
+});
+
+test('where the target already holds the recipe, the target\'s copy stays', () => {
+  const { core } = boot();
+  let s = seeded(core, ['ideas', 'mains'], ['a']);
+  s = core.setCook(s, 'ideas', 'a', true);
+  s = core.setPortions(s, 'ideas', 'a', 12);
+  s = core.setPortions(s, 'mains', 'a', 2);
+  s = core.moveTo(s, 'ideas', ['a'], 'mains');
+  same(slugsOf(s, 'ideas'), [], 'the recipe should still leave the list it was moved from');
+  same(plain(s.lists[1].recipes), [{ slug: 'a', title: 'A', portions: 2 }],
+    'and the target should keep its own copy, unticked at 2, not take the moved one');
+});
+
+test('a move to the same list, or to a list that is not there, changes nothing', () => {
+  const { core } = boot();
+  const s = seeded(core, ['ideas'], ['a', 'b']);
+  same(plain(core.moveTo(s, 'ideas', ['a'], 'ideas')), plain(s));
+  same(plain(core.moveTo(s, 'ideas', ['a'], 'nowhere')), plain(s),
+    'a recipe must never be taken off a list with nowhere to land');
+});
+
+test('a recipe knows every list it is on', () => {
+  const { core } = boot();
+  let s = seeded(core, ['one', 'two', 'three']);
+  s = core.add(s, 'one', { slug: 'a' });
+  s = core.add(s, 'three', { slug: 'a' });
+  same(core.listsWith(s, 'a'), ['one', 'three']);
+  same(core.listsWith(s, 'b'), []);
+});
+
+// --- the menu -----------------------------------------------------------------------
+
+test('the menu has a name that can be typed over and a switch for list names', () => {
+  const { core } = boot();
+  let s = core.setMenuName(core.empty(), '  christmas   eve ');
+  assert.strictEqual(s.menu.name, 'christmas eve');
+  assert.strictEqual(s.menu.show_list_names, true, 'list names should show until switched off');
+  s = core.setShowListNames(s, false);
+  assert.strictEqual(s.menu.show_list_names, false);
+  assert.strictEqual(core.setMenuName(s, '').menu.name, '', 'the name can be cleared');
+});
+
+// --- backup and bring in --------------------------------------------------------------
+
+test('a backup survives a round trip, a recipe the site lacks included', () => {
+  const { core } = boot();
+  let s = seeded(core, ['starters', 'mains'], ['a', 'b']);
+  s = core.add(s, 'mains', { slug: 'a-draft-from-the-laptop', title: 'A Draft from the Laptop', portions: 6 });
+  s = core.setCook(s, 'mains', 'a-draft-from-the-laptop', true);
+  s = core.setCrossedOut(s, 'starters', 'b', true);
+  s = core.setMenuName(s, 'boxing day');
+  s = core.setShowListNames(s, false);
+  const read = core.fromText(core.toText(s));
+  assert.strictEqual(read.error, undefined, 'a backup the store wrote should read back');
+  same(plain(read.state), plain(s),
+    'everything should come back as it went out: the store never knows which recipes a site has, so it cannot drop one');
+});
+
+test('"add to what\'s here" puts incoming lists at the end, numbers a clashing name and keeps the menu here', () => {
+  const { core } = boot();
+  let here = seeded(core, ['starters', 'mains'], ['a']);
+  here = core.setMenuName(here, 'mine');
+  let incoming = seeded(core, ['Mains', 'puddings'], ['b']);
+  incoming = core.setMenuName(incoming, 'theirs');
+  const out = core.bringIn(here, incoming, false);
+  same(out.state.lists.map((l) => l.name), ['starters', 'mains', 'Mains (2)', 'puddings'],
+    'incoming lists should follow the ones here, and a clashing name become "name (2)"');
+  same(out.names, ['Mains (2)', 'puddings'], 'the caller is told the names they were given');
+  assert.strictEqual(out.state.menu.name, 'mine', 'adding should leave the menu\'s name as it is here');
+  same(slugsOf(out.state, 'mains'), ['a'], 'and never merge into the list of the same name');
+});
+
+test('"replace what\'s here" leaves only the backup, and takes the menu name and switch from it', () => {
+  const { core } = boot();
+  const here = core.setMenuName(seeded(core, ['starters', 'mains'], ['a']), 'mine');
+  let incoming = seeded(core, ['puddings'], ['b']);
+  incoming = core.setShowListNames(core.setMenuName(incoming, 'theirs'), false);
+  const out = core.bringIn(here, incoming, true);
+  same(out.state.lists.map((l) => l.name), ['puddings']);
+  same(plain(out.state.menu), { name: 'theirs', show_list_names: false });
+});
+
+test('bad text says what is wrong and reads as nothing', () => {
+  const { core } = boot();
+  const cases = [
+    ['', /box is empty/],
+    ['   ', /box is empty/],
+    ['{"version":1,"lists":[', /does not hold a backup/],
+    ['hello', /does not hold a backup/],
+    ['{"version":2,"lists":[]}', /not a shortlists backup/],
+    ['{"version":1}', /not a shortlists backup/],
+    ['[1,2]', /not a shortlists backup/],
+    ['{"version":1,"lists":[{"name":"ok","recipes":[]},{"recipes":[]}]}', /List 2 in the box has no name/],
+    ['{"version":1,"lists":[{"name":"mains","recipes":[{"slug":"Not A Slug!"}]}]}', /“mains” has a recipe without a usable slug/],
+    ['{"version":1,"lists":[{"name":"mains","recipes":[{"title":"no slug"}]}]}', /“mains” has a recipe without a usable slug/]
+  ];
+  for (const [text, message] of cases) {
+    const read = core.fromText(text);
+    assert.match(read.error || '', message, `${JSON.stringify(text)} should be refused, saying what is wrong`);
+    assert.strictEqual(read.state, undefined, 'and a refused backup should carry no state to bring in');
   }
 });
 
-// --- order ---------------------------------------------------------------------
-
-test('lists and their recipes keep the order given, and move one step or to a place', () => {
+test('a pasted backup that names a recipe twice on a list keeps it once', () => {
   const { core } = boot();
-  let s = core.empty();
-  const ids = ['One', 'Two', 'Three'].map((name) => {
-    const made = core.create(s, name); s = made.state; return made.id;
-  });
-  s = core.moveList(s, ids[2], 0);
-  assert.deepStrictEqual(plain(s.lists.map((l) => l.name)), ['Three', 'One', 'Two'], 'moved to the front');
-  s = core.moveList(s, ids[2], 99);
-  assert.deepStrictEqual(plain(s.lists.map((l) => l.name)), ['One', 'Two', 'Three'], 'past the end lands last');
+  const read = core.fromText('{"version":1,"lists":[{"name":"mains","recipes":[{"slug":"a","portions":2},{"slug":"a","portions":9}]}]}');
+  same(plain(read.state.lists[0].recipes), [{ slug: 'a', title: '', portions: 2 }], 'the first should win');
 });
 
-// --- delete ---------------------------------------------------------------------
-
-test('deleting a list takes it alone, and its number is never given out again', () => {
+test('a list brought in with no on_menu is on the menu, and one with no portions takes the recipe\'s own', () => {
   const { core } = boot();
-  const one = core.create(core.empty(), 'Lemons');
-  const two = core.create(one.state, 'Limes');
-  let s = core.remove(two.state, two.id);
-  assert.deepStrictEqual(plain(s.lists.map((l) => l.name)), ['Lemons']);
-  assert.strictEqual(core.create(s, 'Oranges').id, 'l3', 'a colour goes by this number (#1521)');
+  const read = core.fromText('{"version":1,"lists":[{"name":"mains","recipes":[{"slug":"a"}]}]}');
+  assert.strictEqual(read.state.lists[0].on_menu, true);
+  assert.strictEqual('portions' in read.state.lists[0].recipes[0], false,
+    'no portions means "however many the recipe makes", which only a page with the recipe knows');
 });
 
-// --- shopping ticks -----------------------------------------------------------
+// --- storage -------------------------------------------------------------------------
 
-test('shopping ticks are kept per list and for everything, apart', () => {
-  const { core } = boot();
-  const made = core.create(core.empty(), 'L');
-  let s = core.setTicked(made.state, made.id, 'onion', true);
-  s = core.setTicked(s, core.EVERYTHING, 'flour', true);
-  assert.deepStrictEqual(plain(core.ticked(s, made.id)), ['onion']);
-  assert.deepStrictEqual(plain(core.ticked(s, core.EVERYTHING)), ['flour']);
-  s = core.setTicked(s, made.id, 'onion', false);
-  assert.deepStrictEqual(plain(core.ticked(s, made.id)), []);
+test('lists are kept in one key and read back by a fresh page', () => {
+  const first = boot();
+  first.lists.create('mains');
+  first.lists.add('mains', { slug: 'a', title: 'A', portions: 4 });
+  first.lists.setCook('mains', 'a', true);
+  same(first.store.keys(), [KEY], 'everything about the lists should be in the one key');
+  const second = boot({ [KEY]: first.store.read(KEY) });
+  same(plain(second.lists.all()),
+    [{ name: 'mains', on_menu: true, recipes: [{ slug: 'a', title: 'A', portions: 4, cook: true }] }]);
 });
 
-test('unticking named rows leaves the rest, and no names unticks them all', () => {
-  const { core } = boot();
-  const made = core.create(core.empty(), 'L');
-  let s = made.state;
-  ['onion', 'flour', 'egg'].forEach((key) => { s = core.setTicked(s, made.id, key, true); });
-  s = core.setTicked(s, core.EVERYTHING, 'onion', true);
-  s = core.untick(s, made.id, ['onion', 'egg']);
-  assert.deepStrictEqual(plain(core.ticked(s, made.id)), ['flour'], 'only the named rows go');
-  assert.deepStrictEqual(plain(core.ticked(s, core.EVERYTHING)), ['onion'], 'and only in that scope');
-  s = core.untick(s, made.id);
-  assert.deepStrictEqual(plain(core.ticked(s, made.id)), [], 'no names is every row');
-});
-
-test('a change to a recipe\'s portions or cook list, anywhere, unticks its lines everywhere once settled', () => {
-  const { core } = boot();
-  const one = core.create(core.empty(), 'L');
-  const two = core.create(one.state, 'M');
-  let s = core.setMember(two.state, one.id, A, true, 4);
-  s = core.setMember(s, two.id, B, true, 2);
-  s = core.setCooking(s, two.id, B, true);
-  ['onion', 'flour'].forEach((key) => {
-    s = core.setTicked(s, one.id, key, true);
-    s = core.setTicked(s, core.EVERYTHING, key, true);
-  });
-  s = core.settle(s, () => []);
-  s = core.setPortions(s, one.id, A, 4);
-  assert.deepStrictEqual(plain(s.changed), [], 'the same portions, or a recipe not on the cook list, changes nothing');
-  s = core.setCooking(s, one.id, A, true);
-  assert.deepStrictEqual(plain(s.changed), [A]);
-  s = core.setPortions(s, two.id, B, 3);
-  assert.deepStrictEqual(plain(s.changed), [A, B]);
-  const keysOf = (recipe) => ({ [A]: ['onion'], [B]: ['egg'] }[recipe]);
-  s = core.settle(s, keysOf);
-  assert.deepStrictEqual(plain(core.ticked(s, one.id)), ['flour'], 'its lines unticked on its list');
-  assert.deepStrictEqual(plain(core.ticked(s, core.EVERYTHING)), ['flour'], 'and on everything');
-  assert.deepStrictEqual(plain(s.changed), [], 'and the note cleared');
-  s = core.setMember(s, two.id, B, false);
-  assert.deepStrictEqual(plain(s.changed), [B], 'a cooking recipe taken off is a change');
-});
-
-// --- storage --------------------------------------------------------------------
-
-test('food reads and writes one key, versioned, and nothing else', () => {
+test('shopping ticks, the costs switch and the open list are kept apart and are in no backup', () => {
   const { lists, store } = boot();
-  const made = lists.create('Lemons');
-  lists.setMember(made.id, A, true, 4);
-  assert.deepStrictEqual(store.keys(), [lists.KEY], 'only the new key is written');
-  assert.match(lists.KEY, /^htf-lists-food-v\d+$/, 'the key names its site and version');
-  const again = boot({ [lists.KEY]: store.read(lists.KEY) });
-  assert.deepStrictEqual(plain(again.lists.all()), plain(lists.all()), 'a reload reads back what was written');
+  lists.create('mains');
+  lists.aside.setCosts(true);
+  lists.aside.setTicked('butter', true);
+  lists.aside.setOpen('mains');
+  same(store.keys(), [ASIDE, KEY]);
+  assert.doesNotMatch(lists.text(), /butter|costs|open/, 'a backup should hold the lists and the menu only');
+  const again = boot({ [KEY]: store.read(KEY), [ASIDE]: store.read(ASIDE) });
+  assert.strictEqual(again.lists.aside.costs(), true, 'the costs switch should be remembered');
+  same(again.lists.aside.ticked(), ['butter']);
+  assert.strictEqual(again.lists.aside.open(), 'mains');
 });
 
-test("on load, food's old shortlist keys are removed by name; cocktails' are never touched", () => {
-  const old = {
-    'htf-shortlist-food-v1': '["/food/recipes/a/"]',
-    'htf-shortlist-glasses-food-v1': '{}',
-    'htf-shortlist-portions-food-v1': '{}',
-    'htf-shortlist-portions-food-v2': '{}',
-    'htf-shortlist-batches-food-v1': '{}',
-    'htf-shortlist-ticked-food-v1': '[]',
-    'htf-shortlists-food-v1': '{"lists":[]}',
-    'htf-shortlist-cocktails-v1': '["/cocktails/x/"]',
-    'htf-shortlist-glasses-cocktails-v1': '{"/cocktails/x/":2}',
-    'isitrhubarbyet-season': 'keep me'
-  };
-  const { lists, store } = boot(old);
-  lists.all();
-  assert.deepStrictEqual(store.keys(), [
-    'htf-shortlist-cocktails-v1', 'htf-shortlist-glasses-cocktails-v1', 'isitrhubarbyet-season'
-  ], 'only food\'s old keys go; another site\'s data and cocktails\' live list stay');
+test('costs are off until switched on', () => {
+  assert.strictEqual(boot().lists.aside.costs(), false, 'costs should be off by default');
 });
 
-test('a stored record in the wrong shape reads as no lists, and a bad list costs only itself', () => {
-  for (const raw of ['not json', '[]', '{"lists": 3}', 'null']) {
-    const { lists } = boot({ 'htf-lists-food-v1': raw });
-    assert.deepStrictEqual(plain(lists.all()), [], `${raw} should read as no lists`);
-  }
-  const { lists } = boot({ 'htf-lists-food-v1': JSON.stringify({ lists: [
-    { id: 'l1', name: 'Good', items: [{ recipe: A, portions: 4 }, { recipe: 7 }] },
-    { id: 'l2', name: '' },
-    'junk'
-  ] }) });
-  assert.deepStrictEqual(plain(lists.all()), [
-    { id: 'l1', name: 'Good', items: [{ recipe: A, portions: 4, cooking: false }], ticked: [] }
-  ]);
+test('a damaged key reads as no lists, and one bad list costs only itself', () => {
+  same(plain(boot({ [KEY]: '{not json' }).lists.all()), []);
+  same(plain(boot({ [KEY]: '"text"' }).lists.all()), []);
+  const mixed = JSON.stringify({ version: 1, lists: [null, { name: '' }, { name: 'good', recipes: [{ slug: 'a' }, { slug: '!!' }, 7] }] });
+  same(plain(boot({ [KEY]: mixed }).lists.all()),
+    [{ name: 'good', on_menu: true, recipes: [{ slug: 'a', title: '' }] }],
+    'the good list and its good recipe should be kept');
 });
 
-test('refresh() reads the key again, so a page back from the cache shows what another page saved', () => {
-  const { lists, store } = boot();
-  lists.all();
-  const other = boot({ [lists.KEY]: store.read(lists.KEY) });
-  other.lists.create('Made elsewhere');
-  store.setItem(lists.KEY, other.store.read(other.lists.KEY));
-  assert.strictEqual(lists.all().length, 0, 'without a refresh the page keeps what it read');
-  lists.refresh();
-  assert.deepStrictEqual(plain(lists.all().map((l) => l.name)), ['Made elsewhere']);
-});
-
-// --- bringing lists in ------------------------------------------------------------
-
-test('a free name is the name, or the next "(n)" after it, cut to fit and never clashing', () => {
-  const { lists } = boot();
-  assert.strictEqual(lists.freeName('Lemons'), 'Lemons');
-  lists.create('Lemons');
-  assert.strictEqual(lists.freeName('lemons'), 'lemons (2)', 'a clash is a clash in any case');
-  lists.create('Lemons (2)');
-  assert.strictEqual(lists.freeName('Lemons'), 'Lemons (3)');
-  const long = 'x'.repeat(lists.NAME_MAX);
-  lists.create(long);
-  const free = lists.freeName(long);
-  assert.strictEqual(free.length, lists.NAME_MAX);
-  assert.ok(free.endsWith(' (2)'), free);
-  assert.strictEqual(lists.freeName('  '), 'Shared list', 'a link with no name');
-});
-
-test('bringing lists in adds new ones at the end, in order, under free names, in one write', () => {
-  const { lists, store } = boot();
-  lists.create('Lemons');
-  let writes = 0;
-  const set = store.setItem;
-  store.setItem = (k, v) => { writes += 1; set(k, v); };
-  const ids = lists.bringIn([
-    { action: 'new', name: 'Lemons', items: [{ recipe: A, portions: 4 }, { recipe: B, portions: 1.5 }] },
-    { action: 'new', name: 'Pies', items: [{ recipe: C, portions: 200 }] }
-  ]);
-  assert.strictEqual(writes, 1);
-  assert.deepStrictEqual(plain(lists.all().map((l) => l.name)), ['Lemons', 'Lemons (2)', 'Pies']);
-  assert.deepStrictEqual(plain(ids), [lists.all()[1].id, lists.all()[2].id]);
-  assert.deepStrictEqual(plain(lists.all()[1].items),
-    [{ recipe: A, portions: 4, cooking: false }, { recipe: B, portions: 1.5, cooking: false }]);
-  assert.ok(lists.all()[2].items[0].portions <= 99, 'portions from a link are clamped like any other');
-});
-
-test('a merge adds only what the list lacks, its own portions winning; a skip does nothing', () => {
-  const { lists } = boot();
-  const lemons = lists.create('Lemons').id;
-  lists.setMember(lemons, A, true, 8);
-  const ids = lists.bringIn([
-    { action: 'merge', into: lemons, items: [{ recipe: A, portions: 2 }, { recipe: B, portions: 3 }] },
-    { action: 'skip', name: 'Pies', items: [{ recipe: C, portions: 1 }] }
-  ]);
-  assert.deepStrictEqual(plain(ids), [lemons]);
-  assert.deepStrictEqual(plain(lists.all()), [{ id: lemons, name: 'Lemons', ticked: [],
-    items: [{ recipe: A, portions: 8, cooking: false }, { recipe: B, portions: 3, cooking: false }] }]);
-});
-
-test('a merge brings a new recipe in as the link marks it; one already there keeps its own state', () => {
-  const { lists } = boot();
-  const lemons = lists.create('Lemons').id;
-  lists.setMember(lemons, A, true, 8);
-  lists.bringIn([{ action: 'merge', into: lemons, items: [
-    { recipe: A, portions: 2, cooking: true }, { recipe: B, portions: 3, cooking: true }
-  ] }]);
-  assert.strictEqual(lists.cooking(lemons, A), false, 'my own state wins');
-  assert.strictEqual(lists.cooking(lemons, B), true, 'a new recipe comes in as marked');
-});
-
-// --- cooking or still in the running -------------------------------------------------
-
-function threeOnOne(core) {
-  const made = core.create(core.empty(), 'L');
-  let s = made.state;
-  [A, B, C].forEach((r) => { s = core.setMember(s, made.id, r, true, 2); });
-  return { id: made.id, s };
-}
-
-const order = (s) => plain(s.lists[0].items.map((i) => i.recipe + (i.cooking ? '*' : '')));
-
-test('a recipe starts in the running, however it is added', () => {
-  const { lists } = boot();
-  const one = lists.create('One').id;
-  lists.setMember(one, A, true, 4);
-  lists.bringIn([{ action: 'new', name: 'Two', items: [{ recipe: B, portions: 1 }] }]);
-  assert.strictEqual(lists.cooking(one, A), false);
-  assert.strictEqual(lists.cooking(lists.all()[1].id, B), false);
-});
-
-test('cooking belongs to the recipe on that list, like portions', () => {
-  const { core } = boot();
-  let s = core.empty();
-  const one = core.create(s, 'One'); s = one.state;
-  const two = core.create(s, 'Two'); s = two.state;
-  s = core.setMember(s, one.id, A, true, 4);
-  s = core.setMember(s, two.id, A, true, 4);
-  s = core.setCooking(s, one.id, A, true);
-  assert.strictEqual(core.cooking(s, one.id, A), true);
-  assert.strictEqual(core.cooking(s, two.id, A), false, 'the other list is untouched');
-});
-
-test('picking and putting back never move a recipe, and putting back keeps its portions', () => {
-  const { core } = boot();
-  let { id, s } = threeOnOne(core);
-  s = core.setPortions(s, id, B, 7);
-  s = core.setCooking(s, id, B, true);
-  assert.deepStrictEqual(order(s), [A, B + '*', C]);
-  s = core.setCooking(s, id, B, false);
-  assert.deepStrictEqual(order(s), [A, B, C], 'undoing a mis-tap leaves everything as it was');
-  assert.strictEqual(core.portions(s, id, B), 7);
-});
-
-test('cook all and put all back act on one list, or on every list', () => {
-  const { core } = boot();
-  let s = core.empty();
-  const one = core.create(s, 'One'); s = one.state;
-  const two = core.create(s, 'Two'); s = two.state;
-  s = core.setMember(s, one.id, A, true, 1);
-  s = core.setMember(s, two.id, B, true, 1);
-  s = core.setAllCooking(s, one.id, true);
-  assert.deepStrictEqual([core.cooking(s, one.id, A), core.cooking(s, two.id, B)], [true, false]);
-  s = core.setAllCooking(s, core.EVERYTHING, true);
-  assert.strictEqual(core.cooking(s, two.id, B), true);
-  s = core.setAllCooking(s, core.EVERYTHING, false);
-  assert.deepStrictEqual([core.cooking(s, one.id, A), core.cooking(s, two.id, B)], [false, false]);
-});
-
-test('a removed recipe goes back where it was, with its portions and its cook-list tick', () => {
-  const { core } = boot();
-  let { id, s } = threeOnOne(core);
-  s = core.setPortions(s, id, B, 7);
-  s = core.setCooking(s, id, B, true);
-  const item = s.lists[0].items[1];
-  s = core.setMember(s, id, B, false);
-  assert.deepStrictEqual(order(s), [A, C]);
-  s = core.insertBefore(s, id, item, C);
-  assert.deepStrictEqual(order(s), [A, B + '*', C]);
-  assert.strictEqual(core.portions(s, id, B), 7);
-  s = core.insertBefore(s, id, item, A);
-  assert.deepStrictEqual(order(s), [A, B + '*', C], 'one already there is left alone');
-  s = core.setMember(s, id, C, false);
-  s = core.insertBefore(s, id, { recipe: C, portions: 2 }, null);
-  assert.deepStrictEqual(order(s), [A, B + '*', C], 'with nothing after it, at the end');
-});
-
-test('cooking survives a save and a reload, and an old record reads as all in the running', () => {
-  const { lists, store } = boot();
-  const id = lists.create('L').id;
-  lists.setMember(id, A, true, 4);
-  lists.setMember(id, B, true, 4);
-  lists.setCooking(id, B, true);
-  lists.setPortions(id, B, 6);
-  lists.moveList(id, 0);
-  lists.setTicked(id, 'onion', true);
-  lists.rename(id, 'Renamed');
-  const again = boot({ [lists.KEY]: store.read(lists.KEY) });
-  assert.deepStrictEqual(plain(again.lists.get(id).items), [
-    { recipe: A, portions: 4, cooking: false }, { recipe: B, portions: 6, cooking: true }
-  ]);
-  const old = boot({ 'htf-lists-food-v1': JSON.stringify({ next: 2, lists: [
-    { id: 'l1', name: 'Old', items: [{ recipe: A, portions: 4 }], ticked: ['flour'] }
-  ] }) });
-  assert.strictEqual(old.lists.cooking('l1', A), false, 'a missing value is not cooking');
-  assert.deepStrictEqual(plain(old.lists.ticked('l1')), ['flour'], 'the ticks survive too');
-});
-
-test('only a stored true is cooking', () => {
-  for (const raw of ['true', 1, 'yes', null]) {
-    const { lists } = boot({ 'htf-lists-food-v1': JSON.stringify({ lists: [
-      { id: 'l1', name: 'L', items: [{ recipe: A, portions: 1, cooking: raw }] }
-    ] }) });
-    assert.strictEqual(lists.cooking('l1', A), false, `${JSON.stringify(raw)} is not cooking`);
-  }
-});
-
-// --- a recipe that moved ---------------------------------------------------------------
-
-const DRAFT = '/food/drafts/2-make/brioche/';
-const MOVED = '/food/drafts/3-ready/brioche/';
-const PUBLISHED = '/food/recipes/brioche/';
-
-test('a list knows a recipe by its exact address, then by its slug', () => {
-  const { core } = boot();
-  const made = core.create(core.empty(), 'L');
-  let s = core.setMember(made.state, made.id, DRAFT, true, 4);
-  assert.deepStrictEqual(plain(core.listsWith(s, PUBLISHED)), [made.id], 'published, it is still on the list');
-  s = core.setMember(s, made.id, PUBLISHED, true, 2);
-  assert.strictEqual(s.lists[0].items.length, 1, 'and ticking it again does not add it twice');
-  s = core.setCooking(s, made.id, MOVED, true);
-  assert.strictEqual(core.cooking(s, made.id, DRAFT), true);
-  s = core.setMember(s, made.id, PUBLISHED, false);
-  assert.strictEqual(s.lists[0].items.length, 0, 'and it comes off by either address');
-});
-
-test('resolving an address tries it exactly, then the slug, preferring a published recipe', () => {
-  const { core } = boot();
-  const known = [MOVED, PUBLISHED, A];
-  assert.strictEqual(core.resolve(MOVED, known), MOVED, 'an exact match wins, draft or not');
-  assert.strictEqual(core.resolve(DRAFT, known), PUBLISHED, 'a slug match prefers the published one');
-  assert.strictEqual(core.resolve(DRAFT, [MOVED, A]), MOVED);
-  assert.strictEqual(core.resolve(DRAFT, [A]), null, 'not on this build');
-});
-
-test('a recipe this build cannot find stays stored, untouched, through any write', () => {
-  const { lists, store } = boot({ 'htf-lists-food-v1': JSON.stringify({ next: 2, lists: [
-    { id: 'l1', name: 'L', items: [{ recipe: DRAFT, portions: 3, cooking: true }] }
-  ] }) });
-  lists.setMember('l1', A, true, 1);
-  lists.setAllCooking('l1', true);
-  const saved = JSON.parse(store.read(lists.KEY)).lists[0].items[0];
-  assert.deepStrictEqual(saved, { recipe: DRAFT, portions: 3, cooking: true });
-});
-
-test('one recipe held twice is kept once, in the first place, published, cooking if either was', () => {
-  const { lists } = boot({ 'htf-lists-food-v1': JSON.stringify({ lists: [
-    { id: 'l1', name: 'L', items: [
-      { recipe: DRAFT, portions: 3, cooking: false },
-      { recipe: A, portions: 1 },
-      { recipe: PUBLISHED, portions: 5, cooking: true }
-    ] }
-  ] }) });
-  assert.deepStrictEqual(plain(lists.get('l1').items), [
-    { recipe: PUBLISHED, portions: 3, cooking: true }, { recipe: A, portions: 1, cooking: false }
-  ]);
-});
-
-test('a write that throws still leaves the lists working for this visit', () => {
+test('a store that cannot write still works for the visit', () => {
   const store = storage();
   store.setItem = () => { throw new Error('QuotaExceededError'); };
   const page = makePage({ 'base-url': '/', 'site-key': 'food' });
   page.localStorage = store;
   load(['assets/js/assets.js', 'assets/js/shortlists-store.js'], page);
-  const made = page.HTF.lists.create('Lemons');
-  assert.strictEqual(page.HTF.lists.all().length, 1, 'the list exists in memory');
-  assert.strictEqual(made.error, undefined);
+  page.HTF.lists.create('mains');
+  same(page.HTF.lists.all().map((l) => l.name), ['mains']);
 });
 
-// --- a recipe that moved from serves: to makes: ----------------------------------
+// --- first load after an older version ---------------------------------------------------
 
-const TURKEY = '/food/recipes/christmas-turkey/';
-const saved = (portions, more) => ({ 'htf-lists-food-v1': JSON.stringify({ next: 2, lists: [
-  { id: 'l1', name: 'Christmas', items: [Object.assign({ recipe: TURKEY, portions }, more)], ticked: ['butter'] }] }) });
+const SINGLE = {
+  'htf-shortlist-food-v1': JSON.stringify(['/food/recipes/dal/', '/food/drafts/1-rewrite/turkey/', '/food/recipes/scones/']),
+  'htf-shortlist-portions-food-v2': JSON.stringify({ '/food/recipes/dal/': 6, '/food/drafts/1-rewrite/turkey/': 16 }),
+  'htf-shortlist-batches-food-v1': JSON.stringify({ '/food/recipes/scones/': 2 }),
+  'htf-shortlist-ticked-food-v1': JSON.stringify(['butter', 'plain flour'])
+};
 
-function bootMoved(initial) {
-  const store = storage(initial);
-  const page = makePage({ 'base-url': '/', 'site-key': 'food', 'old-portions': '{"christmas-turkey":8}' });
+test('today\'s single shortlist becomes a list called "Shortlist", in order, with its numbers', () => {
+  const { lists, store } = boot(SINGLE);
+  same(plain(lists.all()), [{ name: 'Shortlist', on_menu: true, recipes: [
+    { slug: 'dal', title: '', portions: 6, cook: true },
+    { slug: 'turkey', title: '', portions: 16, cook: true },
+    { slug: 'scones', title: '', portions: 2, cook: true }
+  ] }], 'every recipe should come over by its slug, at its saved portions or batches, ticked to cook: the single list was its own shopping list');
+  same(store.keys(), [ASIDE, KEY], 'and the old keys should be gone once the new one is written');
+  same(lists.aside.ticked(), ['butter', 'plain flour'], 'the shopping ticks should come over too');
+});
+
+test('a single-shortlist recipe with no saved number carries none, so it takes its own', () => {
+  const { lists } = boot({ 'htf-shortlist-food-v1': JSON.stringify(['/food/recipes/dal/']) });
+  same(plain(lists.all()[0].recipes), [{ slug: 'dal', title: '', cook: true }]);
+});
+
+test('an older number for a recipe that moved to makes: is divided once (#1561)', () => {
+  const { lists, store } = boot(SINGLE, 'food', { turkey: 8 });
+  const turkey = lists.all()[0].recipes[1];
+  same(plain(turkey), { slug: 'turkey', title: '', portions: 2, cook: true, made: true },
+    '16 portions of a turkey that served 8 should be 2 turkeys, marked as counted');
+  const again = boot({ [KEY]: store.read(KEY) }, 'food', { turkey: 8 });
+  assert.strictEqual(again.lists.all()[0].recipes[1].portions, 2, 'and never divided a second time');
+});
+
+test('a batches entry already counts what is made and is not divided', () => {
+  const { lists } = boot({
+    'htf-shortlist-food-v1': JSON.stringify(['/food/recipes/turkey/']),
+    'htf-shortlist-portions-food-v2': JSON.stringify({ '/food/recipes/turkey/': 16 }),
+    'htf-shortlist-batches-food-v1': JSON.stringify({ '/food/recipes/turkey/': 3 })
+  }, 'food', { turkey: 8 });
+  assert.strictEqual(lists.all()[0].recipes[0].portions, 3, 'the batches figure is the newer one and should be used as it is');
+});
+
+const NAMED_V1 = JSON.stringify({ next: 4, ticked: [], changed: [], lists: [
+  { id: 'l2', name: 'christmas canapes', ticked: [], items: [
+    { recipe: '/food/recipes/blinis/', portions: 2, cooking: true },
+    { recipe: '/food/drafts/2-make/turkey/', portions: 8, cooking: false },
+    { recipe: '/food/recipes/turkey/', portions: 8 }] },
+  { id: 'l3', name: 'Shortlist', ticked: [], items: [{ recipe: '/food/recipes/dal/', portions: 1, made: true }] }
+] });
+
+test('named lists the reverted version left are converted and brought in after "Shortlist"', () => {
+  const { lists, store } = boot(Object.assign({ 'htf-lists-food-v1': NAMED_V1 }, SINGLE), 'food', { turkey: 8, dal: 4 });
+  const all = plain(lists.all());
+  same(all.map((l) => l.name), ['Shortlist', 'christmas canapes', 'Shortlist (2)'],
+    'the single list should come first, then the old named lists in their order, a clashing name numbered');
+  same(all[1].recipes, [
+    { slug: 'blinis', title: '', portions: 2, cook: true },
+    { slug: 'turkey', title: '', portions: 1, made: true }
+  ], 'cooking becomes cook; a draft and its published self are one recipe; 8 portions of a turkey for 8 is one turkey');
+  same(all[2].recipes, [{ slug: 'dal', title: '', portions: 1, made: true }],
+    'a number already marked made should not be divided again');
+  same(store.keys(), [ASIDE, KEY], 'the old keys should be removed by name, the reverted version\'s included');
+});
+
+test('an older version is brought in once, and never over lists already here', () => {
+  const here = JSON.stringify({ version: 1, menu: { name: '', show_list_names: true }, lists: [{ name: 'mine', on_menu: true, recipes: [] }] });
+  const { lists, store } = boot(Object.assign({ [KEY]: here }, SINGLE));
+  same(lists.all().map((l) => l.name), ['mine'], 'lists already in the new key should be left exactly as they are');
+  same(store.keys(), [KEY], 'and the stale old keys still removed by name');
+});
+
+test('where the new key cannot be written, the old keys are kept for next time', () => {
+  const store = storage(SINGLE);
+  store.setItem = () => { throw new Error('QuotaExceededError'); };
+  const page = makePage({ 'base-url': '/', 'site-key': 'food' });
   page.localStorage = store;
   load(['assets/js/assets.js', 'assets/js/shortlists-store.js'], page);
-  return { lists: page.HTF.lists, store };
-}
+  assert.strictEqual(page.HTF.lists.all()[0].name, 'Shortlist', 'the visit should still show the list');
+  assert.ok(store.keys().includes('htf-shortlist-food-v1'),
+    'a list must not be deleted from the only place it is saved: it cannot be recovered');
+});
 
-test('a turkey saved in portions reads as turkeys: 8 and 10 are one, 16 is two', () => {
-  for (const [portions, turkeys] of [[8, 1], [10, 1], [16, 2], [12, 2], [2, 1], [99, 12]]) {
-    assert.strictEqual(bootMoved(saved(portions)).lists.portions('l1', TURKEY), turkeys,
-      `${portions} portions of a recipe that served 8`);
+test('no cocktails key is ever touched, and nothing calls localStorage.clear()', () => {
+  const cocktails = {
+    'htf-shortlist-cocktails-v1': JSON.stringify(['/cocktails/recipes/negroni/']),
+    'htf-shortlist-glasses-cocktails-v1': JSON.stringify({ '/cocktails/recipes/negroni/': 4 }),
+    'htf-shortlist-ticked-cocktails-v1': JSON.stringify(['gin']),
+    'another-site-key': 'rhubarb'
+  };
+  const { lists, store } = boot(Object.assign({ 'htf-lists-food-v1': NAMED_V1 }, cocktails, SINGLE));
+  lists.create('mains');
+  lists.remove('mains');
+  for (const [key, value] of Object.entries(cocktails)) {
+    assert.strictEqual(store.read(key), value, `${key} belongs to another site and should be exactly as it was`);
   }
 });
 
-test('a converted number is never divided again, through saves and reloads', () => {
-  const first = bootMoved(saved(16));
-  first.lists.setTicked('l1', 'salt', true);
-  const again = bootMoved({ 'htf-lists-food-v1': first.store.read('htf-lists-food-v1') });
-  assert.strictEqual(again.lists.portions('l1', TURKEY), 2, 'two turkeys stay two');
-  again.lists.setPortions('l1', TURKEY, 9);
-  const third = bootMoved({ 'htf-lists-food-v1': again.store.read('htf-lists-food-v1') });
-  assert.strictEqual(third.lists.portions('l1', TURKEY), 9, 'nine turkeys asked for are nine');
+test('on the cocktails site the store keeps to cocktails keys and removes nothing of food\'s', () => {
+  const { lists, store } = boot(SINGLE, 'cocktails');
+  lists.create('party');
+  assert.ok(store.keys().includes('htf-shortlist-food-v1'), 'food\'s keys are not cocktails\' to remove');
+  assert.ok(store.keys().includes('htf-lists-cocktails-v2'), 'and its own key is named for its own site');
 });
 
-test('a turkey added after the move counts turkeys, through a remove and its undo', () => {
-  const { lists, store } = bootMoved({});
-  const id = lists.create('Eve').id;
-  lists.setMember(id, TURKEY, true, 1);
-  lists.setPortions(id, TURKEY, 2);
-  const item = lists.get(id).items[0];
-  lists.setMember(id, TURKEY, false);
-  lists.insertBefore(id, item, null);
-  const again = bootMoved({ 'htf-lists-food-v1': store.read('htf-lists-food-v1') });
-  assert.strictEqual(again.lists.portions(id, TURKEY), 2);
-});
+// --- shopping ticks settle against what the menu buys ------------------------------------
 
-test('a number that had to round unticks its shopping lines; an exact one leaves them', () => {
-  for (const [portions, left] of [[10, []], [16, ['butter']]]) {
-    const { lists } = bootMoved(saved(portions, { cooking: true }));
-    lists.settle(() => ['butter']);
-    assert.deepStrictEqual(plain(lists.ticked('l1')), left, `${portions} portions`);
-  }
-});
-
-test('a recipe that has not moved keeps its number and gains no mark', () => {
-  const { lists } = boot(saved(8));
-  assert.deepStrictEqual(plain(lists.get('l1').items), [{ recipe: TURKEY, portions: 8, cooking: false }]);
+test('a recipe whose amount changed since the list was last drawn has its lines unticked', () => {
+  const { core } = boot();
+  const keysOf = (slug) => ({ dal: ['lentils', 'onions'], scones: ['flour', 'butter'], pie: ['butter', 'apples'] }[slug]);
+  const ticked = ['lentils', 'onions', 'flour', 'butter', 'apples', 'salt'];
+  same(core.settleTicks({ dal: 4, scones: 1 }, ticked, { dal: 4, scones: 1 }, keysOf), ticked,
+    'nothing changed, so every tick should stay');
+  same(core.settleTicks({ dal: 4, scones: 1 }, ticked, { dal: 6, scones: 1 }, keysOf),
+    ['flour', 'butter', 'apples', 'salt'], 'more dal should untick the dal\'s lines only');
+  same(core.settleTicks({ dal: 4, scones: 1 }, ticked, { dal: 4 }, keysOf),
+    ['lentils', 'onions', 'apples', 'salt'], 'a recipe taken off the menu should untick its lines');
+  same(core.settleTicks({ dal: 4 }, ticked, { dal: 4, pie: 1 }, keysOf),
+    ['lentils', 'onions', 'flour', 'salt'], 'and so should one newly on it');
+  same(core.settleTicks(null, ticked, { dal: 9 }, keysOf), ticked,
+    'ticks carried over from an older version have nothing to compare with and should be kept');
 });

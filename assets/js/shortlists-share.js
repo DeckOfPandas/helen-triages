@@ -1,15 +1,13 @@
-// shortlists-share.js: lists as links and links as lists (#1521), as
-// HTF.listsShare. MANUAL §8.9. No DOM and no storage: loaded as a <script>,
-// and by require() in the tests.
+// shortlists-share.js: the menu as a link, and older shortlist links read
+// back, as HTF.listsShare. MANUAL §8.9. No DOM and no storage: loaded as a
+// <script>, and by require() in the tests.
 //
-// A list's link is a page's address (the shortlists page's or the shopping
-// list's: a link opens where it was copied) with `?shortlist=slug,slug`, then
-// `&portions=4,1.5` (what each is stored at, in the same order), `&cook=0,1`
-// when any is on the cook list, `&made=0,1` when any number is an item's `made`
-// (shortlists-store.js), and `&list=Name`. Slugs survive a folder move. A block
-// is one "Name: link" line per list. Reading is lenient: no portions takes each
-// recipe's default, no `cook` (or the older `cooking`) leaves all in the
-// running, no name is unnamed, and a line with no link is passed over.
+// A menu's link is the menu page's address with `?menu=<its name>`,
+// `&names=1` or `0` for whether list names show, and one `&course=<list
+// name>:slug,slug` per group, in order. It carries no portions: it is a
+// menu, not a shopping list. A shortlist link is `?shortlist=slug,slug`,
+// with the `&portions=`, `&cook=`, `&made=` and `&list=` the named lists of
+// December 2026 added; `?shortlist=1` names no recipes.
 
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) {
@@ -23,48 +21,6 @@
 
   var SLUG = /^[a-z0-9][a-z0-9-]*$/;
 
-  function slugOf(url) {
-    return String(url).replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop();
-  }
-
-  function number(n) {
-    return String(Math.round(Number(n) * 100) / 100);
-  }
-
-  // `base` is the shortlists page's own address, with no query.
-  function link(base, list) {
-    var slugs = list.items.map(function (item) { return slugOf(item.recipe); });
-    var portions = list.items.map(function (item) { return number(item.portions); });
-    var cooking = list.items.map(function (item) { return item.cooking === true ? '1' : '0'; });
-    var made = list.items.map(function (item) { return item.made === true ? '1' : '0'; });
-    return base + '?shortlist=' + slugs.join(',') +
-      (portions.length ? '&portions=' + portions.join(',') : '') +
-      (cooking.indexOf('1') !== -1 ? '&cook=' + cooking.join(',') : '') +
-      (made.indexOf('1') !== -1 ? '&made=' + made.join(',') : '') +
-      '&list=' + encodeURIComponent(list.name);
-  }
-
-  /* Rows ({ recipe, portions }) as one list called `name`, all on its cook
-     list, for the shopping list's link: a recipe on two cook lists is one
-     item at the two counts added. */
-  function cookList(rows, name) {
-    var items = [];
-    var at = {};
-    rows.forEach(function (row) {
-      var n = Number(row.portions) || 0;
-      if (Object.prototype.hasOwnProperty.call(at, row.recipe)) { items[at[row.recipe]].portions += n; return; }
-      at[row.recipe] = items.length;
-      var item = { recipe: row.recipe, portions: n, cooking: true };
-      if (row.made === true) item.made = true;
-      items.push(item);
-    });
-    return { name: name, items: items };
-  }
-
-  function block(base, lists) {
-    return lists.map(function (list) { return list.name + ': ' + link(base, list); }).join('\n');
-  }
-
   function decode(text) {
     try {
       return decodeURIComponent(String(text).replace(/\+/g, ' '));
@@ -73,18 +29,59 @@
     }
   }
 
+  // Every key=value of a query, in order: `course` repeats.
+  function pairs(query) {
+    var text = String(query);
+    var from = text.indexOf('?');
+    if (from === -1) return [];
+    return text.slice(from + 1).replace(/#.*$/, '').split('&').map(function (pair) {
+      var eq = pair.indexOf('=');
+      return eq === -1 ? null : [decode(pair.slice(0, eq)), decode(pair.slice(eq + 1))];
+    }).filter(Boolean);
+  }
+
   function params(query) {
     var out = {};
-    String(query).replace(/^[^?]*\?/, '').replace(/#.*$/, '').split('&').forEach(function (pair) {
-      var eq = pair.indexOf('=');
-      if (eq === -1) return;
-      out[decode(pair.slice(0, eq))] = decode(pair.slice(eq + 1));
-    });
+    pairs(query).forEach(function (pair) { out[pair[0]] = pair[1]; });
     return out;
   }
 
-  /* A query string or link as { name, items: [{ slug, portions, cooking }] },
-     or null when it carries no `shortlist`. `portions` is null where the link
+  function clean(name) {
+    return String(name || '').replace(/\s+/g, ' ').trim();
+  }
+
+  // `base` is the menu page's address; `courses` are { name, slugs }.
+  function menuLink(base, menu, courses) {
+    return base + '?menu=' + encodeURIComponent(clean(menu.name)) +
+      '&names=' + (menu.show_list_names === false ? '0' : '1') +
+      courses.map(function (course) {
+        return '&course=' + encodeURIComponent(clean(course.name)) + ':' + course.slugs.join(',');
+      }).join('');
+  }
+
+  /* A link as { name, show_list_names, courses }, or null when it holds no
+     dish. A slug cannot hold a colon, so a course's name ends at its last. */
+  function readMenu(query) {
+    var name = '';
+    var names = true;
+    var courses = [];
+    pairs(query).forEach(function (pair) {
+      if (pair[0] === 'menu') name = clean(pair[1]);
+      if (pair[0] === 'names') names = pair[1] !== '0';
+      if (pair[0] !== 'course') return;
+      var cut = pair[1].lastIndexOf(':');
+      var slugs = [];
+      pair[1].slice(cut + 1).split(',').forEach(function (raw) {
+        var slug = raw.trim().toLowerCase();
+        if (SLUG.test(slug) && slugs.indexOf(slug) === -1) slugs.push(slug);
+      });
+      if (slugs.length) courses.push({ name: cut === -1 ? '' : clean(pair[1].slice(0, cut)), slugs: slugs });
+    });
+    return courses.length ? { name: name, show_list_names: names, courses: courses } : null;
+  }
+
+  /* A shortlist link as { name, items: [{ slug, portions, cooking }] }, or
+     null when it carries no `shortlist`. `portions` is null where the link
      gives none, and an item the link marks has `made`. */
   function read(query) {
     var p = params(query);
@@ -93,32 +90,19 @@
     var cooking = (p.cook || p.cooking || '').split(',');
     var made = (p.made || '').split(',');
     var items = [];
-    p.shortlist.split(',').forEach(function (raw, i) {
-      var slug = raw.trim().toLowerCase();
-      if (!SLUG.test(slug) || items.some(function (item) { return item.slug === slug; })) return;
-      var n = Number(portions[i]);
-      var item = { slug: slug, portions: portions[i] && isFinite(n) && n > 0 ? n : null,
-        cooking: (cooking[i] || '').trim() === '1' };
-      if ((made[i] || '').trim() === '1') item.made = true;
-      items.push(item);
-    });
-    return { name: (p.list || '').replace(/\s+/g, ' ').trim(), items: items };
+    if (p.shortlist.trim() !== '1') {
+      p.shortlist.split(',').forEach(function (raw, i) {
+        var slug = raw.trim().toLowerCase();
+        if (!SLUG.test(slug) || items.some(function (item) { return item.slug === slug; })) return;
+        var n = Number(portions[i]);
+        var item = { slug: slug, portions: portions[i] && isFinite(n) && n > 0 ? n : null,
+          cooking: (cooking[i] || '').trim() === '1' };
+        if ((made[i] || '').trim() === '1') item.made = true;
+        items.push(item);
+      });
+    }
+    return { name: clean(p.list), items: items };
   }
 
-  // Every list a pasted block holds, in its order. A line's own "Name:"
-  // names a link that carries no `list`.
-  function readBlock(text) {
-    var out = [];
-    String(text || '').split(/\r?\n/).forEach(function (line) {
-      var found = /\S*[?&]shortlist=\S*/.exec(line);
-      if (!found) return;
-      var list = read(found[0]);
-      if (!list) return;
-      if (!list.name) list.name = line.slice(0, found.index).replace(/[\s:]+$/, '').trim();
-      out.push(list);
-    });
-    return out;
-  }
-
-  return { slugOf: slugOf, link: link, block: block, cookList: cookList, read: read, readBlock: readBlock };
+  return { menuLink: menuLink, readMenu: readMenu, read: read };
 });
