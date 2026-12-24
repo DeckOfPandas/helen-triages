@@ -3,24 +3,20 @@
 @use "shared/tokens" as *;
 
 // =============================================================================
-// THE SHORTLIST (#546)
+// THE SHORTLIST BUTTON (#546, #1521)
 // =============================================================================
-// Two controls of different kinds. .btn-shortlist marks one recipe: on an
-// index row's right-hand end, and on a recipe page as a pill (#1210; the pill
-// is shared/_furniture.scss's, the colours are below). .btn-shortlist-only
-// shows only what is marked: one per index, under the count it changes.
+// .btn-shortlist puts one recipe on lists: on an index row's right-hand end,
+// and on a recipe page as a pill (#1210; the pill is shared/_furniture.scss's,
+// the colours are below). It reads "+ shortlist", "✓ 2 lists", or, filling
+// one list, that list's name (shortlist-picker.js writes the word).
 //
 // Grey off, magenta on. $color-recipe-link for the on state, not the raw
 // $color-dazzling-dragonfruit: the darkened one is the text-carrying member of
 // the pair (_palette.scss). Hover goes to the raw, lighter hue.
-//
-// The word never changes and the mark does: `+` off, `✓` on, drawn in ::before
-// (shortlist.js sets the class and aria-pressed). So the control cannot change
-// width, and a row does not move when one is pressed.
 
 // --- The mark ----------------------------------------------------------------
-// A fixed box: `+` and `✓` are not the same width in the face, and would shift
-// the word on every press.
+// `+` off, `✓` on, drawn in ::before in a fixed box: the two are not the same
+// width in the face.
 %shortlist-mark {
   &::before {
     content: '+';
@@ -87,59 +83,158 @@
   margin-left: $space-lg;
 }
 
-// --- Shortlisted-only --------------------------------------------------------
-// A pill on its own line under the count (`.results-count-row`,
-// food/index.html), the same shape and placement as cocktails' in food's
-// colours. Not in META FILTERS: that block is gated on show_source_wording and
-// so is local-only, and this filter is for a visitor. A border, not the tape
-// shape (`.tag-shape`) food's filter chips wear: the tape is the filter
-// matrix's own mark, and this is not a filter on a recipe's properties.
-.btn-shortlist-only {
-  font-family: $font-headings;
-  font-size: 0.8rem;
-  font-weight: 400;
-  // A view switch is an action, so capitals (#1005).
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+// A list's name is the word while filling it: cut to a width a row can spare,
+// the whole name in the button's label.
+.btn-shortlist-word {
+  display: inline-block;
+  max-width: 11em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
 
-  background: $color-surface;
-  border: 1.5px solid $color-border;
-  border-radius: 0;
-  padding: 0.25rem 0.65rem;
+// The recipe page's pill has the heading's line to itself: room for a list's
+// name of ordinary length.
+.page-actions .btn-shortlist-word { max-width: 18em; }
+
+// Naming its one list, the pill writes the name as written, a space after
+// the tick: "✓ christmas canapes".
+.page-actions .btn-shortlist-word.is-name {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.page-actions .btn-shortlist.is-on::before { margin-right: 0.5em; }
+
+// --- The chevron, filling one list ---------------------------------------------
+// Beside each button, opening the full picker the button no longer opens.
+.btn-shortlist-more {
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: 1.75rem;
+  height: $recipe-title-size * $recipe-title-line-height;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
-  white-space: nowrap;
-  -webkit-text-stroke: 0;
-  text-shadow: none;
-
   color: $color-clear-text;
-  transition: color 0.12s ease-in-out, border-color 0.12s ease-in-out;
 
-  // The border moves with the text. On cocktails' dark ground the border
-  // alone carries the state; on this paper a 1.5px line changing colour is
-  // too quiet to do it alone.
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin-top: -0.3em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    vertical-align: middle;
+  }
+
   &:hover,
-  &:focus-visible {
-    color: $color-recipe-link-hover;
-    border-color: $color-recipe-link-hover;
-  }
+  &:focus-visible,
+  &[aria-expanded="true"] { color: $color-recipe-link-hover; }
+}
 
-  // 700: Courier Prime ships 400 and 700 only (#1386).
-  &.is-on {
-    color: $color-recipe-link;
-    border-color: $color-recipe-link;
-    font-weight: 700;
+// --- "Adding to Lemons · done" ---------------------------------------------------
+// At the top of the page and stuck there while it scrolls: the results pill
+// owns the foot of the screen.
+.shortlist-into-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: $space-xs $space-sm;
+  margin: 0 0 $space-lg;
+  padding: $space-sm $space-md;
+  background: $color-surface;
+  border-bottom: 3px solid $color-dazzling-dragonfruit;
+  font-family: $font-headings;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
 
-    &:hover,
-    &:focus-visible {
-      color: $color-recipe-link-hover;
-      border-color: $color-recipe-link-hover;
-    }
-  }
+.shortlist-into-name { color: $color-recipe-link; }
+
+.shortlist-into-done {
+  margin-left: auto;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-recipe-link;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible { color: $color-recipe-link-hover; }
+}
+
+// --- A recipe page opened from a list (#1521) --------------------------------------
+// "← Christmas starters" beside the back arrow, a link in the link colour;
+// under the scaler, which list it saves to, or "in 2 lists" to open the
+// picker, quiet as the scaler's own note.
+.shortlists-back {
+  margin-left: $space-lg;
+  min-width: 0;
+  font-family: $font-headings;
+  font-weight: 700;
+  color: $color-recipe-link;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover,
+  &:focus-visible { color: $color-recipe-link-hover; }
+}
+
+.recipe-lists-note {
+  margin: $space-xs 0 0;
+  font-size: 0.85rem;
+  color: $color-clear-text;
+}
+
+// Opened from a list: the list page's "cook" box (_shortlists-page.scss) at
+// the end of the scaler's row, the list's name after it.
+.recipe-scale-controls { flex-wrap: wrap; }
+
+.recipe-cook {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  min-height: 44px;
+  margin-left: $space-lg;
+  cursor: pointer;
+
+  &[hidden] { display: none; }
+
+  // On a phone it wraps under the scaler, in line with the minus.
+  @media (max-width: 600px) { margin-left: 0; }
+}
+
+.recipe-cook-list {
+  font-size: 0.85rem;
+  color: $color-clear-text;
+  overflow-wrap: anywhere;
+}
+
+.recipe-lists-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: $color-recipe-link;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-expanded="true"] { color: $color-recipe-link-hover; }
 }
 
 // The local-only switches (#1358), drafts and untried: the recipe page's
-// switch (_ingredient-switches.scss), one per line, under the shortlisted
-// pill. Only a local build shows them (food/index.html); paper cannot press them.
+// switch (_ingredient-switches.scss), one per line, under the shortlists
+// link. Only a local build shows them (food/index.html); paper cannot press them.
 .index-switches {
   display: flex;
   flex-direction: column;
@@ -152,3 +247,4 @@
   // `.ingredient-switch` sets a display, which beats the browser's [hidden].
   .ingredient-switch[hidden] { display: none; }
 }
+
