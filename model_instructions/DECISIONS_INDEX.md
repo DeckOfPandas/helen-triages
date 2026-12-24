@@ -983,6 +983,7 @@ argument and the rules each field is read by.
 - 2026-10-10 · §14 · a method block reads outcome first, then the method's name in small grey Courier, then the oven stages in Plex Mono; the time stays alone on the right.
 - 2026-10-10 · §14 · the oven setting is a list of short stage lines in the data, and method rows have real air between them.
 - undated · §14 · #244 · Undated, #244 — the timings page answers "how long does this take", not "what time do I put it in".
+- 2026-12-24 · §14 · gammon comes before fresh ham on both reference pages, and neither name is bare.
 - 2026-11-05 · §14 · #1462 · E2 — working backwards from a serving time does not come back, and its code is gone.
 - 2026-12-21 · §14 · a cooking time on the timings page rounds to five minutes, and under 30 minutes to the minute.
 - 2026-12-22 · §14 · #1598 · the methods page has no fish and shellfish.
