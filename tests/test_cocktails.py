@@ -4099,10 +4099,33 @@ def test_every_declared_garnish_is_worn_by_some_drink():
     assert not unused, (
         "garnish.yml declares garnishes no drink wears:\n  "
         + "\n  ".join(repr(g) for g in unused)
-        + "\n\nDelete each one, and its `no_article` line if it has one. "
+        + "\n\nDelete each one, and its `no_article` or `not_expressed` line if it has one. "
           "Helen, #1186: an unused garnish goes; the next drink to want it "
           "declares it again."
     )
+
+
+def test_every_not_expressed_garnish_is_a_declared_either_or_naming_a_twist():
+    """`not_expressed` keeps the express step off an either-or garnish (#1519).
+
+    An entry that is not declared, names no twist or offers no choice does
+    nothing in `_layouts/cocktail.html`, so it is a mistake rather than a rule.
+    """
+    vocab = _garnish_vocab()
+    declared = set()
+    for group in (vocab.get("canonical") or {}).values():
+        if isinstance(group, list):
+            declared |= {g for g in group if isinstance(g, str)}
+    assert declared, "garnish.yml declares nothing, so this compared nothing."
+    listed = vocab.get("not_expressed")
+    assert isinstance(listed, list), (
+        "garnish.yml has no `not_expressed` list. An empty list says nothing "
+        "is held back; a missing key says the layout's lookup has no target.")
+    bad = sorted(g for g in listed
+                 if g not in declared or "twist" not in g or " or " not in g)
+    assert not bad, (
+        "garnish.yml `not_expressed` entries that are not a declared either-or "
+        "garnish naming a twist:\n  " + "\n  ".join(repr(g) for g in bad))
 
 
 def test_no_garnish_is_stated_as_no_garnish_and_nothing_else():
