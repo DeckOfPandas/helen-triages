@@ -216,8 +216,11 @@ def _settle(page):
 
 # Pages with scripts of their own and nothing to wait for but the load: the
 # cook timer and the temperature chart, the methods page's cut and weight, the
-# rum and glasses references, about, and the site's own 404 by its path.
+# rum and glasses references, about, the site's own 404 by its path, and the
+# shortlists page and a menu's page as a browser with no lists finds them.
 FIXED_PAGES = {
+    "shortlists": "/food/shortlists/",
+    "a shared menu": "/food/menu/?menu=supper&names=1&course=mains:not-a-recipe-here",
     "internal temperatures": "/food/reference/internal-temperatures/",
     "cooking methods": "/food/reference/cooking-methods-and-timings/",
     "rum categories": "/cocktails/reference/rum-categories/",
@@ -236,7 +239,7 @@ def _url_of(which, prod_site):
         return _first_page(prod_site, "cocktails")
     if which in FIXED_PAGES:
         url = FIXED_PAGES[which]
-        built = prod_site / url.strip("/")
+        built = prod_site / url.split("?")[0].strip("/")
         assert built.is_file() or (built / "index.html").is_file(), (
             f"the production build has no {url}: renamed or removed? Update "
             f"FIXED_PAGES rather than letting the smoke test skip a page.")

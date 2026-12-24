@@ -443,7 +443,6 @@ def test_the_recipe_scaler_is_handed_the_half_step_measures():
 
 @pytest.mark.parametrize("page, wiring", [
     (("food", "shortlists.html"), "shortlists-shop.js"),
-    (("food", "shortlists-shopping.html"), "shortlists-shop.js"),
 ])
 def test_the_food_shopping_scripts_load_in_dependency_order(page, wiring):
     """Each script reads the one before it as it parses.
@@ -3445,8 +3444,7 @@ def _food_shopping_measures():
     """_includes/food/shopping-measures.html, the shopping list's attributes,
     after checking every page that builds food shopping lines puts them on the
     element shortlists-shop.js reads them from."""
-    for page, element in ((("food", "shortlists-shopping.html"), r'id="shopping-list"'),
-                          (("food", "shortlists.html"), r'data-shortlists\b')):
+    for page, element in ((("food", "shortlists.html"), r'data-shortlists\b'),):
         assert re.search(element + r'[^>]*\{%\s*include food/shopping-measures\.html\s*%\}',
                          read(*page)), (
             f"{'/'.join(page)} no longer carries _includes/food/shopping-measures.html "

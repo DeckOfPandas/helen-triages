@@ -1,13 +1,11 @@
-// shortlists-page.js: the DOM of food/shortlists.html (#1521). MANUAL §8.9.
-// The lists are HTF.lists, the words HTF.listsView, the recipes and their
-// shopping lines HTF.listsShop, and links HTF.listsShare: this file draws
-// and listens.
-//
-// The address decides the page: the overview (every list and its cook
-// list), a list's own page at `?list=<id>` (ticking recipes onto its cook
-// list), or a shared link's `?shortlist=…`, which keeps nothing until asked
-// (`&keep=1`, from the shopping page's "keep these", asks at once). The
-// shopping list is its own page, food/shortlists-shopping.html.
+// shortlists-page.js: food/shortlists.html (#1603). MANUAL §8.9.
+// Lists on the left, the open list in the middle, the menu card on the
+// right; "shopping list" on the card swaps the middle for what the menu
+// buys (`#shopping`). The lists are HTF.lists, the words HTF.listsView's,
+// the sums HTF.listsShop's. Each part is redrawn whole from the store after
+// every change, and focus goes back to the control that had it (`data-fk`).
+// A link from before this page, `?shortlist=slug,slug`, is shown and kept
+// only on "keep these".
 
 (function () {
   'use strict';
@@ -18,924 +16,743 @@
 
   var lists = HTF.lists;
   var V = HTF.listsView;
-  var EVERYTHING = V.EVERYTHING;
   var esc = HTF.escapeHtml;
-  var data = HTF.listsShop(root);
-  var shop = data.shop;
+  var site = HTF.listsShop(root);
+  var shop = site.shop;
 
+  var railEl = root.querySelector('[data-shortlists-rail]');
+  var mainEl = root.querySelector('[data-shortlists-main]');
+  var sideEl = root.querySelector('[data-shortlists-side]');
+  var liveEl = root.querySelector('[data-shortlists-live]');
   var indexUrl = root.getAttribute('data-index-url') || '';
-  var shoppingUrl = root.getAttribute('data-shopping-url') || '';
-  var overviewUrl = location.pathname;
-  var crumbsEl = root.querySelector('[data-shortlists-crumbs]');
-  var headEl = root.querySelector('[data-shortlists-head]');
-  var summaryEl = root.querySelector('[data-shortlists-summary]');
-  var overviewEl = root.querySelector('[data-shortlists-overview]');
-  var contentsEl = root.querySelector('[data-shortlists-contents]');
-  var newBtn = root.querySelector('[data-shortlists-new]');
-  var arrangeBtn = root.querySelector('[data-shortlists-arrange]');
-  var newProblem = root.querySelector('[data-shortlists-new-problem]');
-  var body = root.querySelector('[data-shortlists-body]');
-  var pagerEl = root.querySelector('[data-shortlists-pager]');
-  var shareEl = root.querySelector('[data-shortlists-share]');
-  var dialog = root.querySelector('[data-shortlists-delete]');
-  var resetDialog = root.querySelector('[data-shortlists-reset]');
-  var resetRow = root.querySelector('[data-shortlists-reset-row]');
-  var live = root.querySelector('[data-shortlists-live]');
-  var pageTitle = document.title;
+  var menuUrl = root.getAttribute('data-menu-url') || '';
+  var CUPBOARD = 'check the cupboard';
+  var SEP = '<span class="shortlists-sep" aria-hidden="true">·</span>';
 
-  var renaming = false;
-  var adding = false;
-  var arranging = false;      // the overview's lists
+  // What is being typed, asked or moved: this visit's, never stored.
+  var ui = { edit: '', confirm: false, move: null, problem: '', said: '' };
 
   function announce(text) {
-    live.textContent = '';
-    setTimeout(function () { live.textContent = text; }, 50);
+    liveEl.textContent = '';
+    setTimeout(function () { liveEl.textContent = text; }, 50);
   }
 
-  function nameOf(id) {
-    var list = lists.get(id);
-    return list ? list.name : '';
+  function attrs(map) {
+    return Object.keys(map).map(function (key) { return ' ' + key + '="' + esc(map[key]) + '"'; }).join('');
   }
 
-  function problemText(problem, name) {
-    return V.nameProblemText(problem, name, lists.all());
+  // A button of the page: `act` is what it does, the rest its `data-` values.
+  function act(name, data, label, more) {
+    var map = { 'data-act': name };
+    var fk = name;
+    Object.keys(data || {}).forEach(function (key) { map['data-' + key] = data[key]; fk += '|' + data[key]; });
+    map['data-fk'] = fk;
+    return '<button type="button" class="shortlists-text-button"' + attrs(map) + (more || '') + '>' + label + '</button>';
   }
 
-  function listHref(id) {
-    return V.pageUrl(overviewUrl, id);
+  // --- a link from before this page ------------------------------------------
+
+  var fromLink = HTF.listsShare.read(location.search);
+  var shared = null;
+  if (fromLink && fromLink.items.length) {
+    shared = {
+      name: fromLink.name || lists.FIRST_LIST,
+      on_menu: true,
+      recipes: fromLink.items.map(function (item) {
+        // A number with no `made` mark is from before a recipe's move.
+        var n = item.portions && !item.made ? lists.inMade(item.slug, item.portions) : item.portions;
+        var recipe = { slug: item.slug, title: site.title(item.slug), cook: true };
+        if (n > 0) recipe.portions = n;
+        return recipe;
+      })
+    };
+  }
+  var sharedTicks = [];
+
+  // --- what is open ----------------------------------------------------------
+
+  function view() {
+    if (shared) return 'shared';
+    return location.hash === '#shopping' ? 'shop' : 'list';
   }
 
-  // --- which page --------------------------------------------------------------
-
-  var share = HTF.listsShare;
-  var resolveLink = data.resolveLink;
-  var sharedQuery = location.search.replace(/[?&]keep=1(?=&|$)/, '').replace(/^&/, '?');
-  var fromLink = share.read(location.search);
-  var shared = fromLink ? resolveLink(fromLink) : null;
-  var listId = shared ? '' : ((/[?&]list=([a-z0-9]+)/.exec(location.search) || [])[1] || '');
-
-  function sharedName() {
-    return shared.name || lists.UNNAMED;
+  function openList() {
+    var all = lists.all();
+    var wanted = lists.aside.open().toLowerCase();
+    var found = all.filter(function (list) { return list.name.toLowerCase() === wanted; })[0];
+    return found || all[0] || null;
   }
 
-  // --- the cards -----------------------------------------------------------------
-  // The index's rows, cloned once each from the page's <template> and kept, so
-  // a redraw moves a card rather than making a new one under an open picker.
-
-  var cardTemplate = document.querySelector('template[data-shortlists-cards]');
-  var cards = {};
-  if (cardTemplate) {
-    Array.prototype.forEach.call(cardTemplate.content.querySelectorAll('li[data-url]'), function (li) {
-      cards[li.getAttribute('data-url')] = li;
-    });
-  }
-
-  // A list's page moves nothing between lists, so a card loses the row's
-  // button: a recipe's own page does that.
-  function cardFor(siteUrl) {
-    var card = cards[siteUrl];
-    if (card && card.ownerDocument !== document) {
-      card = cards[siteUrl] = document.importNode(card, true);
-      card.removeAttribute('data-url');
-      card.setAttribute('data-card', siteUrl);
-      var btn = card.querySelector('.btn-shortlist');
-      if (btn) btn.remove();
+  function setOpen(name) {
+    lists.aside.setOpen(name);
+    ui.edit = '';
+    ui.confirm = false;
+    ui.move = null;
+    ui.problem = '';
+    if (view() === 'shop') {
+      history.pushState(null, '', location.pathname + location.search);
     }
-    return card || null;
   }
 
-  // A grip, dragged (drag-reorder.js) or focused and moved with the arrows.
-  function gripHtml(name) {
-    return '<button type="button" class="reorder-grip" data-reorder-grip aria-label="' +
-      esc('move ' + name) + '" aria-describedby="shortlists-move-help"></button>';
+  // --- sums ------------------------------------------------------------------
+
+  // Every recipe the menu cooks, as { list, slug, portions }.
+  function menuItems(all) {
+    var out = [];
+    V.courses(all, site.known).forEach(function (course) {
+      course.recipes.forEach(function (r) { out.push({ list: course.name, slug: r.slug, portions: r.portions }); });
+    });
+    return out;
   }
 
-  // The recipe page's − box +, the same shape (shared/_rule.scss's scale-step).
-  function stepperHtml(site, n, stored, id) {
-    var name = data.titles[site];
+  function aislesFor(items) {
+    return shop.cupboardLast(shop.build(site.entries(items)), site.cupboard, CUPBOARD);
+  }
+
+  // One price: the middle of its range, or "from" what is known.
+  function money(sum) {
+    if (!sum) return '';
+    if (sum.partial) return 'from £' + Number(sum.min).toFixed(2);
+    return '£' + ((Number(sum.min) + Number(sum.max)) / 2).toFixed(2);
+  }
+
+  function costsOn() {
+    return site.hasCosts && lists.aside.costs();
+  }
+
+  function costsButton() {
+    if (!site.hasCosts) return '';
+    var on = lists.aside.costs();
+    return SEP + act('costs', {}, on ? 'hide costs' : 'show costs', ' aria-pressed="' + on + '"');
+  }
+
+  function priceHtml(slug, portions) {
+    if (!costsOn()) return '';
+    var text = money(site.cost(slug, portions));
+    return text ? '<span class="shortlists-money">' + esc(text) + '</span>' : '';
+  }
+
+  // --- small builders --------------------------------------------------------
+
+  function newListForm(id, extra) {
+    return '<form class="shortlists-new"' + (extra || '') + ' data-form="new">' +
+      '<label class="visually-hidden" for="shortlists-new-' + id + '">name a new list</label>' +
+      '<input type="text" id="shortlists-new-' + id + '" class="shortlists-name-input" maxlength="' + lists.NAME_MAX +
+      '" placeholder="name a new list" autocomplete="off" data-fk="new|' + id + '">' +
+      '<button type="submit" class="shortlists-add">add</button></form>';
+  }
+
+  function tickBox(word, map, checked, label, hide) {
+    return '<label class="shortlists-tick"' + (hide ? ' style="visibility:hidden"' : '') + '>' +
+      '<input type="checkbox"' + attrs(map) + (checked ? ' checked' : '') + (hide ? ' disabled' : '') +
+      ' aria-label="' + esc(label) + '">' + word + '</label>';
+  }
+
+  function browseLink() {
+    return '<a class="shortlists-link" href="' + esc(indexUrl) + '">browse recipes</a>';
+  }
+
+  // --- the lists, on the left ------------------------------------------------
+
+  function railHtml() {
+    var open = view() === 'list' ? openList() : null;
+    var rows = lists.all().map(function (list) {
+      var name = list.name;
+      return '<li data-reorder-item data-list="' + esc(name) + '"' + (open && open.name === name ? ' class="is-open"' : '') + '>' +
+        '<button type="button" class="reorder-grip" data-fk="grip|' + esc(name) + '" aria-describedby="shortlists-move-help" ' +
+        'aria-label="' + esc('move ' + name + ': drag, or use the arrow keys') + '"></button>' +
+        '<button type="button" class="shortlists-list-link" data-act="open" data-list="' + esc(name) + '" data-fk="open|' + esc(name) + '"' +
+        (open && open.name === name ? ' aria-current="true"' : '') + '>' +
+        '<span class="shortlists-list-name">' + esc(name) + '</span>' +
+        '<span class="shortlists-list-meta">' + esc(V.railText(list, site.known)) + '</span></button>' +
+        tickBox('menu', { 'data-chg': 'on-menu', 'data-list': name, 'data-fk': 'menu|' + name }, list.on_menu,
+          'put ' + name + ' on the menu') + '</li>';
+    }).join('');
+    return '<h1 class="shortlists-rail-title"><span class="shortlists-marked">Shortlists</span></h1>' +
+      '<ol class="shortlists-lists" data-sort="lists">' + rows + '</ol>' + newListForm('rail');
+  }
+
+  // --- the open list, in the middle ------------------------------------------
+
+  function headHtml(list) {
+    var name = ui.edit === 'list'
+      ? '<form data-form="rename"><label class="visually-hidden" for="shortlists-rename">list name</label>' +
+        '<input type="text" id="shortlists-rename" class="shortlists-name-input shortlists-edit" data-edit maxlength="' +
+        lists.NAME_MAX + '" value="' + esc(list.name) + '" autocomplete="off"></form>'
+      : '<h2 class="shortlists-heading"><span class="shortlists-marked">' + esc(list.name) + '</span></h2>';
+    var problem = ui.problem ? '<p class="shortlists-name-problem" role="status">' + esc(ui.problem) + '</p>' : '';
+    var confirm = ui.confirm
+      ? '<div class="shortlists-confirm" role="alertdialog" aria-label="delete list"><span>' + esc(V.deleteQuestion(list)) +
+        '</span><span>' + act('delete-yes', {}, 'delete') + SEP + act('delete-no', {}, 'keep') + '</span></div>'
+      : '';
+    var moving = !!ui.move;
+    return '<div class="shortlists-head">' + name + problem +
+      '<p class="shortlists-acts">' + act('rename', {}, 'rename') + SEP + act('delete', {}, 'delete') + SEP +
+      act('move', {}, moving ? 'done moving' : 'move recipes', ' aria-pressed="' + moving + '"') + costsButton() + '</p>' +
+      confirm + '<p class="shortlists-count">' + esc(V.countText(list, site.known)) + '</p>' +
+      (moving ? moveBarHtml(list) : '') + '</div>';
+  }
+
+  function moveBarHtml(list) {
+    var n = ui.move.picks.length;
+    var others = lists.all().filter(function (other) { return other.name !== list.name; });
+    return '<div class="shortlists-movebar" role="group" aria-label="move recipes"><p>' + esc(V.moveText(n)) + '</p>' +
+      '<div class="shortlists-targets">' + others.map(function (other) {
+        return '<button type="button" class="shortlists-target" data-act="move-to" data-list="' + esc(other.name) +
+          '" data-fk="move-to|' + esc(other.name) + '"' + (n ? '' : ' aria-disabled="true"') + '>' + esc(other.name) + '</button>';
+      }).join('') + '</div>' + newListForm('move', ' data-move="1"') + '</div>';
+  }
+
+  function stepperHtml(listName, r, n) {
+    var title = site.title(r.slug);
+    var one = site.unitWord(r.slug, 1);
     return '<span class="shortlists-stepper">' +
-      '<button type="button" class="shortlists-step" data-step="-1" aria-label="' + esc('one fewer: ' + name) + '"' +
-      (shop.stepCount(site, n, -1) === n ? ' disabled' : '') + '>&minus;</button>' +
-      shop.boxHtml(site, n, 'data-list="' + esc(id) + '"') +
-      '<button type="button" class="shortlists-step" data-step="1" aria-label="' + esc('one more: ' + name) + '"' +
-      (shop.stepCount(site, n, 1) === n ? ' disabled' : '') + '>+</button></span>';
+      '<button type="button" class="shortlists-step" data-act="less" data-list="' + esc(listName) + '" data-slug="' + esc(r.slug) +
+      '" data-fk="less|' + esc(listName + '|' + r.slug) + '" aria-label="' + esc('one fewer ' + one + ' of ' + title) + '"' +
+      (site.step(r.slug, n, -1) === n ? ' disabled' : '') + '>−</button>' +
+      '<b class="shortlists-step-n">' + (n === 0.5 ? '½' : n) + '</b>' +
+      '<span class="shortlists-step-unit">' + esc(site.unitWord(r.slug, n)) + '</span>' +
+      '<button type="button" class="shortlists-step" data-act="more" data-list="' + esc(listName) + '" data-slug="' + esc(r.slug) +
+      '" data-fk="more|' + esc(listName + '|' + r.slug) + '" aria-label="' + esc('one more ' + one + ' of ' + title) + '"' +
+      (site.step(r.slug, n, 1) === n ? ' disabled' : '') + '>+</button></span>';
   }
 
-  // The unit after − n +: "portions", "batches of 28". The card names the
-  // recipe, so a trailing "of" that led into its name goes.
-  function unitWords(site, n) {
-    return shop.unitText(site, n).replace(/\s+of$/, '');
+  /* One recipe's row. `have` is the menu's shopping lines, for what an
+     unticked recipe would add; `plain` rows (the shopping view's) have no
+     grip and no crossing out. */
+  function rowHtml(list, r, have, plain) {
+    var here = site.known(r.slug);
+    var title = here ? site.title(r.slug) : V.nameOf(r);
+    var out = r.crossed_out === true;
+    var off = out || !here;
+    var data = { list: list.name, slug: r.slug };
+    var n = here ? site.count(r.slug, r.portions) : 0;
+    var remove = act('remove', data, 'remove');
+    var sub;
+    if (!here) sub = '<span>not on this site</span>' + remove;
+    else if (out) sub = '<span>crossed out</span>' + act('put-back', data, 'put back') + remove;
+    else if (r.cook === true) sub = (site.scalable(r.slug) ? stepperHtml(list.name, r, n) : '') + priceHtml(r.slug, n);
+    else sub = '<span>' + esc(V.addsText(V.newThings(site.lineKeys(r.slug), have))) + '</span>' + priceHtml(r.slug, n);
+
+    var box = !plain && ui.move
+      ? tickBox('move', { 'data-chg': 'pick', 'data-slug': r.slug, 'data-fk': 'pick|' + r.slug },
+        ui.move.picks.indexOf(r.slug) !== -1, 'move ' + title)
+      : tickBox('cook', { 'data-chg': 'cook', 'data-list': list.name, 'data-slug': r.slug, 'data-fk': 'cook|' + list.name + '|' + r.slug },
+        r.cook === true, 'cook ' + title, off);
+    var name = here
+      ? '<a class="shortlists-row-title" href="' + esc(site.href(r.slug)) + '"><span>' + esc(title) + '</span></a>'
+      : '<span class="shortlists-row-title"><span>' + esc(title) + '</span></span>';
+    return '<li' + (plain ? '' : ' data-reorder-item') + ' data-slug="' + esc(r.slug) + '" class="shortlists-row' +
+      (r.cook === true && !off ? ' is-cook' : '') + (out && here ? ' is-out' : '') + (here ? '' : ' is-missing') + '">' +
+      (plain ? '' : '<button type="button" class="reorder-grip" data-fk="grip|' + esc(list.name + '|' + r.slug) +
+        '" aria-describedby="shortlists-move-help" aria-label="' +
+        esc('move ' + title + ': drag to reorder, or onto another list; arrow keys reorder') + '"></button>') +
+      box + '<div class="shortlists-row-main">' + name + '<div class="shortlists-row-sub">' + sub + '</div></div>' +
+      (plain || off ? '' : '<button type="button" class="shortlists-cross" data-act="cross-out" data-list="' + esc(list.name) +
+        '" data-slug="' + esc(r.slug) + '" data-fk="cross|' + esc(list.name + '|' + r.slug) +
+        '" aria-label="' + esc('cross out ' + title) + '"></button>') + '</li>';
   }
 
-  // The tick at a card's left: on the cook list or not.
-  function cookBoxHtml(item, name) {
-    return '<label class="shortlists-cook-box"><input type="checkbox" class="shortlists-cook-input" data-cook-box' +
-      (item.cooking ? ' checked' : '') + ' aria-label="' + esc('cook ' + name) + '">' +
-      '<span class="shortlists-cook-word">cook</span></label>';
+  function rowsHtml(list, have) {
+    if (!list.recipes.length) {
+      return '<p class="shortlists-empty">Nothing on ' + esc(list.name) + ' yet. Every + SHORTLIST button offers it. ' +
+        browseLink() + '</p>';
+    }
+    var outs = V.crossed(list).length;
+    return '<ol class="shortlists-rows" data-sort="recipes">' +
+      list.recipes.map(function (r) { return rowHtml(list, r, have); }).join('') + '</ol>' +
+      (outs ? '<p class="shortlists-acts">' + act('clear-out', {}, esc(V.crossedText(outs))) + '</p>' : '');
   }
 
-  // A card's right-hand column: "remove", then − n + and its unit, which the
-  // stylesheet shows only on the cook list and which always hold their place.
-  function controlsHtml(item, site, id, listName) {
-    var name = data.titles[site];
-    var n = shop.count(site, item.portions);
-    var count = shop.boxHtml(site, n) ? stepperHtml(site, n, item.recipe, id) +
-      '<span class="shortlists-unit">' + esc(unitWords(site, n)) + '</span>' : '';
-    return '<button type="button" class="shortlists-text-button shortlists-remove-card" data-remove aria-label="' +
-      esc('remove ' + name + ' from ' + listName) + '">remove</button>' +
-      '<span class="shortlists-portions">' + count + '</span>';
+  function listHtml(all) {
+    var list = openList();
+    if (!list) {
+      return '<p class="shortlists-empty">No shortlists yet. + SHORTLIST on any recipe starts one. ' + browseLink() + '</p>';
+    }
+    var have = site.flat(shop.build(site.entries(menuItems(all)))).map(function (row) { return row.key; });
+    return headHtml(list) + rowsHtml(list, have);
   }
 
-  // `id` and `listName` are the list's; a shared link's cards have neither,
-  // and no controls.
-  function placeCard(slot, item, site, id, listName) {
-    var card = cardFor(site);
-    if (!card) return;
-    ['.shortlists-card-controls', '.shortlists-cook-box'].forEach(function (selector) {
-      var old = card.querySelector(selector);
-      if (old) old.remove();
+  // --- the menu card, on the right -------------------------------------------
+
+  function dishesHtml(courses, showNames, prices) {
+    return courses.map(function (course, i) {
+      return (i ? '<p class="shortlists-menu-dot" aria-hidden="true">·</p>' : '') +
+        (showNames ? '<p class="shortlists-menu-course">' + esc(course.name) + '</p>' : '') +
+        '<ul class="shortlists-menu-dishes">' + course.recipes.map(function (r) {
+          var n = site.count(r.slug, r.portions);
+          var price = prices ? money(site.cost(r.slug, n)) : '';
+          var unit = site.unitWord(r.slug, n);
+          return '<li><a href="' + esc(site.href(r.slug)) + '">' + esc(site.title(r.slug)) + '</a>' +
+            (prices ? '<span class="shortlists-menu-price">' + esc((price ? price + ' · ' : '') + (n === 0.5 ? '½' : n) + ' ' + unit) + '</span>' : '') +
+            '</li>';
+        }).join('') + '</ul>';
+    }).join('');
+  }
+
+  function menuTotal(items) {
+    if (!costsOn() || !items.length) return null;
+    return shop.total(site.flat(shop.build(site.entries(items))));
+  }
+
+  function menuLinkFor(all) {
+    var courses = V.courses(all, site.known).map(function (course) {
+      return { name: course.name, slugs: course.recipes.map(function (r) { return r.slug; }) };
     });
-    card.setAttribute('data-stored', item.recipe);
-    card.classList.toggle('is-cook', !!item.cooking);
-    // From a list's page the recipe opens as that list's: its portions, its cook list.
-    var title = card.querySelector('.recipe-title-link');
-    if (title) {
-      if (!title.hasAttribute('data-href')) title.setAttribute('data-href', title.getAttribute('href'));
-      title.setAttribute('href', id ? V.listUrl(title.getAttribute('data-href'), id) : title.getAttribute('data-href'));
+    return HTF.listsShare.menuLink(menuUrl, lists.menu(), courses);
+  }
+
+  function menuHtml(all) {
+    var menu = lists.menu();
+    var courses = V.courses(all, site.known);
+    var items = menuItems(all);
+    var name = ui.edit === 'menu'
+      ? '<form data-form="menu-name"><label class="visually-hidden" for="shortlists-menu-name">menu name</label>' +
+        '<input type="text" id="shortlists-menu-name" class="shortlists-name-input shortlists-edit" data-edit maxlength="' +
+        lists.NAME_MAX + '" value="' + esc(menu.name) + '" autocomplete="off"></form>'
+      : '<button type="button" class="shortlists-menu-name' + (menu.name ? '' : ' is-blank') +
+        '" data-act="edit-menu" data-fk="edit-menu" aria-label="name this menu">' + esc(menu.name || 'name this menu') + '</button>';
+    var empty = V.menuEmptyText(all, site.known);
+    var total = menuTotal(items);
+    var foot = items.length
+      ? '<div class="shortlists-menu-foot">' +
+        (total ? '<span class="shortlists-menu-total">' + esc(total.text.replace(/ \(.*$/, '').replace(/,.*$/, '')) + '</span>' : '') +
+        '<span class="shortlists-menu-links">' +
+        '<a class="shortlists-text-button shortlists-arrow" href="#shopping" data-fk="shop">shopping list</a>' +
+        '<a class="shortlists-text-button shortlists-arrow" href="' + esc(menuLinkFor(all)) + '" data-fk="share">share</a>' +
+        act('names', {}, menu.show_list_names ? 'hide list names' : 'show list names', ' aria-pressed="' + !menu.show_list_names + '"') +
+        '</span></div>'
+      : '';
+    return '<div class="shortlists-menu-wrap">' +
+      '<section class="shortlists-menu" aria-label="menu"><h2 class="shortlists-menu-word">MENU</h2>' + name +
+      '<p class="shortlists-menu-orn" aria-hidden="true">···</p>' +
+      (empty ? '<p class="shortlists-menu-none">' + esc(empty) + '</p>'
+        : dishesHtml(courses, menu.show_list_names, costsOn())) + foot + '</section></div>';
+  }
+
+  // --- shopping for the menu, in the middle ----------------------------------
+
+  function ticked() {
+    return shared ? sharedTicks : lists.aside.ticked();
+  }
+
+  function ticksFor(on) {
+    return {
+      box: function (key) {
+        return '<input type="checkbox" class="shopping-list-tick" data-key="' + esc(key) + '" data-fk="tick|' + esc(key) + '"' +
+          (on.indexOf(key) !== -1 ? ' checked' : '') + '>';
+      },
+      rowClass: function (key) { return on.indexOf(key) !== -1 ? ' is-ticked' : ''; }
+    };
+  }
+
+  // A line's breakdown stays open through redraws, for this visit only.
+  var opened = {};
+
+  /* The aisles for `items`, with the total under them where costs show.
+     `listsOf`, if given, names the lists a recipe is cooked from. */
+  function shoppingHtml(items, listsOf) {
+    if (!items.length) {
+      return '<p class="shortlists-empty">Nothing to buy until something on the menu is ticked to cook.</p>';
     }
-    if (id) {
-      card.insertAdjacentHTML('afterbegin', cookBoxHtml(item, data.titles[site]));
-      var div = document.createElement('div');
-      div.className = 'shortlists-card-controls';
-      div.setAttribute('data-list', id);
-      div.setAttribute('data-url', item.recipe);
-      div.innerHTML = controlsHtml(item, site, id, listName);
-      card.appendChild(div);
-    }
-    slot.appendChild(card);
+    var aisles = aislesFor(items);
+    var rows = site.flat(aisles);
+    var total = costsOn() ? shop.total(rows) : null;
+    if (!costsOn()) rows.forEach(function (row) { delete row.cost; });
+    var on = ticked();
+    return '<section class="shopping-list" id="shopping-list" aria-label="shopping list">' +
+      '<div class="shopping-list-aisles">' + shop.aislesHtml(aisles, ticksFor(on), {
+        open: function (key) { return !!opened[key]; }, listsOf: listsOf
+      }) + '</div>' +
+      (total ? '<p class="shopping-list-total">' + esc(total.text) + '</p>' : '') +
+      '<p class="shopping-list-untick-row"><button type="button" class="shopping-list-untick" data-act="untick-all"' +
+      (rows.some(function (row) { return on.indexOf(row.key) !== -1; }) ? '' : ' hidden') + '>Untick all</button></p></section>';
   }
 
-  // --- a removed card leaves its place held -------------------------------------------
-  // Until the page is left, a slot of the card's height holds its place, with
-  // "undo". Each slot remembers what followed it, so slots and cards keep
-  // their order however many are removed or put back.
-
-  var removed = [];   // in the order removed
-
-  function slotHtml(r) {
-    return '<li class="shortlists-ghost" data-ghost="' + esc(r.stored) + '" style="min-height:' + r.height + 'px">' +
-      '<span class="shortlists-ghost-text"><span class="shortlists-ghost-title">' + esc(r.title) +
-      '</span> removed from ' + esc(r.list) + '</span><span class="shortlists-ghost-undo">' +
-      '<span aria-hidden="true">·</span><button type="button" class="shortlists-text-button" data-undo aria-label="' +
-      esc('undo: put ' + r.title + ' back on ' + r.list) + '">undo</button></span></li>';
-  }
-
-  function entryKey(entry) {
-    return entry.item ? entry.item.recipe : entry.slot.stored;
-  }
-
-  // The list's items, with each removed one's slot back in its place.
-  function sequence(list) {
-    var seq = list.items.map(function (item) { return { item: item }; });
-    var present = list.items.map(function (item) { return item.recipe; });
-    removed.slice().reverse().forEach(function (r) {
-      if (r.id !== list.id || present.indexOf(r.stored) !== -1) return;
-      var at = indexIn(seq, r.before);
-      seq.splice(at === -1 ? seq.length : at, 0, { slot: r });
+  function settle(items) {
+    var now = {};
+    items.forEach(function (item) {
+      now[item.slug] = (now[item.slug] || 0) + site.count(item.slug, item.portions);
     });
-    return seq;
+    lists.aside.settle(now, site.lineKeys);
   }
 
-  function indexIn(seq, key) {
-    for (var i = 0; i < seq.length; i += 1) {
-      if (entryKey(seq[i]) === key) return i;
-    }
-    return -1;
-  }
-
-  // --- the heading -----------------------------------------------------------------
-
-  function markedName(name) {
-    return '<span class="shortlists-marked">' + esc(name) + '</span>';
-  }
-
-  function headingHtml(classes, inner) {
-    return '<h1 class="shortlists-heading' + classes + '" id="shortlists-heading" tabindex="-1">' + inner + '</h1>';
-  }
-
-  function renameFormHtml(list) {
-    return '<form class="shortlists-name-form" data-rename-form>' +
-      '<label class="shortlists-name-label" for="shortlists-rename-name">Rename ' + esc(list.name) + '</label>' +
-      '<span class="shortlists-name-row">' +
-      '<input type="text" id="shortlists-rename-name" class="shortlists-name-input" maxlength="' +
-      lists.NAME_MAX + '" value="' + esc(list.name) + '" autocomplete="off" spellcheck="false" ' +
-      'aria-describedby="shortlists-rename-problem">' +
-      '<button type="submit" class="shortlists-text-button">save</button>' +
-      '<button type="button" class="shortlists-text-button" data-rename-cancel>cancel</button>' +
-      '</span><span class="shortlists-name-problem" id="shortlists-rename-problem" aria-live="polite"></span>' +
-      '</form>';
-  }
-
-  // "shortlists / <name> ▾": the ▾ shows every list as a link, this one marked.
-  function crumbsHtml(current, currentId) {
-    return '<a class="shortlists-crumb" href="' + esc(overviewUrl) + '">shortlists</a>' +
-      '<span class="shortlists-crumb-sep" aria-hidden="true">/</span>' +
-      '<span class="shortlists-crumb-current">' + esc(current) + '</span>' +
-      '<button type="button" class="shortlists-crumb-more" aria-expanded="false" aria-controls="shortlists-menu" ' +
-      'aria-label="every list" data-crumb-more></button>' +
-      '<ul class="shortlists-menu" id="shortlists-menu" hidden>' +
-      lists.all().map(function (list) {
-        return '<li><a href="' + esc(listHref(list.id)) + '"' +
-          (list.id === currentId ? ' aria-current="page"' : '') + '>' + esc(list.name) + '</a></li>';
-      }).join('') + '</ul>';
-  }
-
-  function closeMenu(refocus) {
-    var more = crumbsEl.querySelector('[data-crumb-more]');
-    if (!more || more.getAttribute('aria-expanded') !== 'true') return;
-    more.setAttribute('aria-expanded', 'false');
-    crumbsEl.querySelector('.shortlists-menu').hidden = true;
-    if (refocus) more.focus();
-  }
-
-  crumbsEl.addEventListener('click', function (ev) {
-    var more = ev.target.closest('[data-crumb-more]');
-    if (!more) return;
-    var open = more.getAttribute('aria-expanded') !== 'true';
-    more.setAttribute('aria-expanded', String(open));
-    crumbsEl.querySelector('.shortlists-menu').hidden = !open;
-    if (open) {
-      var first = crumbsEl.querySelector('.shortlists-menu a');
-      if (first) first.focus();
-    }
-  });
-
-  crumbsEl.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape') closeMenu(true);
-  });
-
-  document.addEventListener('click', function (ev) {
-    if (!crumbsEl.contains(ev.target)) closeMenu(false);
-  });
-
-  // --- the overview: every list, and what is on its cook list ----------------------------
-
-  function cookListNamesHtml(list) {
-    var names = list.items.filter(function (item) { return item.cooking; }).map(function (item) {
-      var site = data.resolve(item.recipe);
-      var title = data.title(item.recipe);
-      return '<li>' + (site ? '<a href="' + esc(V.listUrl(data.hrefs[site], list.id)) + '">' + esc(title) + '</a>' : esc(title)) + '</li>';
+  function shopHtml(all) {
+    var courses = V.courses(all, site.known);
+    var items = menuItems(all);
+    settle(items);
+    var groups = courses.map(function (course) {
+      var list = all.filter(function (l) { return l.name === course.name; })[0];
+      var sum = costsOn() ? shop.total(site.flat(shop.build(site.entries(course.recipes)))) : null;
+      return '<div class="shortlists-group"><button type="button" class="shortlists-group-name shortlists-arrow" data-act="open" data-list="' +
+        esc(course.name) + '" data-fk="group|' + esc(course.name) + '">' + esc(course.name) + '</button>' +
+        (sum ? '<span class="shortlists-list-meta">' + esc(money(sum.sum)) + '</span>' : '') + '</div>' +
+        '<ol class="shortlists-rows">' + course.recipes.map(function (r) { return rowHtml(list, r, [], true); }).join('') + '</ol>';
+    }).join('');
+    var names = {};
+    items.forEach(function (item) {
+      var url = site.url(item.slug);
+      names[url] = names[url] || [];
+      if (names[url].indexOf(item.list) === -1) names[url].push(item.list);
     });
-    return names.length ? '<ul class="shortlists-line-cooking">' + names.join('') + '</ul>' : '';
+    return '<div class="shortlists-head"><h2 class="shortlists-heading" tabindex="-1" data-shop-heading>' +
+      '<span class="shortlists-marked shortlists-marked--shop">Shopping for the menu</span></h2>' +
+      (site.hasCosts ? '<p class="shortlists-acts">' + costsButton().slice(SEP.length) + '</p>' : '') +
+      '<p class="shortlists-count">' + esc(V.shopCountText(items.length, courses.length)) + '</p></div>' +
+      groups + '<div class="shortlists-shopping">' +
+      shoppingHtml(items, function (url) { return names[url] || []; }) + '</div>';
   }
 
-  function lineHtml(list) {
-    var picked = list.items.some(function (item) { return item.cooking; });
-    return '<li class="shortlists-line' + (picked ? '' : ' shortlists-line--quiet') +
-      '" data-id="' + esc(list.id) + '"' + (arranging ? ' data-reorder-item' : '') + '>' +
-      (arranging ? gripHtml(list.name) : '<span></span>') +
-      '<a class="shortlists-line-name" href="' + esc(listHref(list.id)) + '">' + esc(list.name) + '</a>' +
-      '<span class="shortlists-line-count">' + V.ofText(list) + '</span>' +
-      (arranging ? '' : cookListNamesHtml(list)) + '</li>';
+  // --- a link from before this page, shown and not kept -----------------------
+
+  function sharedHtml() {
+    var here = V.live(shared, site.known);
+    var lacking = V.missing(shared, site.known).length;
+    return '<div class="shortlists-head"><h2 class="shortlists-heading"><span class="shortlists-marked">a shared shortlist (' +
+      shared.recipes.length + ')</span></h2>' +
+      '<p class="shortlists-count">Sent as a link. Nothing is saved until “keep these”.' +
+      (lacking ? ' ' + esc(V.plural(lacking, 'recipe')) + ' not on this site.' : '') + '</p>' +
+      '<p class="shortlists-acts">' + act('keep-shared', {}, 'keep these') + SEP + act('drop-shared', {}, 'not now') + '</p></div>' +
+      '<ol class="shortlists-rows">' + shared.recipes.map(function (r) {
+        var known = site.known(r.slug);
+        var n = known ? site.count(r.slug, r.portions) : 0;
+        return '<li class="shortlists-row' + (known ? ' is-cook' : ' is-missing') + '"><div class="shortlists-row-main">' +
+          (known ? '<a class="shortlists-row-title" href="' + esc(site.href(r.slug)) + '"><span>' + esc(site.title(r.slug)) + '</span></a>'
+            : '<span class="shortlists-row-title"><span>' + esc(V.nameOf(r)) + '</span></span>') +
+          '<div class="shortlists-row-sub"><span>' + (known ? esc((n === 0.5 ? '½' : n) + ' ' + site.unitWord(r.slug, n)) : 'not on this site') +
+          '</span></div></div></li>';
+      }).join('') + '</ol>' +
+      '<div class="shortlists-shopping">' + shoppingHtml(here, null) + '</div>';
   }
 
-  // The blank line "+ new list" adds, typed on directly.
-  function newLineHtml() {
-    return '<li class="shortlists-line shortlists-line--new"><span></span>' +
-      '<span class="shortlists-line-name">' +
-      '<label class="visually-hidden" for="shortlists-new-name">Name the new list, then press Enter</label>' +
-      '<input type="text" id="shortlists-new-name" class="shortlists-new-input" maxlength="' + lists.NAME_MAX +
-      '" placeholder="new list name" autocomplete="off" spellcheck="false" enterkeyhint="done" ' +
-      'aria-describedby="shortlists-new-problem"></span><span></span></li>';
-  }
-
-  function renderContents() {
-    var all = lists.all();
-    contentsEl.innerHTML = all.map(lineHtml).join('') + (adding ? newLineHtml() : '');
-    contentsEl.classList.toggle('is-arranging', arranging);
-    arrangeBtn.hidden = all.length < 2;
-    arrangeBtn.textContent = arranging ? 'done' : 'arrange';
-    arrangeBtn.setAttribute('aria-pressed', String(arranging));
-    newBtn.hidden = arranging;
-  }
-
-  function cookingCount(scope) {
-    return V.cookingRows(lists.all(), scope).length;
-  }
-
-  function renderOverview() {
-    var all = lists.all();
-    document.title = pageTitle;
-    crumbsEl.hidden = true;
-    headEl.innerHTML = headingHtml('', markedName('shortlists'));
-    var n = cookingCount(EVERYTHING);
-    summaryEl.innerHTML = !all.length ? '' : n ?
-      '<a class="shortlists-shopping-link" href="' + esc(shoppingUrl) + '">' + esc(V.shoppingLinkText(n)) + ' →</a>' :
-      'Nothing on a cook list yet. Open a list to choose.';
-    summaryEl.hidden = !all.length;
-    overviewEl.hidden = false;
-    renderContents();
-    body.innerHTML = all.length ? '' : '<p class="shortlists-empty">No shortlists yet. Start one with “+ new list”.</p>';
-    pagerEl.hidden = true;
-    shareEl.hidden = false;
-    resetRow.hidden = !n;
-    renderShare();
-  }
-
-  // --- a list's page: its recipes, ticked onto the cook list in place ------------------
-
-  // The link is always there, unseen with nothing ticked, so the line's
-  // height never changes and the cards under it never move.
-  function summaryHtml(list) {
-    var n = list.items.filter(function (item) { return item.cooking; }).length;
-    return 'cook list: ' + esc(V.ofText(list)) +
-      '<span class="shortlists-summary-more' + (n ? '' : ' is-unseen') + '"> · <a class="shortlists-shopping-link" href="' +
-      esc(V.shoppingUrl(shoppingUrl, list.id)) + '">shopping list →</a></span>';
-  }
-
-  function renderList(list) {
-    document.title = list.name + ' · ' + pageTitle;
-    crumbsEl.innerHTML = crumbsHtml(list.name, list.id);
-    crumbsEl.hidden = false;
-    headEl.innerHTML = headingHtml('', markedName(list.name)) +
-      '<span class="shortlists-actions">' +
-      '<button type="button" class="shortlists-text-button" data-rename aria-label="rename ' + esc(list.name) + '">rename</button>' +
-      '<button type="button" class="shortlists-text-button" data-delete aria-label="delete ' + esc(list.name) + '">delete</button>' +
-      '<button type="button" class="shortlists-text-button" data-share-list aria-label="copy a link to ' + esc(list.name) + '">share</button>' +
-      '</span>' + (renaming ? renameFormHtml(list) : '');
-    summaryEl.innerHTML = summaryHtml(list);
-    summaryEl.hidden = !list.items.length;
-    overviewEl.hidden = true;
-    var seq = sequence(list);
-    if (!seq.length) {
-      body.innerHTML = '<p class="shortlists-empty">Nothing on ' + esc(list.name) + ' yet.</p>' +
-        '<p class="shortlists-browse"><a class="shortlists-link" href="' +
-        esc(V.intoUrl(indexUrl, list.id)) + '">Browse recipes to fill it</a></p>';
-    } else {
-      body.innerHTML = '<ul class="recipe-list recipe-related shortlists-cards" data-group="list"></ul>' +
-        '<ul class="shortlists-absent" data-absent></ul>';
-      var slot = body.querySelector('[data-group="list"]');
-      var absent = body.querySelector('[data-absent]');
-      seq.forEach(function (entry) {
-        if (entry.slot) { slot.insertAdjacentHTML('beforeend', slotHtml(entry.slot)); return; }
-        var site = data.resolve(entry.item.recipe);
-        if (site && cards[site]) placeCard(slot, entry.item, site, list.id, list.name);
-        else absent.insertAdjacentHTML('beforeend', '<li>' + esc(data.title(entry.item.recipe)) +
-          ' <span class="shopping-list-yield-missing">is not on this build of the site</span></li>');
-      });
-    }
-    var near = V.neighbours(lists.all(), list.id);
-    pagerEl.innerHTML = (near.previous ? '<a class="shortlists-pager-link" rel="prev" href="' + esc(listHref(near.previous.id)) +
-      '">← ' + esc(near.previous.name) + '</a>' : '<span></span>') +
-      (near.next ? '<a class="shortlists-pager-link shortlists-pager-link--next" rel="next" href="' +
-        esc(listHref(near.next.id)) + '">' + esc(near.next.name) + ' →</a>' : '');
-    pagerEl.hidden = !near.previous && !near.next;
-    shareEl.hidden = true;
-    resetRow.hidden = true;
-  }
-
-  function renderShared() {
-    document.title = sharedName() + ' · ' + pageTitle;
-    crumbsEl.innerHTML = crumbsHtml('shared: ' + sharedName(), '');
-    crumbsEl.hidden = false;
-    headEl.innerHTML = headingHtml('', markedName(sharedName()));
-    summaryEl.innerHTML = 'cook list: ' + esc(V.ofText(shared)) + ' · <a class="shortlists-shopping-link" href="' +
-      esc(shoppingUrl + sharedQuery) + '">shopping list →</a>';
-    summaryEl.hidden = false;
-    overviewEl.hidden = true;
-    body.innerHTML = '<p class="shortlists-shared-note">Sent as a link. Nothing is saved until “keep these”.</p>' +
-      '<p class="shortlists-shared-actions">' +
-      '<button type="button" class="shortlists-text-button" data-keep-shared>keep these</button>' +
-      '<button type="button" class="shortlists-text-button" data-drop-shared>not now</button></p>' +
-      (shared.missing ? '<p class="shortlists-count">' + esc(V.missingText(shared.missing)) + '</p>' : '') +
-      '<ul class="recipe-list recipe-related shortlists-cards" data-group="shared"></ul>';
-    var slot = body.querySelector('[data-group="shared"]');
-    shared.items.forEach(function (item) { placeCard(slot, item, item.recipe, '', ''); });
-    pagerEl.hidden = true;
-    shareEl.hidden = true;
-    resetRow.hidden = true;
-  }
+  // --- drawing ---------------------------------------------------------------
 
   function render() {
-    var list = listId ? lists.get(listId) : null;
-    if (listId && !list) {
-      // Gone, from this page or another: the overview, at its own address.
-      listId = '';
-      if (window.history && history.replaceState) history.replaceState(null, '', overviewUrl);
+    var active = document.activeElement;
+    var fk = active && active.getAttribute ? active.getAttribute('data-fk') : null;
+    var all = lists.all();
+    var which = view();
+    root.classList.toggle('is-shared', which === 'shared');
+    railEl.innerHTML = which === 'shared' ? '' : railHtml();
+    mainEl.innerHTML = which === 'shared' ? sharedHtml() : which === 'shop' ? shopHtml(all) : listHtml(all);
+    sideEl.innerHTML = which === 'shared' || !all.length ? '' : menuHtml(all);
+    var edit = root.querySelector('[data-edit]');
+    if (edit) {
+      edit.focus();
+      edit.select();
+    } else if (fk) {
+      var again = Array.prototype.filter.call(root.querySelectorAll('[data-fk]'), function (el) {
+        return el.getAttribute('data-fk') === fk;
+      })[0];
+      if (again) again.focus({ preventScroll: true });
     }
-    if (shared) renderShared();
-    else if (list) renderList(list);
-    else renderOverview();
-    if (HTF.tagShapes) HTF.tagShapes();
   }
 
-  // --- the cook list, and removing ----------------------------------------------------
-  // A tick changes its card in place, so nothing on the page moves. The
-  // store notes each change, and the shopping page unticks the recipe's lines.
+  // --- changes ---------------------------------------------------------------
 
-  function cssString(text) {
-    return String(text).replace(/["\\]/g, '\\$&');
-  }
-
-  body.addEventListener('change', function (ev) {
-    var box = ev.target;
-    if (!box.hasAttribute('data-cook-box')) return;
-    var card = box.closest('li[data-stored]');
-    var stored = card.getAttribute('data-stored');
-    lists.setCooking(listId, stored, box.checked);
-    card.classList.toggle('is-cook', box.checked);
-    var list = lists.get(listId);
-    summaryEl.innerHTML = summaryHtml(list);
-    announce(data.title(stored) + (box.checked ? ': on the cook list. ' : ': off the cook list. ') +
-      'Cook list: ' + V.ofText(list) + '.');
-  });
-
-  // The page redraws around the change and scrolls by what it moved, so the
-  // slot or card is where the tap was.
-  function holdStill(selector, top) {
-    var el = body.querySelector(selector);
-    if (el) window.scrollBy(0, el.getBoundingClientRect().top - top);
-    return el;
-  }
-
-  function removeCard(button) {
-    var card = button.closest('li[data-stored]');
-    var stored = card.getAttribute('data-stored');
-    var list = lists.get(listId);
-    var seq = sequence(list);
-    var at = indexIn(seq, stored);
-    var item = seq[at].item;
-    var top = card.getBoundingClientRect().top;
-    removed.push({ id: list.id, list: list.name, stored: stored, item: item, height: card.offsetHeight,
-      title: data.title(stored), before: seq[at + 1] ? entryKey(seq[at + 1]) : null });
-    lists.setMember(list.id, stored, false);
-    render();
-    var held = holdStill('[data-ghost="' + cssString(stored) + '"]', top);
-    if (held) held.querySelector('[data-undo]').focus({ preventScroll: true });
-    announce(data.title(stored) + ' removed from ' + list.name + '.');
-  }
-
-  // Back in front of the first recipe after its slot that is still on the list.
-  function undoRemove(button) {
-    var held = button.closest('[data-ghost]');
-    var stored = held.getAttribute('data-ghost');
-    var r = removed.filter(function (x) { return x.id === listId && x.stored === stored; })[0];
-    if (!r) return;
-    var seq = sequence(lists.get(listId));
-    var before = null;
-    for (var i = indexIn(seq, stored) + 1; i < seq.length && !before; i += 1) {
-      if (seq[i].item) before = seq[i].item.recipe;
-    }
-    var top = held.getBoundingClientRect().top;
-    removed.splice(removed.indexOf(r), 1);
-    lists.insertBefore(listId, r.item, before);
-    render();
-    var card = holdStill('[data-stored="' + cssString(stored) + '"]', top);
-    if (card) card.querySelector('[data-cook-box]').focus({ preventScroll: true });
-    announce(r.title + ' back on ' + r.list + '.');
-  }
-
-  body.addEventListener('click', function (ev) {
-    var removeBtn = ev.target.closest('[data-remove]');
-    if (removeBtn) { removeCard(removeBtn); return; }
-    var undo = ev.target.closest('[data-undo]');
-    if (undo) undoRemove(undo);
-  });
-
-  // --- the counts ------------------------------------------------------------------
-  // Only the controls' cells are rewritten as a number is typed: re-rendering
-  // the box under the caret loses it.
-
-  function controlsOf(el) {
-    var div = el.closest('.shortlists-card-controls');
-    return { el: div, id: div.getAttribute('data-list'), stored: div.getAttribute('data-url') };
-  }
-
-  function setCount(c, site, n) {
-    lists.setPortions(c.id, c.stored, n);
-    c.el.querySelector('.shortlists-unit').textContent = unitWords(site, n);
-    c.el.querySelector('[data-step="-1"]').disabled = shop.stepCount(site, n, -1) === n;
-    c.el.querySelector('[data-step="1"]').disabled = shop.stepCount(site, n, 1) === n;
-  }
-
-  body.addEventListener('input', function (ev) {
-    var input = ev.target;
-    if (!input.classList.contains('shopping-list-portions')) return;
-    var c = controlsOf(input);
-    var site = input.getAttribute('data-url');
-    var before = shop.count(site, lists.portions(c.id, c.stored));
-    var n;
-    if (shop.isBatch(site)) {
-      var typed = Number(input.value);
-      n = shop.batchCount(site, input.value, before);
-      if (n && !ev.inputType && typed > 1 && typed % 1 !== 0) input.value = String(n);
-    } else {
-      n = shop.portionCount(input.value);
-    }
-    if (n) setCount(c, site, n);
-  });
-
-  // − and +: the box shows the new count, and focus stays on the button
-  // unless it has reached its end.
-  body.addEventListener('click', function (ev) {
-    var step = ev.target.closest('[data-step]');
-    if (!step) return;
-    var c = controlsOf(step);
-    var box = c.el.querySelector('.shopping-list-portions');
-    var site = box.getAttribute('data-url');
-    var before = shop.count(site, lists.portions(c.id, c.stored));
-    var n = shop.stepCount(site, before, Number(step.getAttribute('data-step')));
-    if (n === before) return;
-    box.value = String(n);
-    setCount(c, site, n);
-    if (step.disabled) box.focus();
-  });
-
-  body.addEventListener('change', function (ev) {
-    var input = ev.target;
-    if (!input.classList.contains('shopping-list-portions')) return;
-    var c = controlsOf(input);
-    input.value = String(shop.count(input.getAttribute('data-url'), lists.portions(c.id, c.stored)));
-  });
-
-  // --- a list's own actions ---------------------------------------------------------
-
-  function focusHeading() {
-    var heading = document.getElementById('shortlists-heading');
-    if (heading) heading.focus();
-  }
-
-  headEl.addEventListener('click', function (ev) {
-    if (ev.target.closest('[data-rename]')) {
-      renaming = true;
-      render();
-      var input = document.getElementById('shortlists-rename-name');
-      input.focus();
-      input.select();
-      return;
-    }
-    if (ev.target.closest('[data-rename-cancel]')) {
-      renaming = false;
-      render();
-      headEl.querySelector('[data-rename]').focus();
-      return;
-    }
-    if (ev.target.closest('[data-delete]')) { openDelete(listId); return; }
-    var shareBtn = ev.target.closest('[data-share-list]');
-    if (shareBtn) HTF.listsShop.copy(shareBtn, share.link(location.origin + overviewUrl, lists.get(listId)), announce);
-  });
-
-  headEl.addEventListener('submit', function (ev) {
-    var form = ev.target.closest('[data-rename-form]');
-    if (!form) return;
-    ev.preventDefault();
+  function createFrom(form) {
     var input = form.querySelector('input');
-    var outcome = lists.rename(listId, input.value);
-    if (outcome.error) {
-      form.querySelector('.shortlists-name-problem').textContent =
-        problemText(outcome.error, lists.core.cleanName(input.value));
-      input.focus();
-      return;
-    }
-    renaming = false;
-    render();
-    focusHeading();
-    announce('Renamed to ' + nameOf(listId) + '.');
-  });
-
-  headEl.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && ev.target.closest('[data-rename-form]')) {
-      renaming = false;
-      render();
-      headEl.querySelector('[data-rename]').focus();
-    }
-  });
-
-  // --- moving lists ------------------------------------------------
-  // A grip with focus moves its row with the up and down arrows, Home and End.
-  // After a move the rows are redrawn, so focus goes back to the moved grip.
-
-  function rowsOf(container) {
-    return Array.prototype.slice.call(container.querySelectorAll('[data-reorder-item]'));
-  }
-
-  function focusGrip(container, attribute, value) {
-    var row = rowsOf(container).filter(function (el) { return el.getAttribute(attribute) === value; })[0];
-    if (row) row.querySelector('[data-reorder-grip]').focus();
-  }
-
-  function keyTarget(key, at, total) {
-    var to = { ArrowUp: at - 1, ArrowDown: at + 1, Home: 0, End: total - 1 }[key];
-    if (to === undefined) return null;
-    return Math.max(0, Math.min(total - 1, to));
-  }
-
-  function onGripKey(container, move) {
-    container.addEventListener('keydown', function (ev) {
-      var grip = ev.target.closest('[data-reorder-grip]');
-      if (!grip) return;
-      var row = grip.closest('[data-reorder-item]');
-      var all = rowsOf(container);
-      var to = keyTarget(ev.key, all.indexOf(row), all.length);
-      if (to === null) return;
-      ev.preventDefault();
-      if (to !== all.indexOf(row)) move(row, to, true);
-    });
-  }
-
-  function moveList(row, to, refocus) {
-    var id = row.getAttribute('data-id');
-    var total = lists.all().length;
-    lists.moveList(id, to);
-    render();
-    if (refocus) focusGrip(contentsEl, 'data-id', id);
-    announce(V.movedText(nameOf(id), Math.max(0, Math.min(total - 1, to)), total));
-  }
-
-  onGripKey(contentsEl, moveList);
-
-  if (HTF.dragReorder) {
-    var dragOptions = { item: '[data-reorder-item]', grip: '[data-reorder-grip]' };
-    HTF.dragReorder.attach(contentsEl, Object.assign({
-      onDrop: function (row, from, to) { moveList(row, to); }
-    }, dragOptions));
-  }
-
-  // "arrange" puts a grip on every line of the overview's list; "done" takes
-  // them off.
-  arrangeBtn.addEventListener('click', function () {
-    arranging = !arranging;
-    adding = false;
-    newProblem.textContent = '';
-    renderContents();
-    var grip = contentsEl.querySelector('[data-reorder-grip]');
-    if (arranging && grip) grip.focus();
-    announce(arranging ? 'Arranging: move a list by its handle.' : 'Done arranging.');
-  });
-
-  // --- a new list --------------------------------------------------------------------
-  // A blank line at the end of the overview's list, typed on directly: Enter
-  // makes the list and opens another blank line, so several can be made in a
-  // row; Escape, or leaving it empty, takes it away. A refused name says why
-  // under the list and keeps the typing.
-
-  function newInput() {
-    return contentsEl.querySelector('#shortlists-new-name');
-  }
-
-  function stopAdding(refocus) {
-    adding = false;
-    newProblem.textContent = '';
-    renderContents();
-    if (refocus) newBtn.focus();
-  }
-
-  newBtn.addEventListener('click', function () {
-    adding = true;
-    renderContents();
-    newInput().focus();
-  });
-
-  contentsEl.addEventListener('input', function (ev) {
-    if (ev.target.id !== 'shortlists-new-name') return;
-    ev.target.removeAttribute('aria-invalid');
-    newProblem.textContent = '';
-  });
-
-  contentsEl.addEventListener('keydown', function (ev) {
-    var input = ev.target;
-    if (input.id !== 'shortlists-new-name') return;
-    if (ev.key === 'Escape') { stopAdding(true); return; }
-    if (ev.key !== 'Enter') return;
-    ev.preventDefault();
     var made = lists.create(input.value);
     if (made.error) {
-      input.setAttribute('aria-invalid', 'true');
-      newProblem.textContent = problemText(made.error, lists.core.cleanName(input.value));
+      input.focus();
+      return null;
+    }
+    return made.name;
+  }
+
+  function commitEdit(form) {
+    if (!ui.edit) return;
+    var value = form.querySelector('input').value;
+    if (form.getAttribute('data-form') === 'menu-name') {
+      lists.setMenuName(value);
+    } else {
+      var list = openList();
+      var done = list ? lists.rename(list.name, value) : { error: 'gone' };
+      ui.problem = done.error === 'clash' ? V.nameProblemText('clash', lists.core.cleanName(value)) : '';
+      if (!done.error) lists.aside.setOpen(done.name);
+    }
+    ui.edit = '';
+    render();
+  }
+
+  var actions = {
+    open: function (d) {
+      if (shared) return;
+      setOpen(d.list);
+    },
+    rename: function () { ui.edit = 'list'; ui.confirm = false; ui.problem = ''; },
+    'delete': function () { ui.confirm = true; ui.edit = ''; },
+    'delete-no': function () { ui.confirm = false; },
+    'delete-yes': function () {
+      var list = openList();
+      if (list) lists.remove(list.name);
+      ui.confirm = false;
+      ui.move = null;
+    },
+    move: function () { ui.move = ui.move ? null : { picks: [] }; },
+    'move-to': function (d) {
+      var list = openList();
+      if (!list || !ui.move || !ui.move.picks.length) return;
+      lists.moveTo(list.name, ui.move.picks, d.list);
+      announce('Moved ' + V.plural(ui.move.picks.length, 'recipe') + ' to ' + d.list + '.');
+      ui.move.picks = [];
+    },
+    costs: function () { lists.aside.setCosts(!lists.aside.costs()); },
+    names: function () { lists.setShowListNames(!lists.menu().show_list_names); },
+    'edit-menu': function () { ui.edit = 'menu'; },
+    less: function (d) { step(d, -1); },
+    more: function (d) { step(d, 1); },
+    'cross-out': function (d) { lists.setCrossedOut(d.list, d.slug, true); },
+    'put-back': function (d) { lists.setCrossedOut(d.list, d.slug, false); },
+    remove: function (d) { lists.drop(d.list, d.slug); },
+    'clear-out': function () {
+      var list = openList();
+      if (list) lists.dropCrossedOut(list.name);
+    },
+    'untick-all': function () {
+      if (shared) sharedTicks = [];
+      else lists.aside.untickAll();
+    },
+    'keep-shared': function () {
+      var incoming = lists.core.empty();
+      incoming.lists.push(shared);
+      var names = lists.bringIn(incoming, false);
+      lists.aside.setOpen(names[0]);
+      location.replace(location.pathname);
+    },
+    'drop-shared': function () { location.replace(location.pathname); }
+  };
+
+  function step(d, way) {
+    var list = lists.get(d.list);
+    var r = list && list.recipes.filter(function (x) { return x.slug === d.slug; })[0];
+    if (!r) return;
+    lists.setPortions(d.list, d.slug, site.step(d.slug, site.count(d.slug, r.portions), way));
+  }
+
+  root.addEventListener('click', function (ev) {
+    var toggle = ev.target.closest('[data-from-toggle]');
+    if (toggle) {
+      var open = toggle.getAttribute('aria-expanded') !== 'true';
+      opened[toggle.getAttribute('data-from-toggle')] = open;
+      toggle.setAttribute('aria-expanded', String(open));
+      document.getElementById(toggle.getAttribute('aria-controls')).hidden = !open;
       return;
     }
+    var button = ev.target.closest('[data-act]');
+    if (!button || !root.contains(button)) return;
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    var name = button.getAttribute('data-act');
+    if (!actions[name]) return;
+    actions[name](button.dataset);
     render();
-    newInput().focus();
-    announce('Made ' + nameOf(made.id) + '.');
   });
 
-  contentsEl.addEventListener('focusout', function (ev) {
+  root.addEventListener('change', function (ev) {
+    var box = ev.target;
+    if (box.classList.contains('shopping-list-tick')) {
+      var key = box.getAttribute('data-key');
+      if (shared) {
+        sharedTicks = sharedTicks.filter(function (k) { return k !== key; });
+        if (box.checked) sharedTicks.push(key);
+      } else {
+        lists.aside.setTicked(key, box.checked);
+      }
+      box.closest('li').classList.toggle('is-ticked', box.checked);
+      var untick = root.querySelector('.shopping-list-untick');
+      if (untick) untick.hidden = !root.querySelector('.shopping-list-tick:checked');
+      return;
+    }
+    var what = box.getAttribute('data-chg');
+    if (!what) return;
+    var d = box.dataset;
+    if (what === 'on-menu') lists.setOnMenu(d.list, box.checked);
+    else if (what === 'cook') lists.setCook(d.list, d.slug, box.checked);
+    else if (what === 'pick' && ui.move) {
+      var at = ui.move.picks.indexOf(d.slug);
+      if (at === -1) ui.move.picks.push(d.slug); else ui.move.picks.splice(at, 1);
+    }
+    render();
+  });
+
+  root.addEventListener('submit', function (ev) {
+    var form = ev.target;
+    var kind = form.getAttribute('data-form');
+    if (!kind) return;
+    ev.preventDefault();
+    if (kind === 'rename' || kind === 'menu-name') { commitEdit(form); return; }
+    var from = openList();
+    var picks = ui.move ? ui.move.picks.slice() : [];
+    var name = createFrom(form);
+    if (!name) return;
+    if (form.hasAttribute('data-move') && ui.move && from) {
+      // Named from the move bar: the ticked recipes go to it, and the list stays open.
+      lists.moveTo(from.name, picks, name);
+      ui.move.picks = [];
+      announce('Made ' + name + (picks.length ? ', with ' + V.plural(picks.length, 'recipe') + ' moved to it.' : '.'));
+    } else {
+      setOpen(name);
+      announce('Made ' + name + '.');
+    }
+    render();
+  });
+
+  // Leaving a name box keeps what was typed, as Enter does.
+  root.addEventListener('focusout', function (ev) {
     var input = ev.target;
-    if (input.id === 'shortlists-new-name' && !input.value.trim()) {
-      // After the click that moved focus, so a press on "+ new list" or a
-      // link still lands.
-      setTimeout(function () { if (adding && !newInput().value.trim() && document.activeElement !== newInput()) stopAdding(false); }, 0);
-    }
+    if (!input.matches || !input.matches('[data-edit]')) return;
+    setTimeout(function () {
+      if (ui.edit && document.body.contains(input)) commitEdit(input.form);
+    }, 0);
   });
 
-  // --- sharing and bringing in --------------------------------------------------------
-  // Both ways in, the import box and "keep these", go through one preview,
-  // which asks about each name already in use: keep both (the default),
-  // merge, or leave it out.
-
-  var shareOut = root.querySelector('[data-shortlists-share-out]');
-  var exportEl = root.querySelector('[data-shortlists-export]');
-  var copyBtn = root.querySelector('[data-shortlists-copy]');
-  var linksBtn = root.querySelector('[data-shortlists-show-links]');
-  var linksEl = root.querySelector('[data-shortlists-links]');
-  var canCopy = !!(navigator.clipboard && navigator.clipboard.writeText);
-  var importEl = root.querySelector('[data-shortlists-import]');
-  var importProblem = root.querySelector('[data-shortlists-import-problem]');
-  var previewEl = root.querySelector('[data-shortlists-preview-panel]');
-  var pageBase = location.origin + overviewUrl;
-  var incoming = null;
-  var keeping = false;
-
-  // "copy all" copies the block; the links themselves are behind "show
-  // links", and shown from the start where nothing can be copied.
-  function renderShare() {
-    var all = lists.all();
-    shareOut.hidden = !all.length;
-    exportEl.value = share.block(pageBase, all);
-    copyBtn.hidden = !canCopy;
-    linksBtn.hidden = !canCopy;
-    if (!canCopy) linksEl.hidden = false;
-  }
-
-  linksBtn.addEventListener('click', function () {
-    var open = linksEl.hidden;
-    linksEl.hidden = !open;
-    linksBtn.setAttribute('aria-expanded', String(open));
-    linksBtn.textContent = open ? 'hide links' : 'show links';
-  });
-
-  exportEl.addEventListener('focus', function () { exportEl.select(); });
-
-  copyBtn.addEventListener('click', function () {
-    navigator.clipboard.writeText(exportEl.value).then(function () {
-      copyBtn.textContent = 'copied \u2713';
-      announce('Every list copied.');
-      setTimeout(function () { copyBtn.textContent = 'copy all'; }, 1500);
-    }, function () { /* the box is still there to select by hand */ });
-  });
-
-  function clashOf(name) {
-    var folded = lists.core.cleanName(name || lists.UNNAMED).toLowerCase();
-    return lists.all().filter(function (list) { return list.name.toLowerCase() === folded; })[0] || null;
-  }
-
-  function choiceHtml(i, value, text, checked) {
-    return '<label class="shortlists-preview-choice"><input type="radio" name="shortlists-preview-' + i +
-      '" value="' + value + '"' + (checked ? ' checked' : '') + '> ' + esc(text) + '</label>';
-  }
-
-  // With no name in use, one line says so, at the top.
-  function previewHtml() {
-    var allNew = incoming.every(function (list) { return !clashOf(list.name || lists.UNNAMED); });
-    return '<h2 class="shortlists-preview-title">' + (keeping ? 'Keeping ' : 'Bringing in ') +
-      (incoming.length === 1 ? 'one list' : incoming.length + ' lists') + '</h2>' +
-      (allNew ? '<p class="shortlists-preview-note">all new, added at the end</p>' : '') +
-      incoming.map(function (list, i) {
-        var name = list.name || lists.UNNAMED;
-        var clash = clashOf(name);
-        var html = '<fieldset class="shortlists-preview-list"><legend>' + esc(name) + ' · ' +
-          V.countText(list.items.length) + '</legend>' +
-          (list.missing ? '<p class="shortlists-preview-note">' + esc(V.missingText(list.missing)) + '</p>' : '');
-        if (!clash) return html + (allNew ? '' : '<p class="shortlists-preview-note">A new list, at the end.</p>') + '</fieldset>';
-        var words = V.clashChoices(clash.name, lists.freeName(name));
-        return html + '<p class="shortlists-preview-note">' + esc(words.question) + '</p>' +
-          choiceHtml(i, 'new', words.both, true) + choiceHtml(i, 'merge', words.merge) +
-          choiceHtml(i, 'skip', words.skip) + '</fieldset>';
-      }).join('') +
-      '<p class="shortlists-share-actions">' +
-      '<button type="button" class="shortlists-text-button" data-preview-go>keep these</button>' +
-      '<button type="button" class="shortlists-text-button" data-preview-cancel>cancel</button></p>';
-  }
-
-  function goTo(target) {
-    var still = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-  }
-
-  function openPreview(list, fromShared) {
-    incoming = list;
-    keeping = fromShared;
-    importProblem.textContent = '';
-    previewEl.innerHTML = previewHtml();
-    previewEl.hidden = false;
-    goTo(previewEl);
-  }
-
-  function closePreview() {
-    incoming = null;
-    previewEl.hidden = true;
-    previewEl.innerHTML = '';
-  }
-
-  root.querySelector('[data-shortlists-preview]').addEventListener('click', function () {
-    var read = share.readBlock(importEl.value).map(resolveLink);
-    if (!read.length) {
-      closePreview();
-      importProblem.textContent = 'There is no shortlist link in that. Paste a link or a block from “share or back up”.';
-      importEl.focus();
+  root.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && (ui.edit || ui.confirm)) {
+      ui.edit = '';
+      ui.confirm = false;
+      render();
       return;
     }
-    openPreview(read, false);
-  });
-
-  previewEl.addEventListener('click', function (ev) {
-    if (ev.target.closest('[data-preview-cancel]')) {
-      var back = keeping ? body.querySelector('[data-keep-shared]') : importEl;
-      closePreview();
-      if (back) back.focus();
-      return;
-    }
-    if (!ev.target.closest('[data-preview-go]')) return;
-    var plans = incoming.map(function (list, i) {
-      var chosen = previewEl.querySelector('input[name="shortlists-preview-' + i + '"]:checked');
-      var clash = clashOf(list.name);
-      return { action: chosen ? chosen.value : 'new', name: list.name, into: clash && clash.id, items: list.items };
+    var grip = ev.target.closest && ev.target.closest('.reorder-grip');
+    if (!grip || (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown')) return;
+    ev.preventDefault();
+    var item = grip.closest('[data-reorder-item]');
+    var siblings = Array.prototype.filter.call(item.parentNode.children, function (el) {
+      return el.hasAttribute('data-reorder-item');
     });
-    var ids = lists.bringIn(plans);
-    var kept = keeping;
-    closePreview();
-    // A kept link goes to the list it made, or back to the overview.
-    if (kept) { location.replace(ids.length ? listHref(ids[0]) : overviewUrl); return; }
-    importEl.value = '';
+    var from = siblings.indexOf(item);
+    var to = from + (ev.key === 'ArrowUp' ? -1 : 1);
+    if (to < 0 || to >= siblings.length) return;
+    moved(item, to, siblings.length);
     render();
-    focusHeading();
-    announce(V.broughtText(ids.length, kept));
   });
 
-  body.addEventListener('click', function (ev) {
-    if (!shared) return;
-    if (ev.target.closest('[data-keep-shared]')) { openPreview([shared], true); return; }
-    if (ev.target.closest('[data-drop-shared]')) location.replace(overviewUrl);
-  });
-
-  // --- delete, and putting everything back --------------------------------------------
-  // Both confirmed in a native <dialog>; a browser without one asks with confirm().
-
-  var deleting = null;
-
-  function remove(id) {
-    lists.remove(id);
-    location.assign(overviewUrl);
-  }
-
-  function openDelete(id) {
-    deleting = id;
-    if (!dialog || typeof dialog.showModal !== 'function') {
-      if (window.confirm('Delete ' + nameOf(id) + '?')) remove(id);
-      return;
+  // A row let go in a new place: a list among the lists, a recipe on its list.
+  function moved(item, to, total) {
+    var slug = item.getAttribute('data-slug');
+    if (slug) {
+      var list = openList();
+      lists.moveRecipe(list.name, slug, to);
+      announce(V.movedText(site.title(slug) || slug, to, total));
+    } else {
+      var name = item.getAttribute('data-list');
+      lists.moveList(name, to);
+      announce(V.movedText(name, to, total));
     }
-    dialog.querySelector('[data-shortlists-delete-name]').textContent = nameOf(id);
-    dialog.returnValue = '';
-    dialog.showModal();
   }
 
-  if (dialog) {
-    dialog.addEventListener('close', function () {
-      if (dialog.returnValue === 'delete' && deleting) remove(deleting);
-      deleting = null;
+  if (HTF.dragReorder) {
+    HTF.dragReorder.attach(root, {
+      grip: '.reorder-grip',
+      item: '[data-reorder-item]',
+      onDrop: function (item, from, to) {
+        moved(item, to, item.parentNode.children.length);
+        render();
+      },
+      // A recipe can be let go on another list on the left, and moves there.
+      dropOn: '.shortlists-lists > li',
+      canDropOn: function (item, target) {
+        var list = openList();
+        return item.hasAttribute('data-slug') && !!list && target.getAttribute('data-list') !== list.name;
+      },
+      onDropOn: function (item, target) {
+        var list = openList();
+        var to = target.getAttribute('data-list');
+        lists.moveTo(list.name, [item.getAttribute('data-slug')], to);
+        announce('Moved to ' + to + '.');
+        render();
+      }
     });
   }
 
-  function resetAll() {
-    lists.setAllCooking(EVERYTHING, false);
-    lists.untick(EVERYTHING);
-    lists.all().forEach(function (list) { lists.untick(list.id); });
+  // --- back up or bring in ---------------------------------------------------
+
+  var backup = root.querySelector('[data-shortlists-backup]');
+  var box = backup.querySelector('[data-backup-box]');
+  var msg = backup.querySelector('[data-backup-msg]');
+  var confirmEl = backup.querySelector('[data-backup-confirm]');
+
+  function say(text) {
+    msg.textContent = text;
+  }
+
+  function bring(replace) {
+    confirmEl.hidden = true;
+    var read = lists.read(box.value);
+    if (read.error) { say(read.error); return; }
+    if (!replace && box.value.trim() === lists.text()) {
+      say('The box holds the backup of what is here already. Paste a different backup to add it.');
+      return;
+    }
+    var lacking = 0;
+    read.state.lists.forEach(function (list) { lacking += V.missing(list, site.known).length; });
+    var names = lists.bringIn(read.state, replace);
+    if (replace || !openList()) lists.aside.setOpen(names[0] || '');
+    ui.edit = '';
+    ui.confirm = false;
+    ui.move = null;
+    say(V.broughtText(read.state.lists.length, replace, lacking));
     render();
-    focusHeading();
-    announce('Every recipe is back in the running.');
   }
 
-  resetRow.addEventListener('click', function (ev) {
-    if (!ev.target.closest('[data-reset]')) return;
-    var question = V.resetQuestion(cookingCount(EVERYTHING));
-    if (!resetDialog || typeof resetDialog.showModal !== 'function') {
-      if (window.confirm(question + ' Shortlists and portions stay as they are.')) resetAll();
-      return;
-    }
-    resetDialog.querySelector('[data-shortlists-reset-question]').textContent = question;
-    resetDialog.returnValue = '';
-    resetDialog.showModal();
+  backup.querySelector('[data-backup-copy]').addEventListener('click', function () {
+    box.value = lists.text();
+    confirmEl.hidden = true;
+    say('The backup is in the box.');
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    navigator.clipboard.writeText(box.value).then(
+      function () { say('Copied. The backup is in the box too.'); },
+      function () { say('Copying was refused here. The backup is in the box: select it and copy.'); });
   });
 
-  if (resetDialog) {
-    resetDialog.addEventListener('close', function () {
-      if (resetDialog.returnValue === 'reset') resetAll();
-    });
-  }
+  backup.querySelector('[data-backup-add]').addEventListener('click', function () { bring(false); });
 
-  // Back from a recipe, which may have changed the lists.
+  // Replacing asks first, with the count it removes; bad text never gets that far.
+  backup.querySelector('[data-backup-replace]').addEventListener('click', function () {
+    var read = lists.read(box.value);
+    if (read.error) { confirmEl.hidden = true; say(read.error); return; }
+    backup.querySelector('[data-backup-question]').textContent = V.replaceQuestion(lists.all().length);
+    confirmEl.hidden = false;
+    say('');
+    backup.querySelector('[data-backup-no]').focus();
+  });
+
+  backup.querySelector('[data-backup-yes]').addEventListener('click', function () {
+    bring(true);
+    window.scrollTo(0, 0);
+  });
+
+  backup.querySelector('[data-backup-no]').addEventListener('click', function () {
+    confirmEl.hidden = true;
+  });
+
+  // --- starting --------------------------------------------------------------
+
+  window.addEventListener('hashchange', function () {
+    ui.edit = '';
+    ui.confirm = false;
+    ui.move = null;
+    render();
+    if (view() === 'shop') {
+      window.scrollTo(0, 0);
+      var heading = root.querySelector('[data-shop-heading]');
+      if (heading) heading.focus({ preventScroll: true });
+    }
+  });
+
+  // Back from a recipe, or a change in another tab: the lists may have moved on.
   window.addEventListener('pageshow', function (ev) {
     if (!ev.persisted) return;
     lists.refresh();
     render();
   });
+  window.addEventListener('storage', function (ev) {
+    if (ev.key && !lists.owns(ev.key)) return;
+    lists.refresh();
+    render();
+  });
 
+  if (!shared) lists.fillTitles(site.title);
   render();
   root.hidden = false;
-  if (shared && sharedQuery !== location.search) {
-    if (window.history && history.replaceState) history.replaceState(null, '', overviewUrl + sharedQuery);
-    openPreview([shared], true);
-  }
 })();

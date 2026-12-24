@@ -38,26 +38,23 @@
     display: none;
   }
 
-  // The shortlists' controls (#1521): the picker, the chevron beside a button
-  // while filling a list, the bar that says which, the note under the scaler,
-  // a row's grip, steps and ×, the overview's "+ new list" and "arrange", a
-  // list page's ▾ and its links either side, a shopping line's chevron (an
-  // open breakdown still prints) and the share and import boxes. The back
-  // link is on the furniture line, which prints nothing.
+  // The shortlists page's controls (#1603): the picker, the lists on the
+  // left, a row's grip, steps and cross, the small actions, the boxes that
+  // name or move, a shopping line's chevron (an open breakdown still
+  // prints), the card's own links and the backup box. The open list, the
+  // menu card and the shopping list print.
   .shortlist-picker,
-  .btn-shortlist-more,
-  .shortlist-into-bar,
-  .recipe-lists-note,
+  .shortlists-rail,
   .reorder-grip,
   .shortlists-step,
-  .shortlists-remove,
-  .shortlists-overview-actions,
-  .shortlists-crumb-more,
-  .shortlists-menu,
-  .shortlists-pager,
+  .shortlists-cross,
+  .shortlists-acts,
+  .shortlists-new,
+  .shortlists-movebar,
+  .shortlists-confirm,
+  .shortlists-menu-foot,
   .shopping-list-from-toggle,
-  .shortlists-share,
-  .shortlists-shared-actions {
+  .shortlists-backup {
     display: none;
   }
 
