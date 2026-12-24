@@ -972,6 +972,8 @@ NO_TEMPERATURE_BECAUSE = {
     "miso-ginger-braised-pork-belly": "belly braised in pieces; a braise takes no temperature",
     "slow-cooked-beef-short-ribs-red-wine": "short ribs braised under foil; done when they fall "
                                             "off the bone, and no step probes anything",
+    "vietnamese-spiced-braised-venison-haunch": "a rolled haunch braised until tender; "
+                                                "a braise takes no temperature",
 
     # Too thin to probe: cooked by thickness and by eye.
     "pan-fried-mackerel-fillets-beetroot-fennel": "thin fillets, pan-fried in minutes; too thin to probe",
