@@ -487,8 +487,7 @@ aliases:
   # Two ingredients joined by the method, not by "or". Both halves count: a
   # recipe whose only milk is behind a "dissolved in" still contains milk.
   bicarbonate of soda dissolved in 3 fl oz milk: [bicarbonate of soda, milk]
-  cornstarch dissolved in 3 tbsp water: [cornstarch, water]
-  water mixed with 3 tsp cornstarch: [water, cornstarch]
+  cornflour mixed with 3 tbsp water: [cornflour, water]
 
   # Prep and cut that do not change what the thing is. The brown sugars are
   # deliberately not here: they are distinct products a baker chooses between.

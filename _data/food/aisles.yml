@@ -38,7 +38,7 @@ order:
     label: "other"
 
 # Never on the list. Matched on the whole folded name, not as a keyword, so
-# "water mixed with 3 tsp cornstarch" is still an ingredient and plain "water"
+# "cornflour mixed with 3 tbsp water" is still an ingredient and plain "water"
 # is not. Nobody buys it.
 never:
   - water
