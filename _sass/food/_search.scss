@@ -29,29 +29,11 @@
   }
 
   // One rule for the include and the exclude box: the same control in the same
-  // row shape. The name search's copy below is already one too many.
+  // row shape. The box itself is shared/_rule.scss's.
   #ingredient-search-box,
   #exclude-search-box {
-    @include index-search-input-type;
-
-    // Override browser input defaults
-    background: transparent;
-    box-shadow: none;
-    outline: none;
-    padding: 0 0 3px 0;
-    margin: 0;
-    height: auto;
-    border: none;
-    border-bottom: 1px solid lightness.shift($color-clear-text, 25%);
-    color: lightness.shift($color-text, 12%);
     @include index-search-row-input;
-
-    &:focus {
-      outline: none;
-      border-bottom-color: lightness.shift($color-clear-text, 5%);
-    }
-
-    &::placeholder { @include index-search-placeholder; }
+    @include index-text-input;
   }
 
   // Layout only: the clear links' type and colour are .btn-clear-inline's
@@ -104,24 +86,8 @@
 // $index-section-gap always wins.
 .controls .search--name {
   #name-search-box {
-    @include index-search-input-type;
-    background: transparent;
-    box-shadow: none;
-    outline: none;
-    padding: 0 0 3px 0;
-    margin: 0;
-    height: auto;
-    border: none;
-    border-bottom: 1px solid lightness.shift($color-clear-text, 25%);
-    color: lightness.shift($color-text, 12%);
     @include index-search-row-input;
-
-    &:focus {
-      outline: none;
-      border-bottom-color: lightness.shift($color-clear-text, 5%);
-    }
-
-    &::placeholder { @include index-search-placeholder; }
+    @include index-text-input;
   }
 
   // Layout only, as #ingredient-search-clear above.
