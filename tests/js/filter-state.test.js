@@ -692,6 +692,15 @@ test('the name query is a substring of the FOLDED title, both sides folded', () 
     FS.rowMatchesFilters(ROW({ titleFolded: 'lamb tagine' }), state, EXACT), false);
 });
 
+test('a plural name query keeps the row whose title carries the singular', () => {
+  const state = EMPTY();
+  state.nameQuery = 'cookies';
+  assert.strictEqual(
+    FS.rowMatchesFilters(ROW({ titleFolded: 'chocolate chip cookie' }), state, EXACT), true);
+  assert.strictEqual(
+    FS.rowMatchesFilters(ROW({ titleFolded: 'cooked ham' }), state, EXACT), false);
+});
+
 test('a draft row is not filtered on any more, in either direction', () => {
   // `isDraft` is on the row because it renders the `draft` badge; no filter
   // may read it. The food index has no META FILTERS block (DECISIONS).

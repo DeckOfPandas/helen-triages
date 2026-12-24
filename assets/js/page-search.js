@@ -52,6 +52,16 @@
     return folded.split(/\s+/).filter(Boolean);
   }
 
+  // list-view.js's singularsOf, copied because a recipe page does not load
+  // that module. tests/js/page-search.test.js holds the two equal.
+  function singularsOf(word) {
+    var w = String(word == null ? '' : word);
+    if (w.length < 4 || !/[^s]s$/.test(w)) return [];
+    if (/ies$/.test(w) && w.length > 4) return [w.slice(0, -1), w.slice(0, -3) + 'y'];
+    if (/(oes|ches|shes|sses|xes|zes)$/.test(w)) return [w.slice(0, -2), w.slice(0, -1)];
+    return [w.slice(0, -1)];
+  }
+
   // The tier of a folded display string for a folded query: 1 it starts with
   // the query outright, 2 every query word prefixes some whole word of it (in
   // any order), 0 no match. There is no substring tier (#1052).
@@ -63,6 +73,21 @@
       return cWords.some(function (cw) { return cw.indexOf(qw) === 0; });
     })) return 2;
     return 0;
+  }
+
+  // A page name's tier (#1530): tierOf's, and 2 as well when a plural query
+  // word finds its whole singular in the name: "cookies" finds "cookie".
+  function nameTierOf(folded, query) {
+    var tier = tierOf(folded, query);
+    if (tier) return tier;
+    var qWords = words(query);
+    var cWords = words(folded);
+    return qWords.length && qWords.every(function (qw) {
+      var singulars = singularsOf(qw);
+      return cWords.some(function (cw) {
+        return cw.indexOf(qw) === 0 || singulars.indexOf(cw) !== -1;
+      });
+    }) ? 2 : 0;
   }
 
   // Where the query sits in the display string, for the highlight: the run
@@ -77,6 +102,21 @@
     }
     if (at === -1) at = folded.indexOf(query);
     return at === -1 ? null : [at, at + query.length];
+  }
+
+  // A page name's highlight: hitOf's, or the singular a plural query found.
+  function nameHitOf(folded, query) {
+    var hit = hitOf(folded, query);
+    if (hit) return hit;
+    var singulars = [];
+    words(query).forEach(function (qw) { singulars = singulars.concat(singularsOf(qw)); });
+    var ws = folded.split(/(\s+)/);
+    var pos = 0;
+    for (var i = 0; i < ws.length; i++) {
+      if (i % 2 === 0 && singulars.indexOf(ws[i]) !== -1) return [pos, pos + ws[i].length];
+      pos += ws[i].length;
+    }
+    return null;
   }
 
   // The highlight for a word found through its merged spelling (#1289):
@@ -221,7 +261,7 @@
       // --- the names, first ---------------------------------------------------
       var byTier = [[], [], []];
       items.forEach(function (entry) {
-        var tier = tierOf(entry.folded, query);
+        var tier = nameTierOf(entry.folded, query);
         if (tier) byTier[tier].push(entry);
       });
       // The pages held back are not carried: "+N more" here is a link to the
@@ -235,7 +275,7 @@
             return {
               label: entry.title,
               href: String(entry.item.u || ''),
-              hit: hitOf(entry.folded, query)
+              hit: nameHitOf(entry.folded, query)
             };
           }),
           hidden: Math.max(0, named.length - ITEM_CAP),
@@ -295,8 +335,11 @@
     WORD_CAP: WORD_CAP,
     fold: fold,
     foldByCharacter: foldByCharacter,
+    singularsOf: singularsOf,
     tierOf: tierOf,
+    nameTierOf: nameTierOf,
     hitOf: hitOf,
+    nameHitOf: nameHitOf,
     stemHitOf: stemHitOf,
     create: create
   };

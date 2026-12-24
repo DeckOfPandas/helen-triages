@@ -380,3 +380,23 @@ test('the drinks index: one mood list, two groups, card ingredients', () => {
   // "roni" is inside Negroni and prefixes no word in it: no match (#1052).
   assert.deepStrictEqual(s.search('roni').groups, []);
 });
+
+test('page-search splits a plural exactly as list-view does', () => {
+  const LV = require('../../assets/js/list-view.js');
+  ['cookies', 'berries', 'tomatoes', 'peaches', 'peas', 'pies', 'as', 'swiss',
+    'cookie', 'glasses', 'boxes', ''].forEach((w) => {
+    assert.deepStrictEqual(PS.singularsOf(w), LV.singularsOf(w), w);
+  });
+});
+
+test('a plural finds the name that carries its singular -- #1530', () => {
+  assert.strictEqual(PS.nameTierOf('chocolate chip cookie', 'cookies'), 2);
+  assert.strictEqual(PS.nameTierOf('chocolate chip cookie', 'chip cookies'), 2);
+  assert.strictEqual(PS.nameTierOf('peach melba', 'peas'), 0);
+  assert.deepStrictEqual(PS.nameHitOf('chocolate chip cookie', 'cookies'), [15, 21]);
+  assert.deepStrictEqual(PS.nameHitOf('chocolate chip cookie', 'chip cookies'), [15, 21]);
+  const s = PS.create({ home: '/food/', items_label: 'recipes', groups: [],
+    items: [{ t: 'Giant Cookie', u: '/food/giant-cookie/' }, { t: 'Cooked Ham', u: '/food/ham/' }] });
+  const names = s.search('cookies').groups[0].results;
+  assert.deepStrictEqual(names.map((r) => [r.label, r.hit]), [['Giant Cookie', [6, 12]]]);
+});

@@ -19,6 +19,9 @@
   var IS = (typeof module !== 'undefined' && module.exports)
     ? require('./ingredient-search.js')
     : root.HTF.ingredientSearch;
+  var LV = (typeof module !== 'undefined' && module.exports)
+    ? require('./list-view.js')
+    : root.HTF.listView;
 
   var fold = IS.fold;
   var getWords = IS.getWords;
@@ -649,16 +652,16 @@
     function matchesName(title, query) {
       var wanted = foldByCharacter(String(query == null ? '' : query).trim());
       if (!wanted) return true;
-      return foldByCharacter(String(title == null ? '' : title)).indexOf(wanted) !== -1;
+      return LV.titleNeedle(foldByCharacter(String(title == null ? '' : title)), wanted) !== null;
     }
 
     // Where the match sits in the original title, for the highlight (#564):
     // fold to compare, never to display.
     function nameHighlight(title, query) {
-      var wanted = foldByCharacter(String(query == null ? '' : query).trim());
+      var folded = foldByCharacter(String(title == null ? '' : title));
+      var wanted = LV.titleNeedle(folded, foldByCharacter(String(query == null ? '' : query).trim()));
       if (!wanted) return null;
-      var at = foldByCharacter(String(title == null ? '' : title)).indexOf(wanted);
-      if (at === -1) return null;
+      var at = folded.indexOf(wanted);
       return { start: at, end: at + wanted.length };
     }
 
