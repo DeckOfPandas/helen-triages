@@ -280,8 +280,8 @@ _WEIGHT_LINE = re.compile(
 
 def test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler(site):
     """Every recipe whose `cooking_methods:` is a calculator entry says where
-    to cook a different weight of that entry's `noun`; fish, which the page
-    lists but never weighs, and an unwired recipe say nothing (DECISIONS §5).
+    to cook a different weight of that entry's `noun`; a fish recipe and an
+    unwired recipe have no entry and say nothing (DECISIONS §5).
     One bird's weight goes with it, a range's low end (#1599)."""
     entries = yaml.safe_load(
         (ROOT / "_data" / "food" / "cooking_methods.yml").read_text(encoding="utf-8"))

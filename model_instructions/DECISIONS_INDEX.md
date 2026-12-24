@@ -962,7 +962,7 @@ argument and the rules each field is read by.
 - 2026-12-21 · §14 · the 63°C fish line is the USDA's, labelled "USDA 63°C", on every fish chart.
 - 2026-12-17 · §14 · duck legs have their own figure, not the whole bird's.
 - 2026-12-17 · §14 · the temperatures page prints its sources.
-- 2026-08-19 · §14 · #382 · there is no methods tables page and no steak table; fish and shellfish live on the calculator page.
+- 2026-08-19 · §14 · #382 · there is no methods tables page and no steak table.
 - 2026-08-21 · §14 · #400 · the sourcing prose cut from cooking_methods.yml is kept in cooking-methods-prose-archive.html, committed and unpublished.
 - 2026-08-21 · §14 · youvetsi carries no internal temperature.
 - 2026-11-03 · §14 · chicken served whole takes poultry.chicken; cut-up chicken does not.
@@ -970,7 +970,7 @@ argument and the rules each field is read by.
 - 2026-12-17 · §14 · pink pork, pink duck and pink rolled joints stay; the official rule is shown, and following it is optional.
 - 2026-10-08 · §14 · #1326 · the reference pages have no tooltips, and nothing that lived in one was rehomed.
 - 2026-10-08 · §14 · #1327 · the temperature charts stay one scroll, with the contents as sticky chips; no per-protein picker.
-- 2026-10-08 · §14 · #1329 #1330 · the methods page is stacked blocks grouped by cut, each with its oven setting; fish and shellfish are lists with no notes.
+- 2026-10-08 · §14 · #1329 #1330 · the methods page is stacked blocks grouped by cut, each with its oven setting.
 - 2026-10-09 · §14 · a chart figure is numbers only, and no chart has a note under it.
 - 2026-10-16 · §14 · chart gridlines sit on every multiple of five: the tens labelled, the fives between them paler and unlabelled, at every width.
 - 2026-11-12 · §14 · #1500 · a bar sits right under its own label, with all the air below it.
@@ -979,13 +979,14 @@ argument and the rules each field is read by.
 - 2026-10-09 · §14 · on the methods page the four birds read "(whole)", and times are compact (4h50m – 5h30m).
 - 2026-10-09 · §14 · the slow-cooked cuts are one chart section of their own.
 - 2026-10-09 · §14 · a chart row's words belong to the bar directly under them: label and figure share a baseline, the bar sits tight below, and all the row's air is under the bar.
-- 2026-10-09 · §14 · cut-group and fish names on the methods page wear the heading-tier lettering with the single violet rule.
+- 2026-10-09 · §14 · cut-group names on the methods page wear the heading-tier lettering with the single violet rule.
 - 2026-10-10 · §14 · a method block reads outcome first, then the method's name in small grey Courier, then the oven stages in Plex Mono; the time stays alone on the right.
 - 2026-10-10 · §14 · the oven setting is a list of short stage lines in the data, and method rows have real air between them.
 - undated · §14 · #244 · Undated, #244 — the timings page answers "how long does this take", not "what time do I put it in".
 - 2026-11-05 · §14 · #1462 · E2 — working backwards from a serving time does not come back, and its code is gone.
 - 2026-12-21 · §14 · a cooking time on the timings page rounds to five minutes, and under 30 minutes to the minute.
-- undated · §14 · #412 · Undated, #412 — fish and shellfish is an entry in the timings dropdown that replaces the calculator with a static section.
+- 2026-12-22 · §14 · #1598 · the methods page has no fish and shellfish.
+- 2026-12-22 · §14 · #1589 · fish cooked by eye carries no temperature chart.
 - undated · §14 · #243 · Undated, #243 — the finishing temperature sits directly under the protein heading.
 - undated · §14 · #338 #352 · Undated, #338 / #352 — a wired recipe's cook time ends "but check internal temperatures chart", and the words are never "cooking temperatures".
 - undated · §14 · Undated — every temperature chart carries its own key, declaring only the marks it draws; the recipe page's doneness chart has one too.

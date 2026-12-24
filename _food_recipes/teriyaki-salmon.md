@@ -9,7 +9,6 @@ cook_time: "11–14 mins"
 main_ingredients: ["salmon", "tamari", "mirin", "dark brown soft sugar", "honey", "garlic cloves", "fresh ginger", "rice vinegar"]
 star_ingredient: "oily fish"
 internal_temp_ref: fish.salmon
-cooking_methods: fish-shellfish
 doneness: medium
 tags: ["fakeaway", "main", "one-handed food"]
 ingredient_groups:

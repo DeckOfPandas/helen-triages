@@ -5294,9 +5294,8 @@ correct rather than unfinished.
 
 - `internal-temperatures.html`, the charts, then **The official line** and the
   **References**.
-- `cooking-methods-and-timings.html`, a weight-to-schedule calculator, plus
-  the fish and shellfish lists, which are on the page but not of it ("Cook by
-  thickness and temperature, not weight.").
+- `cooking-methods-and-timings.html`, a weight-to-schedule calculator. It
+  has no fish or shellfish: they are not cooked by weight.
 
 `cooking-methods-prose-archive.html` is committed but not built
 (`published: false`): the old sourcing notes for the timings, kept verbatim.
@@ -5361,8 +5360,9 @@ the two sites, which is why the footer links are the only way in.
   legs, on their own" chicken's and duck's.
 - There is no hover text, no note under a chart and no asterisk.
 - The contents list is a row of one-word chips that wraps and sticks.
-- Each protein section links into the calculator with `?protein=`; fish's is
-  `?protein=fish`, which `cook-timer.js` reads as the dropdown's fish entry.
+- Each meat section links into the calculator with `?protein=`. The fish
+  sections link nowhere: the methods page has no fish, and an old
+  `?protein=fish` link opens it at its first protein.
 - The references are `_data/food/temperature_references.yml`, grouped by
   `section`. An entry with `check_title` has a title nobody has yet read off
   the live page.
@@ -5426,7 +5426,6 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
 - A row's `kitchen_note` names an entry on Kitchen Notes, and its name links
   there only where that page builds (§2.5);
   `test_a_kitchen_note_names_an_entry_on_the_page` checks the anchor.
-- The fish and shellfish are definition lists, hand-written in the page.
 
 **Trap:** a method block's vertical padding is declared on the `.ct-methods
 li` reset in `_sass/food/_timings.scss`, because that rule out-specifies
@@ -5479,9 +5478,10 @@ way: a way of cooking marks its line (the turkey's `hot_oven`), and
 node's `chart_label` heads its single row ("Breast" on a crown). Under the
 chart, "more … temperatures →" goes to the node's chart and "cook it another
 way →" to the methods page at the recipe's `cooking_methods:` entry (a key in
-`cooking_methods.yml`, or `fish-shellfish`), which every wired recipe has.
-Where that entry is a key in `cooking_methods.yml` (never fish, which the
-page lists but does not weigh), a line under the scaler says "See cooking
+`cooking_methods.yml`), which every wired meat recipe has. A fish recipe has
+none, so its chart carries the first link alone
+(`test_a_wired_recipe_names_its_methods_page_entry`). Where a recipe has the
+entry, a line under the scaler says "See cooking
 methods and timings to cook a different weight of turkey", linking to the same
 entry and ending in its `noun:`. A line written `1 (about 5–5.5 kg)` adds
 `&weight=5`, the low end (`_plugins/food_weight.rb`); a bare weight adds
@@ -5503,8 +5503,9 @@ test failure**:
 demands a ref or an entry in `NO_TEMPERATURE_BECAUSE`
 (`tests/test_reference_data.py`). The reasons are of three kinds: the
 protein is not the dish; the data has no figure for that cut (diced or
-sliced chicken, grilled chunks); and a braise, confit or thin fillet, where
-the figure is useless because no step probes anything. Drafts are exempt.
+sliced chicken, grilled chunks); and a braise, a confit, a thin fillet or
+fish cooked by eye, where the figure is useless because no step probes
+anything. Drafts are exempt.
 
 ### Fact-checking status
 
