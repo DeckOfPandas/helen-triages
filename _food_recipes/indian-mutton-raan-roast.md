@@ -106,7 +106,7 @@ method_groups:
       - step: "Place in a roasting tin. Fill the sides with the quartered onions and tomatoes, pour over the remaining marinade, then pour over the melted ghee."
       - "Cover tightly with foil and roast at 140°C fan for 2½ hours."
       - "Remove the foil and continue roasting at 140°C fan for a further 30 mins, or until the thickest part reads [90–95°C](#doneness) and a skewer twists freely in the meat."
-      - "Leave to rest in the cooling oven for 15 mins before carving."
+      - "Leave to rest in the cooling oven for 20 mins before carving."
 method_short:
   - ""
 notes:

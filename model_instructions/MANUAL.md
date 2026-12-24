@@ -5550,8 +5550,10 @@ its evidence is argued in `model_instructions/RECORD.md`.
 - The temperatures data has no figure for pieces (diced, thighs in a
   sauce) or for grilled chunks; the recipes that would need one are the
   "cut the data doesn't cover" entries in `NO_TEMPERATURE_BECAUSE`.
-- A recipe links to the methods page only from under its chart ("cook it
-  another way →", from `cooking_methods:`), never from a step.
+- A recipe links to the methods page from under its chart ("cook it another
+  way →", from `cooking_methods:`), from the line under the scaler, and from
+  a whole bird's "Breast and legs" note, which points at the jointed row;
+  never from a step.
 
 ### The cocktails reference layer
 

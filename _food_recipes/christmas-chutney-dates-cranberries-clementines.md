@@ -42,7 +42,7 @@ ingredient_groups:
     - amount: "2 tsp"
       item: "flaked sea salt (or 1 tsp fine sea salt)"
 method:
-  - "Sterilise the jars by baking them for 5 mins at 140°C fan."
+  - "Sterilise the jars by baking them for 20 mins at 140°C fan."
   - "Put the cooking apples, onion, cranberries and dates in a large pan."
   - "Zest the clementines over the top, then add their juice and pulp."
   - "Add the sugar, cloves, ginger, cinnamon and black pepper. Pour over the vinegar and add the salt."

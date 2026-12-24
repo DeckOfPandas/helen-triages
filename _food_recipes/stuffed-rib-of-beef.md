@@ -11,7 +11,7 @@ source_type: author
 makes: "1 rib of beef"
 old_portions: 7
 prep_time: "45 mins"
-cook_time: "1 hr 45 mins"
+cook_time: "2 hrs 30 mins – 3 hrs 15 mins"
 internal_temp_ref: beef.joint.hot_oven
 cooking_methods: beef
 main_ingredients: ["rib of beef", "baby spinach", "portobello mushrooms", "tarragon", "breadcrumbs", "lemon thyme", "English mustard powder", "carrots", "parsnips", "egg yolk"]

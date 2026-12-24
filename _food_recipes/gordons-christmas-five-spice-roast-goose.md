@@ -46,7 +46,7 @@ notes:
   - label: "Keep the fat"
     text: "Roast potatoes. Adjective and imperative."
   - label: "Breast and legs"
-    text: "The breast wants less time than the legs. Either joint the goose and cook the legs and crown separately, cover the breast with foil, or accept that the breast will be a little past its best by the time the legs are done."
+    text: "They want different temperatures, so on a whole bird one of them loses. For both at their best, [joint it and cook the crown and legs separately](../../reference/cooking-methods-and-timings/?protein=goose)."
 meta:
   made_before: true
   rewritten: true

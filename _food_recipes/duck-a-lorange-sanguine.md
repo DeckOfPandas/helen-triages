@@ -6,7 +6,7 @@ source_type: website
 makes: "1 duck"
 old_portions: 4
 prep_time: "30 mins"
-cook_time: "1 hr 20 mins – 1 hr 40 mins, plus 20 mins resting"
+cook_time: "1 hr 10 mins – 1 hr 30 mins, plus 20 mins resting"
 main_ingredients: ["whole duck", "blood oranges", "cavolo nero", "star anise", "white wine", "fresh thyme"]
 star_ingredient: "duck"
 internal_temp_ref: poultry.whole_duck_or_goose
@@ -60,6 +60,8 @@ method_short:
 notes:
   - label: "Blood oranges are sneaky"
     text: "Blood oranges vary in sweetness and flavour, so taste the sauce often and correct with salt or vinegar or whatever it needs."
+  - label: "Breast and legs"
+    text: "They want different temperatures, so on a whole bird one of them loses. For both at their best, [joint it and cook the crown and legs separately](../../reference/cooking-methods-and-timings/?protein=duck)."
 meta:
   made_before: true
   rewritten: true
