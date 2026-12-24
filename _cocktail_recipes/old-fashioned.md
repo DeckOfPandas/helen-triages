@@ -4,14 +4,14 @@ tagline: "Sometimes whiskey drinks have other ingredients. This isn't one of tho
 glass:
   - "old fashioned"
 garnish:
-  - "orange slice or orange twist"
+  - "orange twist"
   - "maraschino cherry"
 meta:
   made_before: true
   ship: "IOU"
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 mood:
   - "strong brown drink"
   - "nightcap"
