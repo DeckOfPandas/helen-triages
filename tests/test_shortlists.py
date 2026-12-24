@@ -1,7 +1,8 @@
-"""Regression guards for named shortlists (#1521). MANUAL §8.9.
+"""Regression guards for food's named shortlists and its menu (#1603).
+MANUAL §8.9.
 
-The behaviour is tested in tests/js/shortlists-store.test.js; these hold the
-source to the rules a behaviour test cannot see.
+The behaviour is tested in tests/js/shortlists-store.test.js, -view and
+-share; these hold the source to the rules a behaviour test cannot see.
 """
 import re
 import warnings
@@ -20,13 +21,14 @@ FOOD_OLD_KEYS = [
     "htf-shortlist-food-v1", "htf-shortlist-glasses-food-v1",
     "htf-shortlist-portions-food-v1", "htf-shortlist-portions-food-v2",
     "htf-shortlist-batches-food-v1", "htf-shortlist-ticked-food-v1",
-    "htf-shortlists-food-v1",
+    "htf-shortlists-food-v1", "htf-lists-food-v1",
 ]
 
 
 def test_a_recipe_slug_names_one_recipe():
-    """A list finds a moved or published draft by its slug (shortlists-store.js
-    `resolve`), so two recipes with one slug would be confused. Two published
+    """A list knows a recipe by its slug (shortlists-store.js `slugOf`), so a
+    draft that is published stays on its lists, and two recipes with one slug
+    would be confused. Two published
     ones fail; one that involves a draft is reported and never blocks a deploy.
     Reads the drafts where present: in CI it checks the published half only."""
     from collections import defaultdict
@@ -66,20 +68,33 @@ def test_nothing_calls_localstorage_clear():
 
 def test_foods_old_keys_are_removed_by_name_and_no_cocktail_key_is():
     text = STORE.read_text(encoding="utf-8")
-    block = re.search(r"var OLD_KEYS = \{(.*?)\};", text, re.S)
-    assert block, "shortlists-store.js has no OLD_KEYS map: the old keys are not being removed"
-    named = re.findall(r"'([^']+)'", block.group(1))
-    missing = [k for k in FOOD_OLD_KEYS if k not in named]
-    assert not missing, f"food's old keys must each be removed by name; missing {missing}"
-    cocktail = [k for k in named if "cocktail" in k]
-    assert not cocktail, f"cocktails' shortlist is still live and must not be removed: {cocktail}"
+    assert re.search(r"var OLD_KEYS = \{\s*food: \[", text), (
+        "shortlists-store.js has no OLD_KEYS map for food: the old keys are not being removed")
+    literal = set(re.findall(r"'(htf-[a-z0-9-]+-v\d+)'", text))
+    missing = [k for k in FOOD_OLD_KEYS if k not in literal]
+    assert not missing, f"food's old keys must each be named, to be read once and removed; missing {missing}"
+    strangers = sorted(k for k in literal if k not in FOOD_OLD_KEYS)
+    assert not strangers, (
+        "shortlists-store.js names a key that is neither its own (built from the "
+        f"site) nor one of food's old ones, so it would be removed unasked: {strangers}")
+    assert "cocktail" not in " ".join(literal), "cocktails' shortlist is live and must not be removed"
     assert "removeItem" in text, "the old keys are listed but never removed"
+    migrate = re.search(r"function migrate\(\) \{(.*?)\n  \}", text, re.S)
+    assert migrate and migrate.group(1).index("write(KEY") < migrate.group(1).index("removeOld()"), (
+        "the old keys must be removed only after the new key is written: a list "
+        "deleted before it is saved elsewhere cannot be recovered (#1603)")
 
 
 PAGE = ROOT / "food/shortlists.html"
 PAGE_JS = ROOT / "assets/js/shortlists-page.js"
+MENU = ROOT / "food/menu.html"
+MENU_JS = ROOT / "assets/js/menu-page.js"
 PICKER = ROOT / "_includes/shortlist-picker.html"
+PICKER_JS = ROOT / "assets/js/shortlist-picker.js"
 INDEX = ROOT / "food/index.html"
+FEATURE = [PAGE, PAGE_JS, MENU, MENU_JS, PICKER, PICKER_JS,
+           ROOT / "assets/js/shortlists-view.js", STORE, ROOT / "assets/js/shortlists-shop.js",
+           ROOT / "assets/js/shortlists-share.js"]
 
 
 def test_the_shortlists_page_exists_and_says_what_it_needs_without_javascript():
@@ -94,79 +109,117 @@ def test_the_shortlists_page_exists_and_says_what_it_needs_without_javascript():
         "sees the no-JavaScript line and nothing half-built")
 
 
-def test_a_list_has_a_page_of_its_own_reached_by_links():
+def test_the_lists_the_open_list_the_menu_and_its_shopping_are_one_page():
+    assert not (ROOT / "food/shortlists-shopping.html").exists(), (
+        "the shopping list is a view of the shortlists page, opened from the menu "
+        "card: it should have no page of its own (#1603)")
     text = PAGE.read_text(encoding="utf-8")
+    for part in ("data-shortlists-rail", "data-shortlists-main", "data-shortlists-side"):
+        assert part in text, f"food/shortlists.html should hold the lists, the open list and the menu card; no {part}"
     js = PAGE_JS.read_text(encoding="utf-8")
-    assert 'role="tab' not in text + js, (
-        "the lists are an overview and a page each, reached by links, not tabs (#1521)")
-    assert "V.pageUrl(" in js, "a list's page is the shortlists page at ?list=<id>, built in one place"
-    menu = re.search(r"function crumbsHtml\(current, currentId\) \{(.*?)\n  \}", js, re.S)
-    assert menu, "shortlists-page.js has no crumbsHtml(): the scan is reading the wrong place"
-    assert "<a href=" in menu.group(1) and 'aria-current="page"' in menu.group(1), (
-        "the ▾ beside a list's name opens its lists as links, the current one "
-        "marked aria-current: navigation, not a form control")
-    assert 'role="menu' not in menu.group(1), "a list of links is not an ARIA menu"
+    assert 'role="tab' not in text + js, "the lists on the left are a list of buttons, not ARIA tabs"
+    assert not re.search(r"[?&]list=", js), (
+        "the open list is this browser's to remember, not an address: a list has no page of its own")
 
 
-def test_a_list_moves_only_while_arranging_and_a_grip_never_scrolls_the_page():
-    js = PAGE_JS.read_text(encoding="utf-8")
-    line = re.search(r"function lineHtml\(list\) \{(.*?)\n  \}", js, re.S)
-    assert line, "shortlists-page.js has no lineHtml(list): the scan is reading the wrong place"
-    assert "arranging ? ' data-reorder-item'" in line.group(1), (
-        "a line of the overview is only movable while arranging, where a stray "
-        "drag cannot reorder the lists by accident (#1521)")
+def test_a_grip_never_scrolls_the_page_and_moves_by_keyboard_too():
     scss = (ROOT / "_sass/food/_shortlists-page.scss").read_text(encoding="utf-8")
     grip = re.search(r"\n\.reorder-grip \{(.*?)\n\}", scss, re.S)
     assert grip and "touch-action: none" in grip.group(1), (
         "the grip needs touch-action: none, or a finger on it scrolls the page in "
         "iPad Safari instead of dragging the row")
+    js = PAGE_JS.read_text(encoding="utf-8")
+    assert "ArrowUp" in js and "ArrowDown" in js, (
+        "a row must also move with the arrow keys on its grip: dragging alone leaves a keyboard out")
+    assert "HTF.dragReorder.attach" in js and "dropOn:" in js, (
+        "lists and recipes reorder by dragging (pointer events, in drag-reorder.js), "
+        "and a recipe can be let go on a list on the left")
 
 
 def test_every_input_on_the_page_has_a_label():
-    sources = {"food/shortlists.html": PAGE.read_text(encoding="utf-8"),
-               "assets/js/shortlists-page.js": PAGE_JS.read_text(encoding="utf-8"),
-               "_includes/shortlist-picker.html": PICKER.read_text(encoding="utf-8")}
+    sources = {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in (PAGE, PAGE_JS, PICKER, MENU)}
     unlabelled = []
     for name, text in sources.items():
         labelled = set(re.findall(r"""<label[^>]*\bfor=["']([\w-]+)""", text))
-        for tag in re.findall(r"<input\b[^>]*>", text):
-            if 'type="checkbox"' in tag or 'type="radio"' in tag or "aria-label" in tag:
+        for tag in re.findall(r"<(?:input|textarea)\b[^>]*>", text):
+            if 'type="checkbox"' in tag or "aria-label" in tag:
                 continue
             ident = re.search(r"""\bid=["']([\w-]+)""", tag)
             if not ident or ident.group(1) not in labelled:
                 unlabelled.append(f"{name}: {tag[:80]}")
     assert not unlabelled, (
-        "every text input needs a <label for> naming it (a tick box or a preview's "
-        "choice sits inside its own label; food-shopping-rows.js gives a number box "
-        f"aria-label): {unlabelled}")
-    assert re.search(r'<label class="shortlists-preview-choice"><input type="radio"', sources[
-        "assets/js/shortlists-page.js"]), "a preview's choice must sit inside its label, which names it"
-    assert sum(len(re.findall(r"<input\b", t)) for t in sources.values()) >= 3, (
+        "every box that is typed in needs a <label for> naming it (a tick box sits "
+        f"inside its own label, or carries aria-label): {unlabelled}")
+    assert sum(len(re.findall(r"<(?:input|textarea)\b", t)) for t in sources.values()) >= 5, (
         "found fewer inputs than the page has: the scan above is reading the wrong files")
 
 
 def test_the_food_index_only_browses():
     text = INDEX.read_text(encoding="utf-8")
     left = [marker for marker in ('id="shortlist-only"', 'id="shopping-list"', "data-shared-shortlist",
-                                  "data-shortlist-export-panel", "recipe-data.html", "shortlist-export.js")
+                                  "data-shortlist-export-panel", "recipe-data.html", "shortlist-export.js",
+                                  "data-shortlists-link")
             if marker in text]
     assert not left, (
-        "the food index is for browsing; its lists, their shopping and sharing "
-        f"live on food/shortlists.html (#1521). Back on the index: {left}")
-    assert re.search(r'<a class="shortlists-link" href="\{\{ \'/food/shortlists/\' \| relative_url \}\}" '
-                     r'data-shortlists-link>', text), (
-        "the index must link to the shortlists page, as a link that counts lists")
+        "the food index is for browsing: no shortlisted view, no shopping list and "
+        f"no link of its own, since the header carries SHORTLISTS (n) (#1603). Back on the index: {left}")
 
 
-def test_a_lists_number_is_set_after_everything_that_redraws_the_scaler():
+def test_a_recipe_page_behaves_the_same_however_it_was_reached():
     layout = (ROOT / "_layouts/recipe.html").read_text(encoding="utf-8")
-    order = ["recipe-scale.js", "ingredient-units.js", "recipe-lists.js"]
-    found = [layout.find("/assets/js/" + name) for name in order]
-    assert -1 not in found, f"_layouts/recipe.html no longer loads all of {order}"
-    assert found == sorted(found), (
-        "recipe-lists.js must load after recipe-scale.js, whose hook it uses, and "
-        "after ingredient-units.js, which redraws the amounts: loaded earlier, a "
-        "list's number is set and then drawn over with the recipe's own (#1521)")
+    left = [marker for marker in ("recipe-lists.js", "data-shortlists-back", "data-recipe-lists") if marker in layout]
+    assert not left, (
+        "a recipe page opened from a list is the recipe page: no way back to one "
+        f"list, no list's number in the scaler, no cook box beside it (#1603). Still there: {left}")
+    assert not (ROOT / "assets/js/recipe-lists.js").exists(), "recipe-lists.js is retired with the page per list"
+    actions = (ROOT / "_includes/page-actions.html").read_text(encoding="utf-8")
+    food = actions.split('{% if page.site_key == "food" %}')[1].split("{% else %}")[0]
+    assert re.search(r'<a class="btn-see-shortlist"[^>]*data-see-shortlists[^>]*hidden', food, re.S), (
+        '"see shortlists (n)" sits beside the pill on a food recipe page, hidden until there is a list')
+
+
+def test_the_header_link_is_foods_and_absent_until_there_is_a_list():
+    layout = (ROOT / "_layouts/default.html").read_text(encoding="utf-8")
+    header = re.search(r"<header class=\"site-header\">(.*?)</header>", layout, re.S)
+    assert header, "found no <header> in _layouts/default.html: the scan is reading the wrong place"
+    assert "shortlist" not in header.group(1).lower(), (
+        "the header is one template for both sites (#374): SHORTLISTS (n) is put "
+        "in it by food's own script, never written into the shared markup")
+    assert re.search(r'\{% if page.site_key == "food" %\}\s*\{% include shortlist-picker.html %\}', layout), (
+        "the header link's template must be included on food pages only")
+    js = PICKER_JS.read_text(encoding="utf-8")
+    assert "headerLink.hidden = !count" in js, "the header link must be hidden while there are no lists"
+    assert ".site-header:not(.site-neutral)" in js, (
+        "a page that belongs to neither site (about) shows both doors and must not carry food's link")
+
+
+def test_the_menu_page_reads_its_link_and_saves_nothing():
+    js = MENU_JS.read_text(encoding="utf-8")
+    assert "localStorage" not in js and not re.search(r"HTF\.lists\b(?!Share)", js), (
+        "opening a shared menu saves nothing: menu-page.js must not touch the lists or their storage")
+    text = MENU.read_text(encoding="utf-8")
+    assert "permalink: /food/menu/" in text, "food/menu.html must be served at /food/menu/"
+    assert "recipe-data.html" not in text and "shopping" not in text.split("<article")[1].split("</article>")[0], (
+        "a shared menu is dishes and names only: no ingredients blob and no shopping list")
+
+
+def test_costs_show_only_where_the_build_has_them_and_only_when_switched_on():
+    js = PAGE_JS.read_text(encoding="utf-8")
+    button = re.search(r"function costsButton\(\) \{(.*?)\n  \}", js, re.S)
+    assert button and "if (!site.hasCosts) return '';" in button.group(1), (
+        '"show costs" must be absent where the build carries no costs (site.show_costs)')
+    on = re.search(r"function costsOn\(\) \{(.*?)\n  \}", js, re.S)
+    assert on and "site.hasCosts && lists.aside.costs()" in on.group(1), (
+        "a figure shows only where costs exist and the switch, off by default, is on")
+
+
+def test_nothing_the_feature_says_uses_the_second_person():
+    offenders = []
+    for path in FEATURE:
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if re.search(r"\b(you|your|yours)\b", line, re.I):
+                offenders.append(f"{path.relative_to(ROOT)}:{n}: {line.strip()[:90]}")
+    assert not offenders, f"no second person in the shortlists feature, comments included (#1603): {offenders}"
 
 
 FOOD_BUTTONS = ["food/index.html", "_includes/food/recipe-row.html", "_includes/page-actions.html"]

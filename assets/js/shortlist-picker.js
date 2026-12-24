@@ -1,18 +1,18 @@
-// shortlist-picker.js: every `.btn-shortlist`, the picker it opens and the
-// "adding to" mode (#1521). MANUAL §8.9. The lists are HTF.lists; the words
-// are HTF.listsView's; the markup is _includes/shortlist-picker.html's.
+// shortlist-picker.js: every food `.btn-shortlist`, the picker it opens, and
+// the two links that count lists (#1603). MANUAL §8.9. The lists are
+// HTF.lists; the words are HTF.listsView's; the markup is
+// _includes/shortlist-picker.html's.
 //
-// - A button reads "+ shortlist", or "✓ 2 lists" (the recipe page's pill, on
-//   one list, "✓ <its name>"), and opens the picker: a
-//   tick box per list, "+ new list" (made with this recipe on it) and the
-//   way to the shortlists page. With no lists yet, one tap makes "Shortlist"
-//   with the recipe on it, so the first shortlisting is as quick as ever.
-// - `?into=<list id>`: a bar says which list is being filled, each button
-//   ticks the recipe on or off that list in one tap, a chevron beside it
-//   still opens the picker, and recipe links carry the mode on.
+// - A button reads "+ shortlist", "✓ <list name>" or "✓ 2 lists", and opens
+//   the picker: a tick per list, a "cook" tick beside each list the recipe
+//   is on, a box to name a new list (made with this recipe on it) and the
+//   way to the shortlists page. With no lists yet, the first tap makes
+//   "Shortlist" with the recipe on it.
+// - "SHORTLISTS (n)" goes in the header and "see shortlists (n)" beside a
+//   recipe page's button, both only while there is a list.
 // - Buttons ship `hidden` and are revealed here: a control that silently
-//   fails is worse than none. Site-agnostic: `data-portions` on a button is
-//   what a recipe starts at on a list.
+//   fails is worse than none. `data-portions` on a button is what a recipe
+//   starts at on a list.
 
 (function () {
   'use strict';
@@ -22,18 +22,14 @@
 
   var lists = HTF.lists;
   var V = HTF.listsView;
-  var FIRST_LIST = 'Shortlist';
+  var live = document.querySelector('[data-shortlist-live]');
 
-  // A link made before the shortlists page, `food/?shortlist=…`, opens the
-  // shopping list with every recipe it names on the cook list; the old
-  // `?shortlist=1`, this browser's own list, opens every cook list's.
-  var shortlistsLink = document.querySelector('a[data-shortlists-link]');
-  var oldSlugs = (/[?&]shortlist=([^&#]*)/.exec(location.search) || [])[1];
-  if (shortlistsLink && oldSlugs !== undefined) {
-    var cookAll = /[?&]cook(ing)?=/.test(location.search) ? '' :
-      '&cook=' + oldSlugs.split(',').map(function () { return '1'; }).join(',');
-    location.replace(shortlistsLink.href.split(/[?#]/)[0] + 'shopping/' +
-      (oldSlugs === '1' ? '' : location.search + cookAll));
+  // A link made before the shortlists page, `food/?shortlist=…`, opens
+  // there: shown, and kept only on "keep these". `?shortlist=1`, this
+  // browser's own list, opens the lists.
+  var sent = (/[?&]shortlist=([^&#]*)/.exec(location.search) || [])[1];
+  if (live && sent !== undefined && location.pathname === live.getAttribute('data-index-url')) {
+    location.replace(live.getAttribute('data-shortlists-url') + (sent === '1' ? '' : location.search));
     return;
   }
 
@@ -45,84 +41,81 @@
     return all('.btn-shortlist[data-shortlist-key]');
   }
 
-  var live = document.querySelector('[data-shortlist-live]');
   function announce(text) {
     if (!live) return;
     live.textContent = '';
     setTimeout(function () { live.textContent = text; }, 50);
   }
 
+  function slugOf(btn) {
+    return lists.slugOf(btn.getAttribute('data-shortlist-key'));
+  }
+
   function titleOf(btn) {
     return btn.getAttribute('data-shortlist-title') || 'this recipe';
   }
 
-  function portionsOf(btn) {
-    return Number(btn.getAttribute('data-portions')) || 1;
+  // What a button puts on a list: the recipe, its name and where it starts.
+  function recipeOf(btn) {
+    return { slug: slugOf(btn), title: btn.getAttribute('data-shortlist-title') || '',
+      portions: Number(btn.getAttribute('data-portions')) || 1 };
   }
 
-  // --- adding to one list ----------------------------------------------------
-
-  var intoId = (/[?&]into=([a-z0-9]+)/.exec(location.search) || [])[1] || '';
-  function intoList() {
-    return intoId ? lists.get(intoId) : null;
-  }
-
-  // --- painting ------------------------------------------------------------------
+  // --- painting ----------------------------------------------------------------
 
   function paint(btn) {
-    var key = btn.getAttribute('data-shortlist-key');
-    var on = lists.listsWith(key);
-    var into = intoList();
-    var only = on.length === 1 && btn.closest('.page-actions') ? lists.get(on[0]) : null;
-    var words = V.buttonWords(on.length, into && { name: into.name, on: on.indexOf(into.id) !== -1 },
-      only && only.name);
+    var names = lists.listsWith(slugOf(btn));
+    var words = V.buttonWords(names);
     btn.textContent = '';
     var word = document.createElement('span');
     word.className = 'btn-shortlist-word';
     word.textContent = words.word;
     // A list's name is shown as written, not in the button's capitals.
-    word.classList.toggle('is-name', !!(only && words.word === only.name));
+    word.classList.toggle('is-name', words.name);
     btn.appendChild(word);
     btn.classList.toggle('is-on', words.on);
     var title = titleOf(btn);
-    if (into) {
-      btn.setAttribute('aria-pressed', words.on ? 'true' : 'false');
-      btn.setAttribute('aria-label', 'on ' + into.name + ': ' + title);
-      btn.removeAttribute('aria-haspopup');
-      btn.removeAttribute('aria-expanded');
-    } else {
-      btn.removeAttribute('aria-pressed');
-      btn.setAttribute('aria-label', on.length
-        ? title + ', on ' + words.word + ': choose lists' : 'shortlist ' + title);
-      btn.setAttribute('aria-haspopup', 'dialog');
-      if (!btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded', 'false');
-    }
+    btn.setAttribute('aria-label', names.length
+      ? title + ', on ' + words.word + ': choose lists' : 'shortlist ' + title);
+    btn.setAttribute('aria-haspopup', 'true');
+    if (!btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded', 'false');
   }
 
+  // The header's link, made once and only on a page of the food site proper:
+  // a page that belongs to neither site (about) shows both doors and no lists.
+  var headerLink = null;
   function paintLinks() {
     var count = lists.all().length;
-    all('[data-shortlists-link]').forEach(function (link) {
-      link.textContent = V.linkText(count);
+    var template = document.getElementById('shortlists-header-template');
+    var about = document.querySelector('.site-header:not(.site-neutral) .site-about-link');
+    if (!headerLink && template && template.content && about) {
+      headerLink = template.content.firstElementChild.cloneNode(true);
+      about.parentNode.insertBefore(headerLink, about.nextSibling);
+    }
+    if (headerLink) {
+      headerLink.textContent = V.headerText(count);
+      headerLink.hidden = !count;
+    }
+    all('[data-see-shortlists]').forEach(function (link) {
+      link.textContent = V.seeText(count);
+      link.hidden = !count;
     });
   }
 
-  // Every list change ends here; `htf:lists-change` tells the rest of the page.
   function repaint() {
     controls().forEach(paint);
     paintLinks();
     if (picker && !picker.hidden) fillPicker();
-    document.dispatchEvent(new CustomEvent('htf:lists-change'));
   }
 
-  // --- the picker ------------------------------------------------------------------
+  // --- the picker ----------------------------------------------------------------
   // One element for the page, cloned from the template and placed under
-  // whichever control opened it.
+  // whichever button opened it.
 
   var template = document.getElementById('shortlist-picker-template');
   var picker = null;
   var openFor = null;
-  var opener = null;
-  var form, input, problem, newBtn;
+  var form, input;
 
   function buildPicker() {
     if (!template || !template.content) return false;
@@ -130,56 +123,38 @@
     picker.hidden = true;
     form = picker.querySelector('.shortlist-picker-form');
     input = picker.querySelector('.shortlist-picker-name');
-    problem = picker.querySelector('.shortlists-name-problem');
-    newBtn = picker.querySelector('.shortlist-picker-new');
     input.maxLength = lists.NAME_MAX;
-
-    picker.querySelector('.shortlist-picker-close').addEventListener('click', function () {
-      closePicker(true);
-    });
 
     picker.querySelector('.shortlist-picker-lists').addEventListener('change', function (ev) {
       var box = ev.target;
-      var id = box.getAttribute('data-list');
-      if (!openFor || !id) return;
-      lists.setMember(id, openFor.getAttribute('data-shortlist-key'), box.checked, portionsOf(openFor));
-      announce((box.checked ? 'Added to ' : 'Taken off ') + lists.get(id).name + '.');
-      repaint();
-    });
-
-    newBtn.addEventListener('click', function () {
-      showForm(true);
-      input.value = '';
-      input.focus();
-    });
-
-    picker.querySelector('.shortlist-picker-cancel').addEventListener('click', function () {
-      showForm(false);
-      newBtn.focus();
+      var name = box.getAttribute('data-list');
+      if (!openFor || !name) return;
+      if (box.hasAttribute('data-cook')) {
+        lists.setCook(name, slugOf(openFor), box.checked);
+        announce(box.checked ? 'Ticked to cook on ' + name + '.' : 'No longer ticked to cook on ' + name + '.');
+      } else if (box.checked) {
+        lists.add(name, recipeOf(openFor));
+        announce('Added to ' + name + '.');
+      } else {
+        lists.drop(name, slugOf(openFor));
+        announce('Taken off ' + name + '.');
+      }
     });
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (!openFor) return;
       var made = lists.create(input.value);
-      if (made.error) {
-        problem.textContent = V.nameProblemText(made.error, lists.core.cleanName(input.value), lists.all());
-        input.focus();
-        return;
-      }
-      lists.setMember(made.id, openFor.getAttribute('data-shortlist-key'), true, portionsOf(openFor));
-      showForm(false);
-      repaint();
-      announce('Made ' + lists.get(made.id).name + ', with ' + titleOf(openFor) + ' on it.');
-      var box = picker.querySelector('input[data-list="' + made.id + '"]');
-      if (box) box.focus();
+      if (made.error) { input.focus(); return; }
+      lists.add(made.name, recipeOf(openFor));
+      input.value = '';
+      announce('Made ' + made.name + ', with ' + titleOf(openFor) + ' on it.');
     });
 
     // On the document: Safari leaves focus on the page when a label is tapped.
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape' || picker.hidden) return;
       ev.preventDefault();
-      if (!form.hidden) { showForm(false); newBtn.focus(); return; }
       closePicker(true);
     });
 
@@ -187,43 +162,56 @@
     return true;
   }
 
-  function showForm(on) {
-    form.hidden = !on;
-    newBtn.hidden = on;
-    newBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
-    problem.textContent = '';
+  function tick(name, checked, cook, label) {
+    var box = document.createElement('input');
+    box.type = 'checkbox';
+    box.setAttribute('data-list', name);
+    if (cook) box.setAttribute('data-cook', '');
+    box.checked = checked;
+    box.setAttribute('aria-label', label);
+    return box;
   }
 
   // Redrawn whole, so a box that had focus gets it back.
   function fillPicker() {
-    var key = openFor.getAttribute('data-shortlist-key');
-    var on = lists.listsWith(key);
+    var slug = slugOf(openFor);
+    var title = titleOf(openFor);
     var ul = picker.querySelector('.shortlist-picker-lists');
-    var focused = ul.contains(document.activeElement) ? document.activeElement.getAttribute('data-list') : '';
+    var active = document.activeElement;
+    var focused = ul.contains(active)
+      ? (active.hasAttribute('data-cook') ? 'cook|' : 'on|') + active.getAttribute('data-list') : '';
     ul.textContent = '';
     lists.all().forEach(function (list) {
+      var on = list.recipes.filter(function (r) { return r.slug === slug; })[0];
       var li = document.createElement('li');
       li.className = 'shortlist-picker-list';
       var label = document.createElement('label');
-      var box = document.createElement('input');
-      box.type = 'checkbox';
-      box.setAttribute('data-list', list.id);
-      box.checked = on.indexOf(list.id) !== -1;
+      label.className = 'shortlist-picker-on';
+      var box = tick(list.name, !!on, false, title + ' on ' + list.name);
       var name = document.createElement('span');
       name.className = 'shortlist-list-name';
       name.textContent = list.name;
       label.appendChild(box);
       label.appendChild(name);
       li.appendChild(label);
+      // A crossed-out recipe is not cooked, so it offers no "cook".
+      if (on && on.crossed_out !== true) {
+        var cookLabel = document.createElement('label');
+        cookLabel.className = 'shortlist-picker-cook';
+        var cook = tick(list.name, on.cook === true, true, 'cook ' + title + ', on ' + list.name);
+        cookLabel.appendChild(cook);
+        cookLabel.appendChild(document.createTextNode('cook'));
+        li.appendChild(cookLabel);
+        if (focused === 'cook|' + list.name) cook.focus();
+      }
       ul.appendChild(li);
-      if (list.id === focused) box.focus();
+      if (focused === 'on|' + list.name) box.focus();
     });
   }
 
-  // Under what opened it (the button, or its chevron), right edges level,
-  // kept on screen.
+  // Under the button, right edges level, kept on screen.
   function place() {
-    var rect = opener.getBoundingClientRect();
+    var rect = openFor.getBoundingClientRect();
     var width = picker.offsetWidth;
     var gutter = 8;
     var left = Math.max(gutter, Math.min(rect.right - width, document.documentElement.clientWidth - width - gutter));
@@ -231,96 +219,46 @@
     picker.style.top = (rect.bottom + window.pageYOffset + 6) + 'px';
   }
 
-  // `btn` is the recipe's button; `anchor` what was pressed, if its chevron.
-  function openPicker(btn, anchor) {
+  function openPicker(btn) {
     if (!picker && !buildPicker()) return;
     if (openFor) closePicker(false);
     openFor = btn;
-    opener = anchor || btn;
-    opener.setAttribute('aria-expanded', 'true');
-    var title = titleOf(btn);
-    picker.setAttribute('aria-label', 'Lists for ' + title);
-    picker.querySelector('.shortlist-picker-title').textContent = title;
-    showForm(false);
+    btn.setAttribute('aria-expanded', 'true');
+    picker.setAttribute('aria-label', 'shortlists for ' + titleOf(btn));
+    input.value = '';
     fillPicker();
     picker.hidden = false;
     place();
-    (picker.querySelector('input[type="checkbox"]') || newBtn).focus();
+    (picker.querySelector('input[type="checkbox"]') || input).focus({ preventScroll: true });
   }
 
   function closePicker(refocus) {
     if (!picker || picker.hidden) return;
     picker.hidden = true;
+    var btn = openFor;
     openFor = null;
-    if (opener) {
-      opener.setAttribute('aria-expanded', 'false');
-      if (refocus) opener.focus();
+    if (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      if (refocus) btn.focus();
     }
-    opener = null;
   }
 
-  // --- a press --------------------------------------------------------------------
+  // --- a press -------------------------------------------------------------------
 
   function press(btn) {
-    var key = btn.getAttribute('data-shortlist-key');
-    var into = intoList();
-    if (into) {
-      var on = lists.listsWith(key).indexOf(into.id) === -1;
-      lists.setMember(into.id, key, on, portionsOf(btn));
-      repaint();
-      announce((on ? 'Added to ' : 'Taken off ') + into.name + '.');
-      return;
-    }
     if (!lists.all().length) {
-      var made = lists.create(FIRST_LIST);
-      lists.setMember(made.id, key, true, portionsOf(btn));
-      repaint();
-      announce('Added to a new list, ' + FIRST_LIST + '.');
+      var made = lists.create(lists.FIRST_LIST);
+      lists.add(made.name, recipeOf(btn));
+      announce('Added to a new list, ' + made.name + '.');
       return;
     }
-    if (opener === btn) closePicker(false);
+    if (openFor === btn) closePicker(false);
     else openPicker(btn);
   }
 
-  // --- the "adding to" bar and its chevrons ------------------------------------------
-
-  function wireInto() {
-    var into = intoList();
-    if (!into) return;
-    var barTemplate = document.getElementById('shortlist-into-template');
-    var main = document.querySelector('main');
-    if (barTemplate && barTemplate.content && main) {
-      var bar = barTemplate.content.firstElementChild.cloneNode(true);
-      bar.querySelector('.shortlist-into-name').textContent = into.name;
-      var done = bar.querySelector('.shortlist-into-done');
-      done.href = V.pageUrl(done.getAttribute('href'), into.id);
-      main.insertBefore(bar, main.firstChild);
-    }
-    controls().forEach(function (btn) {
-      var more = document.createElement('button');
-      more.type = 'button';
-      more.className = 'btn-shortlist-more';
-      more.setAttribute('aria-label', 'choose lists for ' + titleOf(btn));
-      more.setAttribute('aria-haspopup', 'dialog');
-      more.setAttribute('aria-expanded', 'false');
-      btn.parentNode.insertBefore(more, btn.nextSibling);
-    });
-    all('a.recipe-title-link').forEach(function (link) {
-      var href = link.getAttribute('href') || '';
-      if (href && !/[?&]into=/.test(href)) {
-        link.setAttribute('href', href.replace(/(#.*)?$/, V.intoUrl('', into.id) + '$1'));
-      }
-    });
-  }
-
-  // For another control that opens and closes a button's picker (recipe-lists.js).
-  // `paint` is for buttons a script draws after load (the shortlists page's
-  // cards): clicks reach them already, through the document.
+  // For buttons a script draws after load: clicks reach them already,
+  // through the document.
   HTF.shortlistPicker = {
-    toggle: function (btn, anchor) {
-      if (opener === anchor) closePicker(false);
-      else openPicker(btn, anchor);
-    },
     paint: function (root) {
       all('.btn-shortlist[data-shortlist-key]', root).forEach(function (btn) {
         paint(btn);
@@ -330,7 +268,6 @@
   };
 
   function wire() {
-    wireInto();
     controls().forEach(function (btn) {
       paint(btn);
       btn.hidden = false;
@@ -339,32 +276,43 @@
 
     document.addEventListener('click', function (ev) {
       var target = ev.target;
-      var more = target.closest && target.closest('.btn-shortlist-more');
-      if (more) {
-        ev.preventDefault();
-        var owner = more.previousElementSibling;
-        if (opener === more) closePicker(false);
-        else openPicker(owner, more);
-        return;
-      }
       var btn = target.closest && target.closest('.btn-shortlist[data-shortlist-key]');
       if (btn) {
         ev.preventDefault();
         press(btn);
         return;
       }
-      if (picker && !picker.hidden && !picker.contains(target) &&
-          !(opener && opener.contains(target))) closePicker(false);
+      if (picker && !picker.hidden && !picker.contains(target)) closePicker(false);
     });
 
     document.addEventListener('focusin', function (ev) {
       if (!picker || picker.hidden) return;
-      if (picker.contains(ev.target) || ev.target === opener) return;
+      if (picker.contains(ev.target) || ev.target === openFor) return;
       closePicker(false);
     });
 
     window.addEventListener('resize', function () {
       if (picker && !picker.hidden) place();
+    });
+
+    // A recipe brought over from the single shortlist came without its name:
+    // this page's buttons name the ones it shows.
+    if (lists.all().length) {
+      var titles = {};
+      controls().forEach(function (btn) {
+        titles[slugOf(btn)] = btn.getAttribute('data-shortlist-title') || '';
+      });
+      lists.fillTitles(function (slug) {
+        return Object.prototype.hasOwnProperty.call(titles, slug) ? titles[slug] : '';
+      });
+    }
+
+    // Every change to the lists, on this page or (storage) in another tab.
+    document.addEventListener('htf:lists-change', repaint);
+    window.addEventListener('storage', function (ev) {
+      if (ev.key && !lists.owns(ev.key)) return;
+      lists.refresh();
+      repaint();
     });
 
     // Back from another page, which may have changed the lists.

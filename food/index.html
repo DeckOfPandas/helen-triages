@@ -166,13 +166,6 @@ permalink: /food/
    to STAR. {% endcomment %}
 {% include results-pill.html top="filter-star" %}
 
-{% comment %} The way to the shortlists page (#1521): a link, not a toggle. It counts
-   lists, so the number matches the noun; shortlist-picker.js writes "6
-   shortlists" and leaves "shortlists" when there are none. {% endcomment %}
-<p class="results-count-row">
-  <a class="shortlists-link" href="{{ '/food/shortlists/' | relative_url }}" data-shortlists-link>shortlists</a>
-</p>
-
 {% comment %} Two switches, on a local build only (#1358): gated on `site.show_drafts`,
    which only _config_local.yml declares. They are the recipe page's
    word-track-word switch (_ingredient-switches.scss), one per line, and say

@@ -3,10 +3,10 @@
    A recipe page puts this on the INGREDIENTS heading's line; a drink page on
    the read it / make it toggle's line. One include, so the two cannot drift.
    The button is a pill (shared/_furniture.scss). The key is `page.url`,
-   the same key the index row or card emits. Food's button stands alone and
-   opens shortlist-picker.js's picker, whose own link goes to the shortlists
-   page (#1521); cocktails' pair with a link, shortlist.js's, hidden at zero
-   and ending in `#results` (#1057). {% endcomment %}
+   the same key the index row or card emits. Each pairs with a link, hidden
+   at zero: food's counts lists and goes to the shortlists page
+   (shortlist-picker.js); cocktails' counts drinks and ends in `#results`
+   (shortlist.js, #1057). {% endcomment %}
 {% assign actions_site = site.data.sites[page.site_key] %}
 <div class="page-actions">
 {% if page.site_key == "food" %}
@@ -17,6 +17,10 @@
           data-portions="{% include food/default-portions.html recipe=page %}"
           aria-label="shortlist {{ page.title | escape }}"
           hidden>shortlist</button>
+  <a class="btn-see-shortlist"
+     href="{{ '/food/shortlists/' | relative_url }}"
+     data-see-shortlists
+     hidden>see shortlists</a>
 {% else %}
   <button type="button"
           class="btn-shortlist"
