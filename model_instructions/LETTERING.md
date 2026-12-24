@@ -137,7 +137,6 @@ Files, not lines: grep the selector.
 | `.ct-field > span` (timings field label) | `_sass/food/_timings.scss` | 0.7rem | label |
 | `h3.ct-group-name` (timings group name) | `_sass/food/_timings.scss` | 1.15rem | heading |
 | `.ct-group-cuts` (the cuts line inside it) | `_sass/food/_timings.scss` | 0.85rem | plain |
-| `.fish-name` | `_sass/food/_timings.scss` | 1rem | heading — boundary case, see §5.1 |
 | `.tc-row-label` (temperature chart row) | `_sass/food/_temperature-chart.scss` | 0.78rem | label |
 | `.doneness-label` | `_sass/food/_temperature-chart.scss` | 0.7rem | label |
 | `.recipe-body-content h2:not(.recipe-section-heading)` | `_sass/food/_recipe-notes-body.scss` | 1rem | heading — boundary case |
@@ -155,14 +154,11 @@ with the size**: display is display at any size. The shrink is a `font-size`,
 never a `transform: scale()`: the wordmark's grid sizes itself off the rows'
 natural widths (MANUAL §13.8), and a transform reports the unscaled box.
 
-### 5.1 The four boundary cases
+### 5.1 The three boundary cases
 
-Four elements sit at or barely past exactly 1rem, where the threshold falls.
+Three elements sit at or barely past exactly 1rem, where the threshold falls.
 Each is judged by role as well as measured:
 
-- **`.fish-name` (1rem).** The name of a fish above its timings: the same
-  lettering and single violet rule as `.ct-group-name`, a step smaller.
-  Heading.
 - **`.recipe-body-content h2:not(.recipe-section-heading)` (1rem)** and
   **`.recipe-group-heading` (1rem).** Both are unambiguous headings (a
   fallback for a section heading that has not opted in; "For the dressing:"

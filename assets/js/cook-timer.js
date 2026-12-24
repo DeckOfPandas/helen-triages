@@ -19,15 +19,11 @@
   var els = {
     protein: root.querySelector("#ct-protein"),
     weight: root.querySelector("#ct-weight"),
-    // Outside #ct-calculator, so each is hidden on its own for fish.
-    weightField: root.querySelector("#ct-weight-field"),
     doneness: root.querySelector("#ct-doneness"),
     donenessField: root.querySelector("#ct-doneness-field"),
     chartLink: root.querySelector("#ct-chart-link"),
     methods: root.querySelector("#ct-method-groups"),
-    summary: root.querySelector("#ct-summary"),
-    calculator: root.querySelector("#ct-calculator"),
-    fish: root.querySelector("#ct-fish-shellfish")
+    summary: root.querySelector("#ct-summary")
   };
 
   /* The chosen level, kept across a protein change where the new protein
@@ -89,18 +85,6 @@
   }
 
   function render() {
-    /* The swap first: the fish entry is not in METHODS. */
-    var showingFish = els.protein.value === FISH_KEY;
-    els.calculator.hidden = showingFish;
-    els.weightField.hidden = showingFish;
-    els.fish.hidden = !showingFish;
-    if (showingFish) {
-      els.donenessField.hidden = true;
-      els.chartLink.href = "../internal-temperatures/#fish-salmon";
-      els.chartLink.textContent = "fish temperature charts \u2192";
-      return;
-    }
-
     var protein = METHODS[els.protein.value];
     var bird = els.protein.value.split("_")[0];
     var kg = parseFloat(els.weight.value);
@@ -139,26 +123,17 @@
     }).join("");
   }
 
-  /* Fish and shellfish are a dropdown entry, not a protein (#412), last in
-     the list. The value must never be a key in METHODS. */
-  var FISH_KEY = "fish-shellfish";
-
   CS.proteinOrder(METHODS).forEach(function (key) {
     var opt = document.createElement("option");
     opt.value = key;
     opt.textContent = METHODS[key].label;
     els.protein.appendChild(opt);
   });
-  var fish = document.createElement("option");
-  fish.value = FISH_KEY;
-  fish.textContent = "Fish and shellfish";
-  els.protein.appendChild(fish);
 
-  /* ?protein=beef from the charts; ?protein=fish or fish-shellfish (a
-     recipe's `cooking_methods:`) is the fish entry. */
+  /* ?protein=beef from the charts and the recipes. A protein the page does
+     not have, an old fish link among them, leaves the first one chosen. */
   var wanted = (location.search.match(/[?&]protein=([a-z_-]+)/) || [])[1];
-  if (wanted === "fish" || wanted === FISH_KEY) els.protein.value = FISH_KEY;
-  else if (wanted && METHODS[wanted]) els.protein.value = wanted;
+  if (wanted && METHODS[wanted]) els.protein.value = wanted;
 
   /* ?weight=5 from a recipe's line under the scaler; still editable. */
   var asked = CS.weightFrom(location.search, parseFloat(els.weight.min), parseFloat(els.weight.max));

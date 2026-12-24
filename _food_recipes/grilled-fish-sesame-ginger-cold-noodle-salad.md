@@ -13,8 +13,6 @@ prep_time: "15 mins"
 cook_time: "10 mins"
 main_ingredients: ["white fish", "noodles", "fresh ginger", "sesame oil", "light soy sauce", "lime", "carrots", "cucumber", "rice vinegar", "sesame seeds"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.white_fish
-cooking_methods: fish-shellfish
 tags: ["salad", "main"]
 ingredient_groups:
   - name: "salad"

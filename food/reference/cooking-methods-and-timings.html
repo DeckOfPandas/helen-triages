@@ -25,17 +25,14 @@ permalink: /food/reference/cooking-methods-and-timings/
     <p class="ct-strapline">Cooking methods and timings for proteins, by weight.</p>
 
     {% comment %} One control panel: what, weight and doneness, and the link to that
-       animal's charts. The weight sits outside #ct-calculator because
-       cook-timer.js hides that field, and the doneness one, for fish, which is
-       not cooked by weight. The dropdown is never hidden: it is how you get
-       back. Doneness has one button per level the protein's methods reach
-       (DECISIONS §14); cook-timer.js fills it and the link. {% endcomment %}
+       animal's charts. Doneness has one button per level the protein's methods
+       reach (DECISIONS §14); cook-timer.js fills it and the link. {% endcomment %}
     <div class="ct-inputs">
       <label class="ct-field">
         <span>What</span>
         <select id="ct-protein"></select>
       </label>
-      <label class="ct-field" id="ct-weight-field">
+      <label class="ct-field">
         <span>Weight (kg)</span>
         <input id="ct-weight" type="number" min="0.3" max="15" step="0.1" value="2.4" inputmode="decimal">
       </label>
@@ -46,207 +43,21 @@ permalink: /food/reference/cooking-methods-and-timings/
       <p class="ct-chart-line"><a class="tc-crosslink" id="ct-chart-link" href="{{ '/food/reference/internal-temperatures/' | relative_url }}">temperature charts &rarr;</a></p>
     </div>
 
-    {% comment %} Everything inside #ct-calculator is the instrument's answer, wrapped so the
-       dropdown can put it away: picking fish and shellfish (#412) swaps this block
-       for the section below. cook-timer.js writes one section per cut group, each
-       a list of method blocks carrying the oven setting (#1329);
+    {% comment %} The instrument's answer. cook-timer.js writes one section per cut
+       group, each a list of method blocks carrying the oven setting (#1329);
        _sass/food/_timings.scss has the shape. #ct-summary carries only the prompt
        shown when there is no usable weight; role="status" so a recalculation is
        announced. {% endcomment %}
-    <div id="ct-calculator">
     <p class="ct-summary" id="ct-summary" role="status"></p>
 
     {% comment %} ct-method-groups, not ct-methods: the JSON block at the top of this file
        already carries id="ct-methods", and a duplicate id works only by accident. {% endcomment %}
     <div id="ct-method-groups"></div>
-    </div>{%- comment -%} /#ct-calculator {%- endcomment -%}
 
-    {% comment %} No explanation of why some rows decline: a row that declines says so itself.
+    {% comment %} No explanation of why some rows decline: a row that declines says so
+       itself. Fish and shellfish have no entry: they are not cooked by weight,
+       and their temperatures are on the temperatures page (DECISIONS §14).
     {% endcomment %}
-
-    {% comment %} ── Fish and shellfish (#382) ──
-       Nothing else on the site holds these two lists. They are deliberately not
-       part of the calculator, and the line below says so: fish is governed by
-       thickness and shellfish by the shell opening, so there is no weight-driven
-       schedule to compute. Lists, not tables, and no notes (#1330): each fish is a
-       <dt> and each of its forms a <dd>. Hand-written rather than data: they
-       carry no timings to reconcile against cooking_methods.yml.
-    {% endcomment %}
-    <div id="ct-fish-shellfish" hidden>
-
-    <h2 class="recipe-section-heading"><span class="section-heading-text section-heading-text--reference">Fish and shellfish</span></h2>
-
-    <p>Cook by thickness and temperature, not weight.</p>
-
-    <h2 class="recipe-section-heading" id="fish"><span class="section-heading-text section-heading-text--reference">Fish</span></h2>
-
-    <dl class="fish-list">
-      <div class="fish-item">
-        <dt><span class="fish-name">Cod / haddock</span></dt>
-        <dd><b>Fillet</b> Pan-fry with dredge (flour/breadcrumb); oven-bake; poach; steam</dd>
-        <dd><b>Whole</b> Oven-bake (less common form for these species)</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Halibut / turbot</span></dt>
-        <dd><b>Steak</b> Pan-fry + oven finish; poach</dd>
-        <dd><b>Fillet</b> Pan-fry + oven finish; poach; oven-roast</dd>
-        <dd><b>Whole (turbot)</b> Whole roast</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Herring</span></dt>
-        <dd><b>Whole</b> Pan-fry (often dredged in oatmeal); grill/BBQ; soused (baked in vinegar); pickled (no heat)</dd>
-        <dd><b>Fillet</b> Pan-fry</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">John Dory</span></dt>
-        <dd><b>Whole</b> Roast</dd>
-        <dd><b>Fillet</b> Pan-fry; steam</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Mackerel</span></dt>
-        <dd><b>Whole</b> Grill/BBQ (classic); oven-bake; smoke</dd>
-        <dd><b>Fillet</b> Pan-fry</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Monkfish</span></dt>
-        <dd><b>Fillet/tail</b> Pan-fry + oven finish; roast whole tail; poach</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Plaice / sole</span></dt>
-        <dd><b>Whole</b> Pan-fry, dredged ("meunière" style); grill</dd>
-        <dd><b>Fillet</b> Pan-fry</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Red mullet</span></dt>
-        <dd><b>Whole</b> Pan-fry; grill/BBQ; oven-bake</dd>
-        <dd><b>Fillet</b> Pan-fry</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Salmon</span></dt>
-        <dd><b>Fillet</b> Pan-fry (skin-down first); oven-roast</dd>
-        <dd><b>Whole</b> Whole roast; poach</dd>
-        <dd><b>Steak/cutlet</b> Poach; grill/BBQ; pan-fry</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Sea bass</span></dt>
-        <dd><b>Whole</b> Roast; steam (esp. Chinese-style); grill/BBQ</dd>
-        <dd><b>Fillet</b> Pan-fry, skin-down</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Sea bream</span></dt>
-        <dd><b>Whole</b> Roast; grill/BBQ; salt-baked</dd>
-        <dd><b>Fillet</b> Pan-fry</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Skate</span></dt>
-        <dd><b>Wing</b> Pan-fry; poach; steam</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Swordfish</span></dt>
-        <dd><b>Steak</b> Grill/BBQ; pan-fry + finish; sear</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Trout</span></dt>
-        <dd><b>Whole</b> Pan-fry (classic "amandine" style); oven-bake; grill/BBQ; poach</dd>
-        <dd><b>Fillet</b> Pan-fry</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Tuna</span></dt>
-        <dd><b>Steak</b> Sear (pan or grill), often left rare/blue centre</dd>
-      </div>
-    </dl>
-
-    {% comment %} No <strong> at the start of these <li>s (#412).
-       _sass/food/_recipe-notes-body.scss promotes a leading bold run in any list
-       in .recipe-body-content to a block-level label in $font-headings, for the
-       longform Tips treatment. Plain text keeps the sans face.
-    {% endcomment %}
-    <p>Other methods:</p>
-    <ul>
-      <li>En papillote: most white fish fillets (cod, haddock, sea bass, sea bream, plaice)</li>
-      <li>Deep-frying (battered): cod, haddock, plaice fillets</li>
-      <li>Ceviche/raw: sea bass, sea bream, tuna (freeze wild fish first)</li>
-    </ul>
-
-    <p>Timing rule of thumb:</p>
-    <ul>
-      <li>Pan-fry or grill: 3–4 min per cm of thickness in total, not per side</li>
-      <li>Oven-bake: 200°C fan, about 4 min per cm of thickness in total</li>
-    </ul>
-
-    <p>Endpoint is opaque and flaking if not deliberately rare. See the <a href="{{ '/food/reference/internal-temperatures/' | relative_url }}#fish-salmon">internal temperatures</a> for salmon, white fish, swordfish, monkfish and tuna.</p>
-
-    {% comment %} No correction note, food-safety note or sources line here (#412, Helen's
-       instruction). "if not deliberately rare" carries the safety distinction, and
-       the link above goes to the chart holding salmon's safety_min shading.
-    {% endcomment %}
-
-    <h2 class="recipe-section-heading" id="shellfish"><span class="section-heading-text section-heading-text--reference">Shellfish</span></h2>
-
-    <dl class="fish-list">
-      <div class="fish-item">
-        <dt><span class="fish-name">Abalone</span></dt>
-        <dd>Pan-fry, briefly; braise slowly</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Clams</span></dt>
-        <dd>Steam; pan-fry/sauté briefly</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Cockles</span></dt>
-        <dd>Steam; boil briefly</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Crab</span></dt>
-        <dd>Boil whole, then pick; steam whole</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Crayfish</span></dt>
-        <dd>Boil (classic, often spiced); steam</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Langoustine (Dublin Bay prawn/scampi)</span></dt>
-        <dd>Grill/BBQ; poach/boil; pan-fry</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Lobster</span></dt>
-        <dd>Boil whole; steam whole; split and grill/BBQ; split and oven-roast</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Mussels</span></dt>
-        <dd>Steam (classic, e.g. white wine); pan-fry/sauté briefly</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Octopus</span></dt>
-        <dd>Braise/simmer low and slow first, then char on a very hot grill/pan to finish</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Oysters</span></dt>
-        <dd>Raw/shucked; grill/BBQ briefly; steam</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Prawns/shrimp</span></dt>
-        <dd>Pan-fry/sauté; grill/BBQ; poach/boil; steam</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Scallops</span></dt>
-        <dd>Pan-sear (very hot, short); grill/BBQ; poach</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Squid</span></dt>
-        <dd>Pan-fry/sauté, very hot and fast; deep-fry (classic "calamari"); grill/BBQ; braise slowly</dd>
-      </div>
-      <div class="fish-item">
-        <dt><span class="fish-name">Winkles</span></dt>
-        <dd>Boil briefly, then pick out with a pin</dd>
-      </div>
-    </dl>
-
-    {% comment %} No trailing "see also" line (#412): the fish section above links the fish
-       charts, and the calculator's heading carries its own
-       link, built by cook-timer.js.
-    {% endcomment %}
-    </div>{%- comment -%} /#ct-fish-shellfish {%- endcomment -%}
 
   </div>
 </article>
