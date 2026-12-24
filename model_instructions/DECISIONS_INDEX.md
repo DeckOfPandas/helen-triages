@@ -988,6 +988,7 @@ argument and the rules each field is read by.
 - 2026-12-24 · §14 · #1597 · the doneness buttons are drawn again under each group heading whose rows answer to them.
 - 2026-12-24 · §14 · #1597 · beef fillet has a temperature chart of its own.
 - 2026-12-24 · §14 · #1499 · a recipe's chart heading names its chart: "Doneness: Wellington", "Doneness: Roasting joints".
+- 2026-12-24 · §14 · gammon comes before fresh ham on both reference pages, and neither name is bare.
 - 2026-11-05 · §14 · #1462 · E2 — working backwards from a serving time does not come back, and its code is gone.
 - 2026-12-21 · §14 · a cooking time on the timings page rounds to five minutes, and under 30 minutes to the minute.
 - 2026-12-22 · §14 · #1598 · the methods page has no fish and shellfish.

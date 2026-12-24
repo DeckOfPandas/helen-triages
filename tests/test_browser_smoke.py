@@ -634,6 +634,22 @@ def test_doneness_pressed_in_a_section_changes_the_page_and_keeps_its_place(chro
     assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
 
 
+def test_the_methods_page_draws_gammon_before_fresh_ham(chromium, visit, prod_site):
+    """The page a cook reads: with "Ham or gammon" chosen, the first group is
+    gammon's and the second the fresh ham's."""
+    v = visit(_url_of("cooking methods", prod_site) + "?protein=ham")
+    v.page.wait_for_load_state("networkidle")
+    _settle(v.page)
+    titles = v.page.locator("#ct-method-groups .ct-group-title").all_inner_texts()
+    assert [t.strip().lower() for t in titles] == [
+        "gammon (raw, cured)", "fresh ham (uncured pork leg)"], titles
+    chosen = v.page.evaluate(
+        "() => { const s = document.querySelector('#ct-protein'); "
+        "return s.options[s.selectedIndex].text; }")
+    assert chosen == "Ham or gammon", chosen
+    assert not v.errors, "\n  ".join(v.errors)
+
+
 # --- The keyboard (#1479) -----------------------------------------------------
 
 # The focused element: where it is, and whether a reader can see it.

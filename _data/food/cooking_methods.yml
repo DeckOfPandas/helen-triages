@@ -1374,103 +1374,15 @@ lamb:
     temp_ref: slow_cooked
     confidence: low
 ham:
-  label: Ham
+  label: Ham or gammon
   noun: ham or gammon
   chart_anchor: ham
   methods:
-  - id: high_heat_start_then_reduce_plain
-    name: Roast with crackling, plain
-    shape: rate
-    timing: ~60–70 min/kg + 30 min, including the hot start
-    group: Fresh (uncured, raw) ham — bone-in or boneless
-    covering: Uncovered
-    temp_change: One step down
-    outcome: Crackling early
-    oven:
-    - 200–210°C fan for 20–30 min
-    - 160–170°C fan for the rest
-    oven_basis: stated
-    rate_min: 60
-    rate_max: 70
-    notes: Crisps skin/crackling early if scored
-    flat_add: 30
-    total_for: well_done
-    check_from_per_kg: 40
-    temp_ref: pork.joint.hot_oven
-    confidence: medium
-    sources: [M1]
-  - id: low_and_slow_hot_blast_plain
-    name: Low and slow + hot blast, plain
-    shape: rate
-    timing: ~60–80 min/kg, then rest and blast
-    group: Fresh (uncured, raw) ham — bone-in or boneless
-    covering: Uncovered
-    temp_change: One step up at the end
-    outcome: Evenest, most tender
-    oven:
-    - 130–140°C fan for most of cook
-    - Rest 20 min
-    - 230°C fan for last 10–15 min
-    oven_basis: inferred
-    rate_min: 60
-    rate_max: 80
-    notes: Very even, tender result
-    then_min: 30
-    then_max: 35
-    temp_ref: pork.joint.low_then_blast
-    confidence: low
-  - id: sugar_rubbed_roast
-    name: Sugar-rubbed roast
-    shape: relative
-    timing: Same as plain equivalent
-    group: Fresh (uncured, raw) ham — bone-in or boneless
-    covering: Uncovered for final 20–30 min so sugar can caramelise
-    temp_change: As per chosen base method
-    outcome: Caramelised crust
-    oven:
-    - As the plain method
-    - Rub on for last 20–30 min
-    oven_basis: inferred
-    relative_to: Same as plain equivalent
-    notes: Rub applied for the last 20–30 min of cooking, not from the start, or it burns
-    temp_ref: pork.joint.hot_oven
-    confidence: medium
-  - id: marmalade_or_treacle_glazed
-    name: Marmalade or treacle glazed
-    shape: relative
-    timing: Same as plain equivalent
-    group: Fresh (uncured, raw) ham — bone-in or boneless
-    covering: Glaze brushed on for last 20–30 min only, uncovered
-    temp_change: As per chosen base method
-    outcome: Glazed finish
-    oven:
-    - As the plain method
-    - Glaze on for last 20–30 min
-    oven_basis: inferred
-    relative_to: Same as plain equivalent
-    notes: Sugar burns if applied too early; scoring fat first helps glaze adhere
-    temp_ref: pork.joint.hot_oven
-    confidence: medium
-  - id: boneless_netted_rolled
-    name: Boneless, netted/rolled
-    shape: relative
-    timing: Add ~10% to time vs. same-weight bone-in
-    group: Fresh (uncured, raw) ham — bone-in or boneless
-    covering: Same as bone-in equivalents
-    temp_change: Same as bone-in equivalents
-    outcome: Boneless, denser
-    oven:
-    - As the bone-in method
-    oven_basis: inferred
-    relative_to: Add ~10% to time vs. same-weight bone-in
-    notes: Denser without the bone conducting heat
-    temp_ref: pork.joint.hot_oven
-    confidence: low
   - id: roast_only_plain
     name: Roast only, plain
     shape: rate
     timing: ~60 min/kg + 30 min
-    group: Cured (and/or smoked) whole ham — bone-in or boneless
+    group: Gammon (raw, cured) — smoked or unsmoked, bone-in or boneless
     covering: Loosely covered for the bulk, uncovered last 20–30 min
     temp_change: None
     outcome: Simplest for cured ham
@@ -1489,7 +1401,7 @@ ham:
     name: Simmer, then glaze
     shape: rate
     timing: Simmer ~45 min/kg + 20 min, then glaze 20–30 min
-    group: Cured (and/or smoked) whole ham — bone-in or boneless
+    group: Gammon (raw, cured) — smoked or unsmoked, bone-in or boneless
     covering: Uncovered during roast
     temp_change: None during the glaze
     outcome: Less salty, traditional
@@ -1510,7 +1422,7 @@ ham:
     name: Steam, then glaze
     shape: rate
     timing: Steam ~45–55 min/kg + 20 min, rest 30, glaze 30
-    group: Cured (and/or smoked) whole ham — bone-in or boneless
+    group: Gammon (raw, cured) — smoked or unsmoked, bone-in or boneless
     covering: Uncovered
     temp_change: None during the glaze
     outcome: Juiciest, no big pot
@@ -1531,7 +1443,7 @@ ham:
     name: Sugar-rubbed (after boil or roast base)
     shape: relative
     timing: Base method + final uncovered stage
-    group: Cured (and/or smoked) whole ham — bone-in or boneless
+    group: Gammon (raw, cured) — smoked or unsmoked, bone-in or boneless
     covering: Uncovered for the sugar-crisping stage
     temp_change: One step up at the very end
     outcome: Caramelised crust
@@ -1547,7 +1459,7 @@ ham:
     name: Marmalade or treacle glazed (after boil or roast base)
     shape: relative
     timing: Base method + final glazing stage
-    group: Cured (and/or smoked) whole ham — bone-in or boneless
+    group: Gammon (raw, cured) — smoked or unsmoked, bone-in or boneless
     covering: Uncovered for the glazing stage
     temp_change: One step up at the very end
     outcome: Glazed finish
@@ -1564,7 +1476,7 @@ ham:
     name: Boneless, netted/rolled, cured
     shape: relative
     timing: Add ~10% to time vs. same-weight bone-in
-    group: Cured (and/or smoked) whole ham — bone-in or boneless
+    group: Gammon (raw, cured) — smoked or unsmoked, bone-in or boneless
     covering: Same as bone-in equivalents
     temp_change: Same as bone-in equivalents
     outcome: Boneless, denser
@@ -1574,6 +1486,94 @@ ham:
     relative_to: Add ~10% to time vs. same-weight bone-in
     notes: Same adjustment as fresh ham
     temp_ref: ham.gammon.roasted
+    confidence: low
+  - id: high_heat_start_then_reduce_plain
+    name: Roast with crackling, plain
+    shape: rate
+    timing: ~60–70 min/kg + 30 min, including the hot start
+    group: Fresh ham (uncured pork leg) — bone-in or boneless
+    covering: Uncovered
+    temp_change: One step down
+    outcome: Crackling early
+    oven:
+    - 200–210°C fan for 20–30 min
+    - 160–170°C fan for the rest
+    oven_basis: stated
+    rate_min: 60
+    rate_max: 70
+    notes: Crisps skin/crackling early if scored
+    flat_add: 30
+    total_for: well_done
+    check_from_per_kg: 40
+    temp_ref: pork.joint.hot_oven
+    confidence: medium
+    sources: [M1]
+  - id: low_and_slow_hot_blast_plain
+    name: Low and slow + hot blast, plain
+    shape: rate
+    timing: ~60–80 min/kg, then rest and blast
+    group: Fresh ham (uncured pork leg) — bone-in or boneless
+    covering: Uncovered
+    temp_change: One step up at the end
+    outcome: Evenest, most tender
+    oven:
+    - 130–140°C fan for most of cook
+    - Rest 20 min
+    - 230°C fan for last 10–15 min
+    oven_basis: inferred
+    rate_min: 60
+    rate_max: 80
+    notes: Very even, tender result
+    then_min: 30
+    then_max: 35
+    temp_ref: pork.joint.low_then_blast
+    confidence: low
+  - id: sugar_rubbed_roast
+    name: Sugar-rubbed roast
+    shape: relative
+    timing: Same as plain equivalent
+    group: Fresh ham (uncured pork leg) — bone-in or boneless
+    covering: Uncovered for final 20–30 min so sugar can caramelise
+    temp_change: As per chosen base method
+    outcome: Caramelised crust
+    oven:
+    - As the plain method
+    - Rub on for last 20–30 min
+    oven_basis: inferred
+    relative_to: Same as plain equivalent
+    notes: Rub applied for the last 20–30 min of cooking, not from the start, or it burns
+    temp_ref: pork.joint.hot_oven
+    confidence: medium
+  - id: marmalade_or_treacle_glazed
+    name: Marmalade or treacle glazed
+    shape: relative
+    timing: Same as plain equivalent
+    group: Fresh ham (uncured pork leg) — bone-in or boneless
+    covering: Glaze brushed on for last 20–30 min only, uncovered
+    temp_change: As per chosen base method
+    outcome: Glazed finish
+    oven:
+    - As the plain method
+    - Glaze on for last 20–30 min
+    oven_basis: inferred
+    relative_to: Same as plain equivalent
+    notes: Sugar burns if applied too early; scoring fat first helps glaze adhere
+    temp_ref: pork.joint.hot_oven
+    confidence: medium
+  - id: boneless_netted_rolled
+    name: Boneless, netted/rolled
+    shape: relative
+    timing: Add ~10% to time vs. same-weight bone-in
+    group: Fresh ham (uncured pork leg) — bone-in or boneless
+    covering: Same as bone-in equivalents
+    temp_change: Same as bone-in equivalents
+    outcome: Boneless, denser
+    oven:
+    - As the bone-in method
+    oven_basis: inferred
+    relative_to: Add ~10% to time vs. same-weight bone-in
+    notes: Denser without the bone conducting heat
+    temp_ref: pork.joint.hot_oven
     confidence: low
 venison:
   label: Venison

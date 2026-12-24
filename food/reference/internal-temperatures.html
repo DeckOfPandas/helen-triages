@@ -28,7 +28,7 @@ permalink: /food/reference/internal-temperatures/
       <li><a href="#lamb">Lamb</a></li>
       <li><a href="#venison-tender-roasting-cuts">Venison</a></li>
       <li><a href="#pork">Pork</a></li>
-      <li><a href="#ham">Ham</a></li>
+      <li><a href="#ham">Ham or gammon</a></li>
       <li><a href="#poultry">Poultry</a></li>
       <li><a href="#fish-salmon">Fish</a></li>
       <li><a href="#slow-cooked-cuts">Slow-cooked</a></li>
@@ -162,27 +162,28 @@ permalink: /food/reference/internal-temperatures/
       {{ axis }}
     </div>
 
-    {% comment %} A fresh ham is a pork leg, so its chart is pork's. {% endcomment %}
+    {% comment %} Gammon first: it is the one most often cooked, and its figures are
+       far above a fresh ham's. A fresh ham is a pork leg, so its chart is pork's. {% endcomment %}
 
-    <h2 class="recipe-section-heading" id="ham"><span class="section-heading-text section-heading-text--reference">Ham</span></h2>
+    <h2 class="recipe-section-heading" id="ham"><span class="section-heading-text section-heading-text--reference">Ham or gammon</span></h2>
     <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=ham">cooking methods and timings &rarr;</a></p>
 
-    <h3 class="ct-group-name"><span class="ct-group-title">Fresh ham</span></h3>
-    {% include food/temp_key.html cookings="hot_oven,low_oven" %}
-    <div class="tc">
-      <div class="tc-plot">
-        {% include food/temp_official.html kind=t.pork.joint.official %}
-        {% include food/temp_node.html node=t.pork.joint cookings="hot_oven,low_oven" %}
-      </div>
-      {{ axis }}
-    </div>
-
-    <h3 class="ct-group-name" id="ham-gammon"><span class="ct-group-title">Gammon</span></h3>
+    <h3 class="ct-group-name" id="ham-gammon"><span class="ct-group-title">Gammon (raw, cured)</span></h3>
     {% include food/temp_key.html cookings="roasted,steamed_or_simmered" %}
     <div class="tc">
       <div class="tc-plot">
         {% include food/temp_official.html kind=t.ham.gammon.official %}
         {% include food/temp_node.html node=t.ham.gammon cookings="roasted,steamed_or_simmered" %}
+      </div>
+      {{ axis }}
+    </div>
+
+    <h3 class="ct-group-name"><span class="ct-group-title">Fresh ham (uncured pork leg)</span></h3>
+    {% include food/temp_key.html cookings="hot_oven,low_oven" %}
+    <div class="tc">
+      <div class="tc-plot">
+        {% include food/temp_official.html kind=t.pork.joint.official %}
+        {% include food/temp_node.html node=t.pork.joint cookings="hot_oven,low_oven" %}
       </div>
       {{ axis }}
     </div>

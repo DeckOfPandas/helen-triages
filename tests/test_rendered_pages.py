@@ -266,6 +266,19 @@ def test_a_recipe_chart_draws_every_level_once(site):
         assert figs == [f"{deg(data['out_at']['hot_oven'][level])} → {deg(rests)}"], figs
 
 
+def test_the_gammon_chart_comes_before_the_fresh_ham_chart(site):
+    """Under "Ham or gammon" the gammon chart is first, and each heading says
+    which it is: a fresh ham's 56°C read for a raw gammon is undercooked."""
+    ref = page(site, "/food/reference/internal-temperatures/")
+    section = ref[ref.index('id="ham"'):ref.index('id="poultry"')]
+    titles = re.findall(r'<span class="ct-group-title">(.*?)</span>', section)
+    assert titles == ["Gammon (raw, cured)", "Fresh ham (uncured pork leg)"], titles
+    assert section.index('id="ham-gammon"') < section.index("Fresh ham (uncured pork leg)")
+    heading = re.search(r'<span class="section-heading-text[^"]*">(.*?)</span>', section)
+    assert heading.group(1) == "Ham or gammon", heading.group(1)
+    assert '<a href="#ham">Ham or gammon</a>' in ref
+
+
 def test_a_cut_with_its_own_chart_links_to_it(site):
     """Wellington has its own chart, so its recipe's "more temperatures" goes
     there and not to the roasting joints' chart above it."""

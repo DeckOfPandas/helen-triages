@@ -1156,7 +1156,7 @@ def test_no_drink_uses_the_old_hyphenated_awaiting_fix_key():
 # test with the old value, which must name only the granted files, then move
 # it in a commit of its own quoting her grant (DECISIONS §4.0). A grant covers
 # that commit and nothing after; parallel grants need the merge behind both.
-COCKTAIL_BASELINE_COMMIT = "60ca77f4"   # Ti Punch, on Helen's grant; 1e5d504b and every earlier grant behind it
+COCKTAIL_BASELINE_COMMIT = "7430f0f5"   # Old Fashioned, on Helen's grant; 60ca77f4 and every earlier grant behind it
 
 
 def _newest_commit_per_published_drink():

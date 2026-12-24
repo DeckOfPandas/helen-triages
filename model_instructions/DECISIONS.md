@@ -6524,6 +6524,13 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   `chart_names`. Beef's big joints are "Roasting joints" on the methods
   page, the temperatures page and the recipe heading alike: *"Let's use
   'roasting joints' for both headers please."*
+- **2026-12-24 — gammon comes before fresh ham on both reference pages, and
+  neither name is bare.** Helen, after *"a problem I just had"*: *"I read the
+  fresh ham rows (out at 56°C) while cooking a raw gammon, which needs
+  70°C."* The groups are "Gammon (raw, cured)" and "Fresh ham (uncured pork
+  leg)", gammon first, and the entry and its section are "Ham or gammon":
+  *"make the names impossible to mix up"*. The key `ham` and the ids `ham`
+  and `ham-gammon` stay, so links keep working. No figure changed.
 - **2026-11-05, #1462 E2 — working backwards from a serving time does not come
   back, and its code is gone.** Helen: *"delete all please. That was all a poor
   idea on my part -- this site is not a friend!!!!"* The site says what to

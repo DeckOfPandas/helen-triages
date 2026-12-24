@@ -649,6 +649,29 @@ def test_every_group_note_names_a_group_of_its_own_protein(cooking_methods):
     assert not stray, "\n  ".join(stray)
 
 
+def test_gammon_comes_before_fresh_ham_and_neither_name_is_bare(cooking_methods):
+    """A raw gammon wants 70°C and a fresh ham comes out at 56°C, so reading
+    the wrong group undercooks a cured joint. Gammon's rows come first, in a
+    group whose name says "Gammon", and the fresh rows' name says what a
+    fresh ham is. The methods page draws groups in the data's order."""
+    rows = cooking_methods["ham"]["methods"]
+    names = []
+    for m in rows:
+        name = m["group"].split(" — ")[0]
+        if name not in names:
+            names.append(name)
+    assert names == ["Gammon (raw, cured)", "Fresh ham (uncured pork leg)"], names
+    groups = [m["group"].split(" — ")[0] for m in rows]
+    assert groups == sorted(groups, key=names.index), (
+        "a fresh ham row sits among the gammon rows: " + ", ".join(m["id"] for m in rows))
+    for m in rows:
+        cured = m["group"].startswith("Gammon")
+        refs = m["temp_ref"] if isinstance(m["temp_ref"], str) else " ".join(m["temp_ref"].values())
+        assert refs.startswith("ham.gammon") == cured, (
+            f"{m['id']} is under {m['group']!r} but reads {refs!r}")
+    assert cooking_methods["ham"]["label"] == "Ham or gammon"
+
+
 def test_prose_blocks_survived_the_move_to_the_archive():
     """The archive's prose blocks and sources notes must not quietly shrink.
 
