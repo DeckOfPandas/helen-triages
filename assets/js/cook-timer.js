@@ -78,14 +78,27 @@
     "</h3>";
   }
 
+  function levelButtons(levels) {
+    return levels.map(function (l) {
+      return "<button type='button' class='ct-level' data-level='" + l + "' aria-pressed='" +
+        (l === chosen) + "'>" + CS.levelName(l) + "</button>";
+    }).join("");
+  }
+
   /* One button per level the protein has, and none where it has none. */
   function drawDoneness(levels) {
     if (levels.indexOf(chosen) < 0) chosen = levels[0] || null;
     els.donenessField.hidden = !levels.length;
-    els.doneness.innerHTML = levels.map(function (l) {
-      return "<button type='button' class='ct-level' data-level='" + l + "' aria-pressed='" +
-        (l === chosen) + "'>" + CS.levelName(l) + "</button>";
-    }).join("");
+    els.doneness.innerHTML = levelButtons(levels);
+  }
+
+  /* The same control again under a group's heading, so the choice stays in
+     sight down a long list. Only where the group's own rows answer to it: a
+     braise is tender at one temperature whatever is pressed. */
+  function groupDonenessHtml(levels, methods) {
+    if (!CS.levelsFor(TEMPS, methods).length) return "";
+    return "<div class='ct-doneness ct-group-doneness' role='group' aria-label='Doneness'>" +
+      "<span class='ct-group-doneness-label'>Doneness</span>" + levelButtons(levels) + "</div>";
   }
 
   function render() {
@@ -110,7 +123,8 @@
     els.chartLink.href = "../internal-temperatures/#" + protein.chart_anchor;
     els.chartLink.textContent = protein.label.replace(/ \(.*\)$| crown$/, "").toLowerCase() +
       " temperature charts \u2192";
-    drawDoneness(CS.levelsFor(TEMPS, protein.methods));
+    var levels = CS.levelsFor(TEMPS, protein.methods);
+    drawDoneness(levels);
     els.methods.innerHTML = "";
 
     if (!kg || kg <= 0) {
@@ -131,10 +145,16 @@
     protein.methods.forEach(function (m) {
       if (groups.indexOf(m.group) < 0) groups.push(m.group);
     });
+    /* `group_notes`: a sentence under a group's heading, keyed by its name. */
+    var notes = protein.group_notes || {};
     els.methods.innerHTML = groups.map(function (group) {
-      var items = ordered.filter(function (m) { return m.group === group; })
-        .map(function (m) { return methodHtml(m, kg, chosen, protein.methods, bird); }).join("");
+      var mine = ordered.filter(function (m) { return m.group === group; });
+      var items = mine.map(function (m) {
+        return methodHtml(m, kg, chosen, protein.methods, bird);
+      }).join("");
       return "<section class='ct-group'>" + groupHtml(group) +
+        (notes[group] ? "<p class='ct-group-note'>" + notes[group] + "</p>" : "") +
+        groupDonenessHtml(levels, mine) +
         "<ul class='ct-methods'>" + items + "</ul></section>";
     }).join("");
   }
@@ -164,11 +184,18 @@
   var asked = CS.weightFrom(location.search, parseFloat(els.weight.min), parseFloat(els.weight.max));
   if (asked !== null) els.weight.value = asked;
 
-  els.doneness.addEventListener("click", function (e) {
+  /* A level pressed at the top or in a group redraws every control, so focus
+     goes back to the same level where it was pressed. */
+  root.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-level]");
     if (!b) return;
+    var section = b.closest(".ct-group");
+    var at = section ? Array.prototype.indexOf.call(els.methods.children, section) : -1;
     chosen = b.getAttribute("data-level");
     render();
+    var where = at < 0 ? els.doneness : els.methods.children[at];
+    var again = where && where.querySelector("button[data-level='" + chosen + "']");
+    if (again) again.focus();
   });
   ["input", "change"].forEach(function (evt) {
     els.protein.addEventListener(evt, render);

@@ -182,6 +182,24 @@ article.recipe .recipe-body-content h3.ct-group-name {
   margin: $space-sm 0 0 0;
 }
 
+// A group's own sentence (`group_notes` in the data), in the body's type.
+article.recipe .recipe-body-content p.ct-group-note {
+  margin: 0 0 $space-md 0;
+}
+
+// The doneness buttons again, under a group's heading (cook-timer.js). The
+// label is plain text beside them: the panel's small-caps label would read as
+// a second heading.
+.ct-group-doneness {
+  align-items: center;
+  margin: 0 0 $space-lg 0;
+}
+
+.ct-group-doneness-label {
+  font-size: 0.85rem;
+  color: $color-clear-text;
+}
+
 // Scoped under article.recipe .recipe-body-content because the body's own list
 // rule gives every li a dash and an indent, and a less specific rule loses.
 //
