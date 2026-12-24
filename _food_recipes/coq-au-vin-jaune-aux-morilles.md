@@ -53,7 +53,7 @@ method_groups:
     steps:
       - "Soften the shallots in the same pan for 8 mins without colouring."
       - "Add the vin jaune and bubble for 2 mins. Add the morel liquid and the stock."
-      - "Return the legs, cover and braise in the oven or on the hob at 150°C fan for 1¼–1¾ hours, until tender at the bone."
+      - "Return the legs, skin up, and bring to a simmer. Cover and braise in the oven at 150°C fan for 1¼–1¾ hours, until a knife slides easily into the thigh at the bone. Cockerel legs take longer than chicken legs."
       - "Meanwhile, sauté the morels in the butter for 5 mins and season."
   - name: "To finish"
     steps:

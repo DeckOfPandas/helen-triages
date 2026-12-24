@@ -1226,6 +1226,13 @@ listed at the end of the run, under "Alias keys nothing reaches", because a
 fix to a recipe line can retire an alias and must not turn main red. Without
 the drafts clone it skips.
 
+**A line offering a choice is two entries, never one reading "x or y".** Each
+is split by its own `aliases` line into names the picker already has
+(`salmon or trout: [salmon, trout]`); a blind split on " or " would make "red"
+out of "red or purple food colouring".
+`test_no_published_entry_still_reads_x_or_y` fails on a published line with
+no such alias. Drafts are not held to it (§8.1's trap).
+
 **A picked entry matches a row by word prefix, not containment**
 (`entriesMatchKey`): every word of the key must start some word of the row's
 entry, so `salt` does not match "unsalted butter". A `synonyms` family is the
@@ -1246,6 +1253,15 @@ beside chicken breast. The order within a band is the input order, which is
 alphabetical only because `buildMasterList` sorts and `orderByBand` is stable.
 `orderByBand` is shared with the cocktails index (`cocktail-search.js`, §9.3.3);
 the predicates that decide a band are each site's own.
+
+**Title search is a substring match, and a plural also finds its singular.**
+`HTF.listView.titleNeedle` gives both indexes what to look for in a folded
+title: the query when the title holds it, otherwise the query with its last
+word made singular (`singularsOf`), when the title holds that as the end of a
+word. So "cookies" finds "cookie dough bars" and "peas" never finds "peach".
+The needle is also what the highlight marks. `filter-state.js` filters by it,
+`titleMatchTier` orders by it, and `cocktail-search.js`'s `matchesName` and
+`nameHighlight` use it for drinks.
 
 ### 8.1 Two pickers, one code path, very different input
 
@@ -2892,6 +2908,9 @@ opens a `<dialog>`: every value's word and Helen's line for it, grouped by
 the YOLO buttons. `_includes/cocktails/ship-key.html` emits both halves
 (`part="button"`, `part="dialog"`), and `assets/js/ship-key.js` reveals the
 buttons and opens the box with `showModal`; with no script they stay `hidden`.
+The letter is drawn by the stylesheet, here and on food's ingredient hints,
+and its box is trimmed to the letter's own height (`text-box: trim-both cap
+alphabetic`) so the ring centres the ink and not the line.
 
 - The lines are `ship_key` in `taxonomy.yml`, and
   `test_every_ship_value_has_a_key_line` holds it to exactly the ship values.
@@ -3358,6 +3377,11 @@ The rules for the awkward cases:
   one arriving wants a list of its own in `garnish.yml`, not a cleverer test.
   The step's parts are joined on `|`;
   `test_no_garnish_contains_the_join_separator` keeps it out of the names.
+- `not_expressed` lists the either-or garnishes where a twist is one choice
+  and the other is a different thing (`a whisper of cinnamon or a twist of
+  lime`). The page prints "Garnish with…" for one and adds no express step.
+  An either-or of two twists (`orange or lemon twist`) is not listed: it is
+  expressed like any twist.
 
 ### 9.13 The cocktails visual language, and the index and drink page built from it
 
@@ -5244,7 +5268,10 @@ focus. The pure half is `HTF.pageSearch` (`tests/js/page-search.test.js`).
   never takes focus from the box.
 - **Matching is prefix-only and whole-word:** a result matches only when
   every typed word is a prefix of a whole word in it, in any order. There
-  is no substring match.
+  is no substring match. A page name also answers a plural by its whole
+  singular, so "cookies" finds "cookie" (`nameTierOf`, with its own copy of
+  `list-view.js`'s `singularsOf`); the groups of words do not, because the
+  picker's vocabulary already joins their plurals.
 - **Food's ingredient words are the index picker's.** `food/search.json`'s
   ingredient group carries `_data/food/ingredient_words.yml` as
   `vocabulary`, and `page-search.js` runs each value through
@@ -5294,9 +5321,8 @@ correct rather than unfinished.
 
 - `internal-temperatures.html`, the charts, then **The official line** and the
   **References**.
-- `cooking-methods-and-timings.html`, a weight-to-schedule calculator, plus
-  the fish and shellfish lists, which are on the page but not of it ("Cook by
-  thickness and temperature, not weight.").
+- `cooking-methods-and-timings.html`, a weight-to-schedule calculator. It
+  has no fish or shellfish: they are not cooked by weight.
 
 `cooking-methods-prose-archive.html` is committed but not built
 (`published: false`): the old sourcing notes for the timings, kept verbatim.
@@ -5361,8 +5387,9 @@ the two sites, which is why the footer links are the only way in.
   legs, on their own" chicken's and duck's.
 - There is no hover text, no note under a chart and no asterisk.
 - The contents list is a row of one-word chips that wraps and sticks.
-- Each protein section links into the calculator with `?protein=`; fish's is
-  `?protein=fish`, which `cook-timer.js` reads as the dropdown's fish entry.
+- Each meat section links into the calculator with `?protein=`. The fish
+  sections link nowhere: the methods page has no fish, and an old
+  `?protein=fish` link opens it at its first protein.
 - The references are `_data/food/temperature_references.yml`, grouped by
   `section`. An entry with `check_title` has a title nobody has yet read off
   the live page.
@@ -5433,7 +5460,6 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
 - A row's `kitchen_note` names an entry on Kitchen Notes, and its name links
   there only where that page builds (§2.5);
   `test_a_kitchen_note_names_an_entry_on_the_page` checks the anchor.
-- The fish and shellfish are definition lists, hand-written in the page.
 
 **Trap:** a method block's vertical padding is declared on the `.ct-methods
 li` reset in `_sass/food/_timings.scss`, because that rule out-specifies
@@ -5486,9 +5512,10 @@ way: a way of cooking marks its line (the turkey's `hot_oven`), and
 node's `chart_label` heads its single row ("Breast" on a crown). Under the
 chart, "more … temperatures →" goes to the node's chart and "cook it another
 way →" to the methods page at the recipe's `cooking_methods:` entry (a key in
-`cooking_methods.yml`, or `fish-shellfish`), which every wired recipe has.
-Where that entry is a key in `cooking_methods.yml` (never fish, which the
-page lists but does not weigh), a line under the scaler says "See cooking
+`cooking_methods.yml`), which every wired meat recipe has. A fish recipe has
+none, so its chart carries the first link alone
+(`test_a_wired_recipe_names_its_methods_page_entry`). Where a recipe has the
+entry, a line under the scaler says "See cooking
 methods and timings to cook a different weight of turkey", linking to the same
 entry and ending in its `noun:`. A line written `1 (about 5–5.5 kg)` adds
 `&weight=5`, the low end (`_plugins/food_weight.rb`); a bare weight adds
@@ -5510,8 +5537,9 @@ test failure**:
 demands a ref or an entry in `NO_TEMPERATURE_BECAUSE`
 (`tests/test_reference_data.py`). The reasons are of three kinds: the
 protein is not the dish; the data has no figure for that cut (diced or
-sliced chicken, grilled chunks); and a braise, confit or thin fillet, where
-the figure is useless because no step probes anything. Drafts are exempt.
+sliced chicken, grilled chunks); and a braise, a confit, a thin fillet or
+fish cooked by eye, where the figure is useless because no step probes
+anything. Drafts are exempt.
 
 ### Fact-checking status
 
@@ -5530,8 +5558,10 @@ its evidence is argued in `model_instructions/RECORD.md`.
 - The temperatures data has no figure for pieces (diced, thighs in a
   sauce) or for grilled chunks; the recipes that would need one are the
   "cut the data doesn't cover" entries in `NO_TEMPERATURE_BECAUSE`.
-- A recipe links to the methods page only from under its chart ("cook it
-  another way →", from `cooking_methods:`), never from a step.
+- A recipe links to the methods page from under its chart ("cook it another
+  way →", from `cooking_methods:`), from the line under the scaler, and from
+  a whole bird's "Breast and legs" note, which points at the jointed row;
+  never from a step.
 
 ### The cocktails reference layer
 

@@ -189,8 +189,7 @@ layout: default
     <p class="recipe-scale-note" hidden></p>
   {% endif %}
 
-  {% comment %} A protein the methods page works out by weight; never fish, whose entry
-     there has no weights (DECISIONS §5). {% endcomment %}
+  {% comment %} A protein the methods page works out by weight (DECISIONS §5). {% endcomment %}
   {% if page.cooking_methods and site.data.food.cooking_methods[page.cooking_methods] %}
     <p class="recipe-scale-weight">See <a href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein={{ page.cooking_methods }}{% if page.joint_kg %}&amp;weight={{ page.joint_kg }}{% endif %}">cooking methods and timings</a> to cook a different weight of {{ site.data.food.cooking_methods[page.cooking_methods].noun }}.</p>
   {% endif %}

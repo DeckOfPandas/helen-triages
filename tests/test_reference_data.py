@@ -852,18 +852,26 @@ def test_a_step_says_its_temperature_one_way(internal_temperatures):
 
 def test_a_wired_recipe_names_its_methods_page_entry(cooking_methods):
     """`cooking_methods:` gives the chart's "cook it another way" link its
-    animal; poultry and slow cooks cannot be told apart from the ref."""
-    valid = set(cooking_methods) | {"fish-shellfish"}
-    problems, wired = [], 0
+    animal; poultry and slow cooks cannot be told apart from the ref. Fish has
+    no entry on the methods page, so a fish recipe names none."""
+    valid = set(cooking_methods)
+    problems, wired, fish = [], 0, 0
     for path, fm in _published_recipes():
-        if not fm.get("internal_temp_ref"):
+        ref = fm.get("internal_temp_ref") or ""
+        if not ref:
             if fm.get("cooking_methods"):
                 problems.append(f"{path.name}: `cooking_methods:` with no internal_temp_ref")
+            continue
+        if ref.startswith("fish."):
+            fish += 1
+            if fm.get("cooking_methods"):
+                problems.append(f"{path.name}: `cooking_methods:` on a fish recipe; the methods page has no fish")
             continue
         wired += 1
         if fm.get("cooking_methods") not in valid:
             problems.append(f"{path.name}: `cooking_methods: {fm.get('cooking_methods')}` is not one of {sorted(valid)}")
-    assert wired, "no recipe has an internal_temp_ref: this test checked nothing"
+    assert wired, "no meat recipe has an internal_temp_ref: this test checked nothing"
+    assert fish, "no fish recipe has an internal_temp_ref: the fish branch checked nothing"
     assert not problems, "\n  ".join(problems)
 
 
@@ -989,10 +997,18 @@ NO_TEMPERATURE_BECAUSE = {
     "miso-ginger-braised-pork-belly": "belly braised in pieces; a braise takes no temperature",
     "slow-cooked-beef-short-ribs-red-wine": "short ribs braised under foil; done when they fall "
                                             "off the bone, and no step probes anything",
+    "vietnamese-spiced-braised-venison-haunch": "a rolled haunch braised until tender; "
+                                                "a braise takes no temperature",
 
     # Too thin to probe: cooked by thickness and by eye.
     "pan-fried-mackerel-fillets-beetroot-fennel": "thin fillets, pan-fried in minutes; too thin to probe",
     "sole-meuniere": "thin fillets, pan-fried in minutes; too thin to probe",
+
+    # Fish cooked by eye: the figure exists, and the method never asks for it.
+    "trout-caesar-salad": "cooked by eye; no step probes anything",
+    "grilled-fish-sesame-ginger-cold-noodle-salad": "cooked by eye; no step probes anything",
+    "miso-blackened-cod": "cooked by eye; no step probes anything",
+    "miso-cod-ramen": "cooked by eye; no step probes anything",
 }
 
 

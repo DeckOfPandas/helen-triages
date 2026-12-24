@@ -31,7 +31,8 @@
   line-height: 1;
   cursor: pointer;
 
-  &::before { content: 'i'; }
+  // Trimmed to the letter's own height, so the ring centres the ink.
+  &::before { content: 'i'; text-box: trim-both cap alphabetic; }
 
   &:hover,
   &:focus-visible { color: $color-dazzling-dragonfruit; }

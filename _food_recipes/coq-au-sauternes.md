@@ -71,7 +71,7 @@ method_groups:
       - "Pour off all but 1 tbsp fat. Soften the shallots for 8–10 mins (hardly any colour), then add the garlic for a minute."
       - "Stir in the flour and cook for a minute. Add the cognac and let it bubble away completely."
       - "Add the Sauternes, cider and vermouth and scrape up the stuck bits. Add the stock and herbs."
-      - "Put the chicken back in, skin up. Bring to a simmer, cover and braise in the oven or on the hob at 150°C fan for 1¼–1¾ hours, until a knife slides easily into the thigh at the bone. Start checking consistency at 1¼ hours. Cockerel legs take longer than chicken legs."
+      - "Put the chicken back in, skin up, and bring to a simmer. Cover and braise in the oven at 150°C fan for 1¼–1¾ hours, until a knife slides easily into the thigh at the bone. Cockerel legs take longer than chicken legs."
   - name: "Mushrooms"
     steps:
       - "Meanwhile, fry the mushrooms hard in the butter until browned and their liquid has evaporated. Season."

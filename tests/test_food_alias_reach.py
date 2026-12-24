@@ -6,6 +6,9 @@ tests/js/alias-reach.js every string food/index.html hands the pickers and
 asks which keys none of them reach. A dead key is REPORTED at the end of the
 run, never failed: a fix to a recipe line can retire an alias, and a red main
 stops every deploy. The test itself fails only if the check cannot run.
+
+A published entry still reading "x or y" does fail (#1538): it arrives with
+the recipe's own PR, where the alias can be added.
 """
 from __future__ import annotations
 
@@ -93,3 +96,22 @@ def test_every_alias_key_is_reachable(tmp_path):
     result = _reach(tmp_path, vocabulary, picker_strings(ALL_RECIPES + ALL_DRAFTS))
     assert result["entries"] > 100, f"only {result['entries']} picker entries built"
     conftest.DEAD_ALIASES[:] = result["dead"]
+
+
+def test_no_published_entry_still_reads_x_or_y(tmp_path):
+    """A line offering a choice is two things to search for, never one entry
+    reading "x or y" (#1538). Published recipes only: a draft's lines are
+    rewritten before it publishes."""
+    assert ALL_RECIPES, "no published recipes, so this would check nothing"
+    if shutil.which("node") is None:
+        pytest.fail("node is not installed, so the check cannot run")
+    vocabulary = yaml.safe_load(WORDS.read_text(encoding="utf-8"))
+
+    result = _reach(tmp_path, vocabulary, picker_strings(ALL_RECIPES))
+    assert result["entries"] > 100, f"only {result['entries']} picker entries built"
+    assert not result["choices"], (
+        "The ingredient search offers these as one entry each:\n  "
+        + "\n  ".join(result["choices"])
+        + f"\n\nGive each a line under `aliases` in {WORDS.name}, splitting it "
+          "into the names the picker already has: "
+          "`salmon or trout: [salmon, trout]`.")

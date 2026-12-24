@@ -448,6 +448,24 @@ aliases:
   vanilla or almond extract: [vanilla, almond extract]
   whipped cream or crème fraîche: [whipped cream, crème fraîche]
   white wine or cider vinegar: [white wine, cider vinegar]
+  almonds or whatever: almonds
+  black treacle or dark molasses: [black treacle, dark molasses]
+  brandy snaps or good shortbread: [brandy snaps, shortbread]
+  cannellini or butter beans: [cannellini beans, butter beans]
+  cinnamon stick or whole cloves: [cinnamon stick, whole clove]
+  clementine or satsuma: [clementine, satsuma]
+  crusty bread or toast: [crusty bread, toast]
+  crème de mûre or cassis: [crème de mûre, cassis]
+  dark brown muscovado sugar or dark brown soft sugar: [dark brown muscovado sugar, dark brown soft sugar]
+  dark soy sauce or tamari: [dark soy sauce, tamari]
+  dover or lemon sole: [dover sole, lemon sole]
+  fresh or frozen blackberries: blackberries
+  green or black cardamom pods: [green cardamom pods, black cardamom pod]
+  low- or zero-fat natural yoghurt: yoghurt
+  olive or rapeseed oil: [olive oil, rapeseed oil]
+  pak or bok choi: [pak choi, bok choi]
+  portobello or chestnut mushrooms: [portobello mushrooms, chestnut mushrooms]
+  salmon or trout: [salmon, trout]
   white wine or stock: [white wine, stock]
   white wine vinegar or cider vinegar: [white wine vinegar, cider vinegar]
 
@@ -487,14 +505,13 @@ aliases:
   # Two ingredients joined by the method, not by "or". Both halves count: a
   # recipe whose only milk is behind a "dissolved in" still contains milk.
   bicarbonate of soda dissolved in 3 fl oz milk: [bicarbonate of soda, milk]
-  cornstarch dissolved in 3 tbsp water: [cornstarch, water]
-  water mixed with 3 tsp cornstarch: [water, cornstarch]
+  cornflour mixed with 3 tbsp water: [cornflour, water]
 
   # Prep and cut that do not change what the thing is. The brown sugars are
   # deliberately not here: they are distinct products a baker chooses between.
   extra-virgin olive oil: olive oil
   freshly ground black peppercorns: black peppercorns
-  freshly ground szechuan peppercorns: szechuan peppercorns
+  freshly ground sichuan peppercorns: sichuan peppercorns
   skin-on boneless pork belly: pork belly
   spring onions in thin strips: spring onion
   thick-cut beef short ribs: beef short rib

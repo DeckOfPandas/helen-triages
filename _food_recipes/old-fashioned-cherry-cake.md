@@ -5,7 +5,7 @@ source: "Adapted from Delia Smith"
 source_type: author
 makes: "one 8-inch round cake"
 prep_time: "10 mins"
-cook_time: "1 hr 30 mins"
+cook_time: "1 hr"
 main_ingredients: ["glacé cherries", "ground almonds", "salted butter", "eggs", "plain flour", "golden caster sugar", "demerara sugar"]
 star_ingredient: "fruit"
 tags: ["bakes"]

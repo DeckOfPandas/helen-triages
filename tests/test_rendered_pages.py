@@ -280,8 +280,8 @@ _WEIGHT_LINE = re.compile(
 
 def test_a_protein_the_calculator_weighs_links_to_it_under_the_scaler(site):
     """Every recipe whose `cooking_methods:` is a calculator entry says where
-    to cook a different weight of that entry's `noun`; fish, which the page
-    lists but never weighs, and an unwired recipe say nothing (DECISIONS §5).
+    to cook a different weight of that entry's `noun`; a fish recipe and an
+    unwired recipe have no entry and say nothing (DECISIONS §5).
     One bird's weight goes with it, a range's low end (#1599)."""
     entries = yaml.safe_load(
         (ROOT / "_data" / "food" / "cooking_methods.yml").read_text(encoding="utf-8"))
@@ -1169,6 +1169,10 @@ GARNISH_CASES = {
         ["mint sprig", "raspberries", "lemon wheel", "brandied cherry"],
         "Garnish with a mint sprig, raspberries, a lemon wheel "
         "and a brandied cherry."),
+    # In garnish.yml's `not_expressed`: a twist is only one of its choices.
+    "zzz-garnish-either": (
+        ["a whisper of cinnamon or a twist of lime"],
+        "Garnish with a whisper of cinnamon or a twist of lime."),
 }
 _in_the_fixture_build({
     f"_cocktail_recipes/{slug}.md":
@@ -1201,6 +1205,11 @@ def test_the_garnish_step_punctuates_a_list_and_drops_the_article_on_a_plural(fi
             "and #1143 is the article (nothing before a word ending in `s`, "
             "whether or not it is declared in garnish.yml's `no_article`). "
             "Both live in the garnish-step block of _layouts/cocktail.html."
+        )
+        assert "<li>Express the" not in html, (
+            f"{slug} names no twist that is certain to be there, and its page "
+            "still prints an express step (#1519). garnish.yml's "
+            "`not_expressed` keeps it off an either-or garnish."
         )
 
 

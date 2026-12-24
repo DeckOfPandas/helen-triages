@@ -6,7 +6,7 @@
 // =============================================================================
 // HELEN TRIAGES FOOD - THE TIMINGS AND METHODS PAGE
 // =============================================================================
-// The timings calculator (.ct-*) and the fish lists on
+// The timings calculator (.ct-*) on
 // /food/reference/cooking-methods-and-timings/, loaded via food.scss. The
 // doneness charts are in _sass/food/_temperature-chart.scss.
 
@@ -64,7 +64,7 @@
   display: grid;
   gap: $space-xs;
 
-  // cook-timer.js hides the weight field when the dropdown says fish. An
+  // cook-timer.js hides the doneness field where a protein has no levels. An
   // author `display` beats the browser's `[hidden] { display: none }`, so it
   // is restated.
   &[hidden] { display: none; }
@@ -305,45 +305,6 @@ article.recipe .recipe-body-content .ct-method-name a {
 
 .ct-oven-line {
   display: block;
-}
-
-// --- Fish and shellfish ------------------------------------------------------
-// Lists, not tables (#1330): one entry per fish, each form a line of its own
-// with the methods after it.
-.fish-list {
-  margin: 0 0 $space-xl 0;
-  max-width: 62ch;
-}
-
-.fish-item {
-  padding: $space-md 0;
-  border-bottom: 1px solid $color-border;
-
-  dt {
-    margin: 0 0 $space-xs 0;
-  }
-
-  // The same lettering and rule as .ct-group-name, a step smaller. On a span
-  // inside the <dt> because the rule is an inline background and a <dt> is a
-  // block.
-  .fish-name {
-    @extend %heading-base;
-    font-size: 1rem;
-    letter-spacing: 0.06em;
-    @include lettering(heading);
-    @include overlapping-rule-single($color-section-underline-2);
-  }
-
-  dd {
-    margin: 0 0 $space-xxs 0;
-    font-size: $font-size-body-sm;
-    line-height: 1.45;
-  }
-
-  b {
-    font-weight: 600;
-    margin-right: $space-xs;
-  }
 }
 
 // The right-hand column: one line per temperature instruction, then when to

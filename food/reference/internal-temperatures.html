@@ -221,11 +221,10 @@ permalink: /food/reference/internal-temperatures/
       {{ axis }}
     </div>
 
-    {% comment %} ?protein=fish, not #fish: the methods page's fish list is hidden until
-       its dropdown picks fish, and cook-timer.js reads ?protein=fish as that entry. {% endcomment %}
+    {% comment %} No link to the methods page from the fish sections: it has no fish
+       (DECISIONS §14). {% endcomment %}
 
     <h2 class="recipe-section-heading" id="fish-salmon"><span class="section-heading-text section-heading-text--reference">Fish: salmon</span></h2>
-    <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=fish">cooking methods &rarr;</a></p>
     {% include food/temp_key.html cookings="hot_oven_or_pan,gentle_oven" %}
     <div class="tc">
       <div class="tc-plot">
@@ -236,7 +235,6 @@ permalink: /food/reference/internal-temperatures/
     </div>
 
     <h2 class="recipe-section-heading" id="fish-other"><span class="section-heading-text section-heading-text--reference">Fish: others</span></h2>
-    <p class="tc-crosslink-line"><a class="tc-crosslink" href="{{ '/food/reference/cooking-methods-and-timings/' | relative_url }}?protein=fish">cooking methods &rarr;</a></p>
     {% include food/temp_key.html cookings="hot_oven_or_pan,gentle_oven" %}
     <div class="tc">
       <div class="tc-plot">
