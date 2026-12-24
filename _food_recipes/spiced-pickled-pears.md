@@ -47,7 +47,7 @@ ingredient_groups:
       item: "fresh bay leaves"
 method:
   - "Sit the cored and halved pears in a bowl of cold water, and add the lemon juice."
-  - "Wash and sterilise a 1.5-litre Kilner jar."
+  - "Wash a 1.5-litre Kilner jar, then heat it at 140°C fan for 20 mins. Simmer the rubber seal in hot water for a few minutes rather than putting it in the oven."
   - "Put everything except the pears in a large saucepan. Stir over a medium heat until the sugar dissolves, then boil for 5 mins."
   - "Drain the pears, then add them to the saucepan and simmer for 10–20 mins, until just tender. Take off the heat."
   - "Lift the pears into the jar with a slotted spoon."

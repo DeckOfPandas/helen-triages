@@ -77,7 +77,8 @@ method_groups:
   - name: "Finish and jar"
     steps:
     - "Once completely cold, stir in the brandy and marmalade."
-    - "Pack into sterilised jars, pressing out any air, and seal."
+    - "Sterilise the jars by baking them for 20 mins at 140°C fan, then let them cool."
+    - "Pack into the cold jars, pressing out any air, and seal."
     - "Leave somewhere cool and dark for at least 2 weeks before using."
 method_short:
   - ""

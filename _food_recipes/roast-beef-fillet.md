@@ -19,8 +19,8 @@ ingredient_groups:
     - item: "a few handfuls of wild rocket leaves"
 method:
   - "Take the fillet out of the fridge at least 30 mins before cooking. Pre-heat the roasting pan at 170–180°C fan."
-  - "Trim any fat or sinew from the fillet and season all over. Sear the beef very quickly for 1½–2 mins on each sides, aiming for an even crust."
-  - "Transfer to the hot roasting pan and roast at 170–180°C fan depending on thickness, about 25 mins, until the middle reads [46–48°C for medium rare](#doneness) and it feels a little springy. Rest for 10 mins."
+  - "Trim any fat or sinew from the fillet and season all over. Sear the beef very quickly for 1½–2 mins on each side, aiming for an even crust."
+  - "Transfer to the hot roasting pan and roast at 170–180°C fan depending on thickness, about 25 mins, until the middle reads [46–48°C for medium rare](#doneness) and it feels a little springy. Rest for 15–20 mins."
   - "Slice thickly and overlap on a serving platter."
 method_short:
   - ""

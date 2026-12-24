@@ -58,6 +58,8 @@ method_short:
 notes:
   - label: "Resting"
     text: "The 45-minute rest is a requirement."
+  - label: "Breast and legs"
+    text: "They want different temperatures, so on a whole bird one of them loses. For both at their best, [joint it and cook the crown and legs separately](../../reference/cooking-methods-and-timings/?protein=turkey)."
 meta:
   made_before: true
   rewritten: true
