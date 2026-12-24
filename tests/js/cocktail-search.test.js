@@ -712,6 +712,13 @@ test('an unaccented query finds an accented drink name', () => {
   assert.strictEqual(S.matchesName('Champs Elysées', 'elysees'), true);
 });
 
+test('a plural finds the drink named in the singular, and marks the singular', () => {
+  assert.strictEqual(S.matchesName('Mint Julep', 'juleps'), true);
+  assert.strictEqual(S.matchesName('Daisy de Santiago', 'daisies'), true);
+  assert.strictEqual(S.matchesName('Ginger Mule', 'gins'), false);
+  assert.deepStrictEqual(S.nameHighlight('Mint Julep', 'juleps'), { start: 5, end: 10 });
+});
+
 test('an empty name query matches everything, rather than nothing', () => {
   assert.strictEqual(S.matchesName('Negroni', ''), true);
 });

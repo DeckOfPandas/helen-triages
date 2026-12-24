@@ -207,3 +207,9 @@ no_article:
   - half an empty lime shell            # brings its own "half an"
   - half an empty passion fruit shell   # brings its own "half an"
   - no garnish                          # never rendered as a step anyway
+
+# Either-or garnishes where a twist is one choice and the other is a different
+# thing. The page prints "Garnish with ..." for these and adds no express
+# step, because one sentence cannot express a twist that may not be there.
+not_expressed:
+  - a whisper of cinnamon or a twist of lime
