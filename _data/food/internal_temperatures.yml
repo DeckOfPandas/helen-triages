@@ -6,6 +6,7 @@
 #   carryover  the rise per way of cooking; the suite holds it to the two above
 #   tender / at_least / best   a single figure, not a doneness spectrum
 #   official   the line its chart draws: all | rolled | us_fish | none
+#   chart_name its chart's name on a recipe page; chart_names, a cut's own
 #   rest       minutes, per way of cooking or per bird; 0 is "carve at once"
 #   chart_anchor   its chart's id on the charts page; chart_anchors, the id of
 #              a cut's own chart (fillet, wellington, rack, loin, tenderloin)
@@ -14,15 +15,17 @@
 # for the maintainer; no page prints them.
 
 # The word beside each bar, and its key entry. Order is the charts' bar order.
+# `finishes`: the out-at is before a last sear or blast, so nothing rests up.
 cookings:
   hot_oven:            {word: hot, key: "Hot oven (160°C fan and up)"}
   hot_oven_or_pan:     {word: hot, key: "Hot oven or pan"}
   pan:                 {word: pan, key: "Pan"}
   low_oven:            {word: low, key: "Low oven (100–140°C fan)"}
   gentle_oven:         {word: gentle, key: "Gentle oven"}
-  low_then_blast:      {word: "low, then blast", key: "Low oven, rest, then a hot blast"}
+  low_then_blast:      {word: "low, then blast", key: "Low oven, rest, then a hot blast", finishes: true}
   low_blast_end:       {word: "low, then blast", key: "Low oven, hot blast at end"}
-  fillet:              {word: fillet, key: "Fillet, seared then oven"}
+  fillet_sear:         {word: sear, key: "Sear, then oven (200°C fan)"}
+  fillet_reverse_sear: {word: reverse sear, key: "Low oven (100–110°C fan), then sear", finishes: true}
   wellington:          {word: Wellington, key: "Wellington"}
   rack:                {word: rack, key: "Rack"}
   loin:                {word: loin, key: "Loin, seared then oven"}
@@ -53,23 +56,27 @@ official_line:
 beef:
   joint:
     chart_anchor: beef-tender-roasting-cuts
-    chart_anchors: {fillet: beef-fillet, wellington: beef-wellington}
+    chart_anchors: {fillet_sear: beef-fillet, fillet_reverse_sear: beef-fillet, wellington: beef-wellington}
+    chart_name: Tender roasting cuts
+    chart_names: {fillet_sear: Fillet, fillet_reverse_sear: Fillet, wellington: Wellington}
     official: rolled
     rests_to: {rare: [50, 52], medium_rare: [54, 57], medium: [60, 63], well_done: [70, null]}
     out_at:
       hot_oven:       {rare: [42, 44], medium_rare: [46, 48], medium: [52, 54], well_done: [62, 64]}
       low_oven:       {rare: [47, 49], medium_rare: [51, 54], medium: [57, 60], well_done: [67, 69]}
       low_then_blast: {rare: [45, 47], medium_rare: [49, 52], medium: [55, 58], well_done: [65, 67]}
-      fillet:         {rare: [45, 47], medium_rare: [49, 52], medium: [55, 58]}
+      fillet_sear:         {rare: [45, 47], medium_rare: [49, 52], medium: [55, 58]}
+      fillet_reverse_sear: {rare: [45, 47], medium_rare: [49, 52], medium: [55, 58]}
       wellington:     {rare: [38, 40], medium_rare: [42, 44], medium: [48, 50]}
-    carryover: {hot_oven: 8, low_oven: 3, low_then_blast: 5, fillet: 5, wellington: 12}
+    carryover: {hot_oven: 8, low_oven: 3, low_then_blast: 5, fillet_sear: 5, fillet_reverse_sear: 5, wellington: 12}
     carryover_note: "A big joint resting 45 minutes or more in a hot-oven roast climbs about 10, not 8. A fillet is thin: measured rises run from 3 to nearly 8 with the oven's heat."
-    rest: {hot_oven: [15, 20], low_oven: [15, 20], low_then_blast: 0, fillet: [15, 20], wellington: [10, 15]}
-    confidence: {rests_to: high, out_at: medium, fillet: medium, wellington: medium}
+    rest: {hot_oven: [15, 20], low_oven: [15, 20], low_then_blast: 0, fillet_sear: [15, 20], wellington: [10, 15]}
+    confidence: {rests_to: high, out_at: medium, fillet_sear: medium, fillet_reverse_sear: medium, wellington: medium}
     sources: [T1, T2, T5, T6, T7, T11, T16, M34, M36, M37, M39, M40]
 
 steak:
   chart_anchor: beef-steak
+  chart_name: Steak
   official: none
   rests_to: {blue: [43, 48], rare: [50, 52], medium_rare: [54, 57], medium: [60, 63], medium_well: [65, 68], well_done: [70, null]}
   out_at:
@@ -83,6 +90,8 @@ lamb:
   joint:
     chart_anchor: lamb
     chart_anchors: {rack: lamb-rack}
+    chart_name: Roasting cuts
+    chart_names: {rack: Rack}
     official: rolled
     rests_to: {rare: [50, 52], medium_rare: [54, 57], medium: [60, 63], well_done: [70, null]}
     out_at:
@@ -100,6 +109,8 @@ venison:
   joint:
     chart_anchor: venison-tender-roasting-cuts
     chart_anchors: {loin: venison-loin, rack: venison-rack}
+    chart_name: Roasting cuts
+    chart_names: {loin: Loin, rack: Rack}
     official: rolled
     rests_to: {rare: [50, 52], medium_rare: [54, 57], medium: [60, 63]}
     out_at:
@@ -118,6 +129,8 @@ pork:
   joint:
     chart_anchor: pork
     chart_anchors: {tenderloin: pork-tenderloin}
+    chart_name: Roasting cuts
+    chart_names: {tenderloin: Tenderloin}
     official: all
     rests_to: {medium: [63, 65], well_done: [73, 75]}
     out_at:
@@ -133,6 +146,7 @@ pork:
 ham:
   gammon:
     chart_anchor: ham-gammon
+    chart_name: Gammon
     official: none
     rests_to: [70, 75]
     out_at:
@@ -146,6 +160,7 @@ ham:
 poultry:
   whole:                      # chicken and turkey: BOTH readings must pass
     chart_anchor: chicken-and-turkey
+    chart_name: Whole bird
     official: all
     breast:
       rests_to: [72, 74]
@@ -161,6 +176,7 @@ poultry:
     sources: [S1, T14, T21, T22]
   crown:                      # chicken, cockerel or turkey, legs off
     chart_anchor: chicken-and-turkey
+    chart_name: Crown
     official: all
     rests_to: [72, 74]
     out_at: {hot_oven: [68, 68], low_oven: [70, 70]}
@@ -170,6 +186,7 @@ poultry:
     sources: [S1, T14, M12]
   breast_held_65:             # chicken or turkey breast, on the bird or a crown
     chart_anchor: chicken-and-turkey
+    chart_name: "Breast, held at 65°C"
     official: all
     rests_to: [66, 68]
     out_at: {hot_oven: [63, 63]}
@@ -180,6 +197,7 @@ poultry:
     sources: [S1, S2]
   chicken_breast:             # a breast on its own
     chart_anchor: chicken-and-turkey
+    chart_name: Breast
     official: all
     rests_to: [72, 72]
     out_at: {hot_oven: [67, 67], low_oven: [69, 69]}
@@ -188,12 +206,14 @@ poultry:
   # Off the bird, higher than whole.leg for tenderness: why we joint (DECISIONS §14).
   chicken_leg:                # thighs, drumsticks, whole legs
     chart_anchor: chicken-and-turkey
+    chart_name: Legs
     official: all
     tender: [80, 90]
     confidence: medium
     sources: [T22]
   whole_duck_or_goose:
     chart_anchor: duck-and-goose
+    chart_name: Whole bird
     official: all
     thigh:
       at_least: 75
@@ -204,6 +224,7 @@ poultry:
     sources: [S1, T23, T24, M7, M8]
   duck_or_goose_crown:        # legs off, breast pink
     chart_anchor: duck-and-goose
+    chart_name: Crown
     official: all
     rests_to: [58, 60]
     out_at: {hot_oven: [55, 55]}
@@ -213,12 +234,14 @@ poultry:
     sources: [M25, M26, M27]
   duck_leg:                   # roast or crispy. Confit and casserole: no temperature
     chart_anchor: duck-and-goose
+    chart_name: Legs
     official: all
     tender: [79, 82]
     confidence: medium
     sources: [T23]
   duck_breast:                # on its own, in a pan
     chart_anchor: duck-breast
+    chart_name: Duck breast
     official: all
     rests_to: {very_pink: [52, 54], deep_pink: [54, 57], blushing_pink: [60, 60], well_done: [72, 74]}
     out_at:
@@ -229,6 +252,7 @@ poultry:
 
 slow_cooked:                  # beef, lamb, pork and venison: one range
   chart_anchor: slow-cooked-cuts
+  chart_name: Slow-cooked cuts
   official: none
   tender: [90, 95]
   still_tough: [60, 80]
@@ -240,6 +264,7 @@ slow_cooked:                  # beef, lamb, pork and venison: one range
 fish:
   salmon:
     chart_anchor: fish-salmon
+    chart_name: Salmon
     official: us_fish
     rests_to: {medium_rare: [49, 52], medium: [53, 57], medium_well: [58, 62], well_done: [63, 65]}
     out_at:
@@ -252,6 +277,7 @@ fish:
     sources: [T1, T15, T17, T19]
   white_fish:                 # the chefs' range
     chart_anchor: fish-other
+    chart_name: White fish
     official: us_fish
     rests_to: [54, 60]
     out_at: {hot_oven_or_pan: [49, 55], gentle_oven: [51, 57]}
@@ -259,6 +285,7 @@ fish:
     sources: [T17]
   swordfish:
     chart_anchor: fish-other
+    chart_name: Swordfish
     official: us_fish
     rests_to: [60, 60]
     out_at: {hot_oven_or_pan: [54, 54]}
@@ -266,6 +293,7 @@ fish:
     sources: [T18]
   monkfish:
     chart_anchor: fish-other
+    chart_name: Monkfish
     official: us_fish
     rests_to: [60, 60]
     out_at: {hot_oven_or_pan: [55, 55]}
@@ -273,6 +301,7 @@ fish:
     sources: [T17]
   tuna:                       # no out-at on purpose: RECORD.md, section 2
     chart_anchor: fish-tuna
+    chart_name: Tuna
     official: us_fish
     rests_to: {rare: [40, 45], medium_rare: [49, 52], medium: [54, 57]}
     out_at: {}

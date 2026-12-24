@@ -66,10 +66,10 @@ permalink: /food/reference/internal-temperatures/
     </div>
 
     <h3 class="ct-group-name" id="beef-fillet"><span class="ct-group-title">Fillet</span></h3>
-    {% include food/temp_key.html cookings="fillet,low_oven" %}
+    {% include food/temp_key.html cookings="fillet_sear,fillet_reverse_sear" %}
     <div class="tc">
       <div class="tc-plot">
-        {% include food/temp_node.html node=t.beef.joint cookings="fillet,low_oven" %}
+        {% include food/temp_node.html node=t.beef.joint cookings="fillet_sear,fillet_reverse_sear" %}
       </div>
       {{ axis }}
     </div>

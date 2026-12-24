@@ -40,6 +40,7 @@ const DISPUTED = { id: 'd', name: 'Disputed', shape: 'disputed', group: 'G' };
 const ALL = [RATE, RATE_WITH_MAX, SEAR, BLAST, TOTAL, RELATIVE, ORPHAN, DISPUTED];
 
 const TEMPS = {
+  cookings: { hot_oven: {}, low_then_blast: { finishes: true }, wellington: {} },
   beef: { joint: {
     rests_to: { rare: [50, 52], medium_rare: [54, 57], well_done: [70, null] },
     out_at: {
@@ -169,7 +170,7 @@ test('a method line says what to take it out at and what it rests to', () => {
     ['out at 67–69°C → rest to 70–75°C']);
 });
 
-test('a blast finishes rather than rests', () => {
+test('a way of cooking the data marks `finishes` finishes rather than rests', () => {
   assert.deepStrictEqual(said(CS.tempLines(TEMPS, 'beef.joint.low_then_blast', 'rare')),
     ['out at 45–47°C → finishes at 50–52°C']);
 });

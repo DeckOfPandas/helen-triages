@@ -29,6 +29,7 @@ All temperatures are °C and all ovens are fan. "Out at" is the reading when it 
 | Steak, 2.5-4 cm, hot pan | 5 | Medium | Steaks on a fierce grill +5.6 and +8.3, measured (T8). Thin steaks 2-3 (T9) |
 | Low oven, rest, then a short blast | 5 in total | Medium | T10, T11 |
 | Venison loin, seared then oven | 5 | Medium | T12 |
+| Beef fillet, low oven then a sear | 5 in total | Medium | Out of the oven at 49, then seared (M39); the low-then-blast rise above |
 | Beef fillet, seared then about 200 fan | 5 | Medium | About +3 in a hot roast (M39); nearly +8 at 246 (T11, M40). Published recipes take it out at 50 (M36) to 52 (M37, M38) |
 | Pork loin or leg, 160-180 fan | 7 | High for loin, medium for leg | +8.6 at 198 fan, measured (T1) |
 | Beef or venison joint, 160 fan and up | 8, resting 15-20 min | Medium | Beef pieces +7.3 at 198 fan, measured (T1). UK guide allows 10-12 over 30-60 min (T2) |
@@ -53,6 +54,7 @@ All temperatures are °C and all ovens are fan. "Out at" is the reading when it 
 | Beef joint, low oven | 47-49 | 51-54 | 57-60 | 67-69 |
 | Beef joint, low + rest + blast | 45-47 | 49-52 | 55-58 | 65-67 |
 | Beef fillet, seared then oven | 45-47 | 49-52 | 55-58 | not advised |
+| Beef fillet, reverse sear (out of the oven, before the sear) | 45-47 | 49-52 | 55-58 | not advised |
 | Beef Wellington | 38-40 | 42-44 | 48-50 | not advised |
 | Steak, 2.5-4 cm | 45-47 | 49-52 | 55-58 | 65+ |
 | Lamb leg, hot oven | 40-42 | 44-47 | 50-53 | 62-64 |
