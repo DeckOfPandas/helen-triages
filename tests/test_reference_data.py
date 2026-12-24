@@ -1090,6 +1090,30 @@ def test_a_cut_with_its_own_chart_is_a_way_of_cooking_its_node_has(internal_temp
     assert not stray, "\n  ".join(stray)
 
 
+def test_every_chart_a_recipe_can_draw_has_a_name(internal_temperatures):
+    """A recipe's chart heading reads "Doneness: <name>" (#1499): the node's
+    `chart_name`, or a cut's own in `chart_names`. A chart with an anchor and
+    no name falls back to a bare "Doneness", silently, and a cut with its own
+    chart would wear its joint's name."""
+    seen, missing = 0, []
+    for path, node in _walk(internal_temperatures):
+        if not node.get("chart_anchor"):
+            continue
+        seen += 1
+        if not str(node.get("chart_name") or "").strip():
+            missing.append(f"{'.'.join(path)}: no chart_name")
+        names = node.get("chart_names") or {}
+        for cooking in node.get("chart_anchors") or {}:
+            if not str(names.get(cooking) or "").strip():
+                missing.append(f"{'.'.join(path)}: chart_names lacks {cooking!r}")
+        for cooking in names:
+            if cooking not in (node.get("chart_anchors") or {}):
+                missing.append(f"{'.'.join(path)}: chart_names names {cooking!r}, "
+                               "which has no chart of its own")
+    assert seen, "no node has a chart_anchor, so this checked nothing"
+    assert not missing, "\n  ".join(missing)
+
+
 def test_every_figure_a_recipe_can_point_at_has_a_chart_anchor(internal_temperatures):
     """Anchors have to be PRESENT, not just valid when present.
 

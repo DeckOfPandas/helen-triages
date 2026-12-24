@@ -6511,9 +6511,17 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **2026-12-24, #1597 — beef fillet has a temperature chart of its own.**
   Asked whether fillet should keep the roasting joints' figures or have its
   own, Helen: *"I think this would be best, yes."* A fillet is thin, so it
-  climbs less on the rest than a big joint: the node is `beef.joint.fillet`,
-  a rise of 5 against the joints' 8, and its chart also draws the low oven,
-  the fillet group's other way of cooking. The evidence is in `RECORD.md`.
+  climbs less on the rest than a big joint: a rise of 5 against the joints'
+  8. Its two bars are the fillet group's two methods, in Helen's labels:
+  "sear", keyed "Sear, then oven", and "reverse sear", keyed "Low oven
+  (100–110°C fan), then sear", because nobody simply roasts a fillet low:
+  *"why simply roast a fillet?"* The evidence is in `RECORD.md`.
+- **2026-12-24, #1499 — a recipe's chart heading names its chart: "Doneness:
+  Wellington", "Doneness: Tender roasting cuts".** Helen: *"I'd like the
+  title of the charts on recipe pages to be more expressive than 'doneness'
+  -- and this would be more reassuring"*, and *"to be consistent with the
+  methods pages"*. The name is the node's `chart_name`, or a cut's own in
+  `chart_names`.
 - **2026-11-05, #1462 E2 — working backwards from a serving time does not come
   back, and its code is gone.** Helen: *"delete all please. That was all a poor
   idea on my part -- this site is not a friend!!!!"* The site says what to
