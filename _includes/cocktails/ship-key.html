@@ -13,7 +13,7 @@
    carry a bar and their `chaos_labels` word; one line under the rows says what
    `open` shows, in Helen's words. The aria-labels are placeholders. {% endcomment %}
 {%- if include.part == "button" -%}
-<button type="button" class="ship-key-open" aria-haspopup="dialog" aria-controls="ship-key" aria-label="ship it? key" hidden>i</button>
+<button type="button" class="ship-key-open" aria-haspopup="dialog" aria-controls="ship-key" aria-label="ship it? key" hidden></button>
 {%- else %}
 {% assign taxonomy = site.data.cocktails.taxonomy %}
 {% assign key_bands = "good,middle,chaos" | split: "," %}

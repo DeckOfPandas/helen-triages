@@ -37,6 +37,9 @@
   text-transform: lowercase;
   cursor: pointer;
 
+  // Trimmed to the letter's own height, so the ring centres the ink.
+  &::before { content: 'i'; text-box: trim-both cap alphabetic; }
+
   &:hover,
   &:focus-visible { color: $color-wicked-woowoo; }
 }
