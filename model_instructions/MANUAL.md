@@ -5375,6 +5375,13 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   methods. The doneness buttons are only the levels the chosen animal's
   methods reach, none for an animal with none; the choice survives a change
   of animal where the new one has the level.
+- **Each cut group** is its heading (the name, then the small line of cuts
+  after the " — " in its `group`), then its sentence where the protein's
+  `group_notes` has one for that name, then the doneness buttons again where
+  the group's own rows answer to them (`.ct-group-doneness`), then its
+  blocks. A level pressed in a group or at the top redraws every control,
+  and focus goes back to the same level where it was pressed. Beef's Fillet
+  and Wellington are groups of their own, timed as totals.
 - Each method block's left column is the outcome as its title (punched,
   uppercase, violet), the method's name, then the oven stages. The right
   column is one line per temperature instruction, the figure to act on bold

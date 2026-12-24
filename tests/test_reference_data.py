@@ -632,6 +632,23 @@ def test_every_method_belongs_to_a_declared_group(cooking_methods):
     assert not orphans, "\n  ".join(orphans)
 
 
+def test_every_group_note_names_a_group_of_its_own_protein(cooking_methods):
+    """`group_notes` is keyed by a group's name as its rows write it, and
+    cook-timer.js prints the sentence under that heading. A key that matches
+    no row's `group` prints nowhere, silently."""
+    seen, stray = 0, []
+    for protein, node in cooking_methods.items():
+        groups = {m.get("group") for m in node["methods"]}
+        for name, sentence in (node.get("group_notes") or {}).items():
+            seen += 1
+            if name not in groups:
+                stray.append(f"{protein}: group_notes names {name!r}, which no row has")
+            if not str(sentence).strip().endswith("."):
+                stray.append(f"{protein}: the note under {name!r} is not a sentence")
+    assert seen, "no protein has a `group_notes`, so this checked nothing"
+    assert not stray, "\n  ".join(stray)
+
+
 def test_prose_blocks_survived_the_move_to_the_archive():
     """The archive's prose blocks and sources notes must not quietly shrink.
 

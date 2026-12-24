@@ -983,6 +983,9 @@ argument and the rules each field is read by.
 - 2026-10-10 · §14 · a method block reads outcome first, then the method's name in small grey Courier, then the oven stages in Plex Mono; the time stays alone on the right.
 - 2026-10-10 · §14 · the oven setting is a list of short stage lines in the data, and method rows have real air between them.
 - undated · §14 · #244 · Undated, #244 — the timings page answers "how long does this take", not "what time do I put it in".
+- 2026-12-23 · §14 · #1597 · on the methods page beef fillet and Wellington are two groups of their own, and fillet is out of the tender roasting cuts' name.
+- 2026-12-24 · §14 · #1597 · under FILLET the page says "Cooking time doesn't really vary with weight, so always cook to temperature."
+- 2026-12-24 · §14 · #1597 · the doneness buttons are drawn again under each group heading whose rows answer to them.
 - 2026-11-05 · §14 · #1462 · E2 — working backwards from a serving time does not come back, and its code is gone.
 - 2026-12-21 · §14 · a cooking time on the timings page rounds to five minutes, and under 30 minutes to the minute.
 - undated · §14 · #412 · Undated, #412 — fish and shellfish is an entry in the timings dropdown that replaces the calculator with a static section.

@@ -6492,6 +6492,27 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   user."* All four went. The long explanation at its foot of why some rows
   decline went as well: *"the whole bottom section can go, other than see
   also."*
+- **2026-12-23, #1597 — on the methods page beef fillet and Wellington are two
+  groups of their own, and fillet is out of the tender roasting cuts' name.**
+  Helen chose two groups, not one. Her reasons: a bare fillet and a Wellington
+  come out at far-apart temperatures, and side by side someone could take the
+  wrong number; a Wellington is timed per parcel and a fillet as a total; and
+  the temperatures page already gives Wellington its own chart.
+- **2026-12-24, #1597 — under FILLET the page says "Cooking time doesn't
+  really vary with weight, so always cook to temperature."** Helen's sentence,
+  shown as a sentence and not as the small line that lists a group's cuts.
+  Of the first wording, that thickness sets the time: *"we say time varies
+  with thickness, then don't capture thickness -- this is fine, because in
+  real life the sizes are similar."* The fillet rows are totals, so the weight
+  box does not move them. `group_notes` in `cooking_methods.yml`.
+- **2026-12-24, #1597 — the doneness buttons are drawn again under each group
+  heading whose rows answer to them.** Helen: *"the beef list is now long
+  (hurrah), so as a user I might appreciate a reminder that I've chosen 'rare'
+  at the top, or the repeated option to choose doneness every section."* Shown
+  three candidates, she chose the buttons in each section over a label on each
+  heading and a bar that follows the scroll: *"The pills in option 1 aren't in
+  sightline, and option 3 is annoying!"* A braise's group has none, because
+  doneness changes nothing in it.
 - **2026-11-05, #1462 E2 — working backwards from a serving time does not come
   back, and its code is gone.** Helen: *"delete all please. That was all a poor
   idea on my part -- this site is not a friend!!!!"* The site says what to
