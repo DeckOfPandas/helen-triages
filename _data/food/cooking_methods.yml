@@ -735,7 +735,7 @@ beef:
     name: Standard constant roast
     shape: by_doneness
     timing: ~40 min/kg + 20 min for rare, ~50 min/kg + 25 min for medium
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Roasting joints — rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: None
     outcome: Reliable default
@@ -762,7 +762,7 @@ beef:
     name: High-heat sear, then reduce
     shape: by_doneness
     timing: ~33 min/kg (rare) to 44 min/kg (medium), after a 20 min sear
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Roasting joints — rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: One step down
     outcome: Crusted outside
@@ -791,7 +791,7 @@ beef:
     name: Low-temp roast (reverse method)
     shape: rate
     timing: ~55–75 min/kg (moderate confidence — see note)
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Roasting joints — rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: None
     outcome: Evenest colour throughout
@@ -807,7 +807,7 @@ beef:
     name: Low-temp roast, rest, then hot blast
     shape: rate
     timing: ~55–75 min/kg, then rest and blast
-    group: Tender roasting cuts — rib roast, ribeye roast, round/topside, sirloin roast
+    group: Roasting joints — rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: One step up at the end
     outcome: Even, with a crust

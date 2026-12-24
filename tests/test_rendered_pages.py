@@ -278,7 +278,7 @@ def test_a_recipes_chart_heading_names_its_chart(site):
     name of the cut the recipe's ref ends in, else its node's."""
     names = {
         "/food/recipes/gordon-ramsays-two-half-wellingtons/": "Doneness: Wellington",
-        "/food/recipes/stuffed-rib-of-beef/": "Doneness: Tender roasting cuts",
+        "/food/recipes/stuffed-rib-of-beef/": "Doneness: Roasting joints",
         "/food/recipes/roast-beef-fillet/": "Doneness: Fillet",
     }
     for url, want in names.items():

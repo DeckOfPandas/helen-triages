@@ -57,7 +57,7 @@ beef:
   joint:
     chart_anchor: beef-tender-roasting-cuts
     chart_anchors: {fillet_sear: beef-fillet, fillet_reverse_sear: beef-fillet, wellington: beef-wellington}
-    chart_name: Tender roasting cuts
+    chart_name: Roasting joints
     chart_names: {fillet_sear: Fillet, fillet_reverse_sear: Fillet, wellington: Wellington}
     official: rolled
     rests_to: {rare: [50, 52], medium_rare: [54, 57], medium: [60, 63], well_done: [70, null]}

@@ -6488,7 +6488,7 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   decline went as well: *"the whole bottom section can go, other than see
   also."*
 - **2026-12-23, #1597 — on the methods page beef fillet and Wellington are two
-  groups of their own, and fillet is out of the tender roasting cuts' name.**
+  groups of their own, and fillet is out of the roasting joints' name.**
   Helen chose two groups, not one. Her reasons: a bare fillet and a Wellington
   come out at far-apart temperatures, and side by side someone could take the
   wrong number; a Wellington is timed per parcel and a fillet as a total; and
@@ -6517,11 +6517,13 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   (100–110°C fan), then sear", because nobody simply roasts a fillet low:
   *"why simply roast a fillet?"* The evidence is in `RECORD.md`.
 - **2026-12-24, #1499 — a recipe's chart heading names its chart: "Doneness:
-  Wellington", "Doneness: Tender roasting cuts".** Helen: *"I'd like the
-  title of the charts on recipe pages to be more expressive than 'doneness'
-  -- and this would be more reassuring"*, and *"to be consistent with the
-  methods pages"*. The name is the node's `chart_name`, or a cut's own in
-  `chart_names`.
+  Wellington", "Doneness: Roasting joints".** Helen: *"I'd like the title of
+  the charts on recipe pages to be more expressive than 'doneness' -- and
+  this would be more reassuring"*, and *"to be consistent with the methods
+  pages"*. The name is the node's `chart_name`, or a cut's own in
+  `chart_names`. Beef's big joints are "Roasting joints" on the methods
+  page, the temperatures page and the recipe heading alike: *"Let's use
+  'roasting joints' for both headers please."*
 - **2026-11-05, #1462 E2 — working backwards from a serving time does not come
   back, and its code is gone.** Helen: *"delete all please. That was all a poor
   idea on my part -- this site is not a friend!!!!"* The site says what to
