@@ -341,14 +341,16 @@ layout: default
      a one-step build. {% endcomment %}
   {% comment %} A citrus twist adds the last step, and no drink writes it. The
      garnish must match a twist declared in garnish.yml (a coin is not a twist);
-     an undeclared spelling gets no step. "(discarded)" picks the discard form,
-     and a kept twist wins where a drink carries both. MANUAL §9.12. {% endcomment %}
+     an undeclared spelling gets no step, and neither does an either-or in its
+     `not_expressed`, which the garnish step prints instead. "(discarded)"
+     picks the discard form, and a kept twist wins where a drink carries both.
+     MANUAL §9.12. {% endcomment %}
   {% assign declared_twists = "" %}
   {% for group in site.data.cocktails.garnish.canonical %}
     {% for declared in group[1] %}
-      {% if declared contains "twist" %}
+      {% if declared contains "twist" %}{% unless site.data.cocktails.garnish.not_expressed contains declared %}
         {% capture declared_twists %}{{ declared_twists }}|{{ declared }}|{% endcapture %}
-      {% endif %}
+      {% endunless %}{% endif %}
     {% endfor %}
   {% endfor %}
   {% assign twist_step = "" %}

@@ -16,6 +16,10 @@
 (function (root) {
   'use strict';
 
+  var LV = (typeof module !== 'undefined' && module.exports)
+    ? require('./list-view.js')
+    : root.HTF.listView;
+
   // The filter kinds this grammar knows; parseQuery always returns a key for
   // each. The list is shared by both sites: each index reads only the keys it
   // has buttons for. `ing` (HAS TO HAVE) and `out` (LEAVE OUT) are read by
@@ -360,7 +364,7 @@
     if (s.star && (r.star || '') !== s.star
         && (r.starAlso || []).indexOf(s.star) === -1) return false;
 
-    if (s.nameQuery && String(r.titleFolded || '').indexOf(s.nameQuery) === -1) return false;
+    if (s.nameQuery && LV.titleNeedle(String(r.titleFolded || ''), s.nameQuery) === null) return false;
 
     // `row.shortlisted` is the caller's answer from HTF.shortlist, not a data-
     // attribute: the build cannot know what is in this browser's localStorage.

@@ -362,14 +362,17 @@ document.addEventListener('DOMContentLoaded', function () {
       // Composed first: a decomposed é is two characters and its accent alone
       // folds to nothing. NFC looks the same on screen.
       original = original.normalize('NFC');
-      var idx = foldInPlace(original).indexOf(state.nameQuery);
+      // What matched is marked: "cookies" marks the "cookie" of a title.
+      var foldedTitle = foldInPlace(original);
+      var wanted = HTF.listView.titleNeedle(foldedTitle, state.nameQuery);
+      var idx = wanted === null ? -1 : foldedTitle.indexOf(wanted);
       if (idx === -1) {
         a.textContent = original;
         return;
       }
       var before = original.slice(0, idx);
-      var hit = original.slice(idx, idx + state.nameQuery.length);
-      var after = original.slice(idx + state.nameQuery.length);
+      var hit = original.slice(idx, idx + wanted.length);
+      var after = original.slice(idx + wanted.length);
       a.innerHTML = HTF.escapeHtml(before) +
         '<mark class="title-hit"><span class="tag-shape" aria-hidden="true"></span>' + HTF.escapeHtml(hit) + '</mark>' +
         HTF.escapeHtml(after);

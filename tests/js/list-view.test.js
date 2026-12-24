@@ -90,3 +90,41 @@ test('titleMatchTier: no match anywhere is tier 0', () => {
 test('titleMatchTier: an empty query is always tier 0', () => {
   assert.strictEqual(RL.titleMatchTier('Chicken Fajitas', '', identityFold), 0);
 });
+
+test('singularsOf: the singulars a plural might have, likeliest first', () => {
+  assert.deepStrictEqual(RL.singularsOf('cookies'), ['cookie', 'cooky']);
+  assert.deepStrictEqual(RL.singularsOf('berries'), ['berrie', 'berry']);
+  assert.deepStrictEqual(RL.singularsOf('tomatoes'), ['tomato', 'tomatoe']);
+  assert.deepStrictEqual(RL.singularsOf('peas'), ['pea']);
+  assert.deepStrictEqual(RL.singularsOf('pies'), ['pie']);
+});
+
+test('singularsOf: a short word, a singular and a word ending "ss" have none', () => {
+  assert.deepStrictEqual(RL.singularsOf('as'), []);
+  assert.deepStrictEqual(RL.singularsOf('cookie'), []);
+  assert.deepStrictEqual(RL.singularsOf('swiss'), []);
+});
+
+test('titleNeedle: a plural query finds its singular as a whole word', () => {
+  assert.strictEqual(RL.titleNeedle('chocolate chip cookie bars', 'cookies'), 'cookie');
+  assert.strictEqual(RL.titleNeedle('giant cookie', 'cookies'), 'cookie');
+  assert.strictEqual(RL.titleNeedle('blackberry fool', 'blackberries'), 'blackberry');
+  assert.strictEqual(RL.titleNeedle('chocolate chip cookie bars', 'chip cookies'), 'chip cookie');
+});
+
+test('titleNeedle: the query itself wins when the title holds it', () => {
+  assert.strictEqual(RL.titleNeedle('oat cookies', 'cookies'), 'cookies');
+  assert.strictEqual(RL.titleNeedle('oat cookies', 'ook'), 'ook');
+});
+
+test('titleNeedle: a singular never matches the start of a longer word', () => {
+  assert.strictEqual(RL.titleNeedle('peach melba', 'peas'), null);
+  assert.strictEqual(RL.titleNeedle('pea and mint soup', 'peas'), 'pea');
+  assert.strictEqual(RL.titleNeedle('lamb tagine', 'cookies'), null);
+});
+
+test('titleMatchTier: a plural query takes the tier of the singular it found', () => {
+  assert.strictEqual(RL.titleMatchTier('Cookie Dough', 'cookies', identityFold), 1);
+  assert.strictEqual(RL.titleMatchTier('Giant Cookie', 'cookies', identityFold), 2);
+  assert.strictEqual(RL.titleMatchTier('Peach Melba', 'peas', identityFold), 0);
+});
