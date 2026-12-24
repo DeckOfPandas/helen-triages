@@ -62,8 +62,6 @@ canonical:
     - "lemon wheel"
     - "lemon slice"
     - "orange slice"
-    # Maker's choice, one string.
-    - "orange slice or orange twist"
     - "orange wheel"
     - "grapefruit crescents"
     - "citrus wheel"
