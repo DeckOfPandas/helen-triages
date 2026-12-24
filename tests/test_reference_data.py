@@ -619,8 +619,8 @@ def test_every_method_belongs_to_a_declared_group(cooking_methods):
     uses.
     """
     headings = _archive_group_headings()
-    assert len(headings) == 19, (
-        f"expected 19 group headings in the archive, found {len(headings)}"
+    assert len(headings) == 21, (
+        f"expected 21 group headings in the archive, found {len(headings)}"
     )
     declared = set(headings)
     orphans = []
@@ -671,8 +671,8 @@ def test_the_data_file_is_not_empty(cooking_methods):
         f"{sorted(cooking_methods)}"
     )
     total = sum(len(node["methods"]) for node in cooking_methods.values())
-    assert total == 82, (
-        f"expected 82 methods, found {total}: the rows the temperature "
+    assert total == 84, (
+        f"expected 84 methods, found {total}: the rows the temperature "
         f"research settled (model_instructions/RECORD.md), a jointed row per "
         f"whole bird, and a row per crown"
     )
