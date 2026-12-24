@@ -567,10 +567,10 @@ lemon spiral or mint bouquet ·
 orange peel over the rim (cut to look like a beak)
 
 **Citrus cut:** lime wedge · lime wedge on rim · orange wedge · lime wheel ·
-lime wheel or wedge · lemon wheel · lemon slice · orange slice ·
-orange slice or orange twist · orange wheel · grapefruit crescents ·
-citrus wheel · dehydrated lime slice wheel · half an empty lime shell ·
-grapefruit wedge · dehydrated blood orange slice wheel ·
+lime wheel or wedge · lemon wheel · lemon slice · orange slice · orange wheel ·
+grapefruit crescents · citrus wheel · dehydrated lime slice wheel ·
+half an empty lime shell · grapefruit wedge ·
+dehydrated blood orange slice wheel ·
 lemon wheel and skewered maraschino cherry (like a sail)
 
 **Fruit:** pineapple wedge ·
