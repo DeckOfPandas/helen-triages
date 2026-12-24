@@ -5386,7 +5386,8 @@ the two sites, which is why the footer links are the only way in.
   chicken or turkey breast spans the off-bird and held routes, "Poultry
   legs, on their own" chicken's and duck's.
 - There is no hover text, no note under a chart and no asterisk.
-- The contents list is a row of one-word chips that wraps and sticks.
+- The contents list is a row of short chips that wraps and sticks; all are
+  one word but "Ham or gammon", whose section draws gammon's chart first.
 - Each meat section links into the calculator with `?protein=`. The fish
   sections link nowhere: the methods page has no fish, and an old
   `?protein=fish` link opens it at its first protein.
