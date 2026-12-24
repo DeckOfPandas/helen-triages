@@ -9,13 +9,13 @@
       <label class="visually-hidden" for="shortlist-picker-name">name a new list</label>
       <input type="text" id="shortlist-picker-name" class="shortlists-name-input shortlist-picker-name" maxlength="40"
              placeholder="name a new list" autocomplete="off" spellcheck="false">
-      <button type="submit" class="shortlists-add">add</button>
+      <button type="submit" class="quiet-action">add</button>
     </form>
-    <a class="shortlists-link shortlist-picker-see" href="{{ '/food/shortlists/' | relative_url }}">all shortlists</a>
+    <a class="quiet-action quiet-action--pink shortlist-picker-see" href="{{ '/food/shortlists/' | relative_url }}">all shortlists<span aria-hidden="true">&nbsp;&rarr;</span></a>
   </div>
 </template>
 <template id="shortlists-header-template">
-  <a class="site-nav-icon-link site-shortlists-link" href="{{ '/food/shortlists/' | relative_url }}" data-shortlists-header></a>
+  <a class="site-nav-icon-link site-about-link site-shortlists-link" href="{{ '/food/shortlists/' | relative_url }}" data-shortlists-header></a>
 </template>
 <p class="visually-hidden" aria-live="polite" data-shortlist-live
    data-index-url="{{ '/food/' | relative_url }}" data-shortlists-url="{{ '/food/shortlists/' | relative_url }}"></p>

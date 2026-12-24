@@ -238,3 +238,102 @@ def test_every_food_shortlist_button_says_what_it_is_and_where_it_starts(source)
                 f"{source}'s shortlist button has no {attribute}: the picker needs the "
                 "recipe's key, its name and the portions it starts at, and the button "
                 "ships hidden until the script that works it has run")
+
+
+# --- the look: the site's own components and tokens (#1603) ------------------
+
+STYLES = [ROOT / "_sass/food/_shortlists-page.scss", ROOT / "_sass/food/_shortlist-picker.scss"]
+
+
+def _declarations(path):
+    """(line number, property, value) for each declaration, comments dropped."""
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        match = re.match(r"\s*([a-z-]+):\s*([^;{]+);", re.sub(r"//.*", "", line))
+        if match:
+            yield n, match.group(1), match.group(2).strip()
+
+
+def test_the_shortlists_page_has_one_title_and_it_is_a_recipes():
+    js = PAGE_JS.read_text(encoding="utf-8")
+    assert js.count("<h1") == 1, (
+        f"shortlists-page.js writes <h1 in {js.count('<h1')} places: every view's title "
+        "comes from titleHtml(), so a page never has two h1s or none")
+    title = re.search(r"function titleHtml\(.*?\n  \}", js, re.S)
+    assert title and "recipe-title" in title.group(0) and "recipe-main-title" in title.group(0) \
+        and "recipe-title-text" in title.group(0), (
+        "the page's title is the recipe page's title component (.recipe-title > "
+        ".recipe-main-title > .recipe-title-text), not a heading style of its own")
+    for path in (PAGE, MENU):
+        outside = re.sub(r"<noscript>.*?</noscript>", "", path.read_text(encoding="utf-8"), flags=re.S)
+        assert outside.count("<h1") <= 1, f"{path.name} has more than one <h1 outside its no-script line"
+    assert "<h1" not in re.sub(r"<noscript>.*?</noscript>", "", PAGE.read_text(encoding="utf-8"), flags=re.S), (
+        "food/shortlists.html must leave the h1 to shortlists-page.js: a second one in the markup makes two")
+
+
+def test_the_header_link_is_the_about_link_in_everything_but_its_place():
+    assert re.search(r'<a class="site-nav-icon-link site-about-link site-shortlists-link"', PICKER.read_text(encoding="utf-8")), (
+        "SHORTLISTS (n) must carry `??`'s own classes, so the two cannot be styled apart")
+    scss = (ROOT / "_sass/food/_shortlist.scss").read_text(encoding="utf-8")
+    rule = re.search(r"\n\.site-shortlists-link \{(.*?)\n\}", scss, re.S)
+    assert rule, "found no .site-shortlists-link rule in _sass/food/_shortlist.scss: the scan is reading the wrong place"
+    properties = re.findall(r"^\s*([a-z-]+):", re.sub(r"//.*", "", rule.group(1)), re.M)
+    assert set(properties) <= {"margin-left", "display"}, (
+        "the header link takes its look from `??` (shared/_layout.scss); its own rule may only "
+        f"place it, but it declares {sorted(set(properties) - {'margin-left', 'display'})}")
+
+
+@pytest.mark.parametrize("path", STYLES, ids=lambda p: p.name)
+def test_the_shortlists_styles_name_no_colour_of_their_own(path):
+    offenders = [f"{path.name}:{n}: {prop}: {value}" for n, prop, value in _declarations(path)
+                 if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(rgb|hsl)a?\(\s*\d|color\.(mix|adjust|scale)|lightness\.shift", value)]
+    assert not offenders, (
+        "every colour on the shortlists page is one of the palette's, by name; these mix or "
+        f"spell out one of their own: {offenders}")
+
+
+@pytest.mark.parametrize("path", STYLES, ids=lambda p: p.name)
+def test_every_shortlists_font_size_is_one_the_site_already_uses(path):
+    elsewhere = set()
+    for other in (ROOT / "_sass").rglob("*.scss"):
+        if other not in STYLES:
+            elsewhere.update(value for _, prop, value in _declarations(other) if prop == "font-size")
+    sizes = [(n, value) for n, prop, value in _declarations(path) if prop == "font-size"]
+    assert sizes, f"found no font-size in {path.name}: the scan is reading the wrong place"
+    offenders = [f"{path.name}:{n}: font-size: {value}" for n, value in sizes
+                 if not value.startswith("$") and value not in elsewhere]
+    assert not offenders, (
+        "a font size here must be a token or a size some other stylesheet already sets, "
+        f"so the page adds no near-duplicate: {offenders}")
+
+
+@pytest.mark.parametrize("path", STYLES, ids=lambda p: p.name)
+def test_nothing_on_the_shortlists_page_is_underlined(path):
+    offenders = [f"{path.name}:{n}" for n, prop, value in _declarations(path)
+                 if prop.startswith("text-decoration") and "underline" in value]
+    assert not offenders, f"an action here is a .quiet-action, which has no underline; underlined at {offenders}"
+
+
+def test_every_button_the_page_draws_is_a_known_control():
+    known = {"quiet-action", "recipe-scale-step", "btn-tag", "reorder-grip", "shortlists-cross",
+             "shortlists-list-link", "shortlists-menu-name", "shortlists-group-name", "shopping-list-untick"}
+    sources = {p.name: p.read_text(encoding="utf-8") for p in (PAGE_JS, PAGE, MENU, PICKER)}
+    found, offenders = 0, []
+    for name, text in sources.items():
+        for tag in re.findall(r"<button\b[^>]*", text):
+            found += 1
+            classes = set(re.findall(r"[\w-]+", (re.search(r'class="([^"]*)', tag) or [None, ""])[1]))
+            if not classes & known:
+                offenders.append(f"{name}: {tag[:90]}")
+    assert found >= 12, "found fewer buttons than the page has: the scan is reading the wrong files"
+    assert not offenders, (
+        "a button on the shortlists page is the site's quiet action, scaler step or chip, or one "
+        f"of the page's few drawn controls; these are none of them: {offenders}")
+
+
+def test_the_cook_and_menu_boxes_are_one_box_on_the_page_and_in_the_picker():
+    includes = {path.name: re.findall(r"@include shopping-tick\(([^)]*)\)", path.read_text(encoding="utf-8"))
+                for path in STYLES}
+    assert all(len(found) == 1 for found in includes.values()), (
+        f"each stylesheet draws its tick boxes with one shopping-tick include; found {includes}")
+    assert len({found[0] for found in includes.values()}) == 1, (
+        f"the page's boxes and the picker's must take the same colours, or the two drift: {includes}")

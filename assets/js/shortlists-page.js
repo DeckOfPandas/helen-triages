@@ -27,7 +27,8 @@
   var indexUrl = root.getAttribute('data-index-url') || '';
   var menuUrl = root.getAttribute('data-menu-url') || '';
   var CUPBOARD = 'check the cupboard';
-  var SEP = '<span class="shortlists-sep" aria-hidden="true">·</span>';
+  var SEP = '<span class="page-print-sep" aria-hidden="true">·</span>';
+  var ARROW = '<span aria-hidden="true">&nbsp;→</span>';
 
   // What is being typed, asked or moved: this visit's, never stored.
   var ui = { edit: '', confirm: false, move: null, problem: '', said: '' };
@@ -42,12 +43,13 @@
   }
 
   // A button of the page: `act` is what it does, the rest its `data-` values.
-  function act(name, data, label, more) {
+  function act(name, data, label, more, pink) {
     var map = { 'data-act': name };
     var fk = name;
     Object.keys(data || {}).forEach(function (key) { map['data-' + key] = data[key]; fk += '|' + data[key]; });
     map['data-fk'] = fk;
-    return '<button type="button" class="shortlists-text-button"' + attrs(map) + (more || '') + '>' + label + '</button>';
+    return '<button type="button" class="quiet-action' + (pink ? ' quiet-action--pink' : '') + '"' + attrs(map) +
+      (more || '') + '>' + label + '</button>';
   }
 
   // --- a link from before this page ------------------------------------------
@@ -129,7 +131,7 @@
   function priceHtml(slug, portions) {
     if (!costsOn()) return '';
     var text = money(site.cost(slug, portions));
-    return text ? '<span class="shortlists-money">' + esc(text) + '</span>' : '';
+    return text ? '<span class="shopping-list-price">' + esc(text) + '</span>' : '';
   }
 
   // --- small builders --------------------------------------------------------
@@ -139,13 +141,24 @@
       '<label class="visually-hidden" for="shortlists-new-' + id + '">name a new list</label>' +
       '<input type="text" id="shortlists-new-' + id + '" class="shortlists-name-input" maxlength="' + lists.NAME_MAX +
       '" placeholder="name a new list" autocomplete="off" data-fk="new|' + id + '">' +
-      '<button type="submit" class="shortlists-add">add</button></form>';
+      '<button type="submit" class="quiet-action">add</button></form>';
   }
 
   function tickBox(word, map, checked, label, hide) {
     return '<label class="shortlists-tick"' + (hide ? ' style="visibility:hidden"' : '') + '>' +
       '<input type="checkbox"' + attrs(map) + (checked ? ' checked' : '') + (hide ? ' disabled' : '') +
       ' aria-label="' + esc(label) + '">' + word + '</label>';
+  }
+
+  // The page's one title, in the recipe page's lettering. While a name is
+  // being typed over it stays for a screen reader only.
+  function titleHtml(text, more, unseen) {
+    return '<div class="recipe-title shortlists-title' + (unseen ? ' visually-hidden' : '') + '"><h1 class="recipe-main-title"' +
+      (more || '') + '><span class="recipe-title-text" data-last-line-rule="skip" data-title>' + esc(text) + '</span></h1></div>';
+  }
+
+  function fact(text) {
+    return '<span class="shortlists-fact">' + esc(text) + '</span>';
   }
 
   function browseLink() {
@@ -164,55 +177,56 @@
         '<button type="button" class="shortlists-list-link" data-act="open" data-list="' + esc(name) + '" data-fk="open|' + esc(name) + '"' +
         (open && open.name === name ? ' aria-current="true"' : '') + '>' +
         '<span class="shortlists-list-name">' + esc(name) + '</span>' +
-        '<span class="shortlists-list-meta">' + esc(V.railText(list, site.known)) + '</span></button>' +
+        '<span class="shortlists-list-meta shortlists-fact">' + esc(V.railText(list, site.known)) + '</span></button>' +
         tickBox('menu', { 'data-chg': 'on-menu', 'data-list': name, 'data-fk': 'menu|' + name }, list.on_menu,
           'put ' + name + ' on the menu') + '</li>';
     }).join('');
-    return '<h1 class="shortlists-rail-title"><span class="shortlists-marked">Shortlists</span></h1>' +
-      '<ol class="shortlists-lists" data-sort="lists">' + rows + '</ol>' + newListForm('rail');
+    return '<ol class="shortlists-lists" data-sort="lists">' + rows + '</ol>' + newListForm('rail');
   }
 
   // --- the open list, in the middle ------------------------------------------
 
   function headHtml(list) {
     var name = ui.edit === 'list'
-      ? '<form data-form="rename"><label class="visually-hidden" for="shortlists-rename">list name</label>' +
-        '<input type="text" id="shortlists-rename" class="shortlists-name-input shortlists-edit" data-edit maxlength="' +
+      ? titleHtml(list.name, '', true) +
+        '<form class="shortlists-new" data-form="rename"><label class="visually-hidden" for="shortlists-rename">list name</label>' +
+        '<input type="text" id="shortlists-rename" class="shortlists-name-input" data-edit maxlength="' +
         lists.NAME_MAX + '" value="' + esc(list.name) + '" autocomplete="off"></form>'
-      : '<h2 class="shortlists-heading"><span class="shortlists-marked">' + esc(list.name) + '</span></h2>';
+      : titleHtml(list.name);
     var problem = ui.problem ? '<p class="shortlists-name-problem" role="status">' + esc(ui.problem) + '</p>' : '';
     var confirm = ui.confirm
       ? '<div class="shortlists-confirm" role="alertdialog" aria-label="delete list"><span>' + esc(V.deleteQuestion(list)) +
-        '</span><span>' + act('delete-yes', {}, 'delete') + SEP + act('delete-no', {}, 'keep') + '</span></div>'
+        '</span><span class="shortlists-acts">' + act('delete-yes', {}, 'delete') + SEP + act('delete-no', {}, 'keep') + '</span></div>'
       : '';
     var moving = !!ui.move;
     return '<div class="shortlists-head">' + name + problem +
       '<p class="shortlists-acts">' + act('rename', {}, 'rename') + SEP + act('delete', {}, 'delete') + SEP +
       act('move', {}, moving ? 'done moving' : 'move recipes', ' aria-pressed="' + moving + '"') + costsButton() + '</p>' +
-      confirm + '<p class="shortlists-count">' + esc(V.countText(list, site.known)) + '</p>' +
+      confirm + '<p class="shortlists-count shortlists-fact">' + esc(V.countText(list, site.known)) + '</p>' +
       (moving ? moveBarHtml(list) : '') + '</div>';
   }
 
   function moveBarHtml(list) {
     var n = ui.move.picks.length;
     var others = lists.all().filter(function (other) { return other.name !== list.name; });
-    return '<div class="shortlists-movebar" role="group" aria-label="move recipes"><p>' + esc(V.moveText(n)) + '</p>' +
+    return '<div class="shortlists-movebar" role="group" aria-label="move recipes"><p class="shortlists-fact">' + esc(V.moveText(n)) + '</p>' +
       '<div class="shortlists-targets">' + others.map(function (other) {
-        return '<button type="button" class="shortlists-target" data-act="move-to" data-list="' + esc(other.name) +
-          '" data-fk="move-to|' + esc(other.name) + '"' + (n ? '' : ' aria-disabled="true"') + '>' + esc(other.name) + '</button>';
+        return '<button type="button" class="btn-tag" data-act="move-to" data-list="' + esc(other.name) +
+          '" data-fk="move-to|' + esc(other.name) + '"' + (n ? '' : ' aria-disabled="true"') + '>' +
+          '<span class="tag-shape" aria-hidden="true"></span>' + esc(other.name) + '</button>';
       }).join('') + '</div>' + newListForm('move', ' data-move="1"') + '</div>';
   }
 
   function stepperHtml(listName, r, n) {
     var title = site.title(r.slug);
     var one = site.unitWord(r.slug, 1);
-    return '<span class="shortlists-stepper">' +
-      '<button type="button" class="shortlists-step" data-act="less" data-list="' + esc(listName) + '" data-slug="' + esc(r.slug) +
+    return '<span class="recipe-scale-controls shortlists-stepper">' +
+      '<button type="button" class="recipe-scale-step" data-act="less" data-list="' + esc(listName) + '" data-slug="' + esc(r.slug) +
       '" data-fk="less|' + esc(listName + '|' + r.slug) + '" aria-label="' + esc('one fewer ' + one + ' of ' + title) + '"' +
       (site.step(r.slug, n, -1) === n ? ' disabled' : '') + '>−</button>' +
-      '<b class="shortlists-step-n">' + (n === 0.5 ? '½' : n) + '</b>' +
-      '<span class="shortlists-step-unit">' + esc(site.unitWord(r.slug, n)) + '</span>' +
-      '<button type="button" class="shortlists-step" data-act="more" data-list="' + esc(listName) + '" data-slug="' + esc(r.slug) +
+      '<span class="recipe-scale"><span class="shortlists-step-n">' + (n === 0.5 ? '½' : n) + '</span> ' +
+      '<span class="recipe-scale-word">' + esc(site.unitWord(r.slug, n)) + '</span></span>' +
+      '<button type="button" class="recipe-scale-step" data-act="more" data-list="' + esc(listName) + '" data-slug="' + esc(r.slug) +
       '" data-fk="more|' + esc(listName + '|' + r.slug) + '" aria-label="' + esc('one more ' + one + ' of ' + title) + '"' +
       (site.step(r.slug, n, 1) === n ? ' disabled' : '') + '>+</button></span>';
   }
@@ -229,10 +243,10 @@
     var n = here ? site.count(r.slug, r.portions) : 0;
     var remove = act('remove', data, 'remove');
     var sub;
-    if (!here) sub = '<span>not on this site</span>' + remove;
-    else if (out) sub = '<span>crossed out</span>' + act('put-back', data, 'put back') + remove;
+    if (!here) sub = fact('not on this site') + remove;
+    else if (out) sub = fact('crossed out') + act('put-back', data, 'put back') + SEP + remove;
     else if (r.cook === true) sub = (site.scalable(r.slug) ? stepperHtml(list.name, r, n) : '') + priceHtml(r.slug, n);
-    else sub = '<span>' + esc(V.addsText(V.newThings(site.lineKeys(r.slug), have))) + '</span>' + priceHtml(r.slug, n);
+    else sub = fact(V.addsText(V.newThings(site.lineKeys(r.slug), have))) + priceHtml(r.slug, n);
 
     var box = !plain && ui.move
       ? tickBox('move', { 'data-chg': 'pick', 'data-slug': r.slug, 'data-fk': 'pick|' + r.slug },
@@ -267,7 +281,8 @@
   function listHtml(all) {
     var list = openList();
     if (!list) {
-      return '<p class="shortlists-empty">No shortlists yet. + SHORTLIST on any recipe starts one. ' + browseLink() + '</p>';
+      return titleHtml('Shortlists') +
+        '<p class="shortlists-empty">No shortlists yet. + SHORTLIST on any recipe starts one. ' + browseLink() + '</p>';
     }
     var have = site.flat(shop.build(site.entries(menuItems(all)))).map(function (row) { return row.key; });
     return headHtml(list) + rowsHtml(list, have);
@@ -278,13 +293,13 @@
   function dishesHtml(courses, showNames, prices) {
     return courses.map(function (course, i) {
       return (i ? '<p class="shortlists-menu-dot" aria-hidden="true">·</p>' : '') +
-        (showNames ? '<p class="shortlists-menu-course">' + esc(course.name) + '</p>' : '') +
+        (showNames ? '<p class="shortlists-menu-course shortlists-label">' + esc(course.name) + '</p>' : '') +
         '<ul class="shortlists-menu-dishes">' + course.recipes.map(function (r) {
           var n = site.count(r.slug, r.portions);
           var price = prices ? money(site.cost(r.slug, n)) : '';
           var unit = site.unitWord(r.slug, n);
           return '<li><a href="' + esc(site.href(r.slug)) + '">' + esc(site.title(r.slug)) + '</a>' +
-            (prices ? '<span class="shortlists-menu-price">' + esc((price ? price + ' · ' : '') + (n === 0.5 ? '½' : n) + ' ' + unit) + '</span>' : '') +
+            (prices ? '<span class="shortlists-menu-price shortlists-fact">' + esc((price ? price + ' · ' : '') + (n === 0.5 ? '½' : n) + ' ' + unit) + '</span>' : '') +
             '</li>';
         }).join('') + '</ul>';
     }).join('');
@@ -308,7 +323,7 @@
     var items = menuItems(all);
     var name = ui.edit === 'menu'
       ? '<form data-form="menu-name"><label class="visually-hidden" for="shortlists-menu-name">menu name</label>' +
-        '<input type="text" id="shortlists-menu-name" class="shortlists-name-input shortlists-edit" data-edit maxlength="' +
+        '<input type="text" id="shortlists-menu-name" class="shortlists-name-input" data-edit maxlength="' +
         lists.NAME_MAX + '" value="' + esc(menu.name) + '" autocomplete="off"></form>'
       : '<button type="button" class="shortlists-menu-name' + (menu.name ? '' : ' is-blank') +
         '" data-act="edit-menu" data-fk="edit-menu" aria-label="name this menu">' + esc(menu.name || 'name this menu') + '</button>';
@@ -318,9 +333,10 @@
       ? '<div class="shortlists-menu-foot">' +
         (total ? '<span class="shortlists-menu-total">' + esc(total.text.replace(/ \(.*$/, '').replace(/,.*$/, '')) + '</span>' : '') +
         '<span class="shortlists-menu-links">' +
-        '<a class="shortlists-text-button shortlists-arrow" href="#shopping" data-fk="shop">shopping list</a>' +
-        '<a class="shortlists-text-button shortlists-arrow" href="' + esc(menuLinkFor(all)) + '" data-fk="share">share</a>' +
-        act('names', {}, menu.show_list_names ? 'hide list names' : 'show list names', ' aria-pressed="' + !menu.show_list_names + '"') +
+        '<a class="quiet-action quiet-action--pink" href="#shopping" data-fk="shop">shopping list' + ARROW + '</a>' +
+        '<a class="quiet-action quiet-action--pink" href="' + esc(menuLinkFor(all)) + '" data-fk="share">share' + ARROW + '</a>' +
+        act('names', {}, menu.show_list_names ? 'hide list names' : 'show list names',
+          ' aria-pressed="' + !menu.show_list_names + '"', true) +
         '</span></div>'
       : '';
     return '<div class="shortlists-menu-wrap">' +
@@ -384,9 +400,9 @@
     var groups = courses.map(function (course) {
       var list = all.filter(function (l) { return l.name === course.name; })[0];
       var sum = costsOn() ? shop.total(site.flat(shop.build(site.entries(course.recipes)))) : null;
-      return '<div class="shortlists-group"><button type="button" class="shortlists-group-name shortlists-arrow" data-act="open" data-list="' +
-        esc(course.name) + '" data-fk="group|' + esc(course.name) + '">' + esc(course.name) + '</button>' +
-        (sum ? '<span class="shortlists-list-meta">' + esc(money(sum.sum)) + '</span>' : '') + '</div>' +
+      return '<div class="shortlists-group"><button type="button" class="shortlists-group-name shortlists-label" data-act="open" data-list="' +
+        esc(course.name) + '" data-fk="group|' + esc(course.name) + '">' + esc(course.name) + ARROW + '</button>' +
+        (sum ? '<span class="shopping-list-price">' + esc(money(sum.sum)) + '</span>' : '') + '</div>' +
         '<ol class="shortlists-rows">' + course.recipes.map(function (r) { return rowHtml(list, r, [], true); }).join('') + '</ol>';
     }).join('');
     var names = {};
@@ -395,10 +411,9 @@
       names[url] = names[url] || [];
       if (names[url].indexOf(item.list) === -1) names[url].push(item.list);
     });
-    return '<div class="shortlists-head"><h2 class="shortlists-heading" tabindex="-1" data-shop-heading>' +
-      '<span class="shortlists-marked shortlists-marked--shop">Shopping for the menu</span></h2>' +
+    return '<div class="shortlists-head">' + titleHtml('Shopping for the menu', ' tabindex="-1" data-shop-heading') +
       (site.hasCosts ? '<p class="shortlists-acts">' + costsButton().slice(SEP.length) + '</p>' : '') +
-      '<p class="shortlists-count">' + esc(V.shopCountText(items.length, courses.length)) + '</p></div>' +
+      '<p class="shortlists-count shortlists-fact">' + esc(V.shopCountText(items.length, courses.length)) + '</p></div>' +
       groups + '<div class="shortlists-shopping">' +
       shoppingHtml(items, function (url) { return names[url] || []; }) + '</div>';
   }
@@ -408,9 +423,8 @@
   function sharedHtml() {
     var here = V.live(shared, site.known);
     var lacking = V.missing(shared, site.known).length;
-    return '<div class="shortlists-head"><h2 class="shortlists-heading"><span class="shortlists-marked">a shared shortlist (' +
-      shared.recipes.length + ')</span></h2>' +
-      '<p class="shortlists-count">Sent as a link. Nothing is saved until “keep these”.' +
+    return '<div class="shortlists-head">' + titleHtml('a shared shortlist (' + shared.recipes.length + ')') +
+      '<p class="shortlists-count shortlists-fact">Sent as a link. Nothing is saved until “keep these”.' +
       (lacking ? ' ' + esc(V.plural(lacking, 'recipe')) + ' not on this site.' : '') + '</p>' +
       '<p class="shortlists-acts">' + act('keep-shared', {}, 'keep these') + SEP + act('drop-shared', {}, 'not now') + '</p></div>' +
       '<ol class="shortlists-rows">' + shared.recipes.map(function (r) {
@@ -419,8 +433,8 @@
         return '<li class="shortlists-row' + (known ? ' is-cook' : ' is-missing') + '"><div class="shortlists-row-main">' +
           (known ? '<a class="shortlists-row-title" href="' + esc(site.href(r.slug)) + '"><span>' + esc(site.title(r.slug)) + '</span></a>'
             : '<span class="shortlists-row-title"><span>' + esc(V.nameOf(r)) + '</span></span>') +
-          '<div class="shortlists-row-sub"><span>' + (known ? esc((n === 0.5 ? '½' : n) + ' ' + site.unitWord(r.slug, n)) : 'not on this site') +
-          '</span></div></div></li>';
+          '<div class="shortlists-row-sub">' + fact(known ? (n === 0.5 ? '½' : n) + ' ' + site.unitWord(r.slug, n) : 'not on this site') +
+          '</div></div></li>';
       }).join('') + '</ol>' +
       '<div class="shortlists-shopping">' + shoppingHtml(here, null) + '</div>';
   }
@@ -446,6 +460,15 @@
       })[0];
       if (again) again.focus({ preventScroll: true });
     }
+    markTitle();
+    if (HTF.tagShapes) HTF.tagShapes();
+  }
+
+  // The title's rule goes under its last line once last-line-rule.js, which
+  // loads after this file, is there to measure it.
+  function markTitle() {
+    var title = root.querySelector('[data-title]');
+    if (title && HTF.lastLineRule && !root.hidden) HTF.lastLineRule.mark(title);
   }
 
   // --- changes ---------------------------------------------------------------
@@ -755,4 +778,9 @@
   if (!shared) lists.fillTitles(site.title);
   render();
   root.hidden = false;
+  // Both loaded after this file: the title's rule, and the chips' tape.
+  document.addEventListener('DOMContentLoaded', function () {
+    markTitle();
+    if (HTF.tagShapes) HTF.tagShapes();
+  });
 })();

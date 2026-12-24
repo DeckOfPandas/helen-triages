@@ -12,9 +12,9 @@ permalink: /food/shortlists/
    markup, so what is typed in it outlives a redraw. {% endcomment %}
 {% include food/published-recipes.html %}
 
-<article class="shortlists-page">
+<article class="shortlists-page shortlists-page--desk">
   <noscript>
-    <h1 class="shortlists-heading">Shortlists</h1>
+    <div class="recipe-title"><h1 class="recipe-main-title"><span class="recipe-title-text">Shortlists</span></h1></div>
     <p class="shortlists-nojs">Shortlists live in this browser, and showing them needs JavaScript. Everything else on the site works without it.</p>
   </noscript>
 
@@ -30,25 +30,25 @@ permalink: /food/shortlists/
 
     <p class="visually-hidden" id="shortlists-move-help">Up and down arrow keys move it.</p>
 
-    <details class="shortlists-backup" data-shortlists-backup>
-      <summary class="shortlists-backup-summary">back up or bring in</summary>
-      <p class="shortlists-backup-text">Shortlists live in this browser only. A backup is text: keep it somewhere safe, or paste it into another browser to carry the lists across.</p>
+    <details class="shortlist-export shortlists-backup" data-shortlists-backup>
+      <summary>back up or bring in</summary>
+      <p class="shortlist-export-hint">Shortlists live in this browser only. A backup is text: keep it somewhere safe, or paste it into another browser to carry the lists across.</p>
       <label class="visually-hidden" for="shortlists-backup-box">backup text</label>
-      <textarea id="shortlists-backup-box" class="shortlists-backup-box" rows="10" spellcheck="false"
+      <textarea id="shortlists-backup-box" class="shortlist-share-link shortlists-backup-box" rows="10" spellcheck="false"
                 placeholder="press “copy backup”, or paste a backup here" data-backup-box></textarea>
       <p class="shortlists-acts">
-        <button type="button" class="shortlists-text-button" data-backup-copy>copy backup</button>
-        <span class="shortlists-sep" aria-hidden="true">·</span>
-        <button type="button" class="shortlists-text-button" data-backup-add>add to what’s here</button>
-        <span class="shortlists-sep" aria-hidden="true">·</span>
-        <button type="button" class="shortlists-text-button" data-backup-replace>replace what’s here</button>
+        <button type="button" class="quiet-action" data-backup-copy>copy backup</button>
+        <span class="page-print-sep" aria-hidden="true">&middot;</span>
+        <button type="button" class="quiet-action" data-backup-add>add to what’s here</button>
+        <span class="page-print-sep" aria-hidden="true">&middot;</span>
+        <button type="button" class="quiet-action" data-backup-replace>replace what’s here</button>
       </p>
       <div class="shortlists-confirm" role="alertdialog" aria-label="replace lists" data-backup-confirm hidden>
         <span data-backup-question></span>
-        <span>
-          <button type="button" class="shortlists-text-button" data-backup-yes>replace</button>
-          <span class="shortlists-sep" aria-hidden="true">·</span>
-          <button type="button" class="shortlists-text-button" data-backup-no>keep what’s here</button>
+        <span class="shortlists-acts">
+          <button type="button" class="quiet-action" data-backup-yes>replace</button>
+          <span class="page-print-sep" aria-hidden="true">&middot;</span>
+          <button type="button" class="quiet-action" data-backup-no>keep what’s here</button>
         </span>
       </div>
       <p class="shortlists-backup-msg" role="status" data-backup-msg></p>

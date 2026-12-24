@@ -112,23 +112,21 @@
   &:focus-visible { color: $color-recipe-link-hover; }
 }
 
+// A quiet action that goes somewhere, in the link's dark pink: the menu
+// card's links and the picker's "all shortlists".
+.quiet-action--pink {
+  color: $color-recipe-link;
+
+  &:hover,
+  &:focus-visible { color: $color-recipe-link-hover; }
+}
+
 // --- "SHORTLISTS (n)" in the header --------------------------------------------
-// Made by shortlist-picker.js after `??`, in that link's cell of the header's
-// grid and clear of it, in the door's lettering over a magenta rule. The
-// header's 0.5em tracking is inherited, so the tracking is set here.
+// Made by shortlist-picker.js after `??`, and that link in every way
+// (shared/_layout.scss) but its place: the same cell of the header's grid,
+// clear of `??` by the door row's own gap.
 .site-shortlists-link {
-  grid-row: 2;
-  grid-column: 1;
-  justify-self: start;
-  align-self: center;
-  margin: 0.1rem 0 0 2.4rem;
-  padding-bottom: 0.15rem;
-  border-bottom: 2px solid $color-dazzling-dragonfruit;
-  font-family: $font-headings;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  white-space: nowrap;
+  margin-left: calc(1.1em + 1.6rem);
 
   &[hidden] { display: none; }
 }

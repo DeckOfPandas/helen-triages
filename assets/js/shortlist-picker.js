@@ -197,7 +197,7 @@
       // A crossed-out recipe is not cooked, so it offers no "cook".
       if (on && on.crossed_out !== true) {
         var cookLabel = document.createElement('label');
-        cookLabel.className = 'shortlist-picker-cook';
+        cookLabel.className = 'shortlist-picker-cook shortlists-label';
         var cook = tick(list.name, on.cook === true, true, 'cook ' + title + ', on ' + list.name);
         cookLabel.appendChild(cook);
         cookLabel.appendChild(document.createTextNode('cook'));
