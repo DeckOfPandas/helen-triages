@@ -44,17 +44,11 @@
     var words = text.split(/(\s+)/).filter(function (w) { return w.length; });
     if (!words.length) return;
 
-    // Measured inside the span the last line ends up in, so the rule's own
-    // overhang is in the measurement: a title that only just fits without it
-    // wraps with it.
     el.innerHTML = '';
-    var probe = document.createElement('span');
-    probe.className = 'rule-last';
-    el.appendChild(probe);
     var spans = words.map(function (w) {
       var span = document.createElement('span');
       span.textContent = w;
-      probe.appendChild(span);
+      el.appendChild(span);
       return span;
     });
 
