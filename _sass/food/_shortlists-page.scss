@@ -18,12 +18,9 @@
 $shortlists-desk-width: 1240px;
 $shortlists-stack-width: 899px;
 
+// The header's row keeps its own width and place, as on every page: this page
+// runs past it on both sides.
 main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
-
-// The header's row takes this page's edges, by the header's own sum.
-body:has(.shortlists-page--desk) .site-header-inner {
-  max-width: calc(#{$shortlists-desk-width} - #{2 * $space-xl});
-}
 
 .shortlists-page {
   font-family: $font-body;
@@ -109,10 +106,12 @@ body:has(.shortlists-page--desk) .site-header-inner {
 }
 
 // --- the title ---------------------------------------------------------------
-// A recipe's title, with the column to itself: no furniture line above it and
-// nothing beside it to leave room for.
+// A recipe's title at a section heading's size, with the column to itself: no
+// furniture line above it and nothing beside it to leave room for.
 .shortlists-title {
   margin-top: 0;
+
+  .recipe-title-text { font-size: 1.8rem; }
 
   .recipe-main-title {
     max-width: 100%;
@@ -143,13 +142,19 @@ body:has(.shortlists-page--desk) .site-header-inner {
 }
 
 // --- the small actions -------------------------------------------------------
-// A row of `.quiet-action`, a dot apart as print and pdf are.
+// A row of `.quiet-action`, a dot apart as print and pdf are. The row under
+// the title has no dots: it is spread across its column instead.
 .shortlists-acts {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: $space-xs $space-sm;
   margin: 0;
+}
+
+.shortlists-acts--spread {
+  justify-content: space-between;
+  column-gap: $space-lg;
 }
 
 // A link inside a sentence, with the arrow of somewhere to go.
@@ -184,15 +189,16 @@ body:has(.shortlists-page--desk) .site-header-inner {
   margin: 0 0 $space-md;
 }
 
+// Why a typed name was refused, under the box it was typed in.
 .shortlists-name-problem {
-  margin: 0 0 $space-xs;
+  margin: $space-xs 0;
   font-size: 0.85rem;
   color: $color-ingredient-active;
 }
 
 // --- a tick box with its word under it: "menu", "cook", "move" ---------------
-// The shopping list's box at its size, in ink: the highlighter says "cook".
-// The label is the 44px target.
+// The shopping list's own box, by the same include. The label is the 44px
+// target.
 .shortlists-tick {
   flex: none;
   display: flex;
@@ -206,7 +212,7 @@ body:has(.shortlists-page--desk) .site-header-inner {
   cursor: pointer;
 
   input {
-    @include shopping-tick($color-clear-text, $color-text, $color-bg, $color-bg);
+    @include shopping-tick($color-clear-text, $color-recipe-link, $color-bg, $color-bg);
     top: 0;
     font-size: 1rem;
   }
@@ -331,10 +337,10 @@ body:has(.shortlists-page--desk) .site-header-inner {
   min-width: 0;
 }
 
-// The index row's title (_recipe-list.scss), by its own tokens.
+// The index row's title (_recipe-list.scss) at the body's size.
 .shortlists-row-title {
   font-family: $font-headings;
-  font-size: $recipe-title-size;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: $recipe-title-line-height;
@@ -421,7 +427,7 @@ a.shortlists-row-title:hover { color: $color-star-root; }
   &::after { transform: translate(-50%, -50%) rotate(-45deg); }
 
   &:hover,
-  &:focus-visible { color: $color-text; }
+  &:focus-visible { color: $color-recipe-link-hover; }
 
   &:focus-visible {
     outline: 2px solid $color-recipe-link;
@@ -462,13 +468,17 @@ a.shortlists-row-title:hover { color: $color-star-root; }
   margin-top: $space-xs;
   padding: 7px 6px;
   border: 0;
-  background: radial-gradient(circle, $color-clear-text 1.5px, transparent 2px) 0 0 / 6px 6px;
+  color: $color-clear-text;
+  background: radial-gradient(circle, currentColor 1.5px, transparent 2px) 0 0 / 6px 6px;
   background-origin: content-box;
   background-clip: content-box;
   cursor: grab;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+
+  &:hover,
+  &:focus-visible { color: $color-recipe-link-hover; }
 
   &:focus-visible {
     outline: 2px solid $color-recipe-link;
@@ -645,12 +655,6 @@ p.shortlists-menu-name { cursor: auto; }
   border-top: 1px solid $color-border;
 }
 
-// The shopping list's total, on the card.
-.shortlists-menu-total {
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
-}
-
 // The card's links, a row apart, so one tap area stops short of the next.
 .shortlists-menu-links {
   display: flex;
@@ -690,10 +694,6 @@ p.shortlists-menu-name { cursor: auto; }
 // --- shopping for the menu ---------------------------------------------------
 // A list's name over its recipes, on the site's ordinary line.
 .shortlists-group {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: $space-lg;
   margin: $space-xl 0 0;
   padding-bottom: $space-xs;
   border-bottom: 1px solid $color-border;

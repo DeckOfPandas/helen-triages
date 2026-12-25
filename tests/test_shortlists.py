@@ -162,7 +162,7 @@ def test_the_food_index_only_browses():
             if marker in text]
     assert not left, (
         "the food index is for browsing: no shortlisted view, no shopping list and "
-        f"no link of its own, since the header carries SHORTLISTS (n) (#1603). Back on the index: {left}")
+        f"no link of its own, since the header carries one (#1603). Back on the index: {left}")
 
 
 def test_a_recipe_page_behaves_the_same_however_it_was_reached():
@@ -183,12 +183,14 @@ def test_the_header_link_is_foods_and_absent_until_there_is_a_list():
     header = re.search(r"<header class=\"site-header\">(.*?)</header>", layout, re.S)
     assert header, "found no <header> in _layouts/default.html: the scan is reading the wrong place"
     assert "shortlist" not in header.group(1).lower(), (
-        "the header is one template for both sites (#374): SHORTLISTS (n) is put "
-        "in it by food's own script, never written into the shared markup")
+        "the header is one template for both sites (#374): the link to the shortlists "
+        "is put in it by food's own script, never written into the shared markup")
     assert re.search(r'\{% if page.site_key == "food" %\}\s*\{% include shortlist-picker.html %\}', layout), (
         "the header link's template must be included on food pages only")
     js = PICKER_JS.read_text(encoding="utf-8")
     assert "headerLink.hidden = !count" in js, "the header link must be hidden while there are no lists"
+    assert "headerLink.setAttribute('aria-label', V.headerLabel(count))" in js, (
+        "the header link shows a tick and a number, so its name must be said in full: aria-label from V.headerLabel")
     assert ".site-header:not(.site-neutral)" in js, (
         "a page that belongs to neither site (about) shows both doors and must not carry food's link")
 
@@ -272,7 +274,7 @@ def test_the_shortlists_page_has_one_title_and_it_is_a_recipes():
 
 def test_the_header_link_is_the_about_link_in_everything_but_its_place():
     assert re.search(r'<a class="site-nav-icon-link site-about-link site-shortlists-link"', PICKER.read_text(encoding="utf-8")), (
-        "SHORTLISTS (n) must carry `??`'s own classes, so the two cannot be styled apart")
+        "the header's shortlists link must carry `??`'s own classes, so the two cannot be styled apart")
     scss = (ROOT / "_sass/food/_shortlist.scss").read_text(encoding="utf-8")
     rule = re.search(r"\n\.site-shortlists-link \{(.*?)\n\}", scss, re.S)
     assert rule, "found no .site-shortlists-link rule in _sass/food/_shortlist.scss: the scan is reading the wrong place"
@@ -280,6 +282,10 @@ def test_the_header_link_is_the_about_link_in_everything_but_its_place():
     assert set(properties) <= {"margin-left", "display"}, (
         "the header link takes its look from `??` (shared/_layout.scss); its own rule may only "
         f"place it, but it declares {sorted(set(properties) - {'margin-left', 'display'})}")
+    for path in STYLES:
+        assert ".site-header" not in path.read_text(encoding="utf-8"), (
+            f"{path.name} styles the site's header: its row keeps one width and place on every "
+            "page, and the shortlists page may run past it")
 
 
 @pytest.mark.parametrize("path", STYLES, ids=lambda p: p.name)
@@ -330,10 +336,42 @@ def test_every_button_the_page_draws_is_a_known_control():
         f"of the page's few drawn controls; these are none of them: {offenders}")
 
 
-def test_the_cook_and_menu_boxes_are_one_box_on_the_page_and_in_the_picker():
+def test_the_cook_and_menu_boxes_are_the_shopping_lists_own_box():
+    sheets = [*STYLES, ROOT / "_sass/food/_shopping-list.scss"]
     includes = {path.name: re.findall(r"@include shopping-tick\(([^)]*)\)", path.read_text(encoding="utf-8"))
-                for path in STYLES}
+                for path in sheets}
     assert all(len(found) == 1 for found in includes.values()), (
         f"each stylesheet draws its tick boxes with one shopping-tick include; found {includes}")
     assert len({found[0] for found in includes.values()}) == 1, (
-        f"the page's boxes and the picker's must take the same colours, or the two drift: {includes}")
+        "the page's boxes and the picker's are the shopping list's own box, ticking pink: all "
+        f"three includes must take the same colours, and they take {includes}")
+
+
+def test_every_quiet_action_in_the_feature_is_pink():
+    sources = {p.name: p.read_text(encoding="utf-8") for p in (PAGE_JS, PAGE, MENU, PICKER)}
+    found, offenders = 0, []
+    for name, text in sources.items():
+        for match in re.finditer(r'class="([^"]*\bquiet-action\b[^"]*)"', text):
+            found += 1
+            if "quiet-action--pink" not in match.group(1).split():
+                offenders.append(f'{name}: class="{match.group(1)}"')
+    assert found >= 8, "found fewer quiet actions than the feature has: the scan is reading the wrong files"
+    assert not offenders, (
+        "every quiet action on the shortlists page, the menu page and in the picker wears the "
+        f"link's pink (quiet-action--pink), as the menu card's do; these do not: {offenders}")
+
+
+def test_a_row_and_a_dish_quote_one_portion_and_the_card_has_no_total():
+    js = PAGE_JS.read_text(encoding="utf-8")
+    shop = (ROOT / "assets/js/shortlists-shop.js").read_text(encoding="utf-8")
+    assert "recipeCost(" in shop and "costOf(" in shop, (
+        "a recipe's price on the shortlists page is the recipe page's own: one portion or one "
+        "batch as written, from foodShoppingList.recipeCost and costOf (#1458)")
+    assert "site.cost(" not in js, (
+        "shortlists-page.js prices a recipe at its count (site.cost): a row and a dish quote one "
+        "portion and do not move with the box (#1458); use site.each")
+    assert "shortlists-menu-total" not in js and not re.search(r"shopping-list-total[^;]*menu", js), (
+        "the menu card carries no total: only the shopping list keeps one (#1458)")
+    assert js.count("shop.total(") == 1, (
+        f"shortlists-page.js sums a cost in {js.count('shop.total(')} places: the shopping "
+        "list's own total is the only sum the page shows")

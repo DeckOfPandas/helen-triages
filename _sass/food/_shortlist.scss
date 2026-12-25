@@ -112,8 +112,8 @@
   &:focus-visible { color: $color-recipe-link-hover; }
 }
 
-// A quiet action that goes somewhere, in the link's dark pink: the menu
-// card's links and the picker's "all shortlists".
+// A quiet action in the link's dark pink: every one the shortlists page, the
+// menu page and the picker have.
 .quiet-action--pink {
   color: $color-recipe-link;
 
@@ -121,7 +121,7 @@
   &:focus-visible { color: $color-recipe-link-hover; }
 }
 
-// --- "SHORTLISTS (n)" in the header --------------------------------------------
+// --- the tick and the count in the header ---------------------------------------
 // Made by shortlist-picker.js after `??`, and that link in every way
 // (shared/_layout.scss) but its place: the same cell of the header's grid,
 // clear of `??` by the door row's own gap.

@@ -64,10 +64,9 @@
 
 .shortlist-picker-cook { flex: none; }
 
-// The shortlists page's box (_shortlists-page.scss): the shopping list's, in
-// ink.
+// The shortlists page's box (_shortlists-page.scss): the shopping list's own.
 .shortlist-picker-list input {
-  @include shopping-tick($color-clear-text, $color-text, $color-bg, $color-bg);
+  @include shopping-tick($color-clear-text, $color-recipe-link, $color-bg, $color-bg);
   top: 0;
   font-size: 1rem;
 }
