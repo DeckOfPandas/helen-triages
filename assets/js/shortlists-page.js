@@ -42,13 +42,14 @@
     return Object.keys(map).map(function (key) { return ' ' + key + '="' + esc(map[key]) + '"'; }).join('');
   }
 
-  // A button of the page: `act` is what it does, the rest its `data-` values.
-  function act(name, data, label, more, pink) {
+  // A button of the page, in the link's pink: `act` is what it does, the
+  // rest its `data-` values.
+  function act(name, data, label, more) {
     var map = { 'data-act': name };
     var fk = name;
     Object.keys(data || {}).forEach(function (key) { map['data-' + key] = data[key]; fk += '|' + data[key]; });
     map['data-fk'] = fk;
-    return '<button type="button" class="quiet-action' + (pink ? ' quiet-action--pink' : '') + '"' + attrs(map) +
+    return '<button type="button" class="quiet-action quiet-action--pink"' + attrs(map) +
       (more || '') + '>' + label + '</button>';
   }
 
@@ -61,8 +62,8 @@
       name: fromLink.name || lists.FIRST_LIST,
       on_menu: true,
       recipes: fromLink.items.map(function (item) {
-        // A number with no `made` mark is from before a recipe's move.
-        var n = item.portions && !item.made ? lists.inMade(item.slug, item.portions) : item.portions;
+        // A number the link does not mark is from before a recipe's move.
+        var n = item.portions && !item.made ? lists.inBatches(item.slug, item.portions) : item.portions;
         var recipe = { slug: item.slug, title: site.title(item.slug), cook: true };
         if (n > 0) recipe.portions = n;
         return recipe;
@@ -125,12 +126,18 @@
   function costsButton() {
     if (!site.hasCosts) return '';
     var on = lists.aside.costs();
-    return SEP + act('costs', {}, on ? 'hide costs' : 'show costs', ' aria-pressed="' + on + '"');
+    return act('costs', {}, on ? 'hide costs' : 'show costs', ' aria-pressed="' + on + '"');
   }
 
-  function priceHtml(slug, portions) {
+  // "£1.80 a portion": one of what the recipe makes, whatever its count (#1458).
+  function eachText(slug) {
+    var each = site.each(slug);
+    return each ? money(each) + ' ' + each.of : '';
+  }
+
+  function priceHtml(slug) {
     if (!costsOn()) return '';
-    var text = money(site.cost(slug, portions));
+    var text = eachText(slug);
     return text ? '<span class="shopping-list-price">' + esc(text) + '</span>' : '';
   }
 
@@ -141,7 +148,8 @@
       '<label class="visually-hidden" for="shortlists-new-' + id + '">name a new list</label>' +
       '<input type="text" id="shortlists-new-' + id + '" class="shortlists-name-input" maxlength="' + lists.NAME_MAX +
       '" placeholder="name a new list" autocomplete="off" data-fk="new|' + id + '">' +
-      '<button type="submit" class="quiet-action">add</button></form>';
+      '<button type="submit" class="quiet-action quiet-action--pink">add</button></form>' +
+      '<p class="shortlists-name-problem" role="status" hidden></p>';
   }
 
   function tickBox(word, map, checked, label, hide) {
@@ -200,7 +208,7 @@
       : '';
     var moving = !!ui.move;
     return '<div class="shortlists-head">' + name + problem +
-      '<p class="shortlists-acts">' + act('rename', {}, 'rename') + SEP + act('delete', {}, 'delete') + SEP +
+      '<p class="shortlists-acts shortlists-acts--spread">' + act('rename', {}, 'rename') + act('delete', {}, 'delete') +
       act('move', {}, moving ? 'done moving' : 'move recipes', ' aria-pressed="' + moving + '"') + costsButton() + '</p>' +
       confirm + '<p class="shortlists-count shortlists-fact">' + esc(V.countText(list, site.known)) + '</p>' +
       (moving ? moveBarHtml(list) : '') + '</div>';
@@ -245,8 +253,8 @@
     var sub;
     if (!here) sub = fact('not on this site') + remove;
     else if (out) sub = fact('crossed out') + act('put-back', data, 'put back') + SEP + remove;
-    else if (r.cook === true) sub = (site.scalable(r.slug) ? stepperHtml(list.name, r, n) : '') + priceHtml(r.slug, n);
-    else sub = fact(V.addsText(V.newThings(site.lineKeys(r.slug), have))) + priceHtml(r.slug, n);
+    else if (r.cook === true) sub = (site.scalable(r.slug) ? stepperHtml(list.name, r, n) : '') + priceHtml(r.slug);
+    else sub = fact(V.addsText(V.newThings(site.lineKeys(r.slug), have))) + priceHtml(r.slug);
 
     var box = !plain && ui.move
       ? tickBox('move', { 'data-chg': 'pick', 'data-slug': r.slug, 'data-fk': 'pick|' + r.slug },
@@ -296,18 +304,13 @@
         (showNames ? '<p class="shortlists-menu-course shortlists-label">' + esc(course.name) + '</p>' : '') +
         '<ul class="shortlists-menu-dishes">' + course.recipes.map(function (r) {
           var n = site.count(r.slug, r.portions);
-          var price = prices ? money(site.cost(r.slug, n)) : '';
+          var price = prices ? eachText(r.slug) : '';
           var unit = site.unitWord(r.slug, n);
           return '<li><a href="' + esc(site.href(r.slug)) + '">' + esc(site.title(r.slug)) + '</a>' +
             (prices ? '<span class="shortlists-menu-price shortlists-fact">' + esc((price ? price + ' · ' : '') + (n === 0.5 ? '½' : n) + ' ' + unit) + '</span>' : '') +
             '</li>';
         }).join('') + '</ul>';
     }).join('');
-  }
-
-  function menuTotal(items) {
-    if (!costsOn() || !items.length) return null;
-    return shop.total(site.flat(shop.build(site.entries(items))));
   }
 
   function menuLinkFor(all) {
@@ -328,15 +331,13 @@
       : '<button type="button" class="shortlists-menu-name' + (menu.name ? '' : ' is-blank') +
         '" data-act="edit-menu" data-fk="edit-menu" aria-label="name this menu">' + esc(menu.name || 'name this menu') + '</button>';
     var empty = V.menuEmptyText(all, site.known);
-    var total = menuTotal(items);
     var foot = items.length
       ? '<div class="shortlists-menu-foot">' +
-        (total ? '<span class="shortlists-menu-total">' + esc(total.text.replace(/ \(.*$/, '').replace(/,.*$/, '')) + '</span>' : '') +
         '<span class="shortlists-menu-links">' +
         '<a class="quiet-action quiet-action--pink" href="#shopping" data-fk="shop">shopping list' + ARROW + '</a>' +
         '<a class="quiet-action quiet-action--pink" href="' + esc(menuLinkFor(all)) + '" data-fk="share">share' + ARROW + '</a>' +
         act('names', {}, menu.show_list_names ? 'hide list names' : 'show list names',
-          ' aria-pressed="' + !menu.show_list_names + '"', true) +
+          ' aria-pressed="' + !menu.show_list_names + '"') +
         '</span></div>'
       : '';
     return '<div class="shortlists-menu-wrap">' +
@@ -399,10 +400,8 @@
     settle(items);
     var groups = courses.map(function (course) {
       var list = all.filter(function (l) { return l.name === course.name; })[0];
-      var sum = costsOn() ? shop.total(site.flat(shop.build(site.entries(course.recipes)))) : null;
       return '<div class="shortlists-group"><button type="button" class="shortlists-group-name shortlists-label" data-act="open" data-list="' +
-        esc(course.name) + '" data-fk="group|' + esc(course.name) + '">' + esc(course.name) + ARROW + '</button>' +
-        (sum ? '<span class="shopping-list-price">' + esc(money(sum.sum)) + '</span>' : '') + '</div>' +
+        esc(course.name) + '" data-fk="group|' + esc(course.name) + '">' + esc(course.name) + ARROW + '</button></div>' +
         '<ol class="shortlists-rows">' + course.recipes.map(function (r) { return rowHtml(list, r, [], true); }).join('') + '</ol>';
     }).join('');
     var names = {};
@@ -412,7 +411,7 @@
       if (names[url].indexOf(item.list) === -1) names[url].push(item.list);
     });
     return '<div class="shortlists-head">' + titleHtml('Shopping for the menu', ' tabindex="-1" data-shop-heading') +
-      (site.hasCosts ? '<p class="shortlists-acts">' + costsButton().slice(SEP.length) + '</p>' : '') +
+      (site.hasCosts ? '<p class="shortlists-acts">' + costsButton() + '</p>' : '') +
       '<p class="shortlists-count shortlists-fact">' + esc(V.shopCountText(items.length, courses.length)) + '</p></div>' +
       groups + '<div class="shortlists-shopping">' +
       shoppingHtml(items, function (url) { return names[url] || []; }) + '</div>';
@@ -476,6 +475,10 @@
   function createFrom(form) {
     var input = form.querySelector('input');
     var made = lists.create(input.value);
+    var problem = form.nextElementSibling;
+    // A name in use is refused where it was typed, and stays to be changed.
+    problem.textContent = made.error === 'clash' ? V.nameProblemText('clash', lists.core.cleanName(input.value)) : '';
+    problem.hidden = !problem.textContent;
     if (made.error) {
       input.focus();
       return null;

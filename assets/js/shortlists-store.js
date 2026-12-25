@@ -32,7 +32,7 @@
     if (r.portions > 0) out.portions = r.portions;
     if (r.cook === true) out.cook = true;
     if (r.crossed_out === true) out.crossed_out = true;
-    if (r.made === true) out.made = true;
+    if (r.in_batches === true) out.in_batches = true;
     return out;
   }
 
@@ -98,23 +98,23 @@
   /* A recipe that moved from `serves:` to `makes:` says what it served in
      `old_portions:`, and `old` maps its slug to that. A number from before
      the move is portions, so it is divided once, to the nearest whole and
-     never below one; `made` on the recipe says its number counts what is
-     made. */
+     never below one; `in_batches` on the recipe says its number counts
+     batches already. */
   function hasMoved(old, slug) {
     return Number(old && old[slug]) > 0;
   }
 
-  function inMade(old, slug, count) {
+  function inBatches(old, slug, count) {
     var n = clampPortions(count);
     if (n === null || !hasMoved(old, slug)) return n;
     return Math.max(1, Math.round(n / Number(old[slug])));
   }
 
-  // Before a save: every number in a state already counts what is made.
-  function markMade(state, old) {
+  // Before a save: every number in a state already counts batches.
+  function markInBatches(state, old) {
     state.lists.forEach(function (list) {
       list.recipes.forEach(function (r) {
-        if (hasMoved(old, r.slug) && r.portions > 0) r.made = true;
+        if (hasMoved(old, r.slug) && r.portions > 0) r.in_batches = true;
       });
     });
     return state;
@@ -122,12 +122,14 @@
 
   // --- lists -----------------------------------------------------------------
 
-  // A new list at the end. A name in use is given a number, as a list
-  // brought in is; only an empty name is refused.
+  // A new list at the end, under a name someone typed: an empty one and one
+  // in use are refused, as a rename to either is. Only lists that arrive in a
+  // batch take a number (`freeName`).
   function create(state, rawName) {
-    if (!cleanName(rawName)) return { state: state, error: 'empty' };
+    var name = cleanName(rawName);
+    if (!name) return { state: state, error: 'empty' };
+    if (find(state, name)) return { state: state, error: 'clash' };
     var next = copy(state);
-    var name = freeName(next, rawName);
     next.lists.push({ name: name, on_menu: true, recipes: [] });
     return { state: next, name: name };
   }
@@ -291,17 +293,17 @@
     return String(title == null ? '' : title).replace(/\s+/g, ' ').trim().slice(0, 200);
   }
 
-  // One stored or pasted recipe, or null. A number with no `made` on a moved
-  // recipe is from before the move.
+  // One stored or pasted recipe, or null. A number with no `in_batches` on a
+  // moved recipe is from before the move.
   function readRecipe(raw, old) {
     var slug = String((raw && raw.slug) || '').trim().toLowerCase();
     if (!SLUG.test(slug)) return null;
     var out = { slug: slug, title: cleanTitle(raw.title) };
-    var n = raw.made === true ? clampPortions(raw.portions) : inMade(old, slug, raw.portions);
+    var n = raw.in_batches === true ? clampPortions(raw.portions) : inBatches(old, slug, raw.portions);
     if (n !== null) out.portions = n;
     if (raw.cook === true) out.cook = true;
     if (raw.crossed_out === true) out.crossed_out = true;
-    if (n !== null && hasMoved(old, slug)) out.made = true;
+    if (n !== null && hasMoved(old, slug)) out.in_batches = true;
     return out;
   }
 
@@ -396,10 +398,10 @@
       var slug = slugOf(url);
       if (!SLUG.test(slug) || at(first, slug) !== -1) return;
       var r = { slug: slug, title: '', cook: true };
-      // A batches entry counts what is made already; a portions entry on a
-      // moved recipe is from before the move.
+      // A batches entry counts batches already; a portions entry on a moved
+      // recipe is from before the move.
       var n = clampPortions(batches[url]);
-      if (n === null) n = inMade(old, slug, portions[url]);
+      if (n === null) n = inBatches(old, slug, portions[url]);
       if (n !== null) r.portions = n;
       first.recipes.push(r);
     });
@@ -412,7 +414,7 @@
       (Array.isArray(rawList.items) ? rawList.items : []).forEach(function (item) {
         if (!item || typeof item.recipe !== 'string') return;
         var r = readRecipe({ slug: slugOf(item.recipe), portions: item.portions,
-          cook: item.cooking === true, made: item.made === true }, old);
+          cook: item.cooking === true, in_batches: item.made === true }, old);
         if (r && at(list, r.slug) === -1) list.recipes.push(r);
       });
       state.lists.push(list);
@@ -429,7 +431,7 @@
     moveRecipe: moveRecipe, moveTo: moveTo, listsWith: listsWith, fillTitles: fillTitles,
     setMenuName: setMenuName, setShowListNames: setShowListNames,
     fromRecord: fromRecord, fromText: fromText, toText: toText, bringIn: bringIn,
-    fromLegacy: fromLegacy, inMade: inMade, hasMoved: hasMoved, markMade: markMade
+    fromLegacy: fromLegacy, inBatches: inBatches, hasMoved: hasMoved, markInBatches: markInBatches
   };
 
   // --- storage: the one place the keys are named -----------------------------
@@ -503,7 +505,7 @@
       batches: readKey(SINGLE_BATCHES), named: readKey(NAMED_V1)
     }, OLD_PORTIONS);
     var ticked = strings(readKey(SINGLE_TICKED));
-    if (!write(KEY, markMade(next, OLD_PORTIONS))) return next;
+    if (!write(KEY, markInBatches(next, OLD_PORTIONS))) return next;
     if (ticked.length) write(ASIDE_KEY, { ticked: ticked });
     removeOld();
     return next;
@@ -541,7 +543,7 @@
 
   function save(next) {
     if (next === state) return state;
-    state = markMade(next, OLD_PORTIONS);
+    state = markInBatches(next, OLD_PORTIONS);
     write(KEY, state);
     announce();
     return state;
@@ -629,7 +631,7 @@
       return outcome.names;
     },
     // For a link: what a number from before a recipe's move comes to.
-    inMade: function (slug, count) { return inMade(OLD_PORTIONS, slug, count); },
+    inBatches: function (slug, count) { return inBatches(OLD_PORTIONS, slug, count); },
     aside: {
       costs: function () { return loadAside().costs; },
       setCosts: function (on) { loadAside().costs = !!on; saveAside(); },

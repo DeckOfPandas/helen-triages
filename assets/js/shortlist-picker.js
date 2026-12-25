@@ -8,7 +8,7 @@
 //   is on, a box to name a new list (made with this recipe on it) and the
 //   way to the shortlists page. With no lists yet, the first tap makes
 //   "Shortlist" with the recipe on it.
-// - "SHORTLISTS (n)" goes in the header and "see shortlists (n)" beside a
+// - the tick and the count go in the header and "see shortlists (n)" beside a
 //   recipe page's button, both only while there is a list.
 // - Buttons ship `hidden` and are revealed here: a control that silently
 //   fails is worse than none. `data-portions` on a button is what a recipe
@@ -94,6 +94,7 @@
     }
     if (headerLink) {
       headerLink.textContent = V.headerText(count);
+      headerLink.setAttribute('aria-label', V.headerLabel(count));
       headerLink.hidden = !count;
     }
     all('[data-see-shortlists]').forEach(function (link) {
@@ -115,7 +116,12 @@
   var template = document.getElementById('shortlist-picker-template');
   var picker = null;
   var openFor = null;
-  var form, input;
+  var form, input, problem;
+
+  function sayProblem(text) {
+    problem.textContent = text;
+    problem.hidden = !text;
+  }
 
   function buildPicker() {
     if (!template || !template.content) return false;
@@ -123,6 +129,7 @@
     picker.hidden = true;
     form = picker.querySelector('.shortlist-picker-form');
     input = picker.querySelector('.shortlist-picker-name');
+    problem = picker.querySelector('.shortlists-name-problem');
     input.maxLength = lists.NAME_MAX;
 
     picker.querySelector('.shortlist-picker-lists').addEventListener('change', function (ev) {
@@ -145,6 +152,7 @@
       ev.preventDefault();
       if (!openFor) return;
       var made = lists.create(input.value);
+      sayProblem(made.error === 'clash' ? V.nameProblemText('clash', lists.core.cleanName(input.value)) : '');
       if (made.error) { input.focus(); return; }
       lists.add(made.name, recipeOf(openFor));
       input.value = '';
@@ -226,6 +234,7 @@
     btn.setAttribute('aria-expanded', 'true');
     picker.setAttribute('aria-label', 'shortlists for ' + titleOf(btn));
     input.value = '';
+    sayProblem('');
     fillPicker();
     picker.hidden = false;
     place();

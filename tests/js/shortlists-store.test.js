@@ -88,22 +88,25 @@ test('an empty or all-space name is refused and nothing is made', () => {
   }
 });
 
-test('a new list whose name is taken gets a number, whatever the case', () => {
+test('a typed name already in use is refused, whatever the case, and nothing is made', () => {
   const { core } = boot();
-  let s = core.create(core.empty(), 'Lemons').state;
-  const second = core.create(s, ' lemons ');
-  assert.strictEqual(second.name, 'lemons (2)', 'a second "lemons" should become "lemons (2)"');
-  const third = core.create(second.state, 'LEMONS');
-  assert.strictEqual(third.name, 'LEMONS (3)', 'and a third should become "(3)"');
+  const s = core.create(core.empty(), 'Lemons').state;
+  for (const name of [' lemons ', 'LEMONS', 'Lemons']) {
+    const second = core.create(s, name);
+    assert.strictEqual(second.error, 'clash', `a second list typed as "${name}" should be refused, as a rename to it is`);
+    assert.strictEqual(second.name, undefined, 'and given no numbered name: only lists arriving in a batch take one');
+    same(second.state.lists.map((l) => l.name), ['Lemons'], 'and no list should be made');
+  }
 });
 
-test('a numbered name never exceeds the longest name allowed', () => {
+test('lists arriving in a batch take a number, which never exceeds the longest name allowed', () => {
   const { core } = boot();
   const long = 'x'.repeat(core.NAME_MAX);
-  const s = core.create(core.empty(), long).state;
-  const again = core.create(s, long);
-  assert.ok(again.name.endsWith(' (2)'), `the number should be kept, got "${again.name}"`);
-  assert.ok(again.name.length <= core.NAME_MAX, 'and the name cut to make room for it');
+  const here = seeded(core, ['Lemons', 'lemons (2)', long]);
+  const out = core.bringIn(here, seeded(core, ['LEMONS', long]), false);
+  assert.strictEqual(out.names[0], 'LEMONS (3)', 'a third "lemons" should take "(3)", past the "(2)" already here');
+  assert.ok(out.names[1].endsWith(' (2)'), `the number should be kept on a long name, got "${out.names[1]}"`);
+  assert.ok(out.names[1].length <= core.NAME_MAX, 'and the name cut to make room for it');
 });
 
 test('a rename to another list\'s name is refused; to its own name in new capitals is not', () => {
@@ -408,13 +411,13 @@ test('a single-shortlist recipe with no saved number carries none, so it takes i
 test('an older number for a recipe that moved to makes: is divided once (#1561)', () => {
   const { lists, store } = boot(SINGLE, 'food', { turkey: 8 });
   const turkey = lists.all()[0].recipes[1];
-  same(plain(turkey), { slug: 'turkey', title: '', portions: 2, cook: true, made: true },
-    '16 portions of a turkey that served 8 should be 2 turkeys, marked as counted');
+  same(plain(turkey), { slug: 'turkey', title: '', portions: 2, cook: true, in_batches: true },
+    '16 portions of a turkey that served 8 should be 2 turkeys, marked as counting batches');
   const again = boot({ [KEY]: store.read(KEY) }, 'food', { turkey: 8 });
   assert.strictEqual(again.lists.all()[0].recipes[1].portions, 2, 'and never divided a second time');
 });
 
-test('a batches entry already counts what is made and is not divided', () => {
+test('a batches entry already counts batches and is not divided', () => {
   const { lists } = boot({
     'htf-shortlist-food-v1': JSON.stringify(['/food/recipes/turkey/']),
     'htf-shortlist-portions-food-v2': JSON.stringify({ '/food/recipes/turkey/': 16 }),
@@ -438,10 +441,10 @@ test('named lists the reverted version left are converted and brought in after "
     'the single list should come first, then the old named lists in their order, a clashing name numbered');
   same(all[1].recipes, [
     { slug: 'blinis', title: '', portions: 2, cook: true },
-    { slug: 'turkey', title: '', portions: 1, made: true }
+    { slug: 'turkey', title: '', portions: 1, in_batches: true }
   ], 'cooking becomes cook; a draft and its published self are one recipe; 8 portions of a turkey for 8 is one turkey');
-  same(all[2].recipes, [{ slug: 'dal', title: '', portions: 1, made: true }],
-    'a number already marked made should not be divided again');
+  same(all[2].recipes, [{ slug: 'dal', title: '', portions: 1, in_batches: true }],
+    'a number the old record marked as made should not be divided again');
   same(store.keys(), [ASIDE, KEY], 'the old keys should be removed by name, the reverted version\'s included');
 });
 

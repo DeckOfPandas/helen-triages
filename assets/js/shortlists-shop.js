@@ -39,16 +39,17 @@
     }
 
     var costUnits = readJson('food-cost-units', null);
+    var buildOptions = {
+      aisles: readJson('recipe-aisles', []),
+      wholeMeasures: words('data-whole-measures'),
+      quarterMeasures: words('data-quarter-measures'),
+      countNouns: words('data-count-nouns'),
+      costUnits: costUnits
+    };
     var shop = HTF.foodShoppingRows.create({
       recipes: RECIPES, titles: titles, hrefs: hrefs, escape: HTF.escapeHtml,
       containerNouns: words('data-container-nouns'),
-      buildOptions: {
-        aisles: readJson('recipe-aisles', []),
-        wholeMeasures: words('data-whole-measures'),
-        quarterMeasures: words('data-quarter-measures'),
-        countNouns: words('data-count-nouns'),
-        costUnits: costUnits
-      }
+      buildOptions: buildOptions
     });
 
     function known(slug) {
@@ -87,19 +88,22 @@
       return keys[slug];
     }
 
-    /* What a recipe costs at a count, as the shop's own sum ({ min, max,
-       partial, unpriced }), or null where the build carries no costs or
-       nothing in it could be priced. Kept, since every row asks. */
-    var sums = {};
-    function cost(slug, portions) {
+    // One portion of a recipe as written, or one batch of a `makes:` one, as
+    // the recipe page costs it, with `of` saying which: "a portion", "a
+    // batch", "a gammon joint". It never moves with a count. null where the
+    // build carries no costs or nothing in the recipe could be priced.
+    var eachOf = {};
+    function each(slug) {
       if (!costUnits || !known(slug)) return null;
-      var n = count(slug, portions);
-      var id = slug + '@' + n;
-      if (!(id in sums)) {
-        var total = shop.total(flat(shop.build(entries([{ slug: slug, portions: n }]))));
-        sums[id] = total ? total.sum : null;
+      if (!(slug in eachOf)) {
+        var url = bySlug[slug];
+        var batch = shop.isBatch(url);
+        var per = batch ? 1 : (shop.hasPortions(url) ? RECIPES[url].p : 0);
+        var sum = HTF.foodShoppingList.recipeCost(shop.entries(url, 1), per, buildOptions);
+        if (sum) sum.of = HTF.foodShoppingList.costOf(batch, RECIPES[url].m, buildOptions.countNouns);
+        eachOf[slug] = sum;
       }
-      return sums[id];
+      return eachOf[slug];
     }
 
     /* What a count is of, said after the number: "portions", "batches of 12
@@ -119,7 +123,7 @@
     return {
       shop: shop, hasCosts: !!costUnits,
       known: known, count: count, entries: entries, flat: flat, lineKeys: lineKeys,
-      cost: cost, unitWord: unitWord,
+      each: each, unitWord: unitWord,
       scalable: function (slug) {
         var url = bySlug[slug];
         return !!url && (shop.isBatch(url) || shop.hasPortions(url));

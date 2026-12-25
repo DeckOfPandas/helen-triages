@@ -9,8 +9,9 @@
       <label class="visually-hidden" for="shortlist-picker-name">name a new list</label>
       <input type="text" id="shortlist-picker-name" class="shortlists-name-input shortlist-picker-name" maxlength="40"
              placeholder="name a new list" autocomplete="off" spellcheck="false">
-      <button type="submit" class="quiet-action">add</button>
+      <button type="submit" class="quiet-action quiet-action--pink">add</button>
     </form>
+    <p class="shortlists-name-problem" role="status" hidden></p>
     <a class="quiet-action quiet-action--pink shortlist-picker-see" href="{{ '/food/shortlists/' | relative_url }}">all shortlists<span aria-hidden="true">&nbsp;&rarr;</span></a>
   </div>
 </template>

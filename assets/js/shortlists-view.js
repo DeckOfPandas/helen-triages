@@ -72,7 +72,10 @@
     return { word: names.length + ' lists', on: true, name: false };
   }
 
-  function headerText(n) { return 'SHORTLISTS (' + n + ')'; }
+  // The header's link shows the shortlist tick and how many lists there are;
+  // its name is said in full.
+  function headerText(n) { return '\u2713 ' + n; }
+  function headerLabel(n) { return 'shortlists (' + n + ')'; }
   function seeText(n) { return 'see shortlists (' + n + ')'; }
 
   // How many of a recipe's shopping lines the menu's list does not have yet.
@@ -131,7 +134,7 @@
   return {
     plural: plural, live: live, cooked: cooked, missing: missing, crossed: crossed,
     railText: railText, countText: countText, courses: courses, menuEmptyText: menuEmptyText,
-    buttonWords: buttonWords, headerText: headerText, seeText: seeText,
+    buttonWords: buttonWords, headerText: headerText, headerLabel: headerLabel, seeText: seeText,
     newThings: newThings, addsText: addsText,
     deleteQuestion: deleteQuestion, replaceQuestion: replaceQuestion, broughtText: broughtText,
     moveText: moveText, shopCountText: shopCountText, crossedText: crossedText,
