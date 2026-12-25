@@ -219,6 +219,15 @@ test('bracketed spoons merge where both carry a weight, and stay apart where one
   ], 'whole cloves'), '3 tbsp (18 g) + 3 tsp');
 });
 
+test('words after a comma in an amount are not made plural', () => {
+  // "1–2 tbsp, to taste" printed as "to tastes": the comma's words are a
+  // tail, like a bracket or a rate (#1474).
+  assert.strictEqual(textOf([ing('1–2 tbsp, to taste', 'golden granulated sugar', 'cupboard')],
+    'golden granulated sugar'), '1–2 tbsp, to taste');
+  assert.strictEqual(textOf([ing('20–30 g, to taste', 'poppy seeds', 'cupboard', 2)],
+    'poppy seeds'), '40–60 g, to taste');
+});
+
 test('"plus" inside one amount is two amounts of the same line', () => {
   // #1553: `2 tbsp plus 2 tsp` is 2⅔ tbsp, not a piece of text.
   assert.strictEqual(textOf([ing('2 tbsp plus 2 tsp', 'golden caster sugar', 'cupboard')],
