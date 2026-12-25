@@ -1615,12 +1615,19 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   job, and a food aisle mixes grams, spoons, cloves and bare counts, so there
   is no single axis to rank on.
 - **2026-09-07 — the shopping list totals in grams and millilitres only; kg, l
-  and cl fold into them, and tbsp, oz and bare counts are never converted.** A
-  session's call, not Helen's ruling. A litre is a thousand millilitres on
-  both sides of every recipe, so folding is not the conversion
+  and cl fold into them, and bare counts and measures by eye are never
+  converted.** A session's call, not Helen's ruling. A litre is a thousand
+  millilitres on both sides of every recipe, so folding is not the conversion
   `shopping-list.js` refuses. That rule is about units with no defined
   relationship (nobody can say how many ml a dash is), and each of the
   untouched units would need one invented.
+- **2026-12-25, #1553 — on the shopping list teaspoons and tablespoons are one
+  amount.** The issue's line was a sugar row reading `2.795 kg + 10½ tbsp + 9
+  tsp + 2 tbsp plus 2 tsp + some`; asked whether to fix the list's amounts,
+  Helen: *"Yes please, this will make me feel much better!"* Three teaspoons
+  to the tablespoon is her figure (§4, 2026-11-19), so this invents no
+  relationship. How the total is worded is a session's call, and a spoon is
+  still never turned into grams or millilitres.
 - **2026-10-29 — `serves_estimate` is retired: every yield line opens with
   its own number, and Helen's words follow it.** Helen: *"I would like to
   remove reliance on it"*, then *"for step 2, let's rewrite the yield lines"*,

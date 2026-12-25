@@ -247,7 +247,8 @@ argument and the rules each field is read by.
 - 2026-09-07 · §8.2 · a scaled amount is never rounded coarser than 1 g.
 - 2026-09-07 · §8.2 · the shopping list has ten aisles, in shop order: produce, meat, fish, dairy & eggs, bakery, frozen, store cupboard, spices & seasonings, drinks, other.
 - 2026-09-07 · §8.2 · within an aisle the shopping list is alphabetical.
-- 2026-09-07 · §8.2 · the shopping list totals in grams and millilitres only; kg, l and cl fold into them, and tbsp, oz and bare counts are never converted.
+- 2026-09-07 · §8.2 · the shopping list totals in grams and millilitres only; kg, l and cl fold into them, and bare counts and measures by eye are never converted.
+- 2026-12-25 · §8.2 · #1553 · on the shopping list teaspoons and tablespoons are one amount.
 - 2026-10-29 · §8.2 · serves_estimate is retired: every yield line opens with its own number, and Helen's words follow it.
 - 2026-09-07 · §8.2 · the shopping list never prints a recipe's yield after its name.
 - 2026-10-04 · §8.2 · #1125 · a by-eye measure scales; it is never held still, and one written with no number counts as one.
