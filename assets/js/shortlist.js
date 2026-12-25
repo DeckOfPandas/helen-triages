@@ -98,6 +98,13 @@
         detail: { key: key, on: HTF.shortlist.has(key) }
       }));
     });
+
+    /* A change made elsewhere names no key ("keep these" on a shared list
+       adds many at once): the store moved without a click here, so every
+       control and count is painted again. */
+    document.addEventListener(EVENT, function (ev) {
+      if (ev.detail && ev.detail.key === null) repaint();
+    });
   }
 
   if (document.readyState === 'loading') {

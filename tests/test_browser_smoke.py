@@ -610,6 +610,40 @@ def test_the_methods_page_draws_gammon_before_fresh_ham(chromium, visit, prod_si
     assert not v.errors, "\n  ".join(v.errors)
 
 
+# The first two shortlist controls' keys, and each key's slug for a shared link.
+TWO_KEYS = """() => [...new Set([...document.querySelectorAll(
+    '.btn-shortlist[data-shortlist-key]')].map(b => b.dataset.shortlistKey))]
+  .slice(0, 2).map(k => k.replace(/\\/$/, '').split('/').pop().replace(/\\.html$/, ''))"""
+
+# What the page says after "keep these": every count, and the marked controls.
+KEPT = """() => ({
+  counts: [...document.querySelectorAll('[data-shortlist-count]')].map(e => e.textContent),
+  pressed: new Set([...document.querySelectorAll('.btn-shortlist.is-on')]
+    .map(b => b.dataset.shortlistKey)).size,
+})"""
+
+
+@pytest.mark.parametrize("which", sorted(INDEXES))
+def test_keeping_a_shared_shortlist_counts_it_without_a_reload(chromium, visit, which):
+    """"keep these" on a shared link saves the list and says so at once: the
+    SHORTLISTED count and every row's own control, with no reload."""
+    index = INDEXES[which]
+    v = visit(index["url"])
+    v.wait_for_script(index["canary"])
+    slugs = v.page.evaluate(TWO_KEYS)
+    assert len(slugs) == 2, slugs
+
+    v.page.goto(v.page.url.split("?")[0] + "?shortlist=" + ",".join(slugs))
+    v.wait_for_script(index["canary"])
+    _settle(v.page)
+    v.page.locator("[data-shared-shortlist-keep]").click()
+    _settle(v.page)
+    kept = v.page.evaluate(KEPT)
+    assert kept["counts"] and set(kept["counts"]) == {"2"}, kept
+    assert kept["pressed"] == 2, kept
+    assert not v.errors, "\n  ".join(v.errors)
+
+
 # --- The keyboard (#1479) -----------------------------------------------------
 
 # The focused element: where it is, and whether a reader can see it.
