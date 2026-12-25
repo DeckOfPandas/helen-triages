@@ -724,3 +724,60 @@ def test_a_dialog_opened_from_the_keyboard_gives_focus_back(chromium, visit, pro
         f"{url} at {width}px: focus did not go back to the (i): "
         f"{v.page.evaluate(FOCUSED)}")
     assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
+
+
+# --- the title's rule, under its last line only --------------------------------
+
+# The page's title is swapped for one of the test's own and the script run
+# again, so no recipe's title decides what is tested. Its box is then set to
+# the width its one line needs, less half of the overhang `.rule-last` adds.
+ONLY_JUST_FITS = """async (words) => {
+  const title = document.querySelector('.recipe-main-title');
+  const text = document.createElement('span');
+  text.className = 'recipe-title-text';
+  text.textContent = words;
+  title.querySelector('.recipe-title-text').replaceWith(text);
+  title.style.maxWidth = 'none';
+  title.style.textWrap = 'wrap';
+  title.style.width = '5000px';
+  const script = document.createElement('script');
+  script.src = document.querySelector('script[src*="last-line-rule"]').src;
+  await new Promise((done) => { script.onload = done; document.body.appendChild(script); });
+  const again = () => {
+    window.dispatchEvent(new Event('resize'));
+    return new Promise((done) => setTimeout(done, 300));
+  };
+  const last = () => text.querySelector('.rule-last');
+  const overhang = parseFloat(getComputedStyle(last()).paddingRight);
+  title.style.width = (text.getBoundingClientRect().width - overhang / 2) + 'px';
+  await again();
+  return {
+    overhang,
+    last: last().textContent,
+    lines: last().getClientRects().length,
+    earlier: (text.querySelector('.rule-lines') || {}).textContent || '',
+  };
+}"""
+
+
+@pytest.mark.parametrize("words, earlier, last", [
+    ("A Title Of Several Words", "A Title Of Several ", "Words"),
+    ("Two Half-Wellingtons", "Two Half-", "Wellingtons"),
+])
+def test_a_title_that_only_just_fits_wears_its_rule_under_one_line(chromium, visit, prod_site, words, earlier, last):
+    """`.rule-last` runs past its lettering, so a title measured without it can
+    wrap once it is inside, at a space or after a hyphen: the rule must still
+    be under the last line alone."""
+    url = _first_page(prod_site, "food")
+    v = visit(url)
+    _settle(v.page)
+    got = v.page.evaluate(ONLY_JUST_FITS, words)
+    assert got["overhang"] > 0, f"{url}: .rule-last has no overhang, so this test measures nothing: {got}"
+    assert got["lines"] == 1, (
+        f"{url}: the title \"{words}\" wears its rule under {got['lines']} lines "
+        f"(.rule-last holds \"{got['last']}\"). last-line-rule.js must measure the last "
+        "line inside .rule-last, where the rule's overhang is.")
+    assert (got["earlier"], got["last"]) == (earlier, last), (
+        f"{url}: \"{words}\" should split into \"{earlier}\" and \"{last}\" at the width "
+        f"chosen, and split into \"{got['earlier']}\" and \"{got['last']}\"")
+    assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
