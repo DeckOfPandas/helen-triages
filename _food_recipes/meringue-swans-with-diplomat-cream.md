@@ -26,7 +26,7 @@ ingredient_groups:
       item: whole milk
     - amount: "1"
       item: "vanilla pod, split and scraped"
-    - amount: "3"
+    - amount: "3 large"
       item: egg yolks
     - amount: "50 g"
       item: "golden caster sugar"

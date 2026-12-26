@@ -212,7 +212,7 @@ test('merged spoons keep a range, a tilde, and their place among other units', (
     ing('2–3 tbsp', 'caster sugar', 'cupboard'),
     ing('~3 tsp', 'caster sugar', 'cupboard'),
     ing('some', 'caster sugar', 'cupboard')
-  ], 'caster sugar'), '100 g + ~3–4 tbsp + some');
+  ], 'caster sugar'), '100 g + about 3–4 tbsp + some');
 });
 
 test('bracketed spoons merge where both carry a weight, and stay apart where one does', () => {
@@ -264,7 +264,7 @@ test("a liquid's spoons total as millilitres, and a solid's stay spoons", () => 
   // Always, not only beside millilitres; a heaped spoon is a spoon (#1462 D3).
   assert.strictEqual(textOf([liquid('1 tbsp', 'fish sauce')], 'fish sauce'), '15 ml');
   assert.strictEqual(textOf([liquid('1 heaped tsp', 'sriracha')], 'sriracha'), '5 ml');
-  assert.strictEqual(textOf([liquid('~1–2 tbsp', 'mirin', 2)], 'mirin'), '~30–60 ml');
+  assert.strictEqual(textOf([liquid('~1–2 tbsp', 'mirin', 2)], 'mirin'), 'about 30–60 ml');
   // The bracket that restated the spoon in millilitres has nothing left to say.
   assert.strictEqual(textOf([liquid('2 tbsp (30 ml)', 'brandy')], 'brandy'), '30 ml');
   // No flag, no conversion: a spoon of flour is not 15 ml of anything to buy.
@@ -293,7 +293,7 @@ test('a range that collapses prints once', () => {
 
 test('a tilde survives the arithmetic', () => {
   assert.strictEqual(textOf([ing('~2 tbsp', 'tamarind paste', 'cupboard', 2)],
-    'tamarind paste'), '~4 tbsp');
+    'tamarind paste'), 'about 4 tbsp');
 });
 
 test('one approximate entry makes the whole total approximate', () => {
@@ -302,7 +302,7 @@ test('one approximate entry makes the whole total approximate', () => {
   assert.strictEqual(textOf([
     ing('1 tbsp', 'tamarind paste', 'cupboard'),
     ing('~1 tbsp', 'tamarind paste', 'cupboard')
-  ], 'tamarind paste'), '~2 tbsp');
+  ], 'tamarind paste'), 'about 2 tbsp');
 });
 
 test('a bracket restating the quantity scales with it', () => {
@@ -476,7 +476,7 @@ test('#1297: a size word, a range and a tilde survive', () => {
   assert.strictEqual(eye('1 small handful', 2.4), '3 small handfuls (2½ in the recipes)');
   assert.strictEqual(eye('1 small handful', 2.2), '3 small handfuls (2¼ in the recipes)');
   assert.strictEqual(eye('1–2 sprigs', 7 / 6), '2–3 sprigs (1¼–2¼ in the recipes)');
-  assert.strictEqual(eye('~1 handful', 2.2), '~3 handfuls (2¼ in the recipes)');
+  assert.strictEqual(eye('~1 handful', 2.2), 'about 3 handfuls (2¼ in the recipes)');
 });
 
 test('#1297: the TOTAL is stepped once, never each recipe on its own', () => {
@@ -927,13 +927,13 @@ test('#1462 C5: a small tablespoon amount is said in teaspoons, and is no pinch 
 
 test('#1474: "approx" is read like a tilde, so the amount converts and totals', () => {
   assert.strictEqual(textOf([ing('approx 8 oz', 'flaked almonds', 'cupboard')],
-    'flaked almonds'), '~227 g');
+    'flaked almonds'), 'about 227 g');
   assert.strictEqual(textOf([ing('approx. 2 lb', 'pork belly', 'meat')], 'pork belly'),
-    '~907 g');
+    'about 907 g');
   assert.strictEqual(textOf([
     ing('Approx 100 g', 'butter', 'dairy'),
     ing('100 g', 'butter', 'dairy')
-  ], 'butter'), '~200 g');
+  ], 'butter'), 'about 200 g');
 });
 
 test('#1474: a word that only starts with "approx" is not an approximation', () => {

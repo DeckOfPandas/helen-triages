@@ -164,7 +164,7 @@ $page-search-quiet: 45%;
   padding: $space-sm 0;
   background: $color-surface;
   border: 1px solid $color-border;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+  box-shadow: $shadow-float;
   text-align: left;
 }
 
@@ -300,10 +300,12 @@ $page-search-faux-bold: 0.05em currentColor;
   &.is-on { border-color: currentColor; }
 }
 
-// Taller to tap, never wider: print and pdf sit a dot apart.
+// Taller to tap, never wider: print and pdf sit a dot apart. `.quiet-action`
+// is the same control wherever a page needs one more of them.
 .btn-see-shortlist,
 .btn-print,
-.btn-pdf {
+.btn-pdf,
+.quiet-action {
   @include tap-area(40px);
   font-family: $font-headings;
   font-size: 0.78rem;

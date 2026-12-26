@@ -1,0 +1,87 @@
+@use "food/palette" as *;
+@use "shared/rule" as *;
+@use "shared/tokens" as *;
+
+// =============================================================================
+// THE PICKER (#1603): what a .btn-shortlist opens
+// =============================================================================
+// Cloned and placed by shortlist-picker.js: absolute in the document, under
+// the button, right edges level. It floats as the search dropdown does
+// (shared/_furniture.scss): the site's surface, its border and that shadow.
+// A tick per list with "cook" beside each the recipe is on, a box to name a
+// new list, and the way to the shortlists page; its name box, its labels and
+// its small actions are the shortlists page's (_shortlists-page.scss).
+
+.shortlist-picker {
+  position: absolute;
+  z-index: 50;
+  width: min(21rem, calc(100vw - #{2 * $space-sm}));
+  box-sizing: border-box;
+  padding: $space-sm $space-lg $space-lg;
+  background: $color-surface;
+  color: $color-text;
+  border: 1px solid $color-border;
+  box-shadow: $shadow-float;
+  text-align: left;
+  font-family: $font-body;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+
+  &[hidden] { display: none; }
+}
+
+.shortlist-picker-lists {
+  list-style: none;
+  margin: 0 0 $space-sm;
+  padding: 0;
+}
+
+.shortlist-picker-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-lg;
+  border-bottom: 1px solid $color-border;
+}
+
+// A row tall enough for a thumb.
+.shortlist-picker-on,
+.shortlist-picker-cook {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.shortlist-picker-on {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.shortlist-picker-cook { flex: none; }
+
+// The shortlists page's box (_shortlists-page.scss): the shopping list's own.
+.shortlist-picker-list input {
+  @include shopping-tick($color-clear-text, $color-recipe-link, $color-bg, $color-bg);
+  top: 0;
+  font-size: 1rem;
+}
+
+// A list's name, as on the shortlists page's left.
+.shortlist-list-name {
+  min-width: 0;
+  font-family: $font-headings;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.shortlist-picker-see {
+  display: inline-block;
+  margin-top: $space-lg;
+}

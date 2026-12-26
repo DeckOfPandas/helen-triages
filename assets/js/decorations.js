@@ -16,39 +16,167 @@
   var HTF = window.HTF;
 
   // --- Highlighters ----------------------------------------------------------
-  // Shapes 1 and 13 are excluded from the pool. Shapes 2–12 plus their flips,
-  // shuffled once per page load.
-  function highlighters() {
-    var slots = document.querySelectorAll('.highlighter-slot');
-    if (!slots.length) return;
+  // A plain slot takes the next of shapes 2–12 and their flips, shuffled once
+  // per page load, stretched whole. A slot with `data-highlighter-key` (a
+  // name a script draws) takes its shape and how it sits from the key, so a
+  // re-draw changes nothing, and holds the shape's two ends at their drawn
+  // proportions while only the middle stretches.
+  var plainShapes = [];
+  for (var n = 2; n <= 12; n++) {
+    plainShapes.push('highlighter-' + n);
+    plainShapes.push('highlighter-' + n + '-flip');
+  }
+  var nextPlainShape = HTF.makeShuffledPicker(plainShapes);
 
-    var pool = [];
-    for (var n = 2; n <= 12; n++) {
-      pool.push('highlighter-' + n);
-      pool.push('highlighter-' + n + '-flip');
+  // Every drawing but 4 and 7, whose middles thin to a waist once stretched.
+  var HELD_SHAPES = [
+    'highlighter-1', 'highlighter-1-flip', 'highlighter-2', 'highlighter-2-flip',
+    'highlighter-3', 'highlighter-3-flip', 'highlighter-5', 'highlighter-5-flip',
+    'highlighter-6', 'highlighter-6-flip', 'highlighter-8', 'highlighter-8-flip',
+    'highlighter-9', 'highlighter-9-flip', 'highlighter-10', 'highlighter-10-flip',
+    'highlighter-11', 'highlighter-11-flip', 'highlighter-12', 'highlighter-12-flip',
+    'highlighter-13'
+  ];
+  // The share of a drawing's width each held end takes.
+  var HELD_END = 0.14;
+
+  // Texture is randomised once per page so the whole page agrees with itself.
+  var textures = [
+    { baseFrequency: '0.015 0.05', alphaRow: '0.4 0.4 0.4 0 0.25' },
+    { baseFrequency: '0.02 0.06',  alphaRow: '0.3 0.3 0.3 0 0.45' }
+  ];
+  var tex  = textures[Math.floor(Math.random() * textures.length)];
+  var seed = Math.floor(Math.random() * 1000);
+
+  function applyTexture(svg) {
+    return svg
+      .replace(/baseFrequency="[^"]*"/, 'baseFrequency="' + tex.baseFrequency + '"')
+      .replace(/seed="\d+"/, 'seed="' + seed + '"')
+      .replace(/0\.4 0\.4 0\.4 0 0\.25|0\.3 0\.3 0\.3 0 0\.45/, tex.alphaRow);
+  }
+
+  // A number from 0 up to 1 that a key and a name always give (FNV-1a).
+  function fromKey(key, name) {
+    var text = key + '|' + name;
+    var h = 2166136261;
+    for (var i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619);
     }
-    var nextName = HTF.makeShuffledPicker(pool);
+    return (h >>> 0) / 4294967296;
+  }
 
-    // Texture is randomised once per page so the whole page agrees with itself.
-    var variants = [
-      { baseFrequency: '0.015 0.05', alphaRow: '0.4 0.4 0.4 0 0.25' },
-      { baseFrequency: '0.02 0.06',  alphaRow: '0.3 0.3 0.3 0 0.45' }
-    ];
-    var tex  = variants[Math.floor(Math.random() * variants.length)];
-    var seed = Math.floor(Math.random() * 1000);
+  function between(key, name, low, high) {
+    return low + fromKey(key, name) * (high - low);
+  }
 
-    function applyTexture(svg) {
-      return svg
-        .replace(/baseFrequency="[^"]*"/, 'baseFrequency="' + tex.baseFrequency + '"')
-        .replace(/seed="\d+"/, 'seed="' + seed + '"')
-        .replace(/0\.4 0\.4 0\.4 0 0\.25|0\.3 0\.3 0\.3 0 0\.45/, tex.alphaRow);
+  // How a keyed stroke sits, in px: how far it runs past each end, a nudge up
+  // or down, and a tilt given as the rise across its length.
+  function sitting(key) {
+    return {
+      left: Math.round(between(key, 'left', 2, 9)),
+      right: Math.round(between(key, 'right', 2, 10)),
+      nudge: Math.round(between(key, 'nudge', -1.5, 1.5) * 2) / 2,
+      rise: between(key, 'rise', -3, 3)
+    };
+  }
+
+  // The drawing cut in three at HELD_END from each side: the ends keep their
+  // drawn proportions at the slot's height, the middle takes what is left.
+  function heldHtml(svg, width, height) {
+    var box = /viewBox="([^"]+)"/.exec(svg)[1].trim().split(/\s+/).map(Number);
+    var inner = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    var end = box[2] * HELD_END;
+    var endPx = Math.min(Math.round(end * height / box[3]), Math.floor(width * 0.3));
+    function part(x, w, more) {
+      return '<svg aria-hidden="true" preserveAspectRatio="none" viewBox="' + [x, box[1], w, box[3]].join(' ') +
+        '" xmlns="http://www.w3.org/2000/svg"' + more + '>' + inner + '</svg>';
     }
+    return part(box[0], end, ' width="' + endPx + '"') +
+      part(box[0] + end, box[2] - 2 * end, ' class="highlighter-middle"') +
+      part(box[0] + box[2] - end, end, ' width="' + endPx + '"');
+  }
 
-    slots.forEach(function (slot) {
-      var url = HTF.siteAsset('/highlighters/' + nextName() + '.svg');
+  function fillHeld(slot, key) {
+    var sit = sitting(key);
+    slot.classList.add('is-held');
+    slot.style.setProperty('--highlighter-left', sit.left + 'px');
+    slot.style.setProperty('--highlighter-right', sit.right + 'px');
+    slot.style.setProperty('--highlighter-nudge', sit.nudge + 'px');
+    var name = HELD_SHAPES[Math.floor(fromKey(key, 'shape') * HELD_SHAPES.length)];
+    var url = HTF.siteAsset('/highlighters/' + name + '.svg');
+    if (!url) return;
+    HTF.fetchSvg(url, function (svg) {
+      var size = slot.getBoundingClientRect();
+      if (!size.width) return;
+      var tilt = Math.atan2(sit.rise, size.width) * 180 / Math.PI;
+      slot.style.setProperty('--highlighter-tilt', tilt.toFixed(3) + 'deg');
+      slot.setAttribute('data-highlighter-shape', name);
+      slot.innerHTML = heldHtml(applyTexture(svg), size.width, size.height);
+    });
+  }
+
+  function highlighters(root) {
+    var slots = (root || document).querySelectorAll('.highlighter-slot');
+    Array.prototype.forEach.call(slots, function (slot) {
+      if (slot.highlighterAsked) return;
+      slot.highlighterAsked = true;
+      var key = slot.getAttribute('data-highlighter-key');
+      if (key) { fillHeld(slot, key); return; }
+      var url = HTF.siteAsset('/highlighters/' + nextPlainShape() + '.svg');
       if (url) HTF.fetchSvg(url, function (svg) { slot.innerHTML = applyTexture(svg); });
     });
   }
+
+  // One keyed stroke per line of a name a script draws. `el` holds only the
+  // name's text; called again, after a resize, it measures the lines afresh.
+  function highlightLines(el, key) {
+    var text = el.getAttribute('data-highlight-text');
+    if (text === null) {
+      text = el.textContent;
+      el.setAttribute('data-highlight-text', text);
+    }
+    var tokens = text.match(/\s+|[^\s-]*-+|[^\s-]+/g) || [];
+    el.textContent = '';
+    var spans = tokens.map(function (token) {
+      var span = document.createElement('span');
+      span.textContent = token;
+      el.appendChild(span);
+      return span;
+    });
+    var lines = [];
+    var top = null;
+    spans.forEach(function (span, i) {
+      if (!tokens[i].trim()) {
+        if (lines.length) lines[lines.length - 1] += tokens[i];
+        return;
+      }
+      var here = span.getBoundingClientRect().top;
+      if (top === null || Math.abs(here - top) > 2) lines.push('');
+      top = here;
+      lines[lines.length - 1] += tokens[i];
+    });
+    el.textContent = '';
+    lines.forEach(function (line, i) {
+      var box = document.createElement('span');
+      box.className = 'highlighted';
+      var slot = document.createElement('span');
+      slot.className = 'highlighter-slot';
+      slot.setAttribute('aria-hidden', 'true');
+      slot.setAttribute('data-highlighter-key', key + ':' + i);
+      box.appendChild(slot);
+      box.appendChild(document.createTextNode(line.replace(/\s+$/, '')));
+      el.appendChild(box);
+      if (/\s$/.test(line)) el.appendChild(document.createTextNode(' '));
+    });
+    highlighters(el);
+  }
+
+  // Exposed for a script that draws its own slots after this file's one pass
+  // (shortlists-page.js, a cooked row's name). Safe to call repeatedly: a
+  // slot already asked for is left alone, and fetchSvg caches by URL.
+  HTF.highlighters = highlighters;
+  HTF.highlightLines = highlightLines;
 
   // --- Masking tape behind the wordmark --------------------------------------
   // Header chrome: one set of files for the whole repo (assets/img/chrome/tape/,

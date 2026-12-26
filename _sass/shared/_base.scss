@@ -74,6 +74,34 @@ body, button {
   overflow: visible; // SVG blobs use preserveAspectRatio="none" and stretch to fit;
                      // clipping is not needed and breaks title blob on recipe page.
 }
+
+// A stroke with its ends held (decorations.js): three slices in a row, the
+// outer two at a width the script sets, the middle taking the rest. The
+// custom properties are how this one stroke sits, set per slot.
+.highlighter-slot.is-held {
+  position: absolute;
+  z-index: -1;
+  top: calc(-2px + var(--highlighter-nudge, 0px));
+  bottom: calc(-2px - var(--highlighter-nudge, 0px));
+  left: calc(-1 * var(--highlighter-left, 4px));
+  right: calc(-1 * var(--highlighter-right, 4px));
+  display: flex;
+  transform: rotate(var(--highlighter-tilt, 0deg));
+
+  svg {
+    display: block;
+    flex: none;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  // A hair's overlap, so no seam shows between slices at a fractional width.
+  .highlighter-middle {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 -0.5px;
+  }
+}
 // --- Visually hidden ---------------------------------------------------------
 // Present to assistive tech and search engines, absent from the page: the
 // index pages' h1, where the logo is the visible title. Not `display: none`

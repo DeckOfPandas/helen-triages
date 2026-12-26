@@ -26,7 +26,7 @@ ingredient_groups:
       item: puff pastry
     - amount: "8 slices"
       item: Parma ham
-    - amount: "2"
+    - amount: "2 large"
       item: "egg yolks, beaten with 1 tbsp water and a pinch of salt"
   - name: "red wine sauce"
     items:

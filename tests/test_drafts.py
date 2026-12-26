@@ -95,6 +95,9 @@ NOT_FOR_DRAFTS = {
     "test_cardamom_specifies_type": "content judgement; 17 drafts",
     "test_chocolate_percentage_matches_type": "content judgement; 18 drafts",
     "test_chocolate_specifies_type": "content judgement; 14 drafts",
+    "test_a_counted_yolk_or_white_states_its_size": (
+        "content judgement, as test_egg_size_is_stated is: the draft does "
+        "not say which size its yolks came from"),
     "test_egg_size_is_stated": "content judgement; 103 drafts",
     "test_flour_specifies_type": "content judgement; 30 drafts",
     "test_garlic_specifies_form": "content judgement; 33 drafts",
@@ -342,6 +345,10 @@ def test_a_measurement_before_a_noun_is_hyphenated(draft):
 
 def test_weight_is_in_the_amount_not_the_item(draft):
     _st.test_weight_is_in_the_amount_not_the_item(draft)
+
+
+def test_an_approximate_amount_says_about(draft):
+    _st.test_an_approximate_amount_says_about(draft)
 
 
 def test_meta_fields_are_nested_not_top_level(draft):

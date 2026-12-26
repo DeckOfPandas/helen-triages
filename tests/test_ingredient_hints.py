@@ -64,6 +64,13 @@ def test_every_spice_has_words_and_a_weight_and_its_whole_form_a_figure():
     assert not wrong, "\n".join(wrong)
 
 
+def test_whole_dried_ginger_is_not_read_as_ground():
+    """"2 tbsp whole dried ginger pieces" is not two tablespoons of ground
+    ginger: it gets no weight and no fresh figure."""
+    ginger = next(s for s in DATA["spices"] if s["name"] == "ginger")
+    assert {"whole", "piece", "pieces"} <= set(ginger["unless"])
+
+
 # Helen's ruling on #1528: a whole form only where a reputable figure exists.
 SOURCED_WHOLE = {"cumin", "coriander", "nutmeg", "black pepper", "fennel", "fenugreek"}
 
