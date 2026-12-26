@@ -136,10 +136,21 @@
   &[hidden] { display: none; }
 }
 
-// The shortlist button's tick, before the count the script writes.
+// The shortlist button's tick, as tall as `??`, before the count the script
+// writes.
 .site-shortlists-link::before {
   @include shopping-tick-mark(1em, 135%);
   margin-right: 0.3em;
+}
+
+// The count's figures are as tall as the door's capitals and stand on the
+// door's line, which is above the line `??` stands on. Two facts about two
+// faces, so in em. To re-measure, crop the header's second row in one image
+// and compare ink bands with tools/dev/inkbox.py.
+.site-shortlists-count {
+  font-size: 0.68rem;
+  position: relative;
+  top: -0.12em;
 }
 
 // The local-only switches (#1358), drafts and untried: the recipe page's

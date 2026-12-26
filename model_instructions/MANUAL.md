@@ -1927,7 +1927,10 @@ callers, and their tests, together.
 carries a tick and the count after `??`, named "shortlists (n)" for a screen
 reader; `shortlist-picker.js` puts it there on food pages, so the shared
 header's markup is untouched and its row keeps one width and place on every
-page. A recipe page has "see shortlists (n)" beside its pill. The food index
+page. The tick is as tall as `??`. The count is smaller
+(`.site-shortlists-count`): its figures are as tall as the capitals of the
+door's word across the row and stand on that word's line, which is above
+the line `??` stands on. A recipe page has "see shortlists (n)" beside its pill. The food index
 only browses: no shortlisted view, no shopping list and no link of its own.
 
 **The tick beside a word is drawn, never a glyph.** No site face has a tick,

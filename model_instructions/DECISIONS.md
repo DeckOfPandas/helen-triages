@@ -2005,7 +2005,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   "SHORTLISTS (n)" in the header: *"The font is weird, and it's enormous!"*;
   of a tick and the count in the face and size of `??`: *"Header link: A
   please, I agree!"* The tick, there and on the pill, is the shopping list's
-  drawn one, so it is the same on every device (2026-12-26, as relayed).
+  drawn one, so it is the same on every device (2026-12-26, as relayed). Seen
+  built, the mark was right but read too large beside the door's word, so the
+  tick keeps the height of `??` and the count drops to the height of that
+  word's capitals, on its line (2026-12-26, as relayed).
 - **2026-12-25, #1603 — the "cook" and "menu" boxes are the shopping list's
   own box, ticking pink, and every quiet action in the feature is the link's
   pink.** Helen: *"Tick boxes pink please."* Of the menu card's pink links,
@@ -2017,7 +2020,8 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   try them?"* Chosen from a sheet of all thirteen on three titles: every
   drawing but 4 and 7, a stroke per line, the shape from the recipe's slug.
   She asked for more variation between rows, so the flipped files are in and
-  each stroke's tilt, nudge and overshoot are fixed by the slug too.
+  each stroke's tilt, nudge and overshoot are fixed by the slug too. Of that:
+  *"The highlighters are great now!"*
 - **2026-12-22, #1561 — a recipe that moves from `serves:` to `makes:`
   converts its saved numbers.** Helen: *"stored portions ÷ the recipe's old
   base portions, rounded to the nearest whole, minimum 1."* So a turkey for 8

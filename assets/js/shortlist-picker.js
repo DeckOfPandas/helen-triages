@@ -93,7 +93,7 @@
       about.parentNode.insertBefore(headerLink, about.nextSibling);
     }
     if (headerLink) {
-      headerLink.textContent = V.headerText(count);
+      headerLink.querySelector('[data-shortlists-count]').textContent = V.headerText(count);
       headerLink.setAttribute('aria-label', V.headerLabel(count));
       headerLink.hidden = !count;
     }

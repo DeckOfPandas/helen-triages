@@ -288,6 +288,23 @@ def test_the_header_link_is_the_about_link_in_everything_but_its_place():
             "page, and the shortlists page may run past it")
 
 
+def test_the_header_count_is_sized_apart_from_its_tick():
+    assert '<span class="site-shortlists-count" data-shortlists-count></span></a>' in PICKER.read_text(encoding="utf-8"), (
+        "the header link's count must be a span of its own inside the link: the tick keeps the "
+        "height of `??` and only the count is smaller")
+    script = (ROOT / "assets/js/shortlist-picker.js").read_text(encoding="utf-8")
+    assert "querySelector('[data-shortlists-count]').textContent = V.headerText(count)" in script, (
+        "shortlist-picker.js must write the count into the link's span; writing the link's own "
+        "text removes the span and the count goes back to the size of `??`")
+    scss = (ROOT / "_sass/food/_shortlist.scss").read_text(encoding="utf-8")
+    rule = re.search(r"\n\.site-shortlists-count \{(.*?)\n\}", scss, re.S)
+    assert rule, "found no .site-shortlists-count rule in _sass/food/_shortlist.scss: the scan is reading the wrong place"
+    properties = set(re.findall(r"^\s*([a-z-]+):", re.sub(r"//.*", "", rule.group(1)), re.M))
+    assert properties == {"font-size", "position", "top"}, (
+        "the count differs from `??` in its size and its line and nothing else, but its rule "
+        f"declares {sorted(properties)}")
+
+
 @pytest.mark.parametrize("path", STYLES, ids=lambda p: p.name)
 def test_the_shortlists_styles_name_no_colour_of_their_own(path):
     offenders = [f"{path.name}:{n}: {prop}: {value}" for n, prop, value in _declarations(path)
