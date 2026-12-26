@@ -65,6 +65,14 @@
     inch: { unit: 'cm', factor: 2.54 }
   };
 
+  /* A liquid's spoons total as millilitres (DECISIONS §8.2), at the house
+     spoon sizes. Which ingredient is a liquid is the build's to say, as
+     `entry.liquid`; a solid's spoons stay spoons. */
+  var SPOON_ML = {
+    tsp: { unit: 'ml', factor: 5 },
+    tbsp: { unit: 'ml', factor: 15 }
+  };
+
   /* One spelling per unit on the shopping list (#1462 D3): how full a spoon
      is goes, so a heaped and a level tablespoon of flour are one row; a can
      is a tin; `×` is `x`, the form packUnit reads. */
@@ -101,9 +109,25 @@
     return foldUnit(foldKey(name));
   }
 
-  function amountNumber(quantity, unit) {
+  function onStep(quantity, step) {
+    return Math.abs(quantity / step - Math.round(quantity / step)) < 1e-6;
+  }
+
+  /* Grams and millilitres print whole, and to one decimal under ten ("0.6
+     g"). With `half`, which the recipe page's scaler asks for, they round to
+     the half gram instead ("116.5 g"); the shopping list never does. An
+     ounce in halves and quarters is a fraction ("1½ oz"). DECISIONS §8.2. */
+  function amountNumber(quantity, unit, half) {
     var places = DECIMALS[unit];
     if (places === undefined) return fractionText(quantity);
+    if (unit === 'oz' && onStep(quantity, 0.25)) return fractionText(quantity);
+    if (unit === 'g' || unit === 'ml') {
+      if (quantity < 10 - 1e-9) {
+        places = 1;
+      } else if (half) {
+        return String(Math.round(quantity * 2) / 2);
+      }
+    }
 
     var factor = Math.pow(10, places);
     var rounded = Math.round(quantity * factor) / factor;
@@ -135,8 +159,8 @@
       return hi < PINCH_BELOW ? 'a pinch' : 'a pinch to ' + amountNumber(total.hi, 'tsp') + ' tsp';
     }
 
-    var number = amountNumber(total.lo * as.factor, as.unit);
-    if (hi > lo) number += '–' + amountNumber(total.hi * as.factor, as.unit);
+    var number = amountNumber(total.lo * as.factor, as.unit, total.half);
+    if (hi > lo) number += '–' + amountNumber(total.hi * as.factor, as.unit, total.half);
 
     var shown = unitLabel(as.unit, hi * as.factor);
     /* A unit that opens with punctuation is joined, not spaced: `2.5-cm
@@ -154,12 +178,16 @@
      "(about 12.5 g)", "(about 2 kg each)" or "(about 800 g total)". */
   function parenText(paren) {
     var pas = displayUnit(paren.unit, tidy(paren.hi));
-    var plo = amountNumber(paren.lo * pas.factor, pas.unit);
+    /* "25 g unpeeled": a measure and the words after it. The number is the
+       measure's, and the words are not a noun to make plural. */
+    var measure = /^(g|ml|kg|l|oz|cm) \S/.exec(pas.unit);
+    var numberUnit = measure ? measure[1] : pas.unit;
+    var plo = amountNumber(paren.lo * pas.factor, numberUnit);
     var phi = tidy(paren.hi);
     var pnumber = phi > tidy(paren.lo)
-      ? plo + '–' + amountNumber(paren.hi * pas.factor, pas.unit)
+      ? plo + '–' + amountNumber(paren.hi * pas.factor, numberUnit)
       : plo;
-    var punit = unitLabel(pas.unit, phi * pas.factor);
+    var punit = measure ? pas.unit : unitLabel(pas.unit, phi * pas.factor);
     return '(' + (paren.about ? 'about ' : '') +
       (punit ? pnumber + ' ' + punit : pnumber) +
       (paren.each ? ' each' : paren.total ? ' total' : '') + ')';
@@ -217,6 +245,7 @@
         // #1458. Resolved at build by _plugins/food_costs.rb; absent when
         // the page carries no costs.
         rate: entry.rate,
+        liquid: !!entry.liquid,
         // Carried through for build(), which names it beside an unscaled row.
         recipe: entry.recipe,
         parts: Array.isArray(entry.parts) ? entry.parts : [],
@@ -476,43 +505,46 @@
   }
 
   /* A row's teaspoons and tablespoons are one amount, three teaspoons to the
-     tablespoon (DECISIONS §4), never rounded. Said in tablespoons where that
-     is a fraction a cook reads (15½, 3⅔); else it totals in teaspoons and,
-     where it is one figure, is said as whole tablespoons and the teaspoons
-     over ("7 tbsp + ½ tsp"). Brackets add where both spoons carry one in the
-     same unit; where only one does the two stay apart, so the weight the
-     costing reads is neither lost nor stretched. */
+     tablespoon (DECISIONS §4), never rounded, and said in spoons a drawer
+     holds: whole or half tablespoons ("15½ tbsp"), else whole tablespoons
+     and the teaspoons over ("3 tbsp + 2 tsp"), never a third of a
+     tablespoon. Teaspoons alone stay teaspoons. Brackets add where both
+     spoons carry one in the same unit; where only one does the two stay
+     apart, so the weight the costing reads is neither lost nor stretched. */
   function mergeSpoons(group) {
     var tsp = group.units.tsp;
     var tbsp = group.units.tbsp;
-    if (!tsp || !tbsp) return;
-    var bracketed = (tsp.paren ? 1 : 0) + (tbsp.paren ? 1 : 0);
-    if (bracketed === 1) return;
+    if (!tbsp) return;
+    var bracketed = (tsp && tsp.paren ? 1 : 0) + (tbsp.paren ? 1 : 0);
+    if (tsp && bracketed === 1) return;
     if (bracketed === 2 && tsp.paren.unit !== tbsp.paren.unit) return;
-    var lo = tsp.lo + tbsp.lo * 3;
-    var hi = tsp.hi + tbsp.hi * 3;
-    var reads = function (n) { return fractionText(n).indexOf('.') === -1; };
-    var big = reads(lo / 3) && reads(hi / 3);
-    var paren = null;
+    var lo = (tsp ? tsp.lo : 0) + tbsp.lo * 3;
+    var hi = (tsp ? tsp.hi : 0) + tbsp.hi * 3;
+    var halves = function (n) { return Math.abs(n * 2 - Math.round(n * 2)) < 1e-9; };
+    var big = lo > 3 - 1e-9 && halves(lo / 3) && halves(hi / 3);
+    if (!tsp && big) return;
+    var paren = tbsp.paren;
     if (bracketed === 2) {
       paren = { unit: tsp.paren.unit, lo: tsp.paren.lo + tbsp.paren.lo,
                 hi: tsp.paren.hi + tbsp.paren.hi };
       if (tsp.paren.about || tbsp.paren.about) paren.about = true;
     }
     var unit = big ? 'tbsp' : 'tsp';
-    var first = Math.min(group.unitOrder.indexOf('tsp'), group.unitOrder.indexOf('tbsp'));
+    var first = Math.min.apply(null, ['tsp', 'tbsp']
+      .map(function (k) { return group.unitOrder.indexOf(k); })
+      .filter(function (i) { return i !== -1; }));
     group.unitOrder = group.unitOrder.filter(function (k) { return k !== 'tsp' && k !== 'tbsp'; });
     group.unitOrder.splice(first, 0, unit);
     delete group.units.tsp;
     delete group.units.tbsp;
     var merged = {
       unit: unit, lo: big ? lo / 3 : lo, hi: big ? hi / 3 : hi,
-      approx: tsp.approx || tbsp.approx, paren: paren
+      approx: (tsp && tsp.approx) || tbsp.approx, paren: paren
     };
-    if (!big && lo === hi && !paren && lo > 3) {
+    if (!big && lo === hi && lo > 3) {
       var whole = Math.floor(lo / 3 + 1e-9);
       merged.spoken = (merged.approx ? '~' : '') + whole + ' tbsp + ' +
-        fractionText(lo - whole * 3) + ' tsp';
+        fractionText(lo - whole * 3) + ' tsp' + (paren ? ' ' + parenText(paren) : '');
     }
     group.units[unit] = merged;
   }
@@ -625,9 +657,11 @@
         parsed = { quantity: 1, unit: written, approx: parsed.approx };
       }
 
-      // Kilograms and litres total as grams and millilitres (CANONICAL), and
-      // imperial measures as metric (METRIC); nothing else is converted.
-      var canon = CANONICAL[written] || METRIC[written];
+      // Kilograms and litres total as grams and millilitres (CANONICAL),
+      // imperial measures as metric (METRIC), and a liquid's spoons as
+      // millilitres (SPOON_ML); nothing else is converted.
+      var liquidSpoon = entry.liquid ? SPOON_ML[written] : undefined;
+      var canon = CANONICAL[written] || METRIC[written] || liquidSpoon;
       var unit = canon ? canon.unit : written;
       var factor = canon ? canon.factor : 1;
 
@@ -654,9 +688,10 @@
       total.hi += hi;
       if (parsed.approx) total.approx = true;
 
-      if (split.lo !== undefined) {
-        var pcanon = CANONICAL[split.unit2] || METRIC[split.unit2];
-        var punit = pcanon ? pcanon.unit : split.unit2;
+      var pcanon = CANONICAL[split.unit2] || METRIC[split.unit2];
+      var punit = pcanon ? pcanon.unit : split.unit2;
+      // "1 tbsp (15 ml)" of a liquid is 15 ml: its bracket has said so already.
+      if (split.lo !== undefined && !(liquidSpoon && punit === 'ml')) {
         var pfactor = pcanon ? pcanon.factor : 1;
         if (!total.paren) {
           total.paren = { unit: punit, lo: 0, hi: 0 };

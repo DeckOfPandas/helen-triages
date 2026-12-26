@@ -58,10 +58,10 @@
   }
 
   /* A tail that qualifies a unit is not the noun being counted: a bracketed
-     aside (`oz (or 2 tbsp)`), a rate (`g per person`) or words after a comma
-     (`tbsp, to taste`). foldUnit and unitLabel act on the head and keep the
-     tail as written. */
-  var UNIT_TAIL = /^(.*?[^\s,])(\s*\([^)]*\)|\s+per\s+.+|\s*,\s+.+)$/;
+     aside (`oz (or 2 tbsp)`), a rate (`g per person`), words after a comma
+     (`tbsp, to taste`) or after "plus" (`tbsp plus extra for greasing`).
+     foldUnit and unitLabel act on the head and keep the tail as written. */
+  var UNIT_TAIL = /^(.*?[^\s,])(\s*\([^)]*\)|\s+per\s+.+|\s+plus\s+.+|\s*,\s+.+)$/;
 
   function splitTail(unit) {
     var match = UNIT_TAIL.exec(unit);
@@ -100,6 +100,8 @@
   function unitLabel(unit, quantity) {
     if (SYMBOL_UNITS[unit]) return unit;
     if (quantity <= 1 + 1e-9) return unit;
+    // `2.5-cm piece` scaled is one piece, longer: `5-cm piece`, `4 cm piece`.
+    if (/^-|^(?:cm|mm|inch) /.test(unit)) return unit;
     var tailed = splitTail(unit);
     if (tailed) return unitLabel(tailed.head, quantity) + tailed.tail;
 
@@ -353,12 +355,12 @@
      loses its hyphen. */
   var NUMBER = '(?=\\d|' + VULGAR_CLASS + ')(\\d+(?:\\.\\d+)?)?(' + VULGAR_CLASS + ')?';
 
-  /* A leading `~`, `approx` or `approx.` marks the amount approximate, and is
-     read rather than left in the unit, so the amount still totals and
-     converts. The range separator is a dash, a hyphen or ` to`, and only when
+  /* A leading `~`, `about`, `approx` or `approx.` marks the amount
+     approximate, and is read rather than left in the unit, so the amount
+     still totals and converts. The range separator is a dash, a hyphen or ` to`, and only when
      a NUMBER follows it: the hyphen in `2 x 400-g tins` is part of the unit. */
   var AMOUNT = new RegExp(
-    '^\\s*(~|approx\\.?(?=\\s))?\\s*' + NUMBER +
+    '^\\s*(~|(?:about|approx\\.?)(?=\\s))?\\s*' + NUMBER +
     '(?:\\s*(?:–|—|-|\\s+to)\\s*' + NUMBER + ')?' +
     '\\s*(.*?)\\s*$',
     'i'
@@ -376,8 +378,8 @@
    * Split "22.5 ml" into a number and a unit. Null when the string is not a
    * quantity at all (`(top)`, `some`); the caller counts those entries.
    * `max` and `approx` are present only when the source said so: "30–50 g"
-   * gives {quantity: 30, max: 50}, "~2 tbsp" and "approx 2 tbsp" give
-   * {approx: true}.
+   * gives {quantity: 30, max: 50}; "~2 tbsp", "about 2 tbsp" and "approx
+   * 2 tbsp" give {approx: true}.
    * @param {string} amount
    * @returns {{quantity: number, unit: string, max?: number, approx?: boolean}|null}
    */

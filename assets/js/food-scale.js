@@ -234,8 +234,50 @@
    *        comes back as written with `scaled: false`
    */
   function scaleAmount(amount, factor, options) {
+    var result = scaleWritten(amount, factor, options);
+    // An approximate amount is written "about" on a recipe page (DECISIONS §8.2).
+    if (result.scaled) result.text = result.text.replace(/^~/, 'about ');
+    return result;
+  }
+
+  /* A scaled spoon in spoons a drawer holds (DECISIONS §8.2): teaspoons that
+     make whole tablespoons say so ("6 tsp" is "2 tbsp"), and a tablespoon
+     figure that is neither whole nor a half is whole tablespoons and the
+     teaspoons over ("1 tbsp + 1 tsp"), or teaspoons under one tablespoon.
+     Null where the amount is not a plain spoon or reads well as it is. */
+  function spoonText(total) {
+    var halves = function (n) { return Math.abs(n * 2 - Math.round(n * 2)) < 1e-9; };
+    var thirds = function (n) { return Math.abs(n / 3 - Math.round(n / 3)) < 1e-9; };
+    var as = function (unit, by) {
+      return totalText({ unit: unit, lo: total.lo * by, hi: total.hi * by,
+        approx: total.approx, paren: total.paren });
+    };
+    if (total.unit === 'tsp') {
+      return total.lo > 3 - 1e-9 && thirds(total.lo) && thirds(total.hi)
+        ? as('tbsp', 1 / 3) : null;
+    }
+    if (total.unit !== 'tbsp' || (halves(total.lo) && halves(total.hi))) return null;
+    if (total.lo !== total.hi || total.lo < 1) return as('tsp', 3);
+    var whole = Math.floor(total.lo + 1e-9);
+    return (total.approx ? '~' : '') + whole + ' tbsp + ' +
+      numberText((total.lo - whole) * 3) + ' tsp' +
+      (total.paren ? ' ' + parenText(total.paren) : '');
+  }
+
+  function scaleWritten(amount, factor, options) {
     var written = String(amount === undefined || amount === null ? '' : amount);
     if (!(factor > 0)) return { text: written, scaled: false };
+
+    /* "6 fl oz plus 1 tbsp" is two amounts, each scaled; "2 tbsp plus extra
+       for greasing" is one amount and its words. */
+    var plus = /^(.+?)\s+plus\s+(.+)$/i.exec(written);
+    if (plus && parseAmount(plus[1]) && parseAmount(plus[2])) {
+      return {
+        text: scaleWritten(plus[1], factor, options).text + ' plus ' +
+          scaleWritten(plus[2], factor, options).text,
+        scaled: true
+      };
+    }
 
     var words = measureWords(options && options.halfStep);
     var parsed = parseAmount(written);
@@ -288,7 +330,10 @@
       lo: parsed.quantity * factor * f,
       hi: hiQuantity * factor * f,
       approx: !!parsed.approx,
-      paren: paren
+      paren: paren,
+      /* A scaled metric weight or volume rounds to the half gram (DECISIONS
+         §8.2); an imperial one shown in metric is a conversion, and whole. */
+      half: !METRIC[unitWritten]
     };
 
     /* `one` says the noun in the ITEM must now be singular: a bare count or
@@ -304,7 +349,8 @@
        "½ lemon") is now more than one, so the item's noun goes plural. */
     var many = bareCount && hiQuantity <= 1 + 1e-9 && total.hi > 1 + 1e-9;
 
-    return { text: totalText(total), scaled: true, one: one, many: many };
+    var spoons = factor === 1 ? null : spoonText(total);
+    return { text: spoons || totalText(total), scaled: true, one: one, many: many };
   }
 
   /* "1 large egg", not "1 large eggs" (#1286). Makes the item's LEADING NOUN
@@ -409,6 +455,83 @@
     return name;
   }
 
+  /* A second measured amount in a line's words moves with the first
+     (DECISIONS §8.2): "whole milk mixed with 90 ml water" doubled is "…mixed
+     with 180 ml water". Only a spoon, weight or volume straight after "or",
+     "plus", "and", "mixed with" or "beaten with", and never a rate ("1 tbsp
+     per stick"); every other number in the words ("both zested, 1 juiced",
+     "cut into four") is the recipe's to rewrite. */
+  var SECOND_AMOUNT = new RegExp(
+    '(\\b(?:or|plus|and|mixed with|beaten with)\\s+)' +
+    '((?:about\\s+|~)?(?=[\\d¼½¾⅓⅔⅛⅜⅝⅞])[\\d.¼½¾⅓⅔⅛⅜⅝⅞]+' +
+    '(?:\\s*[–-]\\s*[\\d.¼½¾⅓⅔⅛⅜⅝⅞]+)?' +
+    '\\s*(?:tsp|tbsp|fl oz|kg|ml|cl|oz|lb|g|l)(?![a-z])' +
+    '(?:\\s*\\((?:about\\s+)?[\\d.¼½¾⅓⅔⅛⅜⅝⅞]+\\s*(?:g|ml)\\))?)', 'gi');
+
+  /**
+   * @param {string} text - an item's words, after its amount
+   * @param {number} factor
+   * @param {Object} [options] - as `scaleAmount` takes
+   * @returns {string} the words with each second amount scaled
+   */
+  function scaleSecondAmounts(text, factor, options) {
+    var written = String(text === undefined || text === null ? '' : text);
+    if (!(factor > 0) || factor === 1) return written;
+    return written.replace(SECOND_AMOUNT, function (all, lead, amount, at) {
+      var clause = written.slice(at + all.length).split(/[,;(]/)[0];
+      if (/\bper\b/i.test(clause)) return all;
+      var result = scaleAmount(amount, factor, options);
+      return lead + (result.scaled ? result.text : amount);
+    });
+  }
+
+  function onStep(quantity, step) {
+    return Math.abs(quantity / step - Math.round(quantity / step)) < 1e-6;
+  }
+
+  var PER = /\sper\s/i;
+  var SPOON_UNIT = /(?:^|\s)(tsp|tbsp)$/;
+
+  /**
+   * Whether an amount at this factor is one a cook can measure (DECISIONS
+   * §8.2): a counted thing in quarters, a spoon in eighths of a teaspoon (or
+   * under one eighth, a pinch). Grams and millilitres round to the half gram
+   * and never refuse; nor does a by-eye measure, which steps for itself, an
+   * amount with no count, a rate, a length or an imperial measure.
+   * @param {string} amount - as the recipe wrote it
+   * @param {number} factor
+   * @param {{halfStep?: string[], quarterStep?: string[]}} [options]
+   * @returns {boolean}
+   */
+  function fitsAmount(amount, factor, options) {
+    var written = String(amount === undefined || amount === null ? '' : amount);
+    var plus = /^(.+?)\s+plus\s+(.+)$/i.exec(written);
+    if (plus && parseAmount(plus[1]) && parseAmount(plus[2])) {
+      return fitsAmount(plus[1], factor, options) && fitsAmount(plus[2], factor, options);
+    }
+    var parsed = parseAmount(written);
+    if (!parsed || PER.test(' ' + parsed.unit + ' ')) return true;
+    var split = splitParenthetical(parsed.unit);
+    var unit = split.lo === undefined ? parsed.unit : split.unit;
+    var byEye = measureWords(((options && options.halfStep) || [])
+      .concat((options && options.quarterStep) || []));
+    if (byEye && measurePattern(byEye).test(unit)) return true;
+
+    var spoon = SPOON_UNIT.exec(unit);
+    var canon = CANONICAL[unit];
+    var ends = [parsed.quantity, parsed.max === undefined ? parsed.quantity : parsed.max];
+    return ends.every(function (end) {
+      var n = end * factor;
+      if (spoon) {
+        var tsp = spoon[1] === 'tbsp' ? n * 3 : n;
+        return tsp < 0.125 || onStep(tsp, 0.125);
+      }
+      if (canon || unit === 'g' || unit === 'ml') return true;
+      if (METRIC[unit] || /^-|^(?:cm|mm|cups?)$/.test(unit)) return true;
+      return onStep(n, 0.25);
+    });
+  }
+
   /* The most a box can hold: 99 portions, or 99 times a `makes:` recipe. The
      shopping list stops at the same 99 (assets.js MAX_COUNT); past it a
      typed figure printed amounts like "6.2e+28 kg". */
@@ -447,15 +570,33 @@
   /**
    * The mode for a control that says "portions": a `serves:` recipe, one
    * portion at a time (#1005). A `makes:` recipe always has a `yieldMode`.
+   * With `fits`, a count of people whose amounts no cook could measure is
+   * never offered (DECISIONS §8.2): minus and plus skip to the next count
+   * that fits, and a typed figure goes to the nearest. The recipe's own
+   * count always fits.
    * @param {number} base - how many the recipe feeds
+   * @param {function(number): boolean} [fits] - asked with a factor
    */
-  function portionsMode(base) {
+  function portionsMode(base, fits) {
     var box = function (n) { return String(n); };
     var word = function () { return null; };       // the markup's word stands
+    var ok = function (n) { return n === base || !fits || fits(n / base); };
     return {
       base: base,
-      clamp: function (n) { return Math.min(MAX_MULTIPLE, Math.max(1, Math.round(n))); },
-      step: function (n, delta) { return n + delta; },
+      clamp: function (n) {
+        var wanted = Math.min(MAX_MULTIPLE, Math.max(1, Math.round(n)));
+        for (var d = 0; d < MAX_MULTIPLE; d += 1) {
+          if (wanted - d >= 1 && ok(wanted - d)) return wanted - d;
+          if (wanted + d <= MAX_MULTIPLE && ok(wanted + d)) return wanted + d;
+        }
+        return base;
+      },
+      step: function (n, delta) {
+        for (var m = n + delta; m >= 1 && m <= MAX_MULTIPLE; m += delta) {
+          if (ok(m)) return m;
+        }
+        return n;
+      },
       box: box,
       word: word
     };
@@ -537,6 +678,8 @@
 
   return {
     scaleAmount: scaleAmount,
+    fitsAmount: fitsAmount,
+    scaleSecondAmounts: scaleSecondAmounts,
     isImperial: isImperial,
     hasMetric: hasMetric,
     scaleLeadingMeasure: scaleLeadingMeasure,

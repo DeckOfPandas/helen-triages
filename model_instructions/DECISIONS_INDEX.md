@@ -248,7 +248,8 @@ argument and the rules each field is read by.
 - 2026-09-07 · §8.2 · the shopping list has ten aisles, in shop order: produce, meat, fish, dairy & eggs, bakery, frozen, store cupboard, spices & seasonings, drinks, other.
 - 2026-09-07 · §8.2 · within an aisle the shopping list is alphabetical.
 - 2026-09-07 · §8.2 · the shopping list totals in grams and millilitres only; kg, l and cl fold into them, and bare counts and measures by eye are never converted.
-- 2026-12-25 · §8.2 · #1553 · on the shopping list teaspoons and tablespoons are one amount.
+- 2026-12-26 · §8.2 · #1553 · on the shopping list a liquid's spoons are millilitres, a solid's stay spoons, and no total is a third of a tablespoon.
+- 2026-12-26 · §8.2 · #1553 · eggs on the shopping list total by size.
 - 2026-10-29 · §8.2 · serves_estimate is retired: every yield line opens with its own number, and Helen's words follow it.
 - 2026-09-07 · §8.2 · the shopping list never prints a recipe's yield after its name.
 - 2026-10-04 · §8.2 · #1125 · a by-eye measure scales; it is never held still, and one written with no number counts as one.
@@ -280,7 +281,9 @@ argument and the rules each field is read by.
 - 2026-11-03 · §8.2 · #1462 · D2 — the shopping list totals imperial measures in metric.
 - 2026-11-03 · §8.2 · #1462 · D3 — how full a spoon is does not split a row, and a can is a tin.
 - 2026-11-03 · §8.2 · #1462 · C5 — under ⅛ tsp is "a pinch" — Asked between "a pinch", "<⅛ tsp" and the decimal, Helen: "Yes" to the pinch.
-- 2026-11-05 · §8.2 · #1462 · C2 — a scaled egg prints as a fraction — Asked how three eggs at two of four portions should read, Helen: "1 1/2 large eggs." The portion scaler does not round or refuse a whole …
+- 2026-11-05 · §8.2 · #1462 · C2 — a scaled egg prints as a fraction — Asked how three eggs at two of four portions should read, Helen: "1 1/2 large eggs." The portion scaler does not round a whole thing; the …
+- 2026-12-26 · §8.2 · #1617 · the portion scaler offers no count of people that needs a silly amount.
+- 2026-12-26 · §8.2 · #1617 · how a scaled line reads — Helen ticked each: "about" is read as "approx" is, and "approximate amounts should always be written as 'about'"; halves and quarters of an ounce print …
 - 2026-11-06 · §8.2 · #1474 · the shopping list reads "approx" like ~, and a bracketed aside or a "per …" rate is not pluralised.
 - 2026-11-11 · §8.2 · #1481 · a per-person amount becomes the total for the people chosen, "per person" dropped.
 - 2026-12-23 · §8.3 · #1521 · food has the one shortlist it had before; named lists are taken out for now.

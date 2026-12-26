@@ -179,9 +179,12 @@ half_recipe:
 # recipe wrote is used first; a made form only for a noun here, because a
 # general plural rule gets "sprigs thyme" wrong.
 # The last word of an ingredient's name, singular, lowercase, with a regular
-# plural (`s`, or `es` after a sibilant) or one `unitLabel` knows (`goose`).
-# Not `leaf`, `tomato`, `potato`, `chilli`, or anything sold by weight.
+# plural (`s`, or `es` after a sibilant) or one `unitLabel` knows (`goose`,
+# `leaf`). Not `tomato`, `potato`, `chilli`, or anything sold by weight.
 count_nouns:
+  - leaf
+  - carcass
+  - rind
   - lemon
   - lime
   - orange
