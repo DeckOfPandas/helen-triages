@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Sweet-spiced red cabbage makes a fun festive side dish, and it makes your plate extra pretty too."
 source: "Henry"
 source_type: person

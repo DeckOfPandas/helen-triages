@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Cocktail sausages roasted in a cranberry, soy and citrus glaze until sticky and burnished. Five minutes' work."
 source: "Adapted from Nigella Christmas, Nigella Lawson, via The Guardian"
 source_type: book
