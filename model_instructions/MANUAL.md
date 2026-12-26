@@ -1476,29 +1476,56 @@ recipe's scale: portions wanted over portions made, or the batch count.
   millilitres, `inch` to centimetres. The recipe page folds by `METRIC` only
   while its METRIC switch is on, so by default a recipe keeps the unit it was
   written in. Counts and measures by eye are never converted, and a spoon is
-  never turned into grams or millilitres: two units of one ingredient print
-  as `2 sprigs + 10 g`.
-- **Spoons.** On the list a row's `tsp` and `tbsp` are one amount, three
-  teaspoons to the tablespoon (`mergeSpoons`), never rounded: in tablespoons
-  where that is a fraction a cook reads (`15½ tbsp`, `3⅔ tbsp`), else as
-  whole tablespoons and the teaspoons over (`7 tbsp + ½ tsp`, one total in
-  teaspoons behind the words). Bracketed weights add where both spoons carry
-  one; where only one does, the two spoons stay apart (`3 tbsp (18 g) + 3
-  tsp`), because the costing reads that weight. An amount written "2 tbsp
-  plus 2 tsp" is two amounts of
-  the one line (`plusParts`), where both halves parse.
+  never turned into grams: two units of one ingredient print as `2 sprigs +
+  10 g`, `50 g + 10 tsp`.
+- **A liquid's spoons are millilitres** on the list (`SPOON_ML`, DECISIONS
+  §8.2): 5 to the teaspoon, 15 to the tablespoon, so `50 ml + 15 tbsp + 1
+  tsp` of olive oil is `280 ml`, and a lone `1 tbsp` of fish sauce is `15
+  ml`. A liquid is an ingredient `costs.yml` prices by the litre and not by
+  the kilo: `_plugins/food_costs.rb` marks the row (`liquid`, `q` in the
+  page's JSON) on every build, costs shown or not. So the fix for a liquid
+  still listed in spoons is a per-litre row in `costs.yml`. Honey, syrup,
+  mustard and pastes are sold by weight and stay spoons.
+- **A solid's spoons.** On the list a row's `tsp` and `tbsp` are one amount,
+  three teaspoons to the tablespoon (`mergeSpoons`), never rounded, and said
+  in spoons a drawer holds: whole or half tablespoons (`15½ tbsp`), else
+  whole tablespoons and the teaspoons over (`3 tbsp + 2 tsp`, `8 tbsp + ½
+  tsp`, one total in teaspoons behind the words), and never a third of a
+  tablespoon. Under one tablespoon it is teaspoons, and teaspoons alone stay
+  teaspoons. Bracketed weights add where both spoons carry one; where only
+  one does, the two spoons stay apart (`3 tbsp (18 g) + 3 tsp`), because the
+  costing reads that weight. An amount written "2 tbsp plus 2 tsp" is two
+  amounts of the one line (`plusParts`), where both halves parse, so it adds
+  to the row's other spoons.
+- **Eggs total by size**: `4 medium + 62 large`. A size is a unit like any
+  other, so two sizes are two totals of one row, and
+  `tests/test_style.py::test_egg_size_is_stated` keeps a whole egg sized.
 - **One spelling per unit on the list** (`shoppingUnit`): a spoon's fullness
   goes (`heaped`, `level`, `rounded`, `slightly rounded`, `good`, `generous`
   or `large` before `tsp` or `tbsp`), `can` is `tin`, and `×` is `x`. A pack
   written by its weight, "400 g can", is counted as one `x 400 g tin`, so it
   totals with "2 x 400 g tins" and the costing reads its size; "250 g per
   person", two words after the weight, stays a weight.
-- **Precision.** Nothing is rounded coarser than a gram: two thirds of 200 g
-  is 133 g. A sub-gram total keeps a decimal and is never `0 g`. Spoons and
-  counts keep cook's fractions (`⅔ tsp`, `3⅓`), which is notation, not
-  rounding: ⅔ prints only for exactly two thirds. Under ⅛ tsp is "a pinch",
-  on the recipe page and the list alike (`totalText`).
-- **Ranges, tildes, brackets.** Both ends of `30–50 g` scale; `~` is kept; a
+- **Precision** (`amountNumber`). Nothing is rounded coarser than a gram: on
+  the list two thirds of 200 g is 133 g. On the recipe page a scaled weight
+  or volume rounds to the half gram (`133.5 g`, `116.5 g`); a bracket, being
+  an estimate, and an imperial measure shown in metric stay whole. Under ten,
+  grams and millilitres print one decimal everywhere (`0.6 g`), and a
+  sub-gram total is never `0 g`. An
+  ounce in halves and quarters is a fraction (`4½ oz`), anything else one
+  decimal. Spoons and counts keep cook's fractions (`⅔ tsp`, `3⅓`), which is
+  notation, not rounding: ⅔ prints only for exactly two thirds. Under ⅛ tsp
+  is "a pinch", on the recipe page and the list alike (`totalText`).
+- **A scaled spoon on the recipe page** (`spoonText`) is said in spoons a
+  drawer holds: teaspoons that make whole tablespoons say so (`6 tsp` is `2
+  tbsp`), and a tablespoon figure that is neither whole nor a half is whole
+  tablespoons and the teaspoons over (`1 tbsp + 1 tsp`), or teaspoons under
+  one tablespoon. A spoon with its fullness (`heaped tsp`) keeps its spoon.
+- **Ranges, approximations, brackets.** Both ends of `30–50 g` scale. `~`,
+  `about` and `approx` open an approximate amount (`parseAmount`): the list
+  prints `~`, and a scaled amount on the recipe page says `about`, whichever
+  the recipe wrote. A bracket of a measure and words (`(about 25 g
+  unpeeled)`) rounds as the measure and keeps its words. A
   bracket that restates the quantity scales with it (`1 tbsp (6 g)`). On a
   count, the written count says what the bracket is. One thing's bracket is
   its size: scaled up it stays and says "each" (`1 (about 2 kg)` ×2 is "2
@@ -1697,9 +1724,27 @@ word with no plural.
 
 | recipe | box | steps |
 |---|---|---|
-| `serves:` with a number | portions | one portion at a time, floor 1 |
+| `serves:` with a number | portions | the next count of people whose amounts can all be measured, floor 1 |
 | `makes:` that `food_yield.rb` can read (`data-made`) | the thing made; the word "portions" is not printed | whole recipes |
 | anything else (a draft's `QQ`) | no box | |
+
+**Portions that fit** (`portionsMode`, `fitsAmount`): a count of people is
+offered only if every amount on the page stays one a cook can measure: a
+counted thing in quarters, a spoon in eighths of a teaspoon (under one eighth
+is a pinch). Plus and minus skip to the next count that fits and a typed
+number goes to the nearest; the recipe's own count always fits, and the box
+says nothing when there is nowhere to go. So a recipe for six with one onion
+steps 3, 6, 9, 12, and most recipes for two or four offer every count. Grams
+and millilitres round to the half gram, so they never refuse; nor do a by-eye
+measure, which steps for itself, an amount with no count, a per-person rate,
+a length or an imperial measure.
+
+**A second amount in a line's words** (`scaleSecondAmounts`) moves with the
+first: a spoon, weight or volume straight after "or", "plus", "mixed with"
+or "beaten with" ("whole milk mixed with 90 ml water"), and both halves of
+an amount written "6 fl oz plus 1 tbsp". Every other number in the words
+stands still, so a line like "2 lemons, both zested, 1 juiced" is written
+as two lines.
 
 **Whole recipes** (`wholeRecipes`): plus and minus multiply the recipe by 1,
 2, 3 and the box shows what that many make. The box is an input showing a
@@ -1823,6 +1868,18 @@ on its left (#1457). `HTF.shoppingTicks` in `assets.js` draws it and wires it
 for `filters.js` and `cocktail-index.js` alike; `@mixin shopping-tick` in
 `shared/_rule.scss` draws it for both stylesheets, in each site's shortlist
 "on" colour.
+
+**Every tick in the interface is that box's drawing, never a font's glyph**,
+on both sites. No site face has a tick, so a glyph comes from whatever face
+the reader's device substitutes and differs from one device to the next.
+`shopping-tick-image` in `shared/_rule.scss` is the one drawing. The box
+(`shopping-tick`) wears it as a background; a mark beside a word
+(`shopping-tick-mark`, on a `::before` or `::after`) wears it as a mask over
+`currentColor`, so it takes the word's colour, hover included. Both sites'
+shortlist buttons use the mark for "on", in the box the `+` has, so nothing
+moves when one is pressed. `test_no_interface_tick_is_a_fonts_glyph` names
+the file and line of any tick glyph in a stylesheet, script, include, layout
+or page.
 
 - **A tick is stored under the row's `key`**, the folded name `build()`
   groups by, so it survives the label changing number and every redraw.

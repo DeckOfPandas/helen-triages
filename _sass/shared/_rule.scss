@@ -437,7 +437,7 @@ $rule-under-inset-right-title: 0.11em;   // 0.08 side bearing + ~0.03 tracking
 // food's and cocktails' `.shopping-list-tick` include it, so the two cannot
 // drift. A real checkbox with its native look taken off, so it keeps the
 // keyboard and the screen reader. The tick is an SVG drawn in $tick, not a
-// glyph: a font's ✓ differs by platform. Sized in em and nudged down to sit
+// glyph: a font's tick differs by platform. Sized in em and nudged down to sit
 // centred on the row's first line, which is aligned by baseline.
 @function -svg-rgb($colour) {
   @return 'rgb(' + math.round(color.channel($colour, "red", $space: rgb)) + ',' +

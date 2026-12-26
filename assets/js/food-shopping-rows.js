@@ -255,7 +255,7 @@
           amount: ing.a, name: ing.n, aisle: ing.s, scale: factor,
           people: !isBatch(url) && hasPortions(url) ? RECIPES[url].p * factor : null,
           recipe: url, parts: ing.pt, fruit: ing.f, count: ing.c, pointer: ing.x,
-          rate: ing.r
+          liquid: ing.q, rate: ing.r
         };
       });
     }

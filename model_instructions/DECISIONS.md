@@ -1621,13 +1621,22 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `shopping-list.js` refuses. That rule is about units with no defined
   relationship (nobody can say how many ml a dash is), and each of the
   untouched units would need one invented.
-- **2026-12-25, #1553 — on the shopping list teaspoons and tablespoons are one
-  amount.** The issue's line was a sugar row reading `2.795 kg + 10½ tbsp + 9
-  tsp + 2 tbsp plus 2 tsp + some`; asked whether to fix the list's amounts,
-  Helen: *"Yes please, this will make me feel much better!"* Three teaspoons
-  to the tablespoon is her figure (§4, 2026-11-19), so this invents no
-  relationship. How the total is worded is a session's call, and a spoon is
-  still never turned into grams or millilitres.
+- **2026-12-26, #1553 — on the shopping list a liquid's spoons are
+  millilitres, a solid's stay spoons, and no total is a third of a
+  tablespoon.** Helen: *"Liquid ingredients: 1 tsp = 5 ml, 1 tbsp = 15 ml.
+  Solid ingredients: e.g. 50 g + 10 tsp so we don't need a volume:weight
+  mapping for every food. Spoons do not become grams."* Shown `2 tbsp plus 2
+  tsp` totalled as `2⅔ tbsp`: *"no, don't do this, I only measure in 1/8 tsp
+  at the smallest volume resolution."* So a solid's teaspoons and tablespoons
+  are still one amount (her *"Yes please, this will make me feel much
+  better!"* to fixing the row `10½ tbsp + 9 tsp + 2 tbsp plus 2 tsp`), worded
+  in whole or half tablespoons and the teaspoons over. A session's calls:
+  that a liquid is what `costs.yml` prices by the litre, that a half
+  tablespoon is said, and that "plus" still adds to the row.
+- **2026-12-26, #1553 — eggs on the shopping list total by size.** Helen:
+  *"Eggs should always be sized (I think this is enforced using tests?), so
+  always sum sizes e.g. 10 large eggs, 5 medium eggs."* The test holds whole
+  eggs to it; a draft's unsized egg is for the ingest to flag.
 - **2026-10-29 — `serves_estimate` is retired: every yield line opens with
   its own number, and Helen's words follow it.** Helen: *"I would like to
   remove reliance on it"*, then *"for step 2, let's rewrite the yield lines"*,
@@ -1899,8 +1908,31 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   wherever a food amount is printed scaled, the recipe page and the list.
 - **2026-11-05, #1462 C2 — a scaled egg prints as a fraction.** Asked how
   three eggs at two of four portions should read, Helen: *"1 1/2 large
-  eggs."* The portion scaler does not round or refuse a whole thing; the cook
-  judges half an egg.
+  eggs."* The portion scaler does not round a whole thing; the cook judges
+  half an egg.
+- **2026-12-26, #1617 — the portion scaler offers no count of people that
+  needs a silly amount.** Shown `1.17 tsp`, `1.17 large onions` and `0.31
+  lemon` at one more portion, Helen: *"Don't allow scaling to portion numbers
+  that require silly ingredient amounts. Allow 1/4 of whole items. For more
+  continuous items, allow 0.5-g steps, 0.1-g steps under 10 g. Allow 1/8
+  tsp."* A count or a spoon is never rounded to get there: the count of
+  people is skipped, as a drink's multiple is (§9.13, #545). Grams are
+  rounded: asked whether they should refuse a count too, *"let's allow grams
+  to round to 0.5 g"*, so a scaled weight or volume on the recipe page reads
+  `116.5 g` and never refuses. She also ticked holding the shopping list's
+  portion boxes to the same rule. A session's calls: a typed number goes to
+  the nearest count that fits, under ⅛ tsp still fits as a pinch, an imperial
+  measure never refuses, and the list's totals stay in whole grams.
+- **2026-12-26, #1617 — how a scaled line reads.** Helen ticked each: "about"
+  is read as "approx" is, and *"approximate amounts should always be written
+  as 'about'"*; halves and quarters of an ounce print as fractions; scaled
+  teaspoons that make whole tablespoons say so; eighths stay as they are; bay
+  leaf, carcass and rind take a plural and a "-cm piece" stays one piece; a
+  bracket's grams print whole, one decimal under 10 g; and a measured amount
+  after "or", "plus", "mixed with" or "beaten with" scales, with the counts
+  in a line's words rewritten in the recipes. Her *"I only measure in 1/8 tsp
+  at the smallest volume resolution"* (#1553) is why a scaled tablespoon is
+  never a third.
 - **2026-11-06, #1474 — the shopping list reads "approx" like `~`, and a
   bracketed aside or a "per …" rate is not pluralised.** Helen chose all three
   fixes she was offered: "approx 8 oz" totals as ~227 g; "2 oz (or 2 tbsp)"
@@ -6302,9 +6334,15 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   and the word does not move when `+` becomes a tick.** Helen: *"please
   horizontally align the middle of the word shortlist with the middle of its
   icon."* and *"when I click +shortlist, the word jumps downwards a few
-  pixels."* `✓` is not in Courier Prime, so a fallback face draws it with
-  other metrics: the mark is a flex item with a declared width and height and
-  `overflow: hidden`. Keep it a flex item.
+  pixels."* The mark is a flex item with a declared width and height, the
+  same box for `+` and for the tick. Keep it a flex item.
+- **2026-12-26 — every tick in the interface, on both sites, is the one
+  drawn tick.** Helen: *"Let's use the drawn tick everywhere we use a tick on
+  the whole site, including cocktails."* The reason, as relayed: so it is the
+  same on every device. No site face has a tick, so a glyph is whatever face
+  the device substitutes. The drawing is the shopping list's box's, and a
+  test refuses a font's tick glyph in a stylesheet, script, include, layout
+  or page. MANUAL §8.2.
 
 **The leopard ground (cocktails).**
 

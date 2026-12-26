@@ -83,10 +83,10 @@
   color: $color-clear-text;
   transition: color 0.12s ease-in-out;
 
-  // The word must not move when the mark changes. `✓` (U+2713) is not in
-  // Courier Prime, so the browser substitutes a fallback face for that one
-  // glyph, and a fallback's metrics are not Courier's. The box has a declared
-  // width and height, and `overflow: hidden` stops a taller glyph spilling.
+  // The word must not move when the mark changes: `+` and the tick share a
+  // box of one declared width and height. The tick is the shopping list's
+  // drawn one, not a glyph: Courier Prime has none, and a fallback face's
+  // differs by device.
   //
   // Keep it a flex item. On an inline-block, `overflow` other than `visible`
   // makes the bottom margin edge the baseline, and the mark rides up to the
@@ -112,7 +112,12 @@
     // an active control is its colour and its weight.
     font-weight: 700;
 
-    &::before { content: '\2713'; }   // ✓ U+2713
+    // The ink's size is a length, not a share of the box: the box is not
+    // square, and a share of each side would stretch the drawing.
+    &::before {
+      @include shopping-tick-mark(0.85em, 1.15em);
+      height: 1em;
+    }
   }
 }
 
@@ -122,7 +127,7 @@
 // It shares the ship mark's right edge, $card-pad-x, so the card has a second
 // fixed anchor in the same column. No word: the tape runs almost to the card's
 // right edge, so this corner is paid for out of the title; the button's
-// `aria-label` names the drink. `+` and `✓` are drawn in a box of one declared
+// `aria-label` names the drink. `+` and the tick are drawn in a box of one declared
 // width, so the anchor does not move when the mark is pressed.
 
 // The mark's size, named because two rules depend on it: the button below,
