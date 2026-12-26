@@ -1737,10 +1737,10 @@ says nothing when there is nowhere to go. So a recipe for six with one onion
 steps 3, 6, 9, 12, and most recipes for two or four offer every count. Grams
 and millilitres round to the half gram, so they never refuse; nor do a by-eye
 measure, which steps for itself, an amount with no count, a per-person rate,
-a length or an imperial measure. The shopping list's portion boxes hold to
-the same rule, asked of the same amounts (`portionMode` in `filters.js`): one
-step of the spinner skips to the next count the recipe offers, and a typed or
-stored number is taken to the nearest, shown in the box on `change`.
+a length or an imperial measure. A recipe's count on the shortlists page
+(§8.9) holds to the same rule, asked of the same amounts (`portionMode` in
+`food-shopping-rows.js`): − and + skip to the next count the recipe offers,
+and a number stored, linked or backed up is read as the nearest.
 
 **A second amount in a line's words** (`scaleSecondAmounts`) moves with the
 first: a spoon, weight or volume straight after "or", "plus", "mixed with"

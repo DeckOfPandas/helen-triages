@@ -9,12 +9,14 @@
 
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = factory(require('./shopping-list.js'), require('./food-shopping-list.js'));
+    module.exports = factory(require('./shopping-list.js'), require('./food-shopping-list.js'),
+                             require('./food-scale.js'));
   } else {
     root.HTF = root.HTF || {};
-    root.HTF.foodShoppingRows = factory(root.HTF.shoppingList, root.HTF.foodShoppingList);
+    root.HTF.foodShoppingRows = factory(root.HTF.shoppingList, root.HTF.foodShoppingList,
+                                        root.HTF.foodScale);
   }
-})(typeof window !== 'undefined' ? window : this, function (shoppingList, foodShoppingList) {
+})(typeof window !== 'undefined' ? window : this, function (shoppingList, foodShoppingList, foodScale) {
   'use strict';
 
   var foldUnit = shoppingList.foldUnit;
@@ -55,14 +57,32 @@
       return 1;
     }
 
+    // The counts of people a recipe offers: the recipe page's rule, asked of
+    // the same amounts, so no count needs an amount nobody measures
+    // (DECISIONS §8.2). A per-person amount is whole people's worth.
+    var portionModes = {};
+    function portionMode(url) {
+      if (!portionModes[url]) {
+        var amounts = (RECIPES[url].i || []).map(function (ing) { return ing.a; });
+        var words = { halfStep: options.wholeMeasures, quarterStep: options.quarterMeasures };
+        portionModes[url] = foodScale.portionsMode(RECIPES[url].p, function (factor) {
+          return amounts.every(function (amount) {
+            return foodShoppingList.perPerson(amount) !== null ||
+              foodScale.fitsAmount(amount, factor, words);
+          });
+        });
+      }
+      return portionModes[url];
+    }
+
     // A stored count made into one the recipe can take: a half only where the
-    // build offers one, whole portions only.
+    // build offers one, and for people the nearest count the recipe offers.
     function count(url, stored) {
       var n = Number(stored);
       if (!(n > 0)) return defaultCount(url);
       if (isBatch(url)) return (n < 1 && !halfOffered(url)) ? 1 : n;
       if (!hasPortions(url)) return 1;
-      return Math.max(1, Math.round(n));
+      return portionMode(url).clamp(n);
     }
 
     function scale(url, n) {
@@ -197,10 +217,11 @@
       return (words.word + ' ' + words.pre).replace(/\s+/g, ' ').trim();
     }
 
-    /* What − or + makes of a count: one portion or one batch either way,
-       with the half batch below one where the build offers it. The same
-       number back means the end is reached. */
+    /* What − or + makes of a count: the next count of people the recipe
+       offers, or one batch either way, with the half batch below one where
+       the build offers it. The same number back means the end is reached. */
     function stepCount(url, n, way) {
+      if (!isBatch(url) && hasPortions(url)) return portionMode(url).step(n, way > 0 ? 1 : -1);
       if (way > 0) return n < 1 ? 1 : Math.min(99, n + 1);
       if (n > 1) return n - 1;
       return isBatch(url) && halfOffered(url) ? 0.5 : n;
