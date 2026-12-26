@@ -140,7 +140,7 @@
   // ⅛ tsp, the smallest spoon; tolerant of floating point, so ⅛ itself is a spoon.
   var PINCH_BELOW = 0.125 - 1e-9;
 
-  /** "60–100 g", "133 g", "⅔ tsp", "~4 tbsp", "3 tbsp (18 g)".
+  /** "60–100 g", "133 g", "⅔ tsp", "about 4 tbsp", "3 tbsp (18 g)".
    *
    * The raw sum goes to `amountNumber`, never `tidy()`'s version of it: tidy
    * turns two thirds into 0.667, which is outside `fractionText`'s tolerance
@@ -171,7 +171,7 @@
 
     if (total.paren) text += ' ' + parenText(total.paren);
 
-    return total.approx ? '~' + text : text;
+    return total.approx ? 'about ' + text : text;
   }
 
   /* The restating bracket, `{unit, lo, hi, about?, each?, total?}`, as
@@ -543,7 +543,7 @@
     };
     if (!big && lo === hi && lo > 3) {
       var whole = Math.floor(lo / 3 + 1e-9);
-      merged.spoken = (merged.approx ? '~' : '') + whole + ' tbsp + ' +
+      merged.spoken = (merged.approx ? 'about ' : '') + whole + ' tbsp + ' +
         fractionText(lo - whole * 3) + ' tsp' + (paren ? ' ' + parenText(paren) : '');
     }
     group.units[unit] = merged;
