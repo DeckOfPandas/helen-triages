@@ -597,6 +597,46 @@ def test_a_stock_hint_opens_and_follows_the_scaler(chromium, visit, prod_site, w
     assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
 
 
+@pytest.mark.parametrize("width", sorted(VIEWPORTS))
+def test_doneness_pressed_in_a_section_changes_the_page_and_keeps_its_place(chromium, visit, prod_site, width):
+    """The doneness buttons are drawn again under each group heading whose rows
+    answer to them, so the choice stays in sight down beef's long list (#1597).
+    A level pressed in a section sets every control, the one at the top
+    included, keeps the focus on the button pressed, and leaves the page where
+    it was."""
+    url = _url_of("cooking methods", prod_site) + "?protein=beef&weight=1.2"
+    v = visit(url, width)
+    v.page.wait_for_load_state("networkidle")
+    _settle(v.page)
+    sections = v.page.locator("#ct-method-groups .ct-group")
+    choosers = v.page.locator("#ct-method-groups .ct-group-doneness")
+    assert choosers.count() >= 2, f"{url}: {choosers.count()} group(s) carry the doneness buttons"
+    assert choosers.count() < sections.count(), (
+        f"{url}: every group carries the doneness buttons, the braises too, "
+        "whose rows are tender at one temperature whatever is pressed")
+
+    wanted = choosers.last.locator("button[data-level]").nth(1)
+    level = wanted.get_attribute("data-level")
+    wanted.scroll_into_view_if_needed()
+    before = v.page.evaluate("window.scrollY")
+    wanted.click()
+    after = v.page.evaluate("window.scrollY")
+    assert abs(after - before) <= 1, f"{url} at {width}px jumped from {before} to {after}"
+
+    pressed = v.page.evaluate("""() => [...document.querySelectorAll(
+        '#ct-doneness, #ct-method-groups .ct-group-doneness')].map(box =>
+        (box.querySelector("button[aria-pressed='true']") || {dataset: {}}).dataset.level)""")
+    assert set(pressed) == {level}, f"{url}: pressed {level!r}, the controls say {pressed}"
+    focused = v.page.evaluate("""() => {
+        const boxes = document.querySelectorAll('#ct-method-groups .ct-group-doneness');
+        const at = document.activeElement;
+        return [at && at.dataset.level, !!at && boxes[boxes.length - 1].contains(at)];
+    }""")
+    assert focused == [level, True], f"{url} at {width}px: focus is on {focused}"
+    assert v.overflow() is None, f"{url} at {width}px scrolls sideways"
+    assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
+
+
 def test_the_methods_page_draws_gammon_before_fresh_ham(chromium, visit, prod_site):
     """The page a cook reads: with "Ham or gammon" chosen, the first group is
     gammon's and the second the fresh ham's."""
@@ -610,6 +650,40 @@ def test_the_methods_page_draws_gammon_before_fresh_ham(chromium, visit, prod_si
         "() => { const s = document.querySelector('#ct-protein'); "
         "return s.options[s.selectedIndex].text; }")
     assert chosen == "Ham or gammon", chosen
+    assert not v.errors, "\n  ".join(v.errors)
+
+
+# The first two shortlist controls' keys, and each key's slug for a shared link.
+TWO_KEYS = """() => [...new Set([...document.querySelectorAll(
+    '.btn-shortlist[data-shortlist-key]')].map(b => b.dataset.shortlistKey))]
+  .slice(0, 2).map(k => k.replace(/\\/$/, '').split('/').pop().replace(/\\.html$/, ''))"""
+
+# What the page says after "keep these": every count, and the marked controls.
+KEPT = """() => ({
+  counts: [...document.querySelectorAll('[data-shortlist-count]')].map(e => e.textContent),
+  pressed: new Set([...document.querySelectorAll('.btn-shortlist.is-on')]
+    .map(b => b.dataset.shortlistKey)).size,
+})"""
+
+
+@pytest.mark.parametrize("which", sorted(INDEXES))
+def test_keeping_a_shared_shortlist_counts_it_without_a_reload(chromium, visit, which):
+    """"keep these" on a shared link saves the list and says so at once: the
+    SHORTLISTED count and every row's own control, with no reload."""
+    index = INDEXES[which]
+    v = visit(index["url"])
+    v.wait_for_script(index["canary"])
+    slugs = v.page.evaluate(TWO_KEYS)
+    assert len(slugs) == 2, slugs
+
+    v.page.goto(v.page.url.split("?")[0] + "?shortlist=" + ",".join(slugs))
+    v.wait_for_script(index["canary"])
+    _settle(v.page)
+    v.page.locator("[data-shared-shortlist-keep]").click()
+    _settle(v.page)
+    kept = v.page.evaluate(KEPT)
+    assert kept["counts"] and set(kept["counts"]) == {"2"}, kept
+    assert kept["pressed"] == 2, kept
     assert not v.errors, "\n  ".join(v.errors)
 
 

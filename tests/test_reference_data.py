@@ -619,8 +619,8 @@ def test_every_method_belongs_to_a_declared_group(cooking_methods):
     uses.
     """
     headings = _archive_group_headings()
-    assert len(headings) == 19, (
-        f"expected 19 group headings in the archive, found {len(headings)}"
+    assert len(headings) == 21, (
+        f"expected 21 group headings in the archive, found {len(headings)}"
     )
     declared = set(headings)
     orphans = []
@@ -630,6 +630,23 @@ def test_every_method_belongs_to_a_declared_group(cooking_methods):
                 orphans.append(f"{protein}/{m['id']}: group {m['group']!r} "
                                f"is on no method group heading in the archive")
     assert not orphans, "\n  ".join(orphans)
+
+
+def test_every_group_note_names_a_group_of_its_own_protein(cooking_methods):
+    """`group_notes` is keyed by a group's name as its rows write it, and
+    cook-timer.js prints the sentence under that heading. A key that matches
+    no row's `group` prints nowhere, silently."""
+    seen, stray = 0, []
+    for protein, node in cooking_methods.items():
+        groups = {m.get("group") for m in node["methods"]}
+        for name, sentence in (node.get("group_notes") or {}).items():
+            seen += 1
+            if name not in groups:
+                stray.append(f"{protein}: group_notes names {name!r}, which no row has")
+            if not str(sentence).strip().endswith("."):
+                stray.append(f"{protein}: the note under {name!r} is not a sentence")
+    assert seen, "no protein has a `group_notes`, so this checked nothing"
+    assert not stray, "\n  ".join(stray)
 
 
 def test_gammon_comes_before_fresh_ham_and_neither_name_is_bare(cooking_methods):
@@ -694,8 +711,8 @@ def test_the_data_file_is_not_empty(cooking_methods):
         f"{sorted(cooking_methods)}"
     )
     total = sum(len(node["methods"]) for node in cooking_methods.values())
-    assert total == 82, (
-        f"expected 82 methods, found {total}: the rows the temperature "
+    assert total == 84, (
+        f"expected 84 methods, found {total}: the rows the temperature "
         f"research settled (model_instructions/RECORD.md), a jointed row per "
         f"whole bird, and a row per crown"
     )
@@ -1094,6 +1111,30 @@ def test_a_cut_with_its_own_chart_is_a_way_of_cooking_its_node_has(internal_temp
             if cooking not in (node.get("out_at") or {}):
                 stray.append(f"{'.'.join(path)}: chart_anchors names {cooking!r}")
     assert not stray, "\n  ".join(stray)
+
+
+def test_every_chart_a_recipe_can_draw_has_a_name(internal_temperatures):
+    """A recipe's chart heading reads "Doneness: <name>" (#1499): the node's
+    `chart_name`, or a cut's own in `chart_names`. A chart with an anchor and
+    no name falls back to a bare "Doneness", silently, and a cut with its own
+    chart would wear its joint's name."""
+    seen, missing = 0, []
+    for path, node in _walk(internal_temperatures):
+        if not node.get("chart_anchor"):
+            continue
+        seen += 1
+        if not str(node.get("chart_name") or "").strip():
+            missing.append(f"{'.'.join(path)}: no chart_name")
+        names = node.get("chart_names") or {}
+        for cooking in node.get("chart_anchors") or {}:
+            if not str(names.get(cooking) or "").strip():
+                missing.append(f"{'.'.join(path)}: chart_names lacks {cooking!r}")
+        for cooking in names:
+            if cooking not in (node.get("chart_anchors") or {}):
+                missing.append(f"{'.'.join(path)}: chart_names names {cooking!r}, "
+                               "which has no chart of its own")
+    assert seen, "no node has a chart_anchor, so this checked nothing"
+    assert not missing, "\n  ".join(missing)
 
 
 def test_every_figure_a_recipe_can_point_at_has_a_chart_anchor(internal_temperatures):

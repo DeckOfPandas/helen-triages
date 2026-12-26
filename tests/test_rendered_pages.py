@@ -230,15 +230,15 @@ def official_lines(fragment: str) -> list[tuple[str, str]]:
 def test_the_official_line_renders_where_the_data_says(site):
     """The lines are drawn from the data's `official_line`, not written into
     the markup: shaded for pork and salmon, a bare line on a joint that can
-    be rolled, and none on a cut that cannot (Wellington, rack, loin)."""
+    be rolled, and none on a cut that cannot (fillet, Wellington, rack, loin)."""
     lines = temps()["official_line"]
     ref = page(site, "/food/reference/internal-temperatures/")
     between = lambda a, b: ref[ref.index(f'id="{a}"'):ref.index(f'id="{b}"')]
     salmon = chart_of(page(site, "/food/recipes/teriyaki-salmon/"))
     shaded, rolled = (str(lines["all"]["temp"]), "shaded"), (str(lines["rolled"]["temp"]), "line")
     assert official_lines(between("pork", "ham")) == [shaded, shaded]
-    assert official_lines(between("beef-tender-roasting-cuts", "beef-wellington")) == [rolled]
-    assert official_lines(between("beef-wellington", "lamb")) == []
+    assert official_lines(between("beef-tender-roasting-cuts", "beef-fillet")) == [rolled]
+    assert official_lines(between("beef-fillet", "lamb")) == []
     assert official_lines(between("lamb", "lamb-rack")) == [rolled]
     assert official_lines(between("lamb-rack", "venison-tender-roasting-cuts")) == []
     assert official_lines(between("venison-tender-roasting-cuts", "venison-loin")) == [rolled]
@@ -258,7 +258,7 @@ def test_a_recipe_draws_no_rolled_line(site):
 
 def test_a_recipe_chart_draws_every_level_once(site):
     data = temps()["beef"]["joint"]
-    fragment = chart_of(page(site, "/food/recipes/roast-beef-fillet/"))
+    fragment = chart_of(page(site, "/food/recipes/stuffed-rib-of-beef/"))
     drawn = rows(fragment)
     assert [l.lower() for l, _ in drawn] == [k.replace("_", " ") for k in data["rests_to"]]
     deg = lambda p: f"{p[0]}°C+" if p[1] is None else f"{p[0]}–{p[1]}°C"
@@ -284,6 +284,21 @@ def test_a_cut_with_its_own_chart_links_to_it(site):
     there and not to the roasting joints' chart above it."""
     html = page(site, "/food/recipes/gordon-ramsays-two-half-wellingtons/")
     assert "internal-temperatures/#beef-wellington" in chart_of(html)
+
+
+def test_a_recipes_chart_heading_names_its_chart(site):
+    """"Doneness: Wellington", in the methods page's group names (#1499): the
+    name of the cut the recipe's ref ends in, else its node's."""
+    names = {
+        "/food/recipes/gordon-ramsays-two-half-wellingtons/": "Doneness: Wellington",
+        "/food/recipes/stuffed-rib-of-beef/": "Doneness: Roasting joints",
+        "/food/recipes/roast-beef-fillet/": "Doneness: Fillet",
+    }
+    for url, want in names.items():
+        html = page(site, url)
+        box = html[html.index('id="doneness"'):]
+        heading = re.search(r'<span class="section-heading-text">(.*?)</span>', box, re.S)
+        assert heading and heading.group(1).strip() == want, (url, heading and heading.group(1))
 
 
 _WEIGHT_LINE = re.compile(

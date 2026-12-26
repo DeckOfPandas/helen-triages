@@ -1615,12 +1615,19 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   job, and a food aisle mixes grams, spoons, cloves and bare counts, so there
   is no single axis to rank on.
 - **2026-09-07 — the shopping list totals in grams and millilitres only; kg, l
-  and cl fold into them, and tbsp, oz and bare counts are never converted.** A
-  session's call, not Helen's ruling. A litre is a thousand millilitres on
-  both sides of every recipe, so folding is not the conversion
+  and cl fold into them, and bare counts and measures by eye are never
+  converted.** A session's call, not Helen's ruling. A litre is a thousand
+  millilitres on both sides of every recipe, so folding is not the conversion
   `shopping-list.js` refuses. That rule is about units with no defined
   relationship (nobody can say how many ml a dash is), and each of the
   untouched units would need one invented.
+- **2026-12-25, #1553 — on the shopping list teaspoons and tablespoons are one
+  amount.** The issue's line was a sugar row reading `2.795 kg + 10½ tbsp + 9
+  tsp + 2 tbsp plus 2 tsp + some`; asked whether to fix the list's amounts,
+  Helen: *"Yes please, this will make me feel much better!"* Three teaspoons
+  to the tablespoon is her figure (§4, 2026-11-19), so this invents no
+  relationship. How the total is worded is a session's call, and a spoon is
+  still never turned into grams or millilitres.
 - **2026-10-29 — `serves_estimate` is retired: every yield line opens with
   its own number, and Helen's words follow it.** Helen: *"I would like to
   remove reliance on it"*, then *"for step 2, let's rewrite the yield lines"*,
@@ -6588,6 +6595,43 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   user."* All four went. The long explanation at its foot of why some rows
   decline went as well: *"the whole bottom section can go, other than see
   also."*
+- **2026-12-23, #1597 — on the methods page beef fillet and Wellington are two
+  groups of their own, and fillet is out of the roasting joints' name.**
+  Helen chose two groups, not one. Her reasons: a bare fillet and a Wellington
+  come out at far-apart temperatures, and side by side someone could take the
+  wrong number; a Wellington is timed per parcel and a fillet as a total; and
+  the temperatures page already gives Wellington its own chart.
+- **2026-12-24, #1597 — under FILLET the page says "Cooking time doesn't
+  really vary with weight, so always cook to temperature."** Helen's sentence,
+  shown as a sentence and not as the small line that lists a group's cuts.
+  Of the first wording, that thickness sets the time: *"we say time varies
+  with thickness, then don't capture thickness -- this is fine, because in
+  real life the sizes are similar."* The fillet rows are totals, so the weight
+  box does not move them. `group_notes` in `cooking_methods.yml`.
+- **2026-12-24, #1597 — the doneness buttons are drawn again under each group
+  heading whose rows answer to them.** Helen: *"the beef list is now long
+  (hurrah), so as a user I might appreciate a reminder that I've chosen 'rare'
+  at the top, or the repeated option to choose doneness every section."* Shown
+  three candidates, she chose the buttons in each section over a label on each
+  heading and a bar that follows the scroll: *"The pills in option 1 aren't in
+  sightline, and option 3 is annoying!"* A braise's group has none, because
+  doneness changes nothing in it.
+- **2026-12-24, #1597 — beef fillet has a temperature chart of its own.**
+  Asked whether fillet should keep the roasting joints' figures or have its
+  own, Helen: *"I think this would be best, yes."* A fillet is thin, so it
+  climbs less on the rest than a big joint: a rise of 5 against the joints'
+  8. Its two bars are the fillet group's two methods, in Helen's labels:
+  "sear", keyed "Sear, then oven", and "reverse sear", keyed "Low oven
+  (100–110°C fan), then sear", because nobody simply roasts a fillet low:
+  *"why simply roast a fillet?"* The evidence is in `RECORD.md`.
+- **2026-12-24, #1499 — a recipe's chart heading names its chart: "Doneness:
+  Wellington", "Doneness: Roasting joints".** Helen: *"I'd like the title of
+  the charts on recipe pages to be more expressive than 'doneness' -- and
+  this would be more reassuring"*, and *"to be consistent with the methods
+  pages"*. The name is the node's `chart_name`, or a cut's own in
+  `chart_names`. Beef's big joints are "Roasting joints" on the methods
+  page, the temperatures page and the recipe heading alike: *"Let's use
+  'roasting joints' for both headers please."*
 - **2026-12-24 — gammon comes before fresh ham on both reference pages, and
   neither name is bare.** Helen, after *"a problem I just had"*: *"I read the
   fresh ham rows (out at 56°C) while cooking a raw gammon, which needs

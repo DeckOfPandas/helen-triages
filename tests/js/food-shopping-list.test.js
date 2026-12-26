@@ -160,11 +160,85 @@ test('litres and kilograms total with millilitres and grams', () => {
     'pearl barley'), '83 g');
 });
 
-test('tablespoons and teaspoons are never converted into each other', () => {
+test('teaspoons and tablespoons are one figure, three to the tablespoon', () => {
+  // #1553's sugar: 10½ tbsp + 9 tsp + 2 tbsp is one spoon amount.
   assert.strictEqual(textOf([
-    ing('2 tbsp', 'olive oil', 'cupboard'),
-    ing('1 tsp', 'olive oil', 'cupboard')
-  ], 'olive oil'), '2 tbsp + 1 tsp');
+    ing('10½ tbsp', 'golden caster sugar', 'cupboard'),
+    ing('9 tsp', 'golden caster sugar', 'cupboard'),
+    ing('2 tbsp', 'golden caster sugar', 'cupboard')
+  ], 'golden caster sugar'), '15½ tbsp');
+  // Thirds of a tablespoon are spoons a cook has: 3 tbsp and 2 tsp.
+  assert.strictEqual(textOf([
+    ing('2 tsp', 'Dijon mustard', 'cupboard'),
+    ing('3 tbsp', 'Dijon mustard', 'cupboard')
+  ], 'Dijon mustard'), '3⅔ tbsp');
+});
+
+test('a spoon total no tablespoon fraction says is whole tablespoons and the teaspoons over', () => {
+  // 7 tbsp + ½ tsp + 1 tbsp is 8.1667 tbsp, which nobody measures, and 24½
+  // tsp, which nobody counts. Unrounded: 8 tbsp + ½ tsp.
+  const row = byLabel([
+    ing('7 tbsp', 'lemon juice', 'cupboard'),
+    ing('½ tsp', 'lemon juice', 'cupboard'),
+    ing('1 tbsp', 'lemon juice', 'cupboard')
+  ], 'lemon juice');
+  assert.strictEqual(row.text, '8 tbsp + ½ tsp');
+  // One total behind the words, in teaspoons, for anything that adds it up.
+  assert.deepStrictEqual(row.totals.map((t) => [t.unit, t.lo, t.hi]), [['tsp', 24.5, 24.5]]);
+  // Under a tablespoon there is nothing to split off.
+  assert.strictEqual(textOf([
+    ing('¼ tbsp', 'vanilla', 'cupboard'), ing('1 tsp', 'vanilla', 'cupboard')
+  ], 'vanilla'), '1¾ tsp');
+});
+
+test('spoons of one kind alone are left as written', () => {
+  assert.strictEqual(textOf([
+    ing('4 tsp', 'salt', 'cupboard'), ing('¼ tsp', 'salt', 'cupboard')
+  ], 'salt'), '4¼ tsp');
+  assert.strictEqual(textOf([ing('6 tbsp', 'olive oil', 'cupboard')], 'olive oil'), '6 tbsp');
+});
+
+test('merged spoons keep a range, a tilde, and their place among other units', () => {
+  assert.strictEqual(textOf([
+    ing('100 g', 'caster sugar', 'cupboard'),
+    ing('2–3 tbsp', 'caster sugar', 'cupboard'),
+    ing('~3 tsp', 'caster sugar', 'cupboard'),
+    ing('some', 'caster sugar', 'cupboard')
+  ], 'caster sugar'), '100 g + ~3–4 tbsp + some');
+});
+
+test('bracketed spoons merge where both carry a weight, and stay apart where one does', () => {
+  assert.strictEqual(textOf([
+    ing('1 tbsp (6 g)', 'whole cloves', 'cupboard'),
+    ing('1 tsp (2 g)', 'whole cloves', 'cupboard')
+  ], 'whole cloves'), '1⅓ tbsp (8 g)');
+  // Merging would drop the 18 g or stretch it over spoons nobody weighed.
+  assert.strictEqual(textOf([
+    ing('3 tbsp (18 g)', 'whole cloves', 'cupboard'),
+    ing('3 tsp', 'whole cloves', 'cupboard')
+  ], 'whole cloves'), '3 tbsp (18 g) + 3 tsp');
+});
+
+test('words after a comma in an amount are not made plural', () => {
+  // "1–2 tbsp, to taste" printed as "to tastes": the comma's words are a
+  // tail, like a bracket or a rate (#1474).
+  assert.strictEqual(textOf([ing('1–2 tbsp, to taste', 'golden granulated sugar', 'cupboard')],
+    'golden granulated sugar'), '1–2 tbsp, to taste');
+  assert.strictEqual(textOf([ing('20–30 g, to taste', 'poppy seeds', 'cupboard', 2)],
+    'poppy seeds'), '40–60 g, to taste');
+});
+
+test('"plus" inside one amount is two amounts of the same line', () => {
+  // #1553: `2 tbsp plus 2 tsp` is 2⅔ tbsp, not a piece of text.
+  assert.strictEqual(textOf([ing('2 tbsp plus 2 tsp', 'golden caster sugar', 'cupboard')],
+    'golden caster sugar'), '2⅔ tbsp');
+  assert.strictEqual(textOf([ing('2 tbsp plus 2 tsp', 'golden caster sugar', 'cupboard', 3)],
+    'golden caster sugar'), '8 tbsp');
+  assert.strictEqual(textOf([ing('3 fl oz plus 1 tbsp', 'whole milk', 'cupboard')],
+    'whole milk'), '85 ml + 1 tbsp');
+  // Not an amount on both sides: the line is not split.
+  assert.match(textOf([ing('2 tbsp plus extra for greasing', 'butter', 'cupboard')],
+    'butter'), /plus extra for greasing/);
 });
 
 // --- ranges, tildes and brackets ----------------------------------------------
