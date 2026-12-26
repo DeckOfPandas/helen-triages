@@ -5210,8 +5210,7 @@ they are deliberately not drawn alike.
 
 - **`.btn-shortlist`** is a pill, the index's `.btn-shortlist-only` shape,
   bordered in `$color-border` on `$color-surface`; hover and on take the
-  border to `currentColor`, so the site's own state colours drive it. Its
-  mark is `+` off and the drawn tick on (§8.2).
+  border to `currentColor`, so the site's own state colours drive it.
 - **`.btn-see-shortlist`** is a plain quiet-caps link in the same face as
   print and pdf: "see shortlist (N)", word first, no arrow. It links to the
   index with `?shortlist=1#results` (§8.9). N is the store's count
