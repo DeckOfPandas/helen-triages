@@ -26,7 +26,8 @@ ingredient_groups:
     - amount: "1 tbsp"
       item: "dark brown soft sugar"
     - amount: "1"
-      item: "clementine or satsuma, juiced"
+      item: "clementine, juiced"
+      note: "or a satsuma"
     - amount: "1"
       item: "lime, juiced"
 method:

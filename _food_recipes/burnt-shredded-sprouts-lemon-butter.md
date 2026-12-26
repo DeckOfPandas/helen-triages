@@ -4,14 +4,14 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Sharp and bitter to cut through a sweeter plate."
 source: "Henry"
 source_type: person
 serves: "6 with seconds"
 prep_time: "10 mins"
 cook_time: "15 mins"
-main_ingredients: ["Brussels sprouts", "salted butter", "lemons", "garlic clove", "hazelnuts"]
+main_ingredients: ["Brussels sprouts", "salted butter", "lemon", "garlic clove", "hazelnuts"]
 star_ingredient: "greens"
 tags: ["side", "festive"]
 ingredient_groups:
@@ -19,8 +19,10 @@ ingredient_groups:
     items:
     - amount: "75 g"
       item: "salted butter, soft"
-    - amount: "2"
-      item: "lemons, both zested, 1 juiced"
+    - amount: "1"
+      item: "lemon, zested and juiced"
+    - amount: "1"
+      item: "lemon, zested"
     - amount: "1 small"
       item: "garlic clove, finely grated"
     - amount: "1 kg"
