@@ -4,14 +4,14 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Sharp and bitter to cut through a sweeter plate."
 source: "Henry"
 source_type: person
 serves: "6 with seconds"
 prep_time: "10 mins"
 cook_time: "15 mins"
-main_ingredients: ["Brussels sprouts", "salted butter", "lemons", "garlic clove", "hazelnuts"]
+main_ingredients: ["Brussels sprouts", "salted butter", "lemon", "garlic clove", "hazelnuts"]
 star_ingredient: "greens"
 tags: ["side", "festive"]
 ingredient_groups:
