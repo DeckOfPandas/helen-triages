@@ -1621,13 +1621,22 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `shopping-list.js` refuses. That rule is about units with no defined
   relationship (nobody can say how many ml a dash is), and each of the
   untouched units would need one invented.
-- **2026-12-25, #1553 — on the shopping list teaspoons and tablespoons are one
-  amount.** The issue's line was a sugar row reading `2.795 kg + 10½ tbsp + 9
-  tsp + 2 tbsp plus 2 tsp + some`; asked whether to fix the list's amounts,
-  Helen: *"Yes please, this will make me feel much better!"* Three teaspoons
-  to the tablespoon is her figure (§4, 2026-11-19), so this invents no
-  relationship. How the total is worded is a session's call, and a spoon is
-  still never turned into grams or millilitres.
+- **2026-12-26, #1553 — on the shopping list a liquid's spoons are
+  millilitres, a solid's stay spoons, and no total is a third of a
+  tablespoon.** Helen: *"Liquid ingredients: 1 tsp = 5 ml, 1 tbsp = 15 ml.
+  Solid ingredients: e.g. 50 g + 10 tsp so we don't need a volume:weight
+  mapping for every food. Spoons do not become grams."* Shown `2 tbsp plus 2
+  tsp` totalled as `2⅔ tbsp`: *"no, don't do this, I only measure in 1/8 tsp
+  at the smallest volume resolution."* So a solid's teaspoons and tablespoons
+  are still one amount (her *"Yes please, this will make me feel much
+  better!"* to fixing the row `10½ tbsp + 9 tsp + 2 tbsp plus 2 tsp`), worded
+  in whole or half tablespoons and the teaspoons over. A session's calls:
+  that a liquid is what `costs.yml` prices by the litre, that a half
+  tablespoon is said, and that "plus" still adds to the row.
+- **2026-12-26, #1553 — eggs on the shopping list total by size.** Helen:
+  *"Eggs should always be sized (I think this is enforced using tests?), so
+  always sum sizes e.g. 10 large eggs, 5 medium eggs."* The test holds whole
+  eggs to it; a draft's unsized egg is for the ingest to flag.
 - **2026-10-29 — `serves_estimate` is retired: every yield line opens with
   its own number, and Helen's words follow it.** Helen: *"I would like to
   remove reliance on it"*, then *"for step 2, let's rewrite the yield lines"*,

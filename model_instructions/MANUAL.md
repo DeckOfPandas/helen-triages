@@ -1515,17 +1515,30 @@ recipe's scale: portions wanted over portions made, or the batch count.
   millilitres, `inch` to centimetres. The recipe page folds by `METRIC` only
   while its METRIC switch is on, so by default a recipe keeps the unit it was
   written in. Counts and measures by eye are never converted, and a spoon is
-  never turned into grams or millilitres: two units of one ingredient print
-  as `2 sprigs + 10 g`.
-- **Spoons.** On the list a row's `tsp` and `tbsp` are one amount, three
-  teaspoons to the tablespoon (`mergeSpoons`), never rounded: in tablespoons
-  where that is a fraction a cook reads (`15½ tbsp`, `3⅔ tbsp`), else as
-  whole tablespoons and the teaspoons over (`7 tbsp + ½ tsp`, one total in
-  teaspoons behind the words). Bracketed weights add where both spoons carry
-  one; where only one does, the two spoons stay apart (`3 tbsp (18 g) + 3
-  tsp`), because the costing reads that weight. An amount written "2 tbsp
-  plus 2 tsp" is two amounts of
-  the one line (`plusParts`), where both halves parse.
+  never turned into grams: two units of one ingredient print as `2 sprigs +
+  10 g`, `50 g + 10 tsp`.
+- **A liquid's spoons are millilitres** on the list (`SPOON_ML`, DECISIONS
+  §8.2): 5 to the teaspoon, 15 to the tablespoon, so `50 ml + 15 tbsp + 1
+  tsp` of olive oil is `280 ml`, and a lone `1 tbsp` of fish sauce is `15
+  ml`. A liquid is an ingredient `costs.yml` prices by the litre and not by
+  the kilo: `_plugins/food_costs.rb` marks the row (`liquid`, `q` in the
+  page's JSON) on every build, costs shown or not. So the fix for a liquid
+  still listed in spoons is a per-litre row in `costs.yml`. Honey, syrup,
+  mustard and pastes are sold by weight and stay spoons.
+- **A solid's spoons.** On the list a row's `tsp` and `tbsp` are one amount,
+  three teaspoons to the tablespoon (`mergeSpoons`), never rounded, and said
+  in spoons a drawer holds: whole or half tablespoons (`15½ tbsp`), else
+  whole tablespoons and the teaspoons over (`3 tbsp + 2 tsp`, `8 tbsp + ½
+  tsp`, one total in teaspoons behind the words), and never a third of a
+  tablespoon. Under one tablespoon it is teaspoons, and teaspoons alone stay
+  teaspoons. Bracketed weights add where both spoons carry one; where only
+  one does, the two spoons stay apart (`3 tbsp (18 g) + 3 tsp`), because the
+  costing reads that weight. An amount written "2 tbsp plus 2 tsp" is two
+  amounts of the one line (`plusParts`), where both halves parse, so it adds
+  to the row's other spoons.
+- **Eggs total by size**: `4 medium + 62 large`. A size is a unit like any
+  other, so two sizes are two totals of one row, and
+  `tests/test_style.py::test_egg_size_is_stated` keeps a whole egg sized.
 - **One spelling per unit on the list** (`shoppingUnit`): a spoon's fullness
   goes (`heaped`, `level`, `rounded`, `slightly rounded`, `good`, `generous`
   or `large` before `tsp` or `tbsp`), `can` is `tin`, and `×` is `x`. A pack

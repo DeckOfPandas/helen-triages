@@ -475,6 +475,9 @@ prices:
   rapeseed oil: { l: "rapeseed oil" }
   groundnut oil: { l: "groundnut oil" }
   sesame oil: { l: "sesame oil" }
+  walnut oil: { l: "sesame oil" }
+  mustard oil: { l: "oil" }
+  chilli oil: { l: "sesame oil" }
   coconut oil: { kg: "coconut oil" }
   vinegar: { l: "vinegar" }
   wine vinegar: { l: "white wine vinegar" }
@@ -628,6 +631,7 @@ prices:
   garam masala powder: { kg: "garam masala powder" }
   glycerine: { l: "glycerine" }
   grand marnier: { l: "grand marnier" }
+  cointreau: { l: "grand marnier" }
   grapefruits: { each: "grapefruits" }
   greek kalkidis olives: { kg: "greek kalkidis olives" }
   green bananas or 2 plantains: { each: "green bananas or 2 plantains" }
@@ -776,6 +780,7 @@ prices:
   # --- drinks ------------------------------------------------------------
   beer: { l: "beer" }
   brandy: { l: "brandy" }
+  armagnac: { l: "brandy" }
   cider: { l: "cider" }
   port: { l: "port" }
   rum: { l: "rum" }

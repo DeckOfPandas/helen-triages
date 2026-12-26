@@ -167,14 +167,22 @@ test('teaspoons and tablespoons are one figure, three to the tablespoon', () => 
     ing('9 tsp', 'golden caster sugar', 'cupboard'),
     ing('2 tbsp', 'golden caster sugar', 'cupboard')
   ], 'golden caster sugar'), '15½ tbsp');
-  // Thirds of a tablespoon are spoons a cook has: 3 tbsp and 2 tsp.
+});
+
+test('a spoon total is never a third of a tablespoon: whole tablespoons and the teaspoons over', () => {
+  // No spoon in the drawer is ⅔ tbsp; 3 tbsp and 2 tsp are both there.
   assert.strictEqual(textOf([
     ing('2 tsp', 'Dijon mustard', 'cupboard'),
     ing('3 tbsp', 'Dijon mustard', 'cupboard')
-  ], 'Dijon mustard'), '3⅔ tbsp');
-});
-
-test('a spoon total no tablespoon fraction says is whole tablespoons and the teaspoons over', () => {
+  ], 'Dijon mustard'), '3 tbsp + 2 tsp');
+  // Tablespoons alone, scaled to a third: the same wording, and teaspoons
+  // under one tablespoon.
+  assert.strictEqual(textOf([ing('1 tbsp', 'cornflour', 'cupboard', 4 / 3)],
+    'cornflour'), '1 tbsp + 1 tsp');
+  assert.strictEqual(textOf([ing('1 tbsp', 'cornflour', 'cupboard', 2 / 3)],
+    'cornflour'), '2 tsp');
+  assert.strictEqual(textOf([ing('1 tbsp', 'cornflour', 'cupboard', 1.5)],
+    'cornflour'), '1½ tbsp');
   // 7 tbsp + ½ tsp + 1 tbsp is 8.1667 tbsp, which nobody measures, and 24½
   // tsp, which nobody counts. Unrounded: 8 tbsp + ½ tsp.
   const row = byLabel([
@@ -211,7 +219,7 @@ test('bracketed spoons merge where both carry a weight, and stay apart where one
   assert.strictEqual(textOf([
     ing('1 tbsp (6 g)', 'whole cloves', 'cupboard'),
     ing('1 tsp (2 g)', 'whole cloves', 'cupboard')
-  ], 'whole cloves'), '1⅓ tbsp (8 g)');
+  ], 'whole cloves'), '1 tbsp + 1 tsp (8 g)');
   // Merging would drop the 18 g or stretch it over spoons nobody weighed.
   assert.strictEqual(textOf([
     ing('3 tbsp (18 g)', 'whole cloves', 'cupboard'),
@@ -229,9 +237,14 @@ test('words after a comma in an amount are not made plural', () => {
 });
 
 test('"plus" inside one amount is two amounts of the same line', () => {
-  // #1553: `2 tbsp plus 2 tsp` is 2⅔ tbsp, not a piece of text.
+  // #1553: `2 tbsp plus 2 tsp` adds up with other lines, and alone reads as
+  // the two spoons it was written in.
   assert.strictEqual(textOf([ing('2 tbsp plus 2 tsp', 'golden caster sugar', 'cupboard')],
-    'golden caster sugar'), '2⅔ tbsp');
+    'golden caster sugar'), '2 tbsp + 2 tsp');
+  assert.strictEqual(textOf([
+    ing('2 tbsp plus 2 tsp', 'golden caster sugar', 'cupboard'),
+    ing('1 tsp', 'golden caster sugar', 'cupboard')
+  ], 'golden caster sugar'), '3 tbsp');
   assert.strictEqual(textOf([ing('2 tbsp plus 2 tsp', 'golden caster sugar', 'cupboard', 3)],
     'golden caster sugar'), '8 tbsp');
   assert.strictEqual(textOf([ing('3 fl oz plus 1 tbsp', 'whole milk', 'cupboard')],
@@ -239,6 +252,25 @@ test('"plus" inside one amount is two amounts of the same line', () => {
   // Not an amount on both sides: the line is not split.
   assert.match(textOf([ing('2 tbsp plus extra for greasing', 'butter', 'cupboard')],
     'butter'), /plus extra for greasing/);
+});
+
+test("a liquid's spoons total as millilitres, and a solid's stay spoons", () => {
+  const liquid = (amount, name, scale) =>
+    Object.assign(ing(amount, name, 'cupboard', scale), { liquid: true });
+  // 5 ml to the teaspoon, 15 to the tablespoon: one figure with the bottle's.
+  assert.strictEqual(textOf([
+    liquid('50 ml', 'olive oil'), liquid('15 tbsp', 'olive oil'), liquid('1 tsp', 'olive oil')
+  ], 'olive oil'), '280 ml');
+  // Always, not only beside millilitres; a heaped spoon is a spoon (#1462 D3).
+  assert.strictEqual(textOf([liquid('1 tbsp', 'fish sauce')], 'fish sauce'), '15 ml');
+  assert.strictEqual(textOf([liquid('1 heaped tsp', 'sriracha')], 'sriracha'), '5 ml');
+  assert.strictEqual(textOf([liquid('~1–2 tbsp', 'mirin', 2)], 'mirin'), '~30–60 ml');
+  // The bracket that restated the spoon in millilitres has nothing left to say.
+  assert.strictEqual(textOf([liquid('2 tbsp (30 ml)', 'brandy')], 'brandy'), '30 ml');
+  // No flag, no conversion: a spoon of flour is not 15 ml of anything to buy.
+  assert.strictEqual(textOf([
+    ing('50 g', 'plain flour', 'cupboard'), ing('10 tsp', 'plain flour', 'cupboard')
+  ], 'plain flour'), '50 g + 10 tsp');
 });
 
 // --- ranges, tildes and brackets ----------------------------------------------
@@ -887,8 +919,8 @@ test('#1462 C5: under ⅛ tsp is a pinch, and ⅛ itself is still a spoon', () =
     'a pinch to ⅛ tsp');
 });
 
-test('#1462 C5: a pinch is a teaspoon rule only; a tablespoon keeps its fraction', () => {
-  assert.strictEqual(textOf([ing('⅛ tbsp', 'salt', 'cupboard', 0.5)], 'salt'), '0.06 tbsp');
+test('#1462 C5: a small tablespoon amount is said in teaspoons, and is no pinch above ⅛ tsp', () => {
+  assert.strictEqual(textOf([ing('⅛ tbsp', 'salt', 'cupboard', 0.5)], 'salt'), '0.19 tsp');
 });
 
 // --- #1474: three quirks older than #1471 ------------------------------------
