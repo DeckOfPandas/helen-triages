@@ -350,6 +350,29 @@ $rule-under-inset-right-title: 0.11em;   // 0.08 side bearing + ~0.03 tracking
 }
 
 
+// A whole box on food's ground: the type above on a hairline, with no box of
+// its own. The index's three boxes and the shortlists' name boxes include it.
+@mixin index-text-input {
+  @include index-search-input-type;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  padding: 0 0 3px 0;
+  margin: 0;
+  height: auto;
+  border: none;
+  border-bottom: 1px solid lightness.shift($color-clear-text, 25%);
+  color: lightness.shift($color-text, 12%);
+
+  &:focus {
+    outline: none;
+    border-bottom-color: lightness.shift($color-clear-text, 5%);
+  }
+
+  &::placeholder { @include index-search-placeholder; }
+}
+
+
 // --- A tap area ----------------------------------------------------------------
 // A bigger place to tap without a bigger control: an invisible ::after
 // centred on the element, at least $height tall and, with $width, that wide.

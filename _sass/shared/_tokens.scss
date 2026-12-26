@@ -44,6 +44,10 @@ $letter-spacing-label: 0.1em;
 // --- Borders & Radii ---------------------------------------------------------
 $radius-sm: 2px;   // note boxes, method-short box, meta wash
 
+// Under a panel that floats over the page: the search dropdown, food's
+// shortlist picker and its menu card.
+$shadow-float: 0 8px 22px rgba(0, 0, 0, 0.09);
+
 
 // --- The index panel ---------------------------------------------------------
 // Both sites' indexes are the same control panel, so these gaps belong to

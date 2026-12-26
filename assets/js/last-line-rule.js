@@ -9,10 +9,10 @@
 // element. The Sass is the other half: the element's own rule is the no-JS
 // fallback, `.rule-split` switches it off and `.rule-last` wears the mark.
 //
-// Text only: rebuilding from `textContent` would flatten child elements, so an
-// element that has any is skipped. An element whose text another script
-// rewrites opts out with `data-last-line-rule="skip"`, or the rewrite would
-// leave it carrying `rule-split` with nothing to paint.
+// Text only: an element with child elements is skipped, since rebuilding
+// from `textContent` would flatten them. One whose text a script rewrites
+// opts out with `data-last-line-rule="skip"`; a script that draws one calls
+// `HTF.lastLineRule.mark(el)` after each draw.
 
 (function () {
   // The elements that carry `overlapping-rule-double` AND can wrap. Each
@@ -34,8 +34,6 @@
       return el.childElementCount === 0;
     }
   );
-  if (!els.length) return;
-
   // The text as Jekyll rendered it, stashed once. Every later run rebuilds
   // from this, never from what the previous run left behind.
   var originals = els.map(function (el) { return el.textContent; });
@@ -112,8 +110,25 @@
     last.textContent = words.slice(start).join('');
   }
 
+  // What a page script drew and marked, as [element, text], while it is
+  // still on the page.
+  var drawn = [];
+
   function markAll() {
     for (var i = 0; i < els.length; i++) mark(els[i], originals[i]);
+    drawn = drawn.filter(function (pair) { return document.body.contains(pair[0]); });
+    drawn.forEach(function (pair) { mark(pair[0], pair[1]); });
+  }
+
+  if (window.HTF) {
+    window.HTF.lastLineRule = {
+      mark: function (el) {
+        var text = el.textContent;
+        drawn = drawn.filter(function (pair) { return pair[0] !== el && document.body.contains(pair[0]); });
+        drawn.push([el, text]);
+        mark(el, text);
+      }
+    };
   }
 
   markAll();

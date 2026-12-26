@@ -1,0 +1,73 @@
+---
+layout: default
+title: "Shortlists"
+permalink: /food/shortlists/
+---
+
+{% comment %} The shortlists page (#1603). MANUAL §8.9. The lists live in this
+   browser's localStorage (DECISIONS §8.3), so the build can only send what
+   every recipe is made of: assets/js/shortlists-page.js draws the lists on
+   the left, the open list in the middle and the menu card on the right, and
+   the page ships `hidden` behind a no-JavaScript line. The backup box is
+   markup, so what is typed in it outlives a redraw. {% endcomment %}
+{% include food/published-recipes.html %}
+
+<article class="shortlists-page shortlists-page--desk">
+  <noscript>
+    <div class="recipe-title"><h1 class="recipe-main-title"><span class="recipe-title-text">Shortlists</span></h1></div>
+    <p class="shortlists-nojs">Shortlists live in this browser, and showing them needs JavaScript. Everything else on the site works without it.</p>
+  </noscript>
+
+  <div class="shortlists" data-shortlists data-index-url="{{ '/food/' | relative_url }}"
+       data-menu-url="{{ '/food/menu/' | relative_url }}" {% include food/shopping-measures.html %} hidden>
+    <div class="shortlists-desk">
+      <nav class="shortlists-rail" aria-label="Shortlists" data-shortlists-rail></nav>
+      <div class="shortlists-view">
+        <section class="shortlists-main" data-shortlists-main></section>
+        <aside class="shortlists-side" data-shortlists-side></aside>
+      </div>
+    </div>
+
+    <p class="visually-hidden" id="shortlists-move-help">Up and down arrow keys move it.</p>
+
+    <details class="shortlist-export shortlists-backup" data-shortlists-backup>
+      <summary>back up or bring in</summary>
+      <p class="shortlist-export-hint">Shortlists live in this browser only. A backup is text: keep it somewhere safe, or paste it into another browser to carry the lists across.</p>
+      <label class="visually-hidden" for="shortlists-backup-box">backup text</label>
+      <textarea id="shortlists-backup-box" class="shortlist-share-link shortlists-backup-box" rows="10" spellcheck="false"
+                placeholder="press “copy backup”, or paste a backup here" data-backup-box></textarea>
+      <p class="shortlists-acts">
+        <button type="button" class="quiet-action quiet-action--pink" data-backup-copy>copy backup</button>
+        <span class="page-print-sep" aria-hidden="true">&middot;</span>
+        <button type="button" class="quiet-action quiet-action--pink" data-backup-add>add to what’s here</button>
+        <span class="page-print-sep" aria-hidden="true">&middot;</span>
+        <button type="button" class="quiet-action quiet-action--pink" data-backup-replace>replace what’s here</button>
+      </p>
+      <div class="shortlists-confirm" role="alertdialog" aria-label="replace lists" data-backup-confirm hidden>
+        <span data-backup-question></span>
+        <span class="shortlists-acts">
+          <button type="button" class="quiet-action quiet-action--pink" data-backup-yes>replace</button>
+          <span class="page-print-sep" aria-hidden="true">&middot;</span>
+          <button type="button" class="quiet-action quiet-action--pink" data-backup-no>keep what’s here</button>
+        </span>
+      </div>
+      <p class="shortlists-backup-msg" role="status" data-backup-msg></p>
+    </details>
+
+    <p class="visually-hidden" aria-live="polite" data-shortlists-live></p>
+  </div>
+</article>
+
+{% include food/recipe-data.html %}
+<script type="application/json" id="food-cupboard">{{ site.data.food.cupboard | jsonify }}</script>
+
+{% comment %} In this order: each shopping script reads the one before it as it parses
+   (tests/test_site_config.py::test_the_food_shopping_scripts_load_in_dependency_order).
+   The store and the view are in the layout's head. {% endcomment %}
+<script src="{{ '/assets/js/shopping-list.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/food-shopping-list.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/food-shopping-rows.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/shortlists-shop.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/drag-reorder.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/shortlists-share.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/shortlists-page.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
