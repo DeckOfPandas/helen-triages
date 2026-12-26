@@ -13,8 +13,6 @@ prep_time: "10 mins, plus 30 mins marinating"
 cook_time: "15 mins"
 main_ingredients: ["cod", "white miso paste", "soba noodles", "pak choi", "vegetable stock", "light soy sauce", "oyster sauce", "fish sauce", "mirin", "fresh ginger", "sesame oil", "spring onions", "menma"]
 star_ingredient: "white fish"
-internal_temp_ref: fish.white_fish
-cooking_methods: fish-shellfish
 tags: ["fakeaway", "soup", "main"]
 ingredient_groups:
   - name: "ramen"
@@ -61,7 +59,7 @@ method_groups:
       - "Mix the marinade, coat the cod, and chill for at least 30 mins."
   - name: "ramen"
     steps:
-      - "Pan-fry the cod skin-side down in 2 tbsp hot oil for 2–3 mins, turn, and cook for 2–3 mins more. Set aside."
+      - "Pan-fry the cod skin-side down in 2 tbsp hot oil for 2–3 mins, turn, and cook for 2–3 mins more, until it flakes easily. Set aside."
       - "Cook the noodles in salted water according to the packet."
       - "Stir-fry the pak choi in the remaining oil until it starts to wilt. Add the stock, soy, oyster and fish sauces and heat through."
       - "Divide the noodles between bowls and add the broth. Top with the pak choi and cod. Garnish with spring onion and menma."

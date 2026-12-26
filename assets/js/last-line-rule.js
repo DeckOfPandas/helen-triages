@@ -38,20 +38,18 @@
   // from this, never from what the previous run left behind.
   var originals = els.map(function (el) { return el.textContent; });
 
-  function mark(el, text) {
-    // Whitespace kept as its own tokens, so joining the two halves reproduces
-    // the original string exactly.
-    var words = text.split(/(\s+)/).filter(function (w) { return w.length; });
-    if (!words.length) return;
-
-    el.innerHTML = '';
-    var spans = words.map(function (w) {
+  // One span a word in `parent`, for measuring.
+  function wordSpans(parent, words) {
+    return words.map(function (w) {
       var span = document.createElement('span');
       span.textContent = w;
-      el.appendChild(span);
+      parent.appendChild(span);
       return span;
     });
+  }
 
+  // Which of `words`, laid out as `spans`, is the first on their last line.
+  function lastLineStart(spans, words) {
     var tops = spans.map(function (span) {
       return span.getBoundingClientRect().top;
     });
@@ -71,23 +69,45 @@
     // on the new line. Step past it, or the last line would begin with a space
     // and its rule would start before its first letter.
     while (start < words.length && !words[start].trim()) start++;
+    return start;
+  }
 
-    var head = words.slice(0, start).join('');
-    var tail = words.slice(start).join('');
+  function mark(el, text) {
+    // Whitespace kept as its own tokens, so joining the two halves reproduces
+    // the original string exactly. A hyphen ends a token too: a line can
+    // break after one.
+    var words = [];
+    text.split(/(\s+)/).forEach(function (w) {
+      if (w.length) words = words.concat(w.trim() ? w.match(/[^-]*-+|[^-]+/g) : [w]);
+    });
+    if (!words.length) return;
 
     el.innerHTML = '';
-    if (head) {
-      var lines = document.createElement('span');
-      lines.className = 'rule-lines';
-      lines.textContent = head;
-      el.appendChild(lines);
-    }
-    var last = document.createElement('span');
-    last.className = 'rule-last';
-    last.textContent = tail;
-    el.appendChild(last);
-
+    var start = lastLineStart(wordSpans(el, words), words);
     el.classList.add('rule-split');
+
+    // `.rule-last` runs past its lettering by the rule's overhang, which the
+    // measure above does not have: a last line that only just fitted wraps
+    // inside it. So the last line is measured again where it will sit, and
+    // gives up its earlier words until it is one line.
+    var last;
+    for (;;) {
+      el.innerHTML = '';
+      if (start) {
+        var lines = document.createElement('span');
+        lines.className = 'rule-lines';
+        lines.textContent = words.slice(0, start).join('');
+        el.appendChild(lines);
+      }
+      last = document.createElement('span');
+      last.className = 'rule-last';
+      el.appendChild(last);
+      var tail = words.slice(start);
+      var more = lastLineStart(wordSpans(last, tail), tail);
+      if (!more || more >= tail.length) break;
+      start += more;
+    }
+    last.textContent = words.slice(start).join('');
   }
 
   // What a page script drew and marked, as [element, text], while it is

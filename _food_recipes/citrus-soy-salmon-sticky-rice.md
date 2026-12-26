@@ -9,7 +9,6 @@ cook_time: "30 mins"
 main_ingredients: ["salmon", "sticky rice", "edamame", "light soy sauce", "oyster sauce", "limes", "fresh ginger", "sesame seeds", "cucumbers", "coriander", "Greek yoghurt", "spring onions"]
 star_ingredient: "oily fish"
 internal_temp_ref: fish.salmon
-cooking_methods: fish-shellfish
 doneness: medium
 tags: ["virtuous", "main"]
 ingredient_groups:

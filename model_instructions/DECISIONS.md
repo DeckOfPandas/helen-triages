@@ -6410,12 +6410,10 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **2026-12-17 — the temperatures page prints its sources.** Overturning the
   reference pages' silence on them: a page of numbers this contested shows
   where each came from, under References. Confidence stays in the data only.
-- **2026-08-19, #382 — there is no methods tables page and no steak table;
-  fish and shellfish live on the calculator page.** Nine of the tables page's
-  twelve sections duplicated the calculator. Helen, on the steak table: *"I
-  know how to cook steak"*. On fish and shellfish: *"it's good to have the
-  reminder about options of how to cook... they still have methods so they go
-  on the methods page."* Both remaining pages were renamed with no redirects
+- **2026-08-19, #382 — there is no methods tables page and no steak table.**
+  Nine of the tables page's twelve sections duplicated the calculator. Helen,
+  on the steak table: *"I know how to cook steak"*. Both remaining pages were
+  renamed with no redirects
   (#383–#386, #368). This overturned #207 ("the tables and the calculator do
   not merge") for the page, not for the calculator.
 - **2026-08-21, #400 — the sourcing prose cut from `cooking_methods.yml` is
@@ -6457,13 +6455,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   is in git history. Not re-opened, on purpose: the split
   pages, no cards, one axis for the whole page.
 - **2026-10-08, #1329, #1330 — the methods page is stacked blocks grouped by
-  cut, each with its oven setting; fish and shellfish are lists with no
-  notes.** Helen, asked whether the missing oven setting was what sent her to
+  cut, each with its oven setting.** Helen, asked whether the missing oven setting was what sent her to
   Google: *"Do you mean e.g. 200° fan for 10 mins then 180° fan for an hour?
   If so then yes."* Then: *"Cooking methods: stacked, by cut, fish and
   shellfish list no notes."* Shortest-first holds within a group. The decision
-  table (#253) is gone, so neither page holds a `<table>`, and the fish notes
-  were deleted, not hidden.
+  table (#253) is gone, so neither page holds a `<table>`.
 - **2026-10-09 — a chart figure is numbers only, and no chart has a note under
   it.** Helen: *"Remove all extra text from figures, e.g. 'in the thickest
   part of the thigh', 'for pink meat then rested', 'at the thickest point'.
@@ -6498,8 +6494,7 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **2026-10-09 — on the methods page the four birds read "(whole)", and times are compact (`4h50m – 5h30m`).** Helen:
   *"So the user is saying 'I have chicken, 3 kg'."* Of the times: *"Collapse
   timing display to e.g. '2h - 3h', '4h - 4h50m', '10m - 15 m'. En dashes."*
-  (`hhmm` and `span` in `cook-schedule.js`). The weight hides when the
-  dropdown says fish. The compact time is for this column of figures only: the house rule
+  (`hhmm` and `span` in `cook-schedule.js`). The compact time is for this column of figures only: the house rule
   "mins, never min" is about recipe pages' time lines and is not re-opened.
 - **2026-10-09 — the slow-cooked cuts are one chart section of their own.**
   Asked whether pulling them out of the roasting charts would read as
@@ -6516,7 +6511,7 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   higher again."* Option A of three put to her, for a bar that sat as far
   below its own caption as above the next row's. B would also have moved the
   figure beside the label; C was banding. Nothing new is drawn.
-- **2026-10-09 — cut-group and fish names on the methods page wear the
+- **2026-10-09 — cut-group names on the methods page wear the
   heading-tier lettering with the single violet rule.** Built on Helen's
   request for jollier headings. Her next note was *"I love most of this! It's
   just the 'jollier headings' request. There is a LOT going on now."*, and
@@ -6549,6 +6544,13 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   user."* All four went. The long explanation at its foot of why some rows
   decline went as well: *"the whole bottom section can go, other than see
   also."*
+- **2026-12-24 — gammon comes before fresh ham on both reference pages, and
+  neither name is bare.** Helen, after *"a problem I just had"*: *"I read the
+  fresh ham rows (out at 56°C) while cooking a raw gammon, which needs
+  70°C."* The groups are "Gammon (raw, cured)" and "Fresh ham (uncured pork
+  leg)", gammon first, and the entry and its section are "Ham or gammon":
+  *"make the names impossible to mix up"*. The key `ham` and the ids `ham`
+  and `ham-gammon` stay, so links keep working. No figure changed.
 - **2026-11-05, #1462 E2 — working backwards from a serving time does not come
   back, and its code is gone.** Helen: *"delete all please. That was all a poor
   idea on my part -- this site is not a friend!!!!"* The site says what to
@@ -6558,11 +6560,17 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   times to the nearest 5 mins to preserve sanity."* A figure like "1h37m" is
   false precision for a roast; but a venison loin's 7–10 minutes rounded to
   fives says nothing. `round5` in `cook-schedule.js`.
-- **Undated, #412 — fish and shellfish is an entry in the timings dropdown
-  that replaces the calculator with a static section.** Helen: *"Not cooked by
-  time."* It is not a protein with a rate per kilo, so picking it hides the
-  weight box and swaps `#ct-calculator` for `#ct-fish-shellfish`. The dropdown
-  itself never hides: it is the way back.
+- **2026-12-22, #1598 — the methods page has no fish and shellfish.** From
+  the 22 December audit: Helen can cook fish and does not want a list of ways
+  to do it. Of the old dropdown entry she had said: *"Not cooked by time."*
+  Every fish chart stays on the temperatures page, with no link across, and a
+  fish recipe has no `cooking_methods:`. An old `?protein=fish` link opens
+  the page at its first protein.
+- **2026-12-22, #1589 — fish cooked by eye carries no temperature chart.**
+  From the same audit: Helen is not worried about fish temperatures, and
+  agreed to take the chart off any fish recipe no step probes. Such a recipe
+  has no `internal_temp_ref` and a reason in `NO_TEMPERATURE_BECAUSE`. The
+  salmon recipes that probe keep their charts.
 - **Undated, #243 — the finishing temperature sits directly under the protein
   heading.** Helen, of its earlier position: *"it makes no sense where it
   is"*. There it reads as a property of the protein, whatever the method or
