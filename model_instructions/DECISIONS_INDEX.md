@@ -265,6 +265,7 @@ argument and the rules each field is read by.
 - 2026-11-12 · §8.2 · a recipe written in imperial measures has an IMPERIAL / METRIC switch under INGREDIENTS, imperial by default.
 - 2026-11-12 · §8.2 · #1472 · a stock line's hint says how much of each product makes its volume of water, for all six brands, behind a tap.
 - 2026-11-21 · §8.2 · #1498 #1527 #1528 · spice hints go both ways, by weight, and only on sourced figures; pastes convert to fresh from the jars.
+- 2026-12-26 · §8.2 · #1617 · hints everywhere; a line's own "or" beats the hint.
 - 2026-10-09 · §8.2 · #1297 · the shopping list reads the zest and the juice of one lemon as one lemon.
 - 2026-10-10 · §8.2 · #1125 #1297 · on a recipe page a handful, sprig or bunch scales to the nearest quarter; a pinch, dash, splash, knob, drop, twist, lot or pat to the nearest half.
 - 2026-10-10 · §8.2 · #1297 · on the shopping list a by-eye measure is bought as the next whole one, with the recipes' figure in brackets, stepped as the recipe page steps it.

@@ -1778,6 +1778,16 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   weight on ground cumin, coriander, fennel and fenugreek; took the jars'
   pastes; and for lemongrass: *"1 lemongrass stalk is 1-2 tsp of paste --
   trust the cook"*.
+- **2026-12-26, #1617 — hints everywhere; a line's own "or" beats the
+  hint.** Helen: *"I think I want the hints everywhere."* Shown what each
+  measured "or" line's hint said, she ticked three things. Where the hint gave
+  the recipe's own figure, the "or" goes from the recipe. Where they disagreed
+  (Gulai Ayam's `5 tsp` whole coriander, "or 4 tsp ground" against the hint's
+  5), *"keep the 'or' and show no hint on a line that states its own"*. An
+  "or" no table could give (wine or wine and port, a lemon or 30 ml juice)
+  stays as written. A session's call: the rule covers spice and paste hints;
+  a stock hint converts nothing on the line, and vanilla already gives only
+  the forms the line does not name (§4, #1517).
 - **2026-10-09, #1297 — the shopping list reads the zest and the juice of one
   lemon as one lemon.** Helen: *'I would like to cleverly combine e.g. "zest
   of 1 lemon" and "juice of 1 lemon" to make "1 lemon" in the shopping list.'*

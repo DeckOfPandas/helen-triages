@@ -1895,6 +1895,11 @@ then, so it follows the scaler and the metric switch.
   states a stalk. Root in cm or inches, cloves and stalks counted; from 6 tsp
   the paste reads in tbsp. A line naming two pastes gets none.
 
+A spice or paste line that states its own alternative, an "or" followed by an
+amount in its item or its note ("or 4 tsp ground coriander"), gets no hint:
+the recipe's figure stands alone. Stock and vanilla hints are not affected.
+`hintFor` in `assets/js/food-hints.js` picks the one hint a line gets.
+
 `tests/test_ingredient_hints.py` holds the data's shape, the six brands and
 the rulings' figures;
 `tests/test_browser_smoke.py` opens a stock hint, closes it, scales, and
