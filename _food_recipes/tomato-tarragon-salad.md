@@ -11,8 +11,8 @@ star_ingredient:
 tags: ["no-cook", "salad", "side", "starter"]
 ingredient_groups:
   - items:
-    - amount: "500 g"
-      item: "ripe fresh plum tomatoes (about 6)"
+    - amount: "500 g (about 6)"
+      item: "ripe fresh plum tomatoes"
     - amount: "5 tbsp"
       item: ketchup
     - amount: "2 tbsp"
