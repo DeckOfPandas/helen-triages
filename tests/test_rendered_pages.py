@@ -2441,7 +2441,7 @@ _in_the_fixture_build({"_food_recipes/zzz-liquid-marks.md": (
     '  awaiting_fix: false\n  proofread: true\n---\n')})
 
 
-def test_a_liquid_is_marked_on_the_built_index_and_a_solid_is_not(fixture_site):
+def test_a_liquid_is_marked_on_the_built_shortlists_page_and_a_solid_is_not(fixture_site):
     blob = _shopping_blob(fixture_site)
     recipe = next(v for k, v in blob.items() if k.rstrip("/").endswith("zzz-liquid-marks"))
     got = {i["n"]: bool(i.get("q")) for i in recipe["i"]}

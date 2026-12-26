@@ -370,6 +370,19 @@ test('the juice and the zest of one lemon is one lemon, through the entries', ()
   assert.ok(!html.includes('×'), 'the pointer line added a count to the oil');
 });
 
+test('a liquid\'s spoons are millilitres, and a solid\'s stay spoons, through the entries', () => {
+  const r = rowsModule.create({
+    recipes: { '/r/': { p: 4, y: '4', k: 'serves', i: [
+      { a: '50 ml', n: 'olive oil', s: 'cupboard', q: true },
+      { a: '2 tbsp', n: 'olive oil', s: 'cupboard', q: true },
+      { a: '2 tbsp', n: 'clear honey', s: 'cupboard' }] } },
+    titles: {}, escape: esc, buildOptions: { aisles: AISLES }
+  });
+  const said = text(r.aislesHtml(r.build(r.entries('/r/', 1)), ticks([])));
+  assert.match(said, /80 ml olive oil/, 'the build\'s liquid mark did not reach the list: ' + said);
+  assert.match(said, /2 tbsp clear honey/);
+});
+
 test('a per-person amount is that many people\'s worth', () => {
   const r = rowsModule.create({
     recipes: { '/r/': { p: 4, y: '4', k: 'serves', i: [{ a: '250 g per person', n: 'mussels', s: 'produce' }] } },
