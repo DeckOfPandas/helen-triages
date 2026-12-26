@@ -486,6 +486,56 @@ def test_tick_boxes_appear_beside_the_lines_and_move_none(chromium, visit, prod_
     assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
 
 
+# --- Portions that fit (MANUAL §8.2) -----------------------------------------
+
+# A decimal in front of anything but a weight, a volume or a length: "1.17
+# tsp", "0.6 (about 360 g)", "1.2 large".
+SILLY_AMOUNT = re.compile(
+    r"^(?:about )?\d*\.\d+(?!\d)(?!\s*(?:g|kg|ml|l|litres?|oz|lb|cm)\b)")
+
+
+def _serves_recipe_pages(prod_site):
+    """Every published recipe whose scaler counts people, with that count."""
+    pages = []
+    for path in sorted(prod_site.glob("food/recipes/*/index.html")):
+        text = path.read_text(encoding="utf-8")
+        box = re.search(r'<input[^>]*class="recipe-scale-portions"[^>]*>', text)
+        if not box or "data-made" in box.group(0):
+            continue
+        people = re.search(r'data-portions="(\d+)"', box.group(0))
+        if people:
+            pages.append(("/" + str(path.parent.relative_to(prod_site)) + "/",
+                          int(people.group(1))))
+    return pages
+
+
+def test_no_count_of_people_shows_an_amount_nobody_measures(chromium, visit, prod_site):
+    """#1617. Minus and plus skip a count of people that would need "1.17 tsp"
+    or "0.6 cauliflower": pressed three times each way on the recipes for
+    five, six and eight, which is where one more portion never fits."""
+    pages = [(url, n) for url, n in _serves_recipe_pages(prod_site) if n in (5, 6, 8)]
+    assert len(pages) >= 5, f"too few recipes for five, six or eight to test: {pages}"
+    moved = 0
+    for url, people in pages:
+        v = visit(url)
+        v.page.wait_for_load_state("networkidle")
+        _settle(v.page)
+        box = v.page.locator(".recipe-scale-portions")
+        for button in (".recipe-scale-plus", ".recipe-scale-minus"):
+            for _ in range(3):
+                v.page.locator(button).click()
+                silly = [a for a in v.page.evaluate(AMOUNTS) if SILLY_AMOUNT.search(a)]
+                assert not silly, f"{url} for {box.input_value()}: {silly}"
+                moved += box.input_value() != str(people)
+        # A typed count that does not fit settles on the nearest that does.
+        box.fill(str(people + 1))
+        box.blur()
+        silly = [a for a in v.page.evaluate(AMOUNTS) if SILLY_AMOUNT.search(a)]
+        assert not silly, f"{url} typed {people + 1}, box {box.input_value()}: {silly}"
+        assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
+    assert moved, "no press of minus or plus moved any box: the scaler did nothing"
+
+
 # --- The IMPERIAL / METRIC switch (MANUAL §8.2) ------------------------------
 
 AMOUNTS = """() => [...document.querySelectorAll('.ingredient-amount-number')]
