@@ -666,7 +666,8 @@ KEPT = """() => ({
 })"""
 
 
-@pytest.mark.parametrize("which", sorted(INDEXES))
+# Food's index sends a shared link on to the shortlists page: the test below.
+@pytest.mark.parametrize("which", ["cocktails"])
 def test_keeping_a_shared_shortlist_counts_it_without_a_reload(chromium, visit, which):
     """"keep these" on a shared link saves the list and says so at once: the
     SHORTLISTED count and every row's own control, with no reload."""
@@ -684,6 +685,45 @@ def test_keeping_a_shared_shortlist_counts_it_without_a_reload(chromium, visit, 
     kept = v.page.evaluate(KEPT)
     assert kept["counts"] and set(kept["counts"]) == {"2"}, kept
     assert kept["pressed"] == 2, kept
+    assert not v.errors, "\n  ".join(v.errors)
+
+
+# What the shortlists page says after "keep these": the header's count, the
+# lists on the left and the open list's rows.
+KEPT_AS_A_LIST = """() => ({
+  header: (document.querySelector('.site-shortlists-link:not([hidden])') || {}).textContent || '',
+  named: (document.querySelector('.site-shortlists-link:not([hidden])') || document.body).getAttribute('aria-label'),
+  lists: document.querySelectorAll('[data-shortlists-rail] [data-act=open]').length,
+  rows: document.querySelectorAll('[data-shortlists-main] .shortlists-row').length,
+  stored: JSON.parse(localStorage.getItem('htf-lists-food-v2') || '{"lists":[]}').lists
+    .map(l => l.recipes.length),
+})"""
+
+
+def test_keeping_a_shared_shortlist_on_food_makes_a_list_without_a_reload(chromium, visit):
+    """An old `food/?shortlist=` link opens on the shortlists page and saves
+    nothing; "keep these" makes it a list and the header counts it at once."""
+    index = INDEXES["food"]
+    v = visit(index["url"])
+    v.wait_for_script(index["canary"])
+    slugs = v.page.evaluate(TWO_KEYS)
+    assert len(slugs) == 2, slugs
+
+    v.page.goto(v.page.url.split("?")[0] + "?shortlist=" + ",".join(slugs))
+    v.page.wait_for_url("**/food/shortlists/**")
+    v.page.wait_for_selector("[data-act=keep-shared]")
+    before = v.page.evaluate(KEPT_AS_A_LIST)
+    assert before["stored"] == [] and not before["header"], (
+        f"opening a shared shortlist saved something before \"keep these\": {before}")
+
+    v.page.click("[data-act=keep-shared]")
+    _settle(v.page)
+    kept = v.page.evaluate(KEPT_AS_A_LIST)
+    assert kept["stored"] == [2], f"\"keep these\" should store one list of the link's 2 recipes: {kept}"
+    assert (kept["header"].strip(), kept["named"]) == ("1", "shortlists (1)"), (
+        f"the header should count the kept list at once, with no reload: {kept}")
+    assert (kept["lists"], kept["rows"]) == (1, 2), (
+        f"the page should show the kept list open with its 2 recipes: {kept}")
     assert not v.errors, "\n  ".join(v.errors)
 
 
