@@ -1,5 +1,6 @@
 @use "food/palette" as *;
 @use "food/recipe-list" as *;
+@use "shared/rule" as *;
 @use "shared/tokens" as *;
 
 // =============================================================================
@@ -7,16 +8,17 @@
 // =============================================================================
 // .btn-shortlist puts one recipe on lists: on an index row's right-hand end,
 // and on a recipe page as a pill (#1210; the pill is shared/_furniture.scss's,
-// the colours are below). It reads "+ shortlist", "✓ <list name>" or
-// "✓ 2 lists" (shortlist-picker.js writes the word).
+// the colours are below). It reads "+ shortlist", or a tick and then a list's
+// name or "2 lists" (shortlist-picker.js writes the word).
 //
 // Grey off, magenta on. $color-recipe-link for the on state, not the raw
 // $color-dazzling-dragonfruit: the darkened one is the text-carrying member of
 // the pair (_palette.scss). Hover goes to the raw, lighter hue.
 
 // --- The mark ----------------------------------------------------------------
-// `+` off, `✓` on, drawn in ::before in a fixed box: the two are not the same
-// width in the face.
+// `+` off, a tick on, in ::before in a fixed box, so the word does not move
+// between them. The tick is the shopping list's drawn one, not a glyph: no
+// site face has one, and a system's differs by device.
 %shortlist-mark {
   &::before {
     content: '+';
@@ -27,7 +29,10 @@
     font-weight: 700;
   }
 
-  &.is-on::before { content: '\2713'; }   // ✓ U+2713
+  &.is-on::before {
+    @include shopping-tick-mark(0.85em, 135%);
+    vertical-align: -0.08em;
+  }
 }
 
 .btn-shortlist {
@@ -129,6 +134,12 @@
   margin-left: calc(1.1em + 1.6rem);
 
   &[hidden] { display: none; }
+}
+
+// The shortlist button's tick, before the count the script writes.
+.site-shortlists-link::before {
+  @include shopping-tick-mark(1em, 135%);
+  margin-right: 0.3em;
 }
 
 // The local-only switches (#1358), drafts and untried: the recipe page's

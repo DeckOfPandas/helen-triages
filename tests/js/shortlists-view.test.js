@@ -65,7 +65,7 @@ test('a shortlist button reads "shortlist", the one list\'s name, or how many li
 });
 
 test('the header link and the link beside the pill count lists', () => {
-  assert.strictEqual(V.headerText(3), '\u2713 3', 'the header shows the shortlist tick and the count');
+  assert.strictEqual(V.headerText(3), '3', 'the header shows the count; its tick is drawn by the stylesheet, not written as a glyph');
   assert.strictEqual(V.headerLabel(3), 'shortlists (3)', 'and is named in full for a screen reader');
   assert.strictEqual(V.seeText(1), 'see shortlists (1)');
 });

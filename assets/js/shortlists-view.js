@@ -72,9 +72,9 @@
     return { word: names.length + ' lists', on: true, name: false };
   }
 
-  // The header's link shows the shortlist tick and how many lists there are;
-  // its name is said in full.
-  function headerText(n) { return '\u2713 ' + n; }
+  // The header's link shows how many lists there are, after a tick its
+  // stylesheet draws; its name is said in full.
+  function headerText(n) { return String(n); }
   function headerLabel(n) { return 'shortlists (' + n + ')'; }
   function seeText(n) { return 'see shortlists (' + n + ')'; }
 

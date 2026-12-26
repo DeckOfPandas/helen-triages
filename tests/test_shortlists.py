@@ -375,3 +375,38 @@ def test_a_row_and_a_dish_quote_one_portion_and_the_card_has_no_total():
     assert js.count("shop.total(") == 1, (
         f"shortlists-page.js sums a cost in {js.count('shop.total(')} places: the shopping "
         "list's own total is the only sum the page shows")
+
+
+def test_the_held_highlighters_are_every_drawing_but_4_and_7():
+    js = (ROOT / "assets/js/decorations.js").read_text(encoding="utf-8")
+    block = re.search(r"var HELD_SHAPES = \[(.*?)\];", js, re.S)
+    assert block, "decorations.js no longer lists HELD_SHAPES: this test reads the cooked row's shapes from it"
+    held = set(re.findall(r"'(highlighter-[\w-]+)'", block.group(1)))
+    drawn = {p.stem for p in (ROOT / "assets/img/food/highlighters").glob("highlighter-*.svg")}
+    wanted = {name for name in drawn if not re.fullmatch(r"highlighter-(4|7)(-flip)?", name)}
+    assert held - drawn == set(), f"HELD_SHAPES names a drawing with no file: {sorted(held - drawn)}"
+    assert held & (drawn - wanted) == set(), (
+        f"HELD_SHAPES holds {sorted(held & (drawn - wanted))}: 4 and 7 are left out, flips included, "
+        "because their middles thin to a waist once stretched")
+    assert wanted - held == set(), (
+        f"HELD_SHAPES leaves out {sorted(wanted - held)}: a cooked row draws from every drawing but 4 "
+        "and 7, the flipped files included, so rows vary")
+
+
+def test_the_tick_in_the_header_and_on_the_button_is_the_drawn_one():
+    sheet = (ROOT / "_sass/food/_shortlist.scss").read_text(encoding="utf-8")
+    code = "\n".join(line for line in sheet.splitlines() if not line.lstrip().startswith("//"))
+    assert "2713" not in code and "\u2713" not in code, (
+        "_shortlist.scss writes a tick as a glyph: no site face has one, so it differs by device; "
+        "use shopping-tick-mark")
+    assert code.count("@include shopping-tick-mark(") == 2, (
+        "the shortlist button's on mark and the header link's ::before both include "
+        f"shopping-tick-mark; found {code.count('@include shopping-tick-mark(')} include(s)")
+    rule = (ROOT / "_sass/shared/_rule.scss").read_text(encoding="utf-8")
+    assert rule.count("M3.6 8.4l2.9 2.9 5.9-6.6") == 1 and "background-image: shopping-tick-image($tick)" in rule, (
+        "the tick is drawn once, in shopping-tick-image, and the box and the mark both take it "
+        "from there: _rule.scss draws it elsewhere too, or the box no longer uses it")
+    for path in (ROOT / "assets/js/shortlists-view.js", PICKER_JS):
+        text = path.read_text(encoding="utf-8")
+        assert "\\u2713" not in text, (
+            f"{path.name} writes the tick as a glyph (\\u2713): the stylesheet draws it")
