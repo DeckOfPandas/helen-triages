@@ -316,8 +316,9 @@ layout: default
      place a single figure appears, such as a tough cut's "tender at". {% endcomment %}
   {% if _temp_node %}
     <div id="doneness" class="recipe-section-temp">
+      {% assign _temp_name = _temp_node.chart_names[_temp_cooking] | default: _temp_node.chart_name %}
       <h2 class="recipe-section-heading">
-        <span class="section-heading-text">Doneness</span>
+        <span class="section-heading-text">Doneness{% if _temp_name %}: {{ _temp_name }}{% endif %}</span>
       </h2>
     </div>
     {% include food/doneness_chart.html node=_temp_node cooking=_temp_cooking suggested=page.doneness methods=page.cooking_methods this=page.temp_this_recipe %}

@@ -726,12 +726,16 @@ beef:
   label: Beef
   noun: beef
   chart_anchor: beef-tender-roasting-cuts
+  # A sentence printed under a group's heading, keyed by the group's name as
+  # its rows write it. Helen's words (DECISIONS §14).
+  group_notes:
+    Fillet: Cooking time doesn’t really vary with weight, so always cook to temperature.
   methods:
   - id: standard_constant_roast
     name: Standard constant roast
     shape: by_doneness
     timing: ~40 min/kg + 20 min for rare, ~50 min/kg + 25 min for medium
-    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
+    group: Roasting joints — rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: None
     outcome: Reliable default
@@ -758,7 +762,7 @@ beef:
     name: High-heat sear, then reduce
     shape: by_doneness
     timing: ~33 min/kg (rare) to 44 min/kg (medium), after a 20 min sear
-    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
+    group: Roasting joints — rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: One step down
     outcome: Crusted outside
@@ -787,7 +791,7 @@ beef:
     name: Low-temp roast (reverse method)
     shape: rate
     timing: ~55–75 min/kg (moderate confidence — see note)
-    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
+    group: Roasting joints — rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: None
     outcome: Evenest colour throughout
@@ -803,7 +807,7 @@ beef:
     name: Low-temp roast, rest, then hot blast
     shape: rate
     timing: ~55–75 min/kg, then rest and blast
-    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
+    group: Roasting joints — rib roast, ribeye roast, round/topside, sirloin roast
     covering: Uncovered
     temp_change: One step up at the end
     outcome: Even, with a crust
@@ -819,6 +823,57 @@ beef:
     then_max: 42
     temp_ref: beef.joint.low_then_blast
     confidence: medium
+  - id: fillet_sear_then_hot_oven
+    name: Sear, then a hot oven
+    shape: by_doneness
+    timing: ~15–20 min total for rare, ~20–30 min total for medium rare, after searing
+    weight_min: 0.9
+    weight_max: 2.6
+    measured_on: fillets of 0.9–2.6 kg
+    group: Fillet
+    covering: Uncovered
+    temp_change: None
+    outcome: Quick, with a crust
+    oven:
+    - Sear all over first
+    - 200°C fan
+    oven_basis: stated
+    by_doneness:
+      rare:
+        rate_min: 0
+        rate_max: 0
+        flat_add: 15
+        flat_add_max: 20
+      medium_rare:
+        rate_min: 0
+        rate_max: 0
+        flat_add: 20
+        flat_add_max: 30
+    notes: A 1 kg centre cut and a 2.6 kg whole fillet are about as thick, so they take about as long. A long thin piece is done sooner.
+    temp_ref: beef.joint.fillet_sear
+    confidence: medium
+    sources: [M34, M35, M36, M37, M38]
+  - id: fillet_low_oven_then_sear
+    name: Low oven, then sear (reverse sear)
+    shape: total
+    timing: ~1½–2½ hrs total by thickness, then a sear of seconds
+    weight_min: 0.9
+    weight_max: 2.6
+    measured_on: fillets of 0.9–2.6 kg
+    group: Fillet
+    covering: Uncovered
+    temp_change: None
+    outcome: Even pink, no grey band
+    oven:
+    - 100–110°C fan
+    - Sear at the end, seconds a side
+    oven_basis: stated
+    total_min: 90
+    total_max: 150
+    notes: The sear comes last and takes seconds, so it adds almost nothing to the centre.
+    temp_ref: beef.joint.fillet_reverse_sear
+    confidence: medium
+    sources: [M39, M40]
   - id: beef_wellington
     name: Beef Wellington, 400 g
     shape: total
@@ -826,7 +881,7 @@ beef:
     weight_min: 0.4
     weight_max: 0.4
     measured_on: one 400 g Wellington
-    group: Tender roasting cuts — fillet, rib roast, ribeye roast, round/topside, sirloin roast
+    group: Wellington
     covering: In its pastry
     temp_change: None
     outcome: Pink fillet, crisp pastry

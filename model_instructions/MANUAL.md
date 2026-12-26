@@ -5339,7 +5339,7 @@ the two sites, which is why the footer links are the only way in.
 `_includes/food/temp_node.html`, one node at a time.
 
 - **One chart, one cut; its bars are always ways of cooking it.** Each
-  animal has one chip and one h2; a cut with its own chart (steak,
+  animal has one chip and one h2; a cut with its own chart (steak, fillet,
   Wellington, rack, loin, tenderloin, fresh ham, gammon, tuna, and poultry's
   three, duck breast among them) has an h3 in the methods page's group-heading style (`.ct-group-name`),
   so one heading style means one thing on both pages. A cut's own chart id is
@@ -5403,6 +5403,13 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   methods. The doneness buttons are only the levels the chosen animal's
   methods reach, none for an animal with none; the choice survives a change
   of animal where the new one has the level.
+- **Each cut group** is its heading (the name, then the small line of cuts
+  after the " — " in its `group`), then its sentence where the protein's
+  `group_notes` has one for that name, then the doneness buttons again where
+  the group's own rows answer to them (`.ct-group-doneness`), then its
+  blocks. A level pressed in a group or at the top redraws every control,
+  and focus goes back to the same level where it was pressed. Beef's Fillet
+  and Wellington are groups of their own, timed as totals.
 - Each method block's left column is the outcome as its title (punched,
   uppercase, violet), the method's name, then the oven stages. The right
   column is one line per temperature instruction, the figure to act on bold
@@ -5498,8 +5505,9 @@ opens with its `# GENERATED` header, which it no longer does.
 `internal_temp_ref` in a recipe's front matter is a ref (above); `doneness`
 picks a level where the node has levels. Without a way of cooking in the
 ref, the recipe's chart draws every way the node has. The chart renders
-**below Notes, at `#doneness`**, under the heading "Doneness", never in the
-metadata grid, and the Cook line links to it, with the recipe's level marked
+**below Notes, at `#doneness`**, under a heading that names its chart
+("Doneness: Wellington": the node's `chart_name`, or `chart_names` for a cut
+with a chart of its own), never in the metadata grid, and the Cook line links to it, with the recipe's level marked
 "this recipe". Where the node has no levels, `temp_this_recipe` marks the
 way: a way of cooking marks its line (the turkey's `hot_oven`), and
 `held_65` adds the breast held at 65°C as a marked row (the cockerel). A

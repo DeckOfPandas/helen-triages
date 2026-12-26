@@ -265,9 +265,10 @@
     if (!out) {
       return [{ who: "", act: "", rest: "not advised for " + levelName(doneness).toLowerCase() }];
     }
+    var finishes = ((temps.cookings || {})[c] || {}).finishes;
     return [{
       who: "", act: "out at " + degrees(out),
-      rest: (c === "low_then_blast" ? " → finishes at " : " → rest to ") + degrees(n.rests_to[doneness])
+      rest: (finishes ? " → finishes at " : " → rest to ") + degrees(n.rests_to[doneness])
     }];
   }
 

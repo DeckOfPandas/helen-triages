@@ -6487,6 +6487,43 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   user."* All four went. The long explanation at its foot of why some rows
   decline went as well: *"the whole bottom section can go, other than see
   also."*
+- **2026-12-23, #1597 — on the methods page beef fillet and Wellington are two
+  groups of their own, and fillet is out of the roasting joints' name.**
+  Helen chose two groups, not one. Her reasons: a bare fillet and a Wellington
+  come out at far-apart temperatures, and side by side someone could take the
+  wrong number; a Wellington is timed per parcel and a fillet as a total; and
+  the temperatures page already gives Wellington its own chart.
+- **2026-12-24, #1597 — under FILLET the page says "Cooking time doesn't
+  really vary with weight, so always cook to temperature."** Helen's sentence,
+  shown as a sentence and not as the small line that lists a group's cuts.
+  Of the first wording, that thickness sets the time: *"we say time varies
+  with thickness, then don't capture thickness -- this is fine, because in
+  real life the sizes are similar."* The fillet rows are totals, so the weight
+  box does not move them. `group_notes` in `cooking_methods.yml`.
+- **2026-12-24, #1597 — the doneness buttons are drawn again under each group
+  heading whose rows answer to them.** Helen: *"the beef list is now long
+  (hurrah), so as a user I might appreciate a reminder that I've chosen 'rare'
+  at the top, or the repeated option to choose doneness every section."* Shown
+  three candidates, she chose the buttons in each section over a label on each
+  heading and a bar that follows the scroll: *"The pills in option 1 aren't in
+  sightline, and option 3 is annoying!"* A braise's group has none, because
+  doneness changes nothing in it.
+- **2026-12-24, #1597 — beef fillet has a temperature chart of its own.**
+  Asked whether fillet should keep the roasting joints' figures or have its
+  own, Helen: *"I think this would be best, yes."* A fillet is thin, so it
+  climbs less on the rest than a big joint: a rise of 5 against the joints'
+  8. Its two bars are the fillet group's two methods, in Helen's labels:
+  "sear", keyed "Sear, then oven", and "reverse sear", keyed "Low oven
+  (100–110°C fan), then sear", because nobody simply roasts a fillet low:
+  *"why simply roast a fillet?"* The evidence is in `RECORD.md`.
+- **2026-12-24, #1499 — a recipe's chart heading names its chart: "Doneness:
+  Wellington", "Doneness: Roasting joints".** Helen: *"I'd like the title of
+  the charts on recipe pages to be more expressive than 'doneness' -- and
+  this would be more reassuring"*, and *"to be consistent with the methods
+  pages"*. The name is the node's `chart_name`, or a cut's own in
+  `chart_names`. Beef's big joints are "Roasting joints" on the methods
+  page, the temperatures page and the recipe heading alike: *"Let's use
+  'roasting joints' for both headers please."*
 - **2026-12-24 — gammon comes before fresh ham on both reference pages, and
   neither name is bare.** Helen, after *"a problem I just had"*: *"I read the
   fresh ham rows (out at 56°C) while cooking a raw gammon, which needs

@@ -368,6 +368,48 @@ references:
   title: 'Turkey Leg Recipe: Juicy Roasted Leg Quarters, Crispy Skin'
   url: https://www.primaverakitchen.com/easy-roasted-turkey-leg/
   check_title: false
+- id: M34
+  section: Methods and timings
+  author: Mary Berry, The Happy Foodie
+  title: 'Roasted Fillet Beef with Fresh Horseradish Sauce'
+  url: https://thehappyfoodie.co.uk/recipes/mary-berry-roasted-fillet-beef-with-fresh-horseradish-sauce/
+  check_title: true
+- id: M35
+  section: Methods and timings
+  author: Le Cordon Bleu, ckbk
+  title: 'Roasting a Whole Fillet of Beef'
+  url: https://app.ckbk.com/reference/cook52062c05s001ss003e004/roasting-a-whole-fillet-of-beef
+  check_title: true
+- id: M36
+  section: Methods and timings
+  author: Darina Allen, Irish Examiner
+  title: 'Roast Fillet of Beef'
+  url: https://www.irishexaminer.com/recipe-content/recipe-8168.html
+  check_title: true
+- id: M37
+  section: Methods and timings
+  author: America's Test Kitchen
+  title: 'Roast Beef Tenderloin'
+  url: https://www.americastestkitchen.com/recipes/1018-roast-beef-tenderloin
+  check_title: true
+- id: M38
+  section: Methods and timings
+  author: America's Test Kitchen
+  title: 'Simple Roast Beef Tenderloin'
+  url: https://www.americastestkitchen.com/recipes/3668-simple-roast-beef-tenderloin
+  check_title: true
+- id: M39
+  section: Methods and timings
+  author: J. Kenji López-Alt
+  title: 'Reverse-Seared Beef Tenderloin'
+  url: https://frienji.kenjilopezalt.com/posts/145490658
+  check_title: true
+- id: M40
+  section: Methods and timings
+  author: ThermoWorks
+  title: 'Perfect Roast Beef Tenderloin'
+  url: https://thermoworks.com/blogs/thermoblog/perfect-roast-beef-tenderloin
+  check_title: true
 - id: W1
   section: Weights
   author: 'Murawska and Bochno, Journal of Central European Agriculture 9(1): 211–216'
