@@ -22,7 +22,8 @@ ingredient_groups:
     - amount: "3 tbsp"
       item: dark soy sauce
     - amount: "1"
-      item: lemon or 30 ml lemon juice
+      item: lemon
+      note: "or 30 ml lemon juice"
     - amount: "1 tsp"
       item: ginger paste
     - amount: "1 tsp"
@@ -42,6 +43,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

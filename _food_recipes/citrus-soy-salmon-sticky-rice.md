@@ -26,8 +26,10 @@ ingredient_groups:
       item: "garlic cloves, finely grated"
     - amount: "10 g"
       item: "fresh ginger, finely grated"
-    - amount: "2"
-      item: "limes, both zested, 1 juiced, plus wedges to serve"
+    - amount: "1"
+      item: "lime, zested and juiced"
+    - amount: "1"
+      item: "lime, zested, then cut into wedges to serve"
     - amount: "50 ml"
       item: oyster sauce
     - amount: "2 tbsp"
@@ -60,6 +62,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

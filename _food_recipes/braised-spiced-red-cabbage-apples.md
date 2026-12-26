@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Sweet-spiced red cabbage makes a fun festive side dish, and it makes your plate extra pretty too."
 source: "Henry"
 source_type: person
@@ -19,11 +19,11 @@ ingredient_groups:
     items:
     - amount: "30 g"
       item: "salted butter"
-    - amount: "1, about 175 g"
+    - amount: "1 (about 175 g)"
       item: "red onion, thinly sliced"
-    - amount: "1, about 1 kg"
+    - amount: "1 (about 1 kg)"
       item: "red cabbage, quartered, cored and finely shredded"
-    - amount: "1 large, about 600 g"
+    - amount: "1 large (about 600 g)"
       item: "Bramley apple, peeled, cored and 1-cm diced"
   - name: "braise"
     items:
