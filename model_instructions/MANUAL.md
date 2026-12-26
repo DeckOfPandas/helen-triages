@@ -1863,6 +1863,18 @@ for `filters.js` and `cocktail-index.js` alike; `@mixin shopping-tick` in
 `shared/_rule.scss` draws it for both stylesheets, in each site's shortlist
 "on" colour.
 
+**Every tick in the interface is that box's drawing, never a font's glyph**,
+on both sites. No site face has a tick, so a glyph comes from whatever face
+the reader's device substitutes and differs from one device to the next.
+`shopping-tick-image` in `shared/_rule.scss` is the one drawing. The box
+(`shopping-tick`) wears it as a background; a mark beside a word
+(`shopping-tick-mark`, on a `::before` or `::after`) wears it as a mask over
+`currentColor`, so it takes the word's colour, hover included. Both sites'
+shortlist buttons use the mark for "on", in the box the `+` has, so nothing
+moves when one is pressed. `test_no_interface_tick_is_a_fonts_glyph` names
+the file and line of any tick glyph in a stylesheet, script, include, layout
+or page.
+
 - **A tick is stored under the row's `key`**, the folded name `build()`
   groups by, so it survives the label changing number and every redraw.
 - **A ticked row's words are struck through and dimmed**
@@ -5198,7 +5210,8 @@ they are deliberately not drawn alike.
 
 - **`.btn-shortlist`** is a pill, the index's `.btn-shortlist-only` shape,
   bordered in `$color-border` on `$color-surface`; hover and on take the
-  border to `currentColor`, so the site's own state colours drive it.
+  border to `currentColor`, so the site's own state colours drive it. Its
+  mark is `+` off and the drawn tick on (§8.2).
 - **`.btn-see-shortlist`** is a plain quiet-caps link in the same face as
   print and pdf: "see shortlist (N)", word first, no arrow. It links to the
   index with `?shortlist=1#results` (§8.9). N is the store's count

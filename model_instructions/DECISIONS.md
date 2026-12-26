@@ -6197,9 +6197,15 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   and the word does not move when `+` becomes a tick.** Helen: *"please
   horizontally align the middle of the word shortlist with the middle of its
   icon."* and *"when I click +shortlist, the word jumps downwards a few
-  pixels."* `✓` is not in Courier Prime, so a fallback face draws it with
-  other metrics: the mark is a flex item with a declared width and height and
-  `overflow: hidden`. Keep it a flex item.
+  pixels."* The mark is a flex item with a declared width and height, the
+  same box for `+` and for the tick. Keep it a flex item.
+- **2026-12-26 — every tick in the interface, on both sites, is the one
+  drawn tick.** Helen: *"Let's use the drawn tick everywhere we use a tick on
+  the whole site, including cocktails."* The reason, as relayed: so it is the
+  same on every device. No site face has a tick, so a glyph is whatever face
+  the device substitutes. The drawing is the shopping list's box's, and a
+  test refuses a font's tick glyph in a stylesheet, script, include, layout
+  or page. MANUAL §8.2.
 
 **The leopard ground (cocktails).**
 
