@@ -940,6 +940,7 @@ argument and the rules each field is read by.
 - 2026-10-10 · §13 · #1324 · a long name in the universe line stays beside its glass.
 - 2026-10-10 · §13 · #1358 · both indexes have a hide drafts / show drafts pill under SHORTLISTED, local builds only.
 - 2026-09-05 · §13 · the shortlist mark and its word are centred on each other, and the word does not move when + becomes a tick.
+- 2026-12-26 · §13 · every tick in the interface, on both sites, is the one drawn tick.
 - 2026-10-06 · §13 · #733 · the leopard print ships on the cocktails page ground: furry splodges, the darkest ground, the nap texture.
 - 2026-10-06 · §13 · #733 · cocktails' header and footer are flat full-width bands with no print.
 - 2026-10-06 · §13 · #733 · the print repeats on a slanted lattice — Helen: "sometimes some of the larger splodges can be seen either side of the card grid which makes it clear they're repeated." She chose …
