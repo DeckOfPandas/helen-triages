@@ -423,7 +423,12 @@ def test_the_tick_in_the_header_and_on_the_button_is_the_drawn_one():
     assert rule.count("M3.6 8.4l2.9 2.9 5.9-6.6") == 1 and "background-image: shopping-tick-image($tick)" in rule, (
         "the tick is drawn once, in shopping-tick-image, and the box and the mark both take it "
         "from there: _rule.scss draws it elsewhere too, or the box no longer uses it")
-    for path in (ROOT / "assets/js/shortlists-view.js", PICKER_JS):
+    for path in (ROOT / "assets/js/shortlists-view.js", PICKER_JS, ROOT / "assets/js/menu-page.js"):
         text = path.read_text(encoding="utf-8")
-        assert "\\u2713" not in text, (
-            f"{path.name} writes the tick as a glyph (\\u2713): the stylesheet draws it")
+        assert "\\u2713" not in text and "\u2713" not in text, (
+            f"{path.name} writes the tick as a glyph: the stylesheet draws it")
+    assert "classList.add('is-copied')" in (ROOT / "assets/js/menu-page.js").read_text(encoding="utf-8"), (
+        "menu-page.js must mark the button `is-copied` while it reads \"copied\": the class is what draws its tick")
+    page_sheet = (ROOT / "_sass/food/_shortlists-page.scss").read_text(encoding="utf-8")
+    assert re.search(r"\.is-copied::before \{\s*@include shopping-tick-mark\(", page_sheet), (
+        "_shortlists-page.scss must draw the tick before \"copied\" with shopping-tick-mark")

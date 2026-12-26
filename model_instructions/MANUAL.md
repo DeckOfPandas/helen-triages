@@ -1937,7 +1937,8 @@ only browses: no shortlisted view, no shopping list and no link of its own.
 so a font's differs by device. `shopping-tick-image` in
 `_sass/shared/_rule.scss` is the one drawing: the shopping list's box, the
 "cook" and "menu" boxes and the picker's (all `shopping-tick`), and the mark
-on the button and in the header (`shopping-tick-mark`).
+on the button, in the header and before "copied" on a shared menu
+(`shopping-tick-mark`).
 
 **The shortlists page** (`food/shortlists.html`, `shortlists-page.js`) has
 the lists on the left, the open list in the middle and the menu card on the

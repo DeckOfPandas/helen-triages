@@ -49,9 +49,13 @@
     copy.hidden = false;
     copy.addEventListener('click', function () {
       navigator.clipboard.writeText(location.href).then(function () {
-        copy.textContent = 'copied \u2713';
+        copy.textContent = 'copied';
+        copy.classList.add('is-copied');
         if (live) live.textContent = 'Link copied.';
-        setTimeout(function () { copy.textContent = 'copy link'; }, 1500);
+        setTimeout(function () {
+          copy.textContent = 'copy link';
+          copy.classList.remove('is-copied');
+        }, 1500);
       }, function () {
         if (live) live.textContent = 'Copying was refused here. The link is in the address bar.';
       });

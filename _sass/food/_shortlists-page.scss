@@ -689,6 +689,14 @@ p.shortlists-menu-name { cursor: auto; }
   margin-top: $space-lg;
 }
 
+// "copied" wears the drawn tick before it for the moment it shows
+// (menu-page.js sets the class). The margin is the shortlist button's.
+.shortlists-menu-page-acts .is-copied::before {
+  @include shopping-tick-mark(0.85em, 135%);
+  margin: -0.15em 0.25em 0 0;
+  vertical-align: -0.08em;
+}
+
 // --- shopping for the menu ---------------------------------------------------
 // A list's name over its recipes, on the site's ordinary line.
 .shortlists-group {

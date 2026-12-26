@@ -29,9 +29,12 @@
     font-weight: 700;
   }
 
+  // The negative margin keeps the tick's box inside the line the word makes,
+  // so a pill of `line-height: 1` is no taller on than off.
   &.is-on::before {
     @include shopping-tick-mark(0.85em, 135%);
     vertical-align: -0.08em;
+    margin-top: -0.15em;
   }
 }
 

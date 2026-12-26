@@ -3,7 +3,7 @@
 // HTF.lists; the words are HTF.listsView's; the markup is
 // _includes/shortlist-picker.html's.
 //
-// - A button reads "+ shortlist", "✓ <list name>" or "✓ 2 lists", and opens
+// - A button reads "+ shortlist", or a tick and a list's name or "2 lists", and opens
 //   the picker: a tick per list, a "cook" tick beside each list the recipe
 //   is on, a box to name a new list (made with this recipe on it) and the
 //   way to the shortlists page. With no lists yet, the first tap makes
