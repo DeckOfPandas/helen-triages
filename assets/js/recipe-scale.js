@@ -148,6 +148,24 @@
     return { node: node, written: node ? node.nodeValue : '' };
   });
 
+  /* A line's note may give a second amount ("or 4 tsp ground coriander"),
+     which moves with the line (HTF.foodScale.scaleSecondAmounts). Each text
+     node of the row's annotation is stashed as written. */
+  var notes = spans.map(function (span) {
+    var row = span.closest ? span.closest('li.ingredient') : null;
+    var found = [];
+    if (!row) return found;
+    Array.prototype.forEach.call(
+      row.querySelectorAll('.ingredient-annotation'), function (el) {
+        Array.prototype.forEach.call(el.childNodes, function (node) {
+          if (node.nodeType === 3 && node.nodeValue.trim() !== '') {
+            found.push({ node: node, written: node.nodeValue });
+          }
+        });
+      });
+    return found;
+  });
+
   /* A row with no amount: the measure may open the item's own text ("a
      handful of fresh parsley"). `leadFor` finds the row's first text, only if
      it is a bare text node directly inside the <li>; that one node is the
@@ -199,6 +217,7 @@
     spans.forEach(function (span, index) {
       var item = items[index];
       if (item.node) item.node.nodeValue = item.written;
+      notes[index].forEach(function (said) { said.node.nodeValue = said.written; });
       if (n === base) {
         write(span, metric && HTF.foodScale.hasMetric(original[index])
           ? HTF.foodScale.scaleAmount(original[index], 1, options).text
@@ -221,6 +240,11 @@
         // "…mixed with 90 ml water": the second amount moves with the first.
         if (!each) said = HTF.foodScale.scaleSecondAmounts(said, factor, options);
         item.node.nodeValue = said;
+      }
+      if (!each) {
+        notes[index].forEach(function (note) {
+          note.node.nodeValue = HTF.foodScale.scaleSecondAmounts(note.written, factor, options);
+        });
       }
       if (!result.scaled) {
         var row = span.closest ? span.closest('li.ingredient') : null;

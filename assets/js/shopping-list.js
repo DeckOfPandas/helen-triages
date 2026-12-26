@@ -100,8 +100,8 @@
   function unitLabel(unit, quantity) {
     if (SYMBOL_UNITS[unit]) return unit;
     if (quantity <= 1 + 1e-9) return unit;
-    // `2.5-cm piece` scaled is one piece, longer: `5-cm piece`.
-    if (/^-/.test(unit)) return unit;
+    // `2.5-cm piece` scaled is one piece, longer: `5-cm piece`, `4 cm piece`.
+    if (/^-|^(?:cm|mm|inch) /.test(unit)) return unit;
     var tailed = splitTail(unit);
     if (tailed) return unitLabel(tailed.head, quantity) + tailed.tail;
 

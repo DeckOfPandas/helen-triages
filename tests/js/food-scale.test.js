@@ -104,6 +104,7 @@ test('#1617: a bracket of a measure and words keeps its words and rounds as a me
 test('#1617: a joined length is one piece, longer', () => {
   assert.strictEqual(at('2.5-cm piece', 2), '5-cm piece');
   assert.strictEqual(at('2.5-cm piece', 1.25), '3⅛-cm piece');
+  assert.strictEqual(at('2 cm piece', 2), '4 cm piece');
 });
 
 test('a bracket that restates the quantity scales with it', () => {
@@ -1007,6 +1008,15 @@ test('#1617: a measured amount after "or", "plus", "mixed with" or "beaten with"
   assert.strictEqual(said(' whole coriander seeds or 2 tsp ground coriander', 3),
     ' whole coriander seeds or 2 tbsp ground coriander');
   assert.strictEqual(said(' lemon or 30 ml lemon juice', 2), ' lemon or 60 ml lemon juice');
+  // A line's note opens with the word, and a bracket restating the amount goes with it.
+  assert.strictEqual(said('or 4 tsp ground coriander', 2), 'or 8 tsp ground coriander');
+  assert.strictEqual(said('or 2 tsp (3.6 g) ground ginger', 2), 'or 4 tsp (7.2 g) ground ginger');
+  // Both halves of an alternative move together.
+  assert.strictEqual(said('or 50 ml red wine and 25 ml port for a richer version', 2),
+    'or 100 ml red wine and 50 ml port for a richer version');
+  // A rate is per one of the thing, however many there are.
+  assert.strictEqual(said(' cinnamon stick or 1 tbsp ground cinnamon per stick', 2),
+    ' cinnamon stick or 1 tbsp ground cinnamon per stick');
 });
 
 test('#1617: every other number in the words stands still, and so does the recipe at its own count', () => {
