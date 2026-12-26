@@ -919,8 +919,8 @@ def test_chocolate_percentage_matches_type(recipe):
 
 
 # --- eggs: size, count agreement, weight for bakes ---------------------------
-# #144, #145, #147. The rules are about whole eggs: yolks and whites are
-# excluded throughout.
+# #144, #145, #147. The rules are about whole eggs; a yolk or white has only
+# the size rule, in its own test.
 _EGG_SIZE_RE = re.compile(r"\b(small|medium|large|extra large)\b", re.I)
 
 
@@ -954,6 +954,47 @@ def test_egg_size_is_stated(recipe):
         f"{where(recipe)} has egg ingredient(s) with no UK size in `amount:`: "
         f"{bad!r}. State small/medium/large/extra large, e.g. amount: "
         f'"2 large".'
+    )
+
+
+def test_a_counted_yolk_or_white_states_its_size(recipe):
+    """#1553. A yolk or a white given as a count states the size of the egg
+    it came from, so the shopping list can total eggs by size. One given by
+    weight or volume ("150 g egg whites") needs none.
+    """
+    bad = []
+    for group in recipe.fm.get("ingredient_groups") or []:
+        for item in group.get("items") or []:
+            if not isinstance(item, dict):
+                continue
+            name = str(item.get("item", ""))
+            if not re.search(r"\begg (yolks?|whites?)\b", name, re.I):
+                continue
+            amount = str(item.get("amount", ""))
+            counted = re.fullmatch(r"\s*[\d½¼¾⅓⅔][\d½¼¾⅓⅔ /–-]*", amount)
+            if counted and not _EGG_SIZE_RE.search(amount):
+                bad.append(f"{amount} {name}")
+    assert not bad, (
+        f"{where(recipe)} has yolks or whites counted with no UK size in "
+        f'`amount:`: {bad!r}. State it, e.g. amount: "2 large".'
+    )
+
+
+def test_an_approximate_amount_says_about(recipe):
+    """#1617. Helen: an approximate amount is always written "about", never
+    `~`, "approx", "around", "roughly" or "circa".
+    """
+    bad = []
+    for group in recipe.fm.get("ingredient_groups") or []:
+        for item in group.get("items") or []:
+            if not isinstance(item, dict):
+                continue
+            amount = str(item.get("amount", ""))
+            if re.match(r"\s*(~|approx\b|around\b|roughly\b|circa\b|c\.\s)", amount, re.I):
+                bad.append(amount)
+    assert not bad, (
+        f"{where(recipe)} has approximate amount(s) not written with "
+        f'"about": {bad!r}. Write e.g. amount: "about 2 tbsp".'
     )
 
 

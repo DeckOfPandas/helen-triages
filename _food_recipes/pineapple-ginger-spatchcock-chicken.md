@@ -17,8 +17,9 @@ ingredient_groups:
     items:
     - amount: "1 (about 1.5 kg)"
       item: "whole chicken"
-    - amount: "1"
-      item: "pineapple (about 1 kg without the leaves), peeled"
+    - amount: "1 (about 1 kg)"
+      item: "pineapple, peeled"
+      note: "weighed without the leaves"
     - amount: "40 g"
       item: "fresh ginger, half finely grated, half cut into matchsticks"
     - amount: "3"
@@ -62,6 +63,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

@@ -18,11 +18,11 @@ ingredient_groups:
       item: new potatoes
     - amount: "500 g"
       item: chicken
-    - amount: "~1"
+    - amount: "about 1"
       item: "garlic clove (or squirty or chopped)"
-    - amount: "~½ to 1 jar"
+    - amount: "about ½ to 1 jar"
       item: "Thai green curry paste"
-    - amount: "~1 tbsp"
+    - amount: "about 1 tbsp"
       item: tamarind paste
     - item: "lemongrass paste to taste"
     - amount: "1"
@@ -31,9 +31,9 @@ ingredient_groups:
       item: coconut milk
     - amount: "125 ml"
       item: coconut cream
-    - amount: "~2 tbsp"
+    - amount: "about 2 tbsp"
       item: dark brown muscovado sugar
-    - amount: "~2 tsp"
+    - amount: "about 2 tsp"
       item: Thai fish sauce
     - amount: "30–50 g"
       item: flaked almonds
@@ -58,6 +58,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

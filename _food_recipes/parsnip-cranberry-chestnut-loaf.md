@@ -17,7 +17,9 @@ ingredient_groups:
     - amount: "3"
       item: "onions, chopped"
     - amount: "15 g"
-      item: "sage, 6 leaves reserved for serving, rest shredded"
+      item: "sage, shredded"
+    - amount: "6"
+      item: "sage leaves, for serving"
     - amount: "200 g"
       item: "cooked chestnuts"
     - amount: "100 g"
@@ -77,5 +79,5 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 ---
