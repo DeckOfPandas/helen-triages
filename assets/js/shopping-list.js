@@ -58,9 +58,10 @@
   }
 
   /* A tail that qualifies a unit is not the noun being counted: a bracketed
-     aside (`oz (or 2 tbsp)`) or a rate (`g per person`). foldUnit and
-     unitLabel act on the head and keep the tail as written. */
-  var UNIT_TAIL = /^(.*?\S)(\s*\([^)]*\)|\s+per\s+.+)$/;
+     aside (`oz (or 2 tbsp)`), a rate (`g per person`) or words after a comma
+     (`tbsp, to taste`). foldUnit and unitLabel act on the head and keep the
+     tail as written. */
+  var UNIT_TAIL = /^(.*?[^\s,])(\s*\([^)]*\)|\s+per\s+.+|\s*,\s+.+)$/;
 
   function splitTail(unit) {
     var match = UNIT_TAIL.exec(unit);

@@ -460,6 +460,63 @@
     return said + ' (' + list + ')';
   }
 
+  /* "2 tbsp plus 2 tsp" is two amounts of one ingredient (#1553): each half
+     totals with its own unit. Left whole where either half is not an amount
+     ("2 tbsp plus extra for greasing"), or the line is per person. */
+  function plusParts(entry) {
+    var m = /^(.+?)\s+plus\s+(.+)$/i.exec(String(entry.amount || ''));
+    if (!m || perPerson(entry.amount) !== null) return [entry];
+    if (!parseAmount(m[1]) || !parseAmount(m[2])) return [entry];
+    return [m[1], m[2]].map(function (amount) {
+      var half = {};
+      Object.keys(entry).forEach(function (k) { half[k] = entry[k]; });
+      half.amount = amount;
+      return half;
+    });
+  }
+
+  /* A row's teaspoons and tablespoons are one amount, three teaspoons to the
+     tablespoon (DECISIONS §4), never rounded. Said in tablespoons where that
+     is a fraction a cook reads (15½, 3⅔); else it totals in teaspoons and,
+     where it is one figure, is said as whole tablespoons and the teaspoons
+     over ("7 tbsp + ½ tsp"). Brackets add where both spoons carry one in the
+     same unit; where only one does the two stay apart, so the weight the
+     costing reads is neither lost nor stretched. */
+  function mergeSpoons(group) {
+    var tsp = group.units.tsp;
+    var tbsp = group.units.tbsp;
+    if (!tsp || !tbsp) return;
+    var bracketed = (tsp.paren ? 1 : 0) + (tbsp.paren ? 1 : 0);
+    if (bracketed === 1) return;
+    if (bracketed === 2 && tsp.paren.unit !== tbsp.paren.unit) return;
+    var lo = tsp.lo + tbsp.lo * 3;
+    var hi = tsp.hi + tbsp.hi * 3;
+    var reads = function (n) { return fractionText(n).indexOf('.') === -1; };
+    var big = reads(lo / 3) && reads(hi / 3);
+    var paren = null;
+    if (bracketed === 2) {
+      paren = { unit: tsp.paren.unit, lo: tsp.paren.lo + tbsp.paren.lo,
+                hi: tsp.paren.hi + tbsp.paren.hi };
+      if (tsp.paren.about || tbsp.paren.about) paren.about = true;
+    }
+    var unit = big ? 'tbsp' : 'tsp';
+    var first = Math.min(group.unitOrder.indexOf('tsp'), group.unitOrder.indexOf('tbsp'));
+    group.unitOrder = group.unitOrder.filter(function (k) { return k !== 'tsp' && k !== 'tbsp'; });
+    group.unitOrder.splice(first, 0, unit);
+    delete group.units.tsp;
+    delete group.units.tbsp;
+    var merged = {
+      unit: unit, lo: big ? lo / 3 : lo, hi: big ? hi / 3 : hi,
+      approx: tsp.approx || tbsp.approx, paren: paren
+    };
+    if (!big && lo === hi && !paren && lo > 3) {
+      var whole = Math.floor(lo / 3 + 1e-9);
+      merged.spoken = (merged.approx ? '~' : '') + whole + ' tbsp + ' +
+        fractionText(lo - whole * 3) + ' tsp';
+    }
+    group.units[unit] = merged;
+  }
+
   /** Total up a shortlist of recipes, grouped by aisle.
    * @param {Array} entries - { amount, name, aisle, scale, recipe? } per ingredient, plus the marks `reunite` reads
    * @param {Object} [options]
@@ -489,7 +546,10 @@
     var groups = {};
     var order = [];
 
-    reunite(entries).forEach(function (entry) {
+    var lines = [];
+    reunite(entries).forEach(function (entry) { lines = lines.concat(plusParts(entry)); });
+
+    lines.forEach(function (entry) {
       var name = entry.name;
 
       var key = foldName(name);
@@ -618,6 +678,7 @@
 
     var rows = order.map(function (key) {
       var group = groups[key];
+      mergeSpoons(group);
 
       var usedUnit = {};
       var totals = group.unitOrder.map(function (key) {
@@ -652,7 +713,7 @@
           hi: tidy(total.hi),
           approx: total.approx,
           paren: total.paren,
-          text: totalText(total)
+          text: total.spoken || totalText(total)
         };
       });
 

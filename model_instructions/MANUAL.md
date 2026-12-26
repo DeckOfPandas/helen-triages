@@ -1514,9 +1514,18 @@ recipe's scale: portions wanted over portions made, or the batch count.
   `fl oz`, `pint` (British, 568 ml) and `cup` (American, 240 ml) to
   millilitres, `inch` to centimetres. The recipe page folds by `METRIC` only
   while its METRIC switch is on, so by default a recipe keeps the unit it was
-  written in. Spoons, counts
-  and measures by eye are never converted: two units of one ingredient print
+  written in. Counts and measures by eye are never converted, and a spoon is
+  never turned into grams or millilitres: two units of one ingredient print
   as `2 sprigs + 10 g`.
+- **Spoons.** On the list a row's `tsp` and `tbsp` are one amount, three
+  teaspoons to the tablespoon (`mergeSpoons`), never rounded: in tablespoons
+  where that is a fraction a cook reads (`15½ tbsp`, `3⅔ tbsp`), else as
+  whole tablespoons and the teaspoons over (`7 tbsp + ½ tsp`, one total in
+  teaspoons behind the words). Bracketed weights add where both spoons carry
+  one; where only one does, the two spoons stay apart (`3 tbsp (18 g) + 3
+  tsp`), because the costing reads that weight. An amount written "2 tbsp
+  plus 2 tsp" is two amounts of
+  the one line (`plusParts`), where both halves parse.
 - **One spelling per unit on the list** (`shoppingUnit`): a spoon's fullness
   goes (`heaped`, `level`, `rounded`, `slightly rounded`, `good`, `generous`
   or `large` before `tsp` or `tbsp`), `can` is `tin`, and `×` is `x`. A pack
