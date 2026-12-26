@@ -42,7 +42,6 @@ ingredient_groups:
       note: "or 2 tsp (3.6 g) ground ginger"
     - amount: "1 tsp"
       item: "allspice"
-      note: "or 1.9 g allspice berries, ground"
     - amount: "½ oz"
       item: "sliced almonds"
     - amount: "1 small"

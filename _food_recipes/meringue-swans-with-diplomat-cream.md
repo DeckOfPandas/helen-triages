@@ -26,7 +26,6 @@ ingredient_groups:
       item: whole milk
     - amount: "1"
       item: "vanilla pod, split and scraped"
-      note: "or 1 tsp paste"
     - amount: "3 large"
       item: egg yolks
     - amount: "50 g"
