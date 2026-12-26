@@ -101,9 +101,20 @@
     return foldUnit(foldKey(name));
   }
 
-  function amountNumber(quantity, unit) {
+  function onStep(quantity, step) {
+    return Math.abs(quantity / step - Math.round(quantity / step)) < 1e-6;
+  }
+
+  /* Grams and millilitres print whole; to the half where the figure is one
+     ("312.5 g"), except in a bracket (`bracket`), which is an estimate; to
+     one decimal under ten ("0.6 g"). An ounce in halves and quarters is a
+     fraction ("1½ oz"). DECISIONS §8.2. */
+  function amountNumber(quantity, unit, bracket) {
     var places = DECIMALS[unit];
     if (places === undefined) return fractionText(quantity);
+    if (unit === 'oz' && onStep(quantity, 0.25)) return fractionText(quantity);
+    if ((unit === 'g' || unit === 'ml') &&
+        (quantity < 10 - 1e-9 || (!bracket && onStep(quantity, 0.5)))) places = 1;
 
     var factor = Math.pow(10, places);
     var rounded = Math.round(quantity * factor) / factor;
@@ -154,12 +165,16 @@
      "(about 12.5 g)", "(about 2 kg each)" or "(about 800 g total)". */
   function parenText(paren) {
     var pas = displayUnit(paren.unit, tidy(paren.hi));
-    var plo = amountNumber(paren.lo * pas.factor, pas.unit);
+    /* "25 g unpeeled": a measure and the words after it. The number is the
+       measure's, and the words are not a noun to make plural. */
+    var measure = /^(g|ml|kg|l|oz|cm) \S/.exec(pas.unit);
+    var numberUnit = measure ? measure[1] : pas.unit;
+    var plo = amountNumber(paren.lo * pas.factor, numberUnit, true);
     var phi = tidy(paren.hi);
     var pnumber = phi > tidy(paren.lo)
-      ? plo + '–' + amountNumber(paren.hi * pas.factor, pas.unit)
+      ? plo + '–' + amountNumber(paren.hi * pas.factor, numberUnit, true)
       : plo;
-    var punit = unitLabel(pas.unit, phi * pas.factor);
+    var punit = measure ? pas.unit : unitLabel(pas.unit, phi * pas.factor);
     return '(' + (paren.about ? 'about ' : '') +
       (punit ? pnumber + ' ' + punit : pnumber) +
       (paren.each ? ' each' : paren.total ? ' total' : '') + ')';

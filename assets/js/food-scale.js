@@ -234,8 +234,50 @@
    *        comes back as written with `scaled: false`
    */
   function scaleAmount(amount, factor, options) {
+    var result = scaleWritten(amount, factor, options);
+    // An approximate amount is written "about" on a recipe page (DECISIONS §8.2).
+    if (result.scaled) result.text = result.text.replace(/^~/, 'about ');
+    return result;
+  }
+
+  /* A scaled spoon in spoons a drawer holds (DECISIONS §8.2): teaspoons that
+     make whole tablespoons say so ("6 tsp" is "2 tbsp"), and a tablespoon
+     figure that is neither whole nor a half is whole tablespoons and the
+     teaspoons over ("1 tbsp + 1 tsp"), or teaspoons under one tablespoon.
+     Null where the amount is not a plain spoon or reads well as it is. */
+  function spoonText(total) {
+    var halves = function (n) { return Math.abs(n * 2 - Math.round(n * 2)) < 1e-9; };
+    var thirds = function (n) { return Math.abs(n / 3 - Math.round(n / 3)) < 1e-9; };
+    var as = function (unit, by) {
+      return totalText({ unit: unit, lo: total.lo * by, hi: total.hi * by,
+        approx: total.approx, paren: total.paren });
+    };
+    if (total.unit === 'tsp') {
+      return total.lo > 3 - 1e-9 && thirds(total.lo) && thirds(total.hi)
+        ? as('tbsp', 1 / 3) : null;
+    }
+    if (total.unit !== 'tbsp' || (halves(total.lo) && halves(total.hi))) return null;
+    if (total.lo !== total.hi || total.lo < 1) return as('tsp', 3);
+    var whole = Math.floor(total.lo + 1e-9);
+    return (total.approx ? '~' : '') + whole + ' tbsp + ' +
+      numberText((total.lo - whole) * 3) + ' tsp' +
+      (total.paren ? ' ' + parenText(total.paren) : '');
+  }
+
+  function scaleWritten(amount, factor, options) {
     var written = String(amount === undefined || amount === null ? '' : amount);
     if (!(factor > 0)) return { text: written, scaled: false };
+
+    /* "6 fl oz plus 1 tbsp" is two amounts, each scaled; "2 tbsp plus extra
+       for greasing" is one amount and its words. */
+    var plus = /^(.+?)\s+plus\s+(.+)$/i.exec(written);
+    if (plus && parseAmount(plus[1]) && parseAmount(plus[2])) {
+      return {
+        text: scaleWritten(plus[1], factor, options).text + ' plus ' +
+          scaleWritten(plus[2], factor, options).text,
+        scaled: true
+      };
+    }
 
     var words = measureWords(options && options.halfStep);
     var parsed = parseAmount(written);
@@ -304,7 +346,8 @@
        "½ lemon") is now more than one, so the item's noun goes plural. */
     var many = bareCount && hiQuantity <= 1 + 1e-9 && total.hi > 1 + 1e-9;
 
-    return { text: totalText(total), scaled: true, one: one, many: many };
+    var spoons = factor === 1 ? null : spoonText(total);
+    return { text: spoons || totalText(total), scaled: true, one: one, many: many };
   }
 
   /* "1 large egg", not "1 large eggs" (#1286). Makes the item's LEADING NOUN

@@ -33,7 +33,7 @@ test('a kilogram halved is grams, and a kilogram kept is a kilogram', () => {
 test('spoons and counts print in cook\'s fractions', () => {
   assert.strictEqual(at('½ tsp', 2), '1 tsp');
   assert.strictEqual(at('½ tsp', 3), '1½ tsp');
-  assert.strictEqual(at('1 tbsp', 2 / 3), '⅔ tbsp');
+  assert.strictEqual(at('1 tbsp', 2 / 3), '2 tsp');
   assert.strictEqual(at('2', 1.5), '3');
 });
 
@@ -46,8 +46,64 @@ test('a range is carried at both ends', () => {
   assert.strictEqual(at('30–50 g', 2), '60–100 g');
 });
 
-test('a tilde survives', () => {
-  assert.strictEqual(at('~2 tbsp', 2), '~4 tbsp');
+test('an approximate amount scales, and is written "about" however the recipe wrote it', () => {
+  assert.strictEqual(at('~2 tbsp', 2), 'about 4 tbsp');
+  assert.strictEqual(at('approx 8 oz', 2), 'about 16 oz');
+  // #1617: "about" was not read as an amount, so these never scaled.
+  assert.strictEqual(at('about 100 g', 2), 'about 200 g');
+  assert.strictEqual(at('about 8 (2 g)', 2), 'about 16 (4 g total)');
+  assert.strictEqual(at('about 3 (0.3 g)', 2), 'about 6 (0.6 g total)');
+});
+
+test('#1617: an ounce in halves and quarters is a fraction, anything else one decimal', () => {
+  assert.strictEqual(at('½ oz', 3), '1½ oz');
+  assert.strictEqual(at('1½ oz', 3), '4½ oz');
+  assert.strictEqual(at('2½ oz', 0.5), '1¼ oz');
+  assert.strictEqual(at('1 oz', 1 / 3), '0.3 oz');
+});
+
+test('#1617: grams keep an exact half, and a decimal under ten', () => {
+  assert.strictEqual(at('125 g', 2.5), '312.5 g');
+  assert.strictEqual(at('15 g', 0.5), '7.5 g');
+  assert.strictEqual(at('3 g', 1.25), '3.8 g');
+  assert.strictEqual(at('200 g', 2 / 3), '133 g');
+});
+
+test('#1617: scaled teaspoons that make whole tablespoons say so', () => {
+  assert.strictEqual(at('3 tsp', 2), '2 tbsp');
+  assert.strictEqual(at('8 tsp (40 ml)', 3), '8 tbsp (120 ml)');
+  assert.strictEqual(at('2 tsp', 2), '4 tsp');
+  assert.strictEqual(at('1 tsp', 3), '1 tbsp');
+  // The recipe's own words are never rewritten.
+  assert.strictEqual(at('6 tsp', 1, { metric: true }), '6 tsp');
+  // How full the spoon is belongs to the recipe's spoon.
+  assert.strictEqual(at('3 heaped tsp', 2), '6 heaped tsp');
+});
+
+test('a scaled tablespoon is never a third: whole tablespoons and the teaspoons over', () => {
+  assert.strictEqual(at('1 tbsp', 4 / 3), '1 tbsp + 1 tsp');
+  assert.strictEqual(at('2 tbsp', 5 / 4), '2½ tbsp');
+  assert.strictEqual(at('1 tbsp', 1.25), '1 tbsp + ¾ tsp');
+  assert.strictEqual(at('1 tbsp', 0.25), '¾ tsp');
+  assert.strictEqual(at('1–2 tbsp', 4 / 3), '4–8 tsp');
+  assert.strictEqual(at('~1 tbsp (15 g)', 4 / 3), 'about 1 tbsp + 1 tsp (20 g)');
+});
+
+test('#1617: "plus" in an amount is two amounts, and both scale', () => {
+  assert.strictEqual(at('6 fl oz plus 1 tbsp', 2), '12 fl oz plus 2 tbsp');
+  assert.strictEqual(at('2 tbsp plus 2 tsp', 3), '6 tbsp plus 2 tbsp');
+  assert.strictEqual(at('2 tbsp plus extra for greasing', 2), '4 tbsp plus extra for greasing');
+});
+
+test('#1617: a bracket of a measure and words keeps its words and rounds as a measure', () => {
+  assert.strictEqual(at('2 tbsp (about 25 g unpeeled)', 7 / 6),
+    '2 tbsp + 1 tsp (about 29 g unpeeled)');
+  assert.strictEqual(at('2 tbsp (about 25 g unpeeled)', 2), '4 tbsp (about 50 g unpeeled)');
+});
+
+test('#1617: a joined length is one piece, longer', () => {
+  assert.strictEqual(at('2.5-cm piece', 2), '5-cm piece');
+  assert.strictEqual(at('2.5-cm piece', 1.25), '3⅛-cm piece');
 });
 
 test('a bracket that restates the quantity scales with it', () => {
@@ -187,7 +243,7 @@ test('a plural comes back to the singular at one', () => {
 
 test('a range and a tilde survive the whole step', () => {
   assert.strictEqual(at('1–2 handfuls', 3, WORDS), '3–6 handfuls');
-  assert.strictEqual(at('~1 handful', 3, WORDS), '~3 handfuls');
+  assert.strictEqual(at('~1 handful', 3, WORDS), 'about 3 handfuls');
   assert.strictEqual(at('1–2 handfuls', 0.5, WORDS), '½–1 handful');
   // Both ends landing on the same step is one number, not "¼–¼".
   assert.strictEqual(at('1–2 handfuls', 0.1, WORDS), '¼ handful');
@@ -879,7 +935,7 @@ test('metric: imperial measures print as the shopping list totals them', () => {
   assert.strictEqual(at('½ lb', 1, metric), '227 g');
   assert.strictEqual(at('½ pint', 1, metric), '284 ml');
   assert.strictEqual(at('3 fl oz', 1, metric), '85 ml');
-  assert.strictEqual(at('~8 oz', 1, metric), '~227 g');
+  assert.strictEqual(at('~8 oz', 1, metric), 'about 227 g');
   // Scaled first, then converted: 4 oz for twice as many.
   assert.strictEqual(at('4 oz', 2, metric), '227 g');
   // Off, the unit stays as written.
@@ -919,7 +975,7 @@ test('a worded amount with a bracket is one thing with its size (DECISIONS §5)'
   const o = { halfStep: ['handful', 'pinch'] };
   assert.strictEqual(at('a large handful (about 15 g)', 1, o), 'a large handful (about 15 g)');
   assert.strictEqual(at('a large handful (about 15 g)', 2, o), '2 large handfuls (about 15 g each)');
-  assert.strictEqual(at('a large handful (about 15 g)', 0.5, o), '½ large handful (about 8 g)');
+  assert.strictEqual(at('a large handful (about 15 g)', 0.5, o), '½ large handful (about 7.5 g)');
   assert.strictEqual(at('a large handful', 2, o), '2 large handfuls');
 });
 
