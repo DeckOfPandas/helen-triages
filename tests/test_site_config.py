@@ -445,13 +445,15 @@ def test_the_food_shopping_scripts_load_in_dependency_order():
     """food-shopping-list.js reads HTF.shoppingList, and filters.js reads both.
 
     The shopping list (#801) is a chain: the amount parser (shopping-list.js),
-    the food arithmetic (food-shopping-list.js) and the wiring (filters.js).
-    food-shopping-list.js reads HTF.shoppingList at module scope, so loading
-    it first throws as it parses and kills filters.js's whole startup: a blank
+    the food arithmetic (food-shopping-list.js), the scaler that says which
+    counts of people a recipe offers (food-scale.js, #1617) and the wiring
+    (filters.js). Each reads the one before at module scope, so loading one
+    early throws as it parses and kills filters.js's whole startup: a blank
     index, not just a missing panel.
     """
     html = read("food", "index.html")
-    order = ["shopping-list.js", "food-shopping-list.js", "filters.js"]
+    order = ["shopping-list.js", "food-shopping-list.js", "food-scale.js",
+             "filters.js"]
     found = {}
     for name in order:
         # `shopping-list\.js` would also match `food-shopping-list.js`; the
@@ -461,8 +463,8 @@ def test_the_food_shopping_scripts_load_in_dependency_order():
         found[name] = match.start()
 
     assert (found["shopping-list.js"] < found["food-shopping-list.js"]
-            < found["filters.js"]), (
-        "the shopping list's three scripts are out of order in food/index.html. "
+            < found["food-scale.js"] < found["filters.js"]), (
+        "the shopping list's scripts are out of order in food/index.html. "
         "shopping-list.js defines HTF.shoppingList, which food-shopping-list.js "
         "reads as it parses; that defines HTF.foodShoppingList, which filters.js "
         "calls. Any other order throws once in the console and leaves the whole "

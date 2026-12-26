@@ -536,6 +536,42 @@ def test_no_count_of_people_shows_an_amount_nobody_measures(chromium, visit, pro
     assert moved, "no press of minus or plus moved any box: the scaler did nothing"
 
 
+def test_the_shopping_lists_portion_box_skips_the_counts_the_recipe_page_skips(
+        chromium, visit, prod_site):
+    """#1617. The shopping list's box for a recipe holds to the recipe page's
+    rule: one press of the up arrow lands where plus does, and a typed count
+    that does not fit settles on one that does."""
+    index = INDEXES["food"]
+    for url, people in _serves_recipe_pages(prod_site):
+        if people != 6:
+            continue
+        v = visit(url)
+        v.page.wait_for_load_state("networkidle")
+        _settle(v.page)
+        v.page.locator(".recipe-scale-plus").click()
+        after = int(v.page.locator(".recipe-scale-portions").input_value())
+        if after == people + 1:
+            continue
+
+        v = visit(index["url"])
+        v.wait_for_script(index["canary"])
+        slug = url.rstrip("/").split("/")[-1]
+        v.page.goto(v.page.url.split("?")[0] + "?shortlist=" + slug)
+        v.wait_for_script(index["canary"])
+        _settle(v.page)
+        box = v.page.locator(".shopping-list-portions")
+        assert box.input_value() == str(people)
+        box.focus()
+        box.press("ArrowUp")
+        assert box.input_value() == str(after), f"{url}: the list's box, one step up"
+        box.fill(str(people + 1))
+        box.blur()
+        assert box.input_value() == str(people), f"{url}: the list's box, typed"
+        assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
+        return
+    raise AssertionError("no recipe for six skips a count: nothing was tested")
+
+
 # --- The IMPERIAL / METRIC switch (MANUAL §8.2) ------------------------------
 
 AMOUNTS = """() => [...document.querySelectorAll('.ingredient-amount-number')]

@@ -1134,11 +1134,30 @@ function renderResultsPool() {
     return !!(recipe && recipe.p > 0);
   }
 
-  /* The number in the box: what was last typed, or the recipe's own count.
-     null where the recipe carries none, and then there is no box. */
+  /* The counts of people a recipe offers: the recipe page's rule, asked of
+     the same amounts, so no box asks for an amount nobody measures
+     (DECISIONS §8.2). A per-person amount is whole people's worth. */
+  var portionModes = {};
+  function portionMode(url) {
+    if (!portionModes[url]) {
+      var amounts = (RECIPES[url].i || []).map(function (ing) { return ing.a; });
+      var words = { halfStep: WHOLE_MEASURES, quarterStep: QUARTER_MEASURES };
+      portionModes[url] = HTF.foodScale.portionsMode(RECIPES[url].p, function (factor) {
+        return amounts.every(function (amount) {
+          return HTF.foodShoppingList.perPerson(amount) !== null ||
+            HTF.foodScale.fitsAmount(amount, factor, words);
+        });
+      });
+    }
+    return portionModes[url];
+  }
+
+  /* The number in the box: what was last typed, taken to the nearest count
+     the recipe offers, or the recipe's own count. null where the recipe
+     carries none, and then there is no box. */
   function portionsFor(url) {
     if (!hasPortions(url)) return null;
-    return HTF.shortlist.portions(url) || RECIPES[url].p;
+    return portionMode(url).clamp(HTF.shortlist.portions(url) || RECIPES[url].p);
   }
 
   /* Portions wanted over portions made; batches for a `makes:` recipe. A
@@ -1563,7 +1582,16 @@ function renderResultsPool() {
         // figure made the next key give "25" (#1386).
         if (!ev.inputType && typed > 1 && typed % 1 !== 0) input.value = String(shown);
       } else {
-        shown = HTF.shortlist.setPortions(url, input.value) || portionsFor(url);
+        var wanted = Number(input.value);
+        /* One step of the spinner skips to the next count the recipe
+           offers, rewritten under the cursor; a typed figure carries an
+           `inputType` and is taken to the nearest, shown on `change`. */
+        if (!ev.inputType && Math.abs(wanted - before) === 1) {
+          wanted = portionMode(url).step(before, wanted > before ? 1 : -1);
+          input.value = String(wanted);
+        }
+        HTF.shortlist.setPortions(url, wanted);
+        shown = portionsFor(url);
       }
       /* The row's words move with the number and are rewritten in place. */
       var word = input.parentNode && input.parentNode.querySelector &&
@@ -1579,7 +1607,8 @@ function renderResultsPool() {
     });
 
     /* On `change`, a box shows what it was taken as: "0.2" where no half is
-       offered is one batch, and "1.5" portions is 1. */
+       offered is one batch, "1.5" portions is 1, and 7 portions of a recipe
+       that offers 6 and 9 is 6. */
     shoppingRecipes.addEventListener('change', function (ev) {
       var input = ev.target;
       if (!input.classList || !input.classList.contains('shopping-list-portions')) return;

@@ -34,6 +34,7 @@ const SCRIPTS = [
   'filter-state.js',
   'shopping-list.js',
   'food-shopping-list.js',
+  'food-scale.js',
   'filters.js',
   // Wires itself on DOMContentLoaded, after filters.js's handler, and returns
   // at once here: this sandbox has no IntersectionObserver, which is the path
@@ -425,6 +426,61 @@ test('one recipe can be rescaled on its own', () => {
   assert.strictEqual(win.HTF.shortlist.portions('/food/recipes/a/'), 8);
   assert.strictEqual(win.HTF.shortlist.portions('/food/recipes/b/'), null,
     'a recipe nobody typed into must stay at however many it makes');
+});
+
+/* `b` feeds 6 with one onion, so it offers 3, 6, 9 and 12: at 7 the onion
+   would be 1.17 of one. `a` feeds 4 with two, and offers every count. */
+test('#1617: a typed count of people goes to the nearest one the recipe offers', () => {
+  const { win, doc, panel } = boot();
+  win.HTF.shortlist.toggle('/food/recipes/b/');
+  showTheList(doc);
+
+  const box = typedInto('/food/recipes/b/', 7);
+  const recipes = panel.querySelector('.shopping-list-recipes');
+  recipes.dispatch('input', { target: box, inputType: 'insertText' });
+
+  assert.strictEqual(box.value, '7', 'the box is not rewritten under a typing cursor');
+  assert.match(aislesHtml(panel), /<span class="shopping-list-amount">300 g<\/span>/);
+  assert.match(aislesHtml(panel),
+    /<span class="shopping-list-amount">1<\/span><span class="shopping-list-name">onion<\/span>/);
+
+  recipes.dispatch('change', { target: box });
+  assert.strictEqual(box.value, '6');
+});
+
+test('#1617: one step of the spinner skips to the next count the recipe offers', () => {
+  const { win, doc, panel } = boot();
+  win.HTF.shortlist.toggle('/food/recipes/b/');
+  showTheList(doc);
+  const recipes = panel.querySelector('.shopping-list-recipes');
+
+  const up = typedInto('/food/recipes/b/', 7);
+  recipes.dispatch('input', { target: up });
+  assert.strictEqual(up.value, '9');
+  assert.strictEqual(win.HTF.shortlist.portions('/food/recipes/b/'), 9);
+  assert.match(aislesHtml(panel), /<span class="shopping-list-amount">450 g<\/span>/);
+
+  const down = typedInto('/food/recipes/b/', 8);
+  recipes.dispatch('input', { target: down });
+  assert.strictEqual(down.value, '6');
+
+  const further = typedInto('/food/recipes/b/', 5);
+  recipes.dispatch('input', { target: further });
+  assert.strictEqual(further.value, '3');
+
+  const floor = typedInto('/food/recipes/b/', 2);
+  recipes.dispatch('input', { target: floor });
+  assert.strictEqual(floor.value, '3', 'nothing below three fits, so the box stays');
+});
+
+test('#1617: a count stored before the rule is read as the nearest one offered', () => {
+  const { win, doc, panel } = boot();
+  win.HTF.shortlist.toggle('/food/recipes/b/');
+  win.HTF.shortlist.setPortions('/food/recipes/b/', 8);
+  showTheList(doc);
+
+  assert.match(recipesHtml(panel), /value="9"/);
+  assert.match(aislesHtml(panel), /<span class="shopping-list-amount">450 g<\/span>/);
 });
 
 test('rescaling one recipe does not replace the input being typed into', () => {
