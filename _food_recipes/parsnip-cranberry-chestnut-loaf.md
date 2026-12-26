@@ -16,7 +16,7 @@ ingredient_groups:
       item: "salted butter"
     - amount: "3"
       item: "onions, chopped"
-    - amount: "15 g"
+    - amount: "12 g"
       item: "sage, shredded"
     - amount: "6"
       item: "sage leaves, for serving"
