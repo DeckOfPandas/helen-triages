@@ -96,6 +96,12 @@ module HelenTriages
       end
       nil
     end
+
+    # A liquid is what costs.yml prices by the litre and not by the kilo: the
+    # shopping list totals its spoons as millilitres (DECISIONS §8.2).
+    def liquid?(rate)
+      !rate.nil? && rate.key?("ml") && !rate.key?("g")
+    end
   end
 
   class FoodCostsGenerator < Jekyll::Generator
@@ -114,6 +120,7 @@ module HelenTriages
           Array(doc.data["shopping"]).each do |row|
             rate = FoodCosts.rate_for(row, patterns)
             row["rate"] = rate if rate
+            row["liquid"] = true if FoodCosts.liquid?(rate)
             names[FoodCosts.fold(row["name"])] = !rate.nil? unless row["link"]
           end
         end

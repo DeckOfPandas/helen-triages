@@ -2414,6 +2414,40 @@ def test_a_name_is_filed_by_the_thing_bought_not_its_modifier(fixture_site):
     assert not wrong, "\n".join(wrong)
 
 
+# --- a liquid is marked for the shopping list, costs shown or not --------------
+# Priced by the litre and not the kilo (DECISIONS §8.2); the list totals a
+# marked row's spoons as millilitres. An oil is one whatever it is pressed from.
+LIQUID_MARKS = {
+    "olive oil": True,
+    "walnut oil": True,
+    "light soy sauce": True,
+    "freshly squeezed lemon juice": True,
+    "plain flour": False,
+    "clear honey": False,
+    "Dijon mustard": False,
+    "walnuts": False,
+}
+_in_the_fixture_build({"_food_recipes/zzz-liquid-marks.md": (
+    '---\ntitle: "zzz-liquid-marks"\ntagline: "Temporary fixture, deleted by the test."\n'
+    'source: "test"\nsource_type: unknown\nserves: "2"\nmain_ingredients: ["salt"]\ntags: []\n'
+    'ingredient_groups:\n  - items:\n'
+    + "".join(f'    - amount: "1 tbsp"\n      item: "{name}"\n' for name in LIQUID_MARKS)
+    + 'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
+    '  awaiting_fix: false\n  proofread: true\n---\n')})
+
+
+def test_a_liquid_is_marked_on_the_built_index_and_a_solid_is_not(fixture_site):
+    blob = _shopping_blob(fixture_site)
+    recipe = next(v for k, v in blob.items() if k.rstrip("/").endswith("zzz-liquid-marks"))
+    got = {i["n"]: bool(i.get("q")) for i in recipe["i"]}
+    wrong = [f"{name!r} is marked liquid: {got.get(name)!r}, expected {liquid!r}"
+             for name, liquid in LIQUID_MARKS.items() if got.get(name) != liquid]
+    assert not wrong, "\n".join(wrong)
+    assert not any("r" in i for i in recipe["i"]), (
+        "the fixture build carries rates, so it does not show that the liquid "
+        "mark reaches a build with costs off")
+
+
 # --- star_also: a pod-bean greens dish answers the legumes filter too ---------
 # Two fixtures, so a build that stamps every greens row, or none, fails.
 STAR_ALSO_FIXTURE = (
