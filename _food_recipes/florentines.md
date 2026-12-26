@@ -34,7 +34,7 @@ ingredient_groups:
       item: "glacé cherries, chopped"
     - amount: "2 oz"
       item: "angelica, finely chopped"
-    - amount: "approx 8 oz"
+    - amount: "about 8 oz"
       item: "dark chocolate, 70% cacao"
 method:
   - "Find baking sheets, some greaseproof or silicone paper, and a 2½ inch (6.5 cm) pastry cutter."

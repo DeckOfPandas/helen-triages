@@ -30,7 +30,6 @@ ingredient_groups:
       item: good red wine, preferably merlot or Cab
     - amount: "2.5 l"
       item: stock
-      note: "3 Kallo chicken cubes, 1 Kallo vegetable cube, 1 Kallo garlic and herb cube, 1 Knorr chicken stock pot, 1 pot tomato paste, mushroom ketchup, anchovy sauce, magic Delia powder"
     - amount: "4"
       item: "Bart bouquet garni bags, or one enormous home-made one"
     - amount: "1 kg"

@@ -46,7 +46,7 @@ ingredient_groups:
       item: "tarragon sprigs, leaves only, roughly chopped"
     - amount: "1"
       item: "lemon thyme sprig, leaves only"
-    - amount: "1"
+    - amount: "1 large"
       item: free-range egg yolk
 method_groups:
   - name: "stuffing"
