@@ -1532,10 +1532,12 @@ recipe's scale: portions wanted over portions made, or the batch count.
   written by its weight, "400 g can", is counted as one `x 400 g tin`, so it
   totals with "2 x 400 g tins" and the costing reads its size; "250 g per
   person", two words after the weight, stays a weight.
-- **Precision** (`amountNumber`). Nothing is rounded coarser than a gram: two
-  thirds of 200 g is 133 g. Grams and millilitres keep an exact half (`312.5
-  g`) and print one decimal under ten (`0.6 g`); a bracket, being an
-  estimate, prints whole from ten up. A sub-gram total is never `0 g`. An
+- **Precision** (`amountNumber`). Nothing is rounded coarser than a gram: on
+  the list two thirds of 200 g is 133 g. On the recipe page a scaled weight
+  or volume rounds to the half gram (`133.5 g`, `116.5 g`); a bracket, being
+  an estimate, and an imperial measure shown in metric stay whole. Under ten,
+  grams and millilitres print one decimal everywhere (`0.6 g`), and a
+  sub-gram total is never `0 g`. An
   ounce in halves and quarters is a fraction (`4½ oz`), anything else one
   decimal. Spoons and counts keep cook's fractions (`⅔ tsp`, `3⅓`), which is
   notation, not rounding: ⅔ prints only for exactly two thirds. Under ⅛ tsp
@@ -1755,13 +1757,13 @@ word with no plural.
 **Portions that fit** (`portionsMode`, `fitsAmount`): a count of people is
 offered only if every amount on the page stays one a cook can measure: a
 counted thing in quarters, a spoon in eighths of a teaspoon (under one eighth
-is a pinch), grams and millilitres on the half, or the tenth under ten. Plus
-and minus skip to the next count that fits and a typed number goes to the
-nearest; the recipe's own count always fits, and the box says nothing when
-there is nowhere to go. So a recipe for six with one onion steps 3, 6, 9, 12,
-and most recipes for two or four offer every count. By-eye measures step for
-themselves and never refuse; nor do an amount with no count, a per-person
-rate, a length or an imperial measure.
+is a pinch). Plus and minus skip to the next count that fits and a typed
+number goes to the nearest; the recipe's own count always fits, and the box
+says nothing when there is nowhere to go. So a recipe for six with one onion
+steps 3, 6, 9, 12, and most recipes for two or four offer every count. Grams
+and millilitres round to the half gram, so they never refuse; nor do a by-eye
+measure, which steps for itself, an amount with no count, a per-person rate,
+a length or an imperial measure.
 
 **A second amount in a line's words** (`scaleSecondAmounts`) moves with the
 first: a spoon, weight or volume straight after "or", "plus", "mixed with"

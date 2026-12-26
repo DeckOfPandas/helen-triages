@@ -1900,10 +1900,14 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   lemon` at one more portion, Helen: *"Don't allow scaling to portion numbers
   that require silly ingredient amounts. Allow 1/4 of whole items. For more
   continuous items, allow 0.5-g steps, 0.1-g steps under 10 g. Allow 1/8
-  tsp."* Nothing is rounded to get there: the count is skipped, as a drink's
-  multiple is (§9.13, #545). A session's calls: a typed number goes to the
-  nearest count that fits, under ⅛ tsp still fits as a pinch, and an imperial
-  measure never refuses.
+  tsp."* A count or a spoon is never rounded to get there: the count of
+  people is skipped, as a drink's multiple is (§9.13, #545). Grams are
+  rounded: asked whether they should refuse a count too, *"let's allow grams
+  to round to 0.5 g"*, so a scaled weight or volume on the recipe page reads
+  `116.5 g` and never refuses. She also ticked holding the shopping list's
+  portion boxes to the same rule. A session's calls: a typed number goes to
+  the nearest count that fits, under ⅛ tsp still fits as a pinch, an imperial
+  measure never refuses, and the list's totals stay in whole grams.
 - **2026-12-26, #1617 — how a scaled line reads.** Helen ticked each: "about"
   is read as "approx" is, and *"approximate amounts should always be written
   as 'about'"*; halves and quarters of an ounce print as fractions; scaled

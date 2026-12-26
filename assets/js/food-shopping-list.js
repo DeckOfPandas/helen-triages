@@ -105,16 +105,21 @@
     return Math.abs(quantity / step - Math.round(quantity / step)) < 1e-6;
   }
 
-  /* Grams and millilitres print whole; to the half where the figure is one
-     ("312.5 g"), except in a bracket (`bracket`), which is an estimate; to
-     one decimal under ten ("0.6 g"). An ounce in halves and quarters is a
-     fraction ("1½ oz"). DECISIONS §8.2. */
-  function amountNumber(quantity, unit, bracket) {
+  /* Grams and millilitres print whole, and to one decimal under ten ("0.6
+     g"). With `half`, which the recipe page's scaler asks for, they round to
+     the half gram instead ("116.5 g"); the shopping list never does. An
+     ounce in halves and quarters is a fraction ("1½ oz"). DECISIONS §8.2. */
+  function amountNumber(quantity, unit, half) {
     var places = DECIMALS[unit];
     if (places === undefined) return fractionText(quantity);
     if (unit === 'oz' && onStep(quantity, 0.25)) return fractionText(quantity);
-    if ((unit === 'g' || unit === 'ml') &&
-        (quantity < 10 - 1e-9 || (!bracket && onStep(quantity, 0.5)))) places = 1;
+    if (unit === 'g' || unit === 'ml') {
+      if (quantity < 10 - 1e-9) {
+        places = 1;
+      } else if (half) {
+        return String(Math.round(quantity * 2) / 2);
+      }
+    }
 
     var factor = Math.pow(10, places);
     var rounded = Math.round(quantity * factor) / factor;
@@ -146,8 +151,8 @@
       return hi < PINCH_BELOW ? 'a pinch' : 'a pinch to ' + amountNumber(total.hi, 'tsp') + ' tsp';
     }
 
-    var number = amountNumber(total.lo * as.factor, as.unit);
-    if (hi > lo) number += '–' + amountNumber(total.hi * as.factor, as.unit);
+    var number = amountNumber(total.lo * as.factor, as.unit, total.half);
+    if (hi > lo) number += '–' + amountNumber(total.hi * as.factor, as.unit, total.half);
 
     var shown = unitLabel(as.unit, hi * as.factor);
     /* A unit that opens with punctuation is joined, not spaced: `2.5-cm
@@ -169,10 +174,10 @@
        measure's, and the words are not a noun to make plural. */
     var measure = /^(g|ml|kg|l|oz|cm) \S/.exec(pas.unit);
     var numberUnit = measure ? measure[1] : pas.unit;
-    var plo = amountNumber(paren.lo * pas.factor, numberUnit, true);
+    var plo = amountNumber(paren.lo * pas.factor, numberUnit);
     var phi = tidy(paren.hi);
     var pnumber = phi > tidy(paren.lo)
-      ? plo + '–' + amountNumber(paren.hi * pas.factor, numberUnit, true)
+      ? plo + '–' + amountNumber(paren.hi * pas.factor, numberUnit)
       : plo;
     var punit = measure ? pas.unit : unitLabel(pas.unit, phi * pas.factor);
     return '(' + (paren.about ? 'about ' : '') +

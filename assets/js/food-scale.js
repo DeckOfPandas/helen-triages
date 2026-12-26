@@ -330,7 +330,10 @@
       lo: parsed.quantity * factor * f,
       hi: hiQuantity * factor * f,
       approx: !!parsed.approx,
-      paren: paren
+      paren: paren,
+      /* A scaled metric weight or volume rounds to the half gram (DECISIONS
+         §8.2); an imperial one shown in metric is a conversion, and whole. */
+      half: !METRIC[unitWritten]
     };
 
     /* `one` says the noun in the ITEM must now be singular: a bare count or
@@ -492,9 +495,9 @@
   /**
    * Whether an amount at this factor is one a cook can measure (DECISIONS
    * §8.2): a counted thing in quarters, a spoon in eighths of a teaspoon (or
-   * under one eighth, a pinch), grams and millilitres on the half, or on the
-   * tenth under ten. By-eye measures step for themselves; an amount with no
-   * count, a rate, a length and an imperial measure are never refused.
+   * under one eighth, a pinch). Grams and millilitres round to the half gram
+   * and never refuse; nor does a by-eye measure, which steps for itself, an
+   * amount with no count, a rate, a length or an imperial measure.
    * @param {string} amount - as the recipe wrote it
    * @param {number} factor
    * @param {{halfStep?: string[], quarterStep?: string[]}} [options]
@@ -523,10 +526,7 @@
         var tsp = spoon[1] === 'tbsp' ? n * 3 : n;
         return tsp < 0.125 || onStep(tsp, 0.125);
       }
-      if (canon || unit === 'g' || unit === 'ml') {
-        var metric = n * (canon ? canon.factor : 1);
-        return onStep(metric, metric < 10 - 1e-9 ? 0.1 : 0.5);
-      }
+      if (canon || unit === 'g' || unit === 'ml') return true;
       if (METRIC[unit] || /^-|^(?:cm|mm|cups?)$/.test(unit)) return true;
       return onStep(n, 0.25);
     });

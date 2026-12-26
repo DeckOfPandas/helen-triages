@@ -18,9 +18,9 @@ function at(amount, factor, options) {
   return scaleAmount(amount, factor, options).text;
 }
 
-test('grams scale to the gram, never coarser', () => {
+test('grams scale to the half gram, never coarser', () => {
   assert.strictEqual(at('200 g', 2), '400 g');
-  assert.strictEqual(at('200 g', 2 / 3), '133 g');
+  assert.strictEqual(at('200 g', 2 / 3), '133.5 g');
   assert.strictEqual(at('200 g', 0.5), '100 g');
 });
 
@@ -62,11 +62,17 @@ test('#1617: an ounce in halves and quarters is a fraction, anything else one de
   assert.strictEqual(at('1 oz', 1 / 3), '0.3 oz');
 });
 
-test('#1617: grams keep an exact half, and a decimal under ten', () => {
+test('#1617: scaled grams and millilitres round to the half, and to a decimal under ten', () => {
   assert.strictEqual(at('125 g', 2.5), '312.5 g');
+  assert.strictEqual(at('100 g', 7 / 6), '116.5 g');
+  assert.strictEqual(at('200 ml', 2 / 3), '133.5 ml');
+  assert.strictEqual(at('1 kg', 7 / 6), '1.167 kg');
   assert.strictEqual(at('15 g', 0.5), '7.5 g');
   assert.strictEqual(at('3 g', 1.25), '3.8 g');
-  assert.strictEqual(at('200 g', 2 / 3), '133 g');
+  // An imperial weight shown in metric is a conversion, and whole.
+  assert.strictEqual(at('4 oz', 1, { metric: true }), '113 g');
+  // A bracket is an estimate, and whole from ten up.
+  assert.strictEqual(at('2 (about 25 g)', 0.5), '1 (about 13 g)');
 });
 
 test('#1617: scaled teaspoons that make whole tablespoons say so', () => {
@@ -1055,13 +1061,12 @@ test('#1617: a spoon fits in eighths of a teaspoon, and under one eighth is a pi
   assert.strictEqual(fits('1–2 tsp', 7 / 6), false);
 });
 
-test('#1617: grams and millilitres fit on the half, and on the tenth under ten', () => {
-  assert.strictEqual(fits('125 g', 2.5), true);          // 312.5 g
-  assert.strictEqual(fits('100 g', 7 / 6), false);       // 116.67 g
-  assert.strictEqual(fits('1 kg', 7 / 6), false);
-  assert.strictEqual(fits('600 ml', 7 / 6), true);       // 700 ml
-  assert.strictEqual(fits('3 g', 1.5), true);            // 4.5 g
-  assert.strictEqual(fits('3 g', 1.25), false);          // 3.75 g
+test('#1617: grams and millilitres round to the half gram, so they never refuse a count', () => {
+  assert.strictEqual(fits('125 g', 2.5), true);
+  assert.strictEqual(fits('100 g', 7 / 6), true);        // prints 116.5 g
+  assert.strictEqual(fits('1 kg', 7 / 6), true);
+  assert.strictEqual(fits('600 ml', 7 / 6), true);
+  assert.strictEqual(fits('3 g', 1.25), true);           // prints 3.8 g
 });
 
 test('#1617: what steps for itself, has no count, or is a rate, a length or imperial always fits', () => {
