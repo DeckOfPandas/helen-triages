@@ -16,17 +16,16 @@ ingredient_groups:
   - items:
     - amount: "1 (about 5–6 kg)"
       item: "raw bone-in gammon ham, smoked or unsmoked"
+      note: "a traditional dry-cured ham (such as a York ham) needs an overnight soak in cold water"
     - amount: "454 g"
       item: jar good quality orange marmalade
     - amount: "300 g"
       item: light brown muscovado sugar
     - item: Whole cloves
 method:
-  - "Most gammon needs no soaking. A traditional dry-cured ham, such as a York ham, gets an overnight soak in cold water."
-  - step: "Heat the oven to 160°C fan."
-    note: "Not just for convenience — the cook starts hotter."
+  - step: "Heat the oven to 160°C fan (this cook starts hotter)."
   - "Place the ham in a large tin with 500 ml water. Cover loosely with greaseproof paper then foil, scrunched and sealed round the rim with room around the ham."
-  - "Turn the oven down to 140°C fan and cook until the centre reads [70°C](#doneness), away from the bone. Start checking from 3 hours; expect 4–6."
+  - "Turn the oven down to 140°C fan and cook until the centre reaches [70°C](#doneness). Start checking from 3 hours, and expect 4–6."
   - "Boil the marmalade with the sugar and 50 ml water, then set aside to cool."
   - step: "Once the ham is cool enough to handle, peel off the skin, leaving as much fat as possible. Drain off most of the liquid, leaving a little in the tin."
     note: "The liquid makes excellent ham stock."
@@ -34,7 +33,6 @@ method:
   - "Score the fat into 4-cm diamonds and stud each with a clove."
   - "Sit the ham in the tin on a trivet, or some halved carrots. Brush over a third of the glaze, pushing it into the cuts."
   - step: "Roast uncovered for 20–30 mins, brushing on the rest of the glaze in one or two more coats, until caramelised and glossy."
-    note: "Glazing from fridge-cold? Reheat, covered, until steaming hot first: 30 mins of glazing won't get there."
   - "Rest for 10–15 mins before carving. Serve hot or cold."
 method_short:
   - ""
