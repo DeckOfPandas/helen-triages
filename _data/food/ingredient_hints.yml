@@ -84,7 +84,7 @@ spices:
     whole: { match: [coriander seeds, coriander seed], unless: [ground], g_per_tsp: 1.8 }
   - name: ginger
     match: [ground ginger, dried ginger, ginger powder, ginger]
-    unless: [fresh, grated, root, stem, crystallised, preserved, piece, knob, thumb, nuts, paste, minced, chopped, sliced, julienned, pickled]
+    unless: [fresh, grated, root, stem, crystallised, preserved, whole, piece, pieces, knob, thumb, nuts, paste, minced, chopped, sliced, julienned, pickled]
     g_per_tsp: 1.8
     fresh_tbsp_per_tsp: 4
   - name: nutmeg
