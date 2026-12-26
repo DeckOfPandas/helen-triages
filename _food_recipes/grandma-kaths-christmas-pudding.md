@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "The original. [Stella and Henry's version](../stella-henrys-christmas-pudding/) grew over time, but let's not call it better."
 source: "Grandma Kath"
 source_type: person
@@ -42,7 +42,6 @@ ingredient_groups:
       note: "or 2 tsp (3.6 g) ground ginger"
     - amount: "1 tsp"
       item: "allspice"
-      note: "or 1.9 g allspice berries, ground"
     - amount: "½ oz"
       item: "sliced almonds"
     - amount: "1 small"

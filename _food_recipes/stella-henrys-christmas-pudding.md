@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "This is [Grandma Kath's Christmas Pudding](../grandma-kaths-christmas-pudding/) with a few sidegrades."
 source: "Stella and Henry, after Grandma Kath"
 source_type: person
@@ -50,13 +50,10 @@ ingredient_groups:
       item: "syrup from the stem ginger jar"
     - amount: "½ tsp"
       item: "ground cinnamon"
-      note: "or 1.3 g cinnamon stick, ground"
     - amount: "½ tsp"
       item: "ground nutmeg"
-      note: "or 1.1 g whole nutmeg, ground"
     - amount: "¼ tsp"
       item: "ground cloves"
-      note: "or 0.5 g whole cloves, ground"
     - amount: "½ oz"
       item: "sliced almonds"
     - amount: "1 oz"
