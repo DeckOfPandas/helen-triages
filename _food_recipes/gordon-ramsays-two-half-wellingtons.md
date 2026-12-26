@@ -26,7 +26,7 @@ ingredient_groups:
       item: puff pastry
     - amount: "8 slices"
       item: Parma ham
-    - amount: "2"
+    - amount: "2 large"
       item: "egg yolks, beaten with 1 tbsp water and a pinch of salt"
   - name: "red wine sauce"
     items:
@@ -85,7 +85,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 ---
 
 <h2 class="recipe-section-heading" id="cooking-wellingtons-to-temperature"><span class="section-heading-text">Cooking Wellingtons to temperature</span></h2>

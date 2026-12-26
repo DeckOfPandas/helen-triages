@@ -27,7 +27,7 @@ ingredient_groups:
     - amount: "1"
       item: "vanilla pod, split and scraped"
       note: "or 1 tsp paste"
-    - amount: "3"
+    - amount: "3 large"
       item: egg yolks
     - amount: "50 g"
       item: "golden caster sugar"
@@ -92,6 +92,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

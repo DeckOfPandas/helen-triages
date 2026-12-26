@@ -15,7 +15,7 @@ ingredient_groups:
   - name: "salmon"
     items:
     - amount: "800 g"
-      item: "salmon, cut into four 2-inch fillets"
+      item: "salmon, cut into 2-inch fillets"
   - name: "teriyaki sauce"
     items:
     - amount: "1 lot"
@@ -31,6 +31,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---
