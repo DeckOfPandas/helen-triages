@@ -216,8 +216,11 @@ def _settle(page):
 
 # Pages with scripts of their own and nothing to wait for but the load: the
 # cook timer and the temperature chart, the methods page's cut and weight, the
-# rum and glasses references, about, and the site's own 404 by its path.
+# rum and glasses references, about, the site's own 404 by its path, and the
+# shortlists page and a menu's page as a browser with no lists finds them.
 FIXED_PAGES = {
+    "shortlists": "/food/shortlists/",
+    "a shared menu": "/food/menu/?menu=supper&names=1&course=mains:not-a-recipe-here",
     "internal temperatures": "/food/reference/internal-temperatures/",
     "cooking methods": "/food/reference/cooking-methods-and-timings/",
     "rum categories": "/cocktails/reference/rum-categories/",
@@ -236,7 +239,7 @@ def _url_of(which, prod_site):
         return _first_page(prod_site, "cocktails")
     if which in FIXED_PAGES:
         url = FIXED_PAGES[which]
-        built = prod_site / url.strip("/")
+        built = prod_site / url.split("?")[0].strip("/")
         assert built.is_file() or (built / "index.html").is_file(), (
             f"the production build has no {url}: renamed or removed? Update "
             f"FIXED_PAGES rather than letting the smoke test skip a page.")
@@ -663,7 +666,8 @@ KEPT = """() => ({
 })"""
 
 
-@pytest.mark.parametrize("which", sorted(INDEXES))
+# Food's index sends a shared link on to the shortlists page: the test below.
+@pytest.mark.parametrize("which", ["cocktails"])
 def test_keeping_a_shared_shortlist_counts_it_without_a_reload(chromium, visit, which):
     """"keep these" on a shared link saves the list and says so at once: the
     SHORTLISTED count and every row's own control, with no reload."""
@@ -681,6 +685,45 @@ def test_keeping_a_shared_shortlist_counts_it_without_a_reload(chromium, visit, 
     kept = v.page.evaluate(KEPT)
     assert kept["counts"] and set(kept["counts"]) == {"2"}, kept
     assert kept["pressed"] == 2, kept
+    assert not v.errors, "\n  ".join(v.errors)
+
+
+# What the shortlists page says after "keep these": the header's count, the
+# lists on the left and the open list's rows.
+KEPT_AS_A_LIST = """() => ({
+  header: (document.querySelector('.site-shortlists-link:not([hidden])') || {}).textContent || '',
+  named: (document.querySelector('.site-shortlists-link:not([hidden])') || document.body).getAttribute('aria-label'),
+  lists: document.querySelectorAll('[data-shortlists-rail] [data-act=open]').length,
+  rows: document.querySelectorAll('[data-shortlists-main] .shortlists-row').length,
+  stored: JSON.parse(localStorage.getItem('htf-lists-food-v2') || '{"lists":[]}').lists
+    .map(l => l.recipes.length),
+})"""
+
+
+def test_keeping_a_shared_shortlist_on_food_makes_a_list_without_a_reload(chromium, visit):
+    """An old `food/?shortlist=` link opens on the shortlists page and saves
+    nothing; "keep these" makes it a list and the header counts it at once."""
+    index = INDEXES["food"]
+    v = visit(index["url"])
+    v.wait_for_script(index["canary"])
+    slugs = v.page.evaluate(TWO_KEYS)
+    assert len(slugs) == 2, slugs
+
+    v.page.goto(v.page.url.split("?")[0] + "?shortlist=" + ",".join(slugs))
+    v.page.wait_for_url("**/food/shortlists/**")
+    v.page.wait_for_selector("[data-act=keep-shared]")
+    before = v.page.evaluate(KEPT_AS_A_LIST)
+    assert before["stored"] == [] and not before["header"], (
+        f"opening a shared shortlist saved something before \"keep these\": {before}")
+
+    v.page.click("[data-act=keep-shared]")
+    _settle(v.page)
+    kept = v.page.evaluate(KEPT_AS_A_LIST)
+    assert kept["stored"] == [2], f"\"keep these\" should store one list of the link's 2 recipes: {kept}"
+    assert (kept["header"].strip(), kept["named"]) == ("1", "shortlists (1)"), (
+        f"the header should count the kept list at once, with no reload: {kept}")
+    assert (kept["lists"], kept["rows"]) == (1, 2), (
+        f"the page should show the kept list open with its 2 recipes: {kept}")
     assert not v.errors, "\n  ".join(v.errors)
 
 
@@ -855,3 +898,84 @@ def test_a_title_that_only_just_fits_wears_its_rule_under_one_line(chromium, vis
         f"{url}: \"{words}\" should split into \"{earlier}\" and \"{last}\" at the width "
         f"chosen, and split into \"{got['earlier']}\" and \"{got['last']}\"")
     assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
+
+
+COOKED_STROKES = """() => [...document.querySelectorAll('.shortlists-row.is-cook .highlighter-slot')].map(s => ({
+  key: s.getAttribute('data-highlighter-key'),
+  shape: s.getAttribute('data-highlighter-shape'),
+  slices: s.querySelectorAll('svg').length,
+  sits: ['left', 'right', 'nudge', 'tilt'].map(n => s.style.getPropertyValue('--highlighter-' + n)).join(' '),
+}))"""
+
+NAME_HEIGHT = """() => document.querySelector('.shortlists-row .shortlists-row-title').getBoundingClientRect().height"""
+
+NARROWED = """() => {
+  const name = document.querySelector('.shortlists-row.is-cook .shortlists-row-title > span');
+  name.closest('.shortlists-row-main').style.maxWidth = '9em';
+  HTF.highlightLines(name, name.closest('.shortlists-row').getAttribute('data-slug'));
+  const boxes = [...name.querySelectorAll('.highlighted')];
+  return {
+    tops: new Set(boxes.map(b => Math.round(b.getBoundingClientRect().top))).size,
+    boxes: boxes.length,
+    slots: boxes.map(b => b.querySelectorAll('.highlighter-slot').length),
+    text: name.textContent.replace(/\\s+/g, ' ').trim(),
+    was: name.getAttribute('data-highlight-text'),
+  };
+}"""
+
+
+def test_a_cooked_row_wears_a_held_stroke_on_each_line_and_moves_nothing(chromium, visit, prod_site):
+    """Ticking "cook" draws a highlighter behind the name (#1603): three slices
+    a line, the same stroke after every draw, and the name's box unmoved. The
+    shopping view then draws what that one recipe buys."""
+    v = visit(_first_page(prod_site, "food"))
+    _settle(v.page)
+    v.page.click(".page-actions .btn-shortlist")
+    v.page.goto(v.page.url.split("/food/")[0] + "/food/shortlists/", wait_until="load")
+    _settle(v.page)
+    opener = v.page.locator("[data-act=open]")
+    if opener.count():
+        opener.first.click()
+    before = v.page.evaluate(NAME_HEIGHT)
+    v.page.check(".shortlists-row .shortlists-tick input")
+    v.page.wait_for_selector(".shortlists-row.is-cook .highlighter-slot svg")
+    after = v.page.evaluate(NAME_HEIGHT)
+    assert abs(after - before) < 0.6, (
+        f"ticking \"cook\" changed the height of the row's name from {before}px to {after}px: "
+        "the highlighter must sit behind the letters and move nothing")
+
+    strokes = v.page.evaluate(COOKED_STROKES)
+    assert strokes, "a row ticked to cook has no .highlighter-slot: shortlists-page.js must call HTF.highlightLines"
+    for s in strokes:
+        assert s["slices"] == 3, (
+            f"the stroke {s['key']} is drawn in {s['slices']} piece(s): a keyed slot holds its two "
+            "ends and stretches only the middle, so it is three")
+        assert s["shape"] and not re.fullmatch(r"highlighter-(4|7)(-flip)?", s["shape"]), (
+            f"the stroke {s['key']} wears {s['shape']}: 4 and 7 thin to a waist when stretched and are left out")
+
+    v.page.reload(wait_until="load")
+    _settle(v.page)
+    if v.page.locator("[data-act=open]").count():
+        v.page.locator("[data-act=open]").first.click()
+    v.page.wait_for_selector(".shortlists-row.is-cook .highlighter-slot svg")
+    again = v.page.evaluate(COOKED_STROKES)
+    assert again == strokes, (
+        "a row's stroke changed when the page was loaded again: its shape and how it sits come "
+        f"from the recipe's slug alone. Before: {strokes}. After: {again}")
+
+    narrow = v.page.evaluate(NARROWED)
+    assert narrow["tops"] > 1, f"the name did not wrap at 9em, so this test measures no second line: {narrow}"
+    assert narrow["boxes"] == narrow["tops"] and set(narrow["slots"]) == {1}, (
+        f"a wrapped name must wear one stroke per line: {narrow['tops']} lines, {narrow['boxes']} "
+        f"boxes, slots per box {narrow['slots']}")
+    assert narrow["text"] == narrow["was"], (
+        f"splitting the name into lines changed its words: \"{narrow['was']}\" became \"{narrow['text']}\"")
+
+    v.page.click('.shortlists-menu a[href="#shopping"]')
+    v.page.wait_for_function("() => location.hash === '#shopping'")
+    _settle(v.page)
+    lines = v.page.locator(".shopping-list-row").count()
+    assert lines, (
+        "the shopping view, opened from the menu card with one recipe ticked to cook, lists no "
+        "line: the view did not draw. Errors seen: " + ("; ".join(v.errors) or "none"))
+    assert not v.errors, "/food/shortlists/: " + "\n  ".join(v.errors)

@@ -1,0 +1,52 @@
+---
+layout: default
+title: "Menu"
+permalink: /food/menu/
+---
+
+{% comment %} A menu someone sent (#1603). MANUAL §8.9. The link carries the menu:
+   its name, its dishes in order with their group breaks, the list names
+   and whether they show. assets/js/menu-page.js draws the card from it and
+   from each recipe's title and address below. Read-only: the page loads no
+   shopping script and opening it saves nothing. {% endcomment %}
+{% include food/published-recipes.html %}
+
+<article class="shortlists-page">
+  <noscript>
+    <div class="recipe-title"><h1 class="recipe-main-title"><span class="recipe-title-text">Menu</span></h1></div>
+    <p class="shortlists-nojs">A menu is carried in its link, and showing it needs JavaScript. Everything else on the site works without it.</p>
+  </noscript>
+
+  <div class="shortlists-menu-page" data-menu-page hidden>
+    <div class="shortlists-menu-wrap">
+      <section class="shortlists-menu" aria-label="menu">
+        <h1 class="shortlists-menu-word">MENU</h1>
+        <p class="shortlists-menu-name" data-menu-name hidden></p>
+        <p class="shortlists-menu-orn" aria-hidden="true">···</p>
+        <div data-menu-dishes></div>
+      </section>
+    </div>
+    <p class="shortlists-acts shortlists-menu-page-acts">
+      <button type="button" class="quiet-action quiet-action--pink" data-menu-copy hidden>copy link</button>
+    </p>
+  </div>
+
+  <p class="shortlists-empty" data-menu-none hidden>This link holds no menu. <a class="shortlists-link" href="{{ '/food/' | relative_url }}">browse recipes</a></p>
+  <p class="visually-hidden" aria-live="polite" data-menu-live></p>
+</article>
+
+{% comment %} Each recipe's title and address by slug, behind the row gate
+   published-recipes.html applies, so a draft's name stays off a production
+   build. {% endcomment %}
+<script type="application/json" id="menu-recipes">
+{
+{%- for recipe in _rendered_recipes -%}
+{%- assign _parts = recipe.url | split: "/" -%}
+{% unless forloop.first %},{% endunless %}
+{{ _parts | last | jsonify }}:[{{ recipe.title | jsonify }},{{ recipe.url | relative_url | jsonify }}]
+{%- endfor %}
+}
+</script>
+
+<script src="{{ '/assets/js/shortlists-share.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/menu-page.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

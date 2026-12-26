@@ -38,6 +38,37 @@
     display: none;
   }
 
+  // The shortlists page's controls (#1603): the picker, the lists on the
+  // left, a row's grip, cross and small actions, the boxes that name or
+  // move, a shopping line's chevron (an open breakdown still prints), the
+  // card's own links and the backup box. The open list, the menu card and
+  // the shopping list print.
+  .shortlist-picker,
+  .shortlists-rail,
+  .reorder-grip,
+  .shortlists-cross,
+  .shortlists-acts,
+  .shortlists-new,
+  .shortlists-movebar,
+  .shortlists-confirm,
+  .shortlists-menu-foot,
+  .shopping-list-from-toggle,
+  .shortlists-row-sub .quiet-action,
+  .shortlists-row-sub .page-print-sep,
+  .shortlists-backup {
+    display: none;
+  }
+
+  // A row's count is what paper is for, so the scaler prints here without
+  // its steps; a row paints the paper's ground, not the screen's.
+  .shortlists-row .recipe-scale-controls {
+    display: inline-flex;
+
+    .recipe-scale-step { display: none; }
+  }
+
+  .shortlists-row { background: none; }
+
   // Badges are a browsing affordance, and the page being printed is already
   // chosen.
   .recipe-badges {

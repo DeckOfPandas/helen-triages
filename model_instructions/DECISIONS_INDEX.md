@@ -268,7 +268,7 @@ argument and the rules each field is read by.
 - 2026-10-10 · §8.2 · #1125 #1297 · on a recipe page a handful, sprig or bunch scales to the nearest quarter; a pinch, dash, splash, knob, drop, twist, lot or pat to the nearest half.
 - 2026-10-10 · §8.2 · #1297 · on the shopping list a by-eye measure is bought as the next whole one, with the recipes' figure in brackets, stepped as the recipe page steps it.
 - 2026-10-10 · §8.2 · #1297 · a counted row's label agrees with its number ("2 lemons"), from a list of nouns and never from a general plural rule.
-- 2026-10-10 · §8.2 · #1297 · the shopping list names what it did not scale, and puts the batch rows last under a hairline.
+- 2026-12-18 · §8.2 · #1521 · the food shopping list: one tick target a line, one price, one rough total, and "check the cupboard" last.
 - 2026-10-11 · §8.2 · on the shopping list a yield that is one named thing is counted as that thing, not as a batch.
 - 2026-10-11 · §8.2 · a batch row says the thing made once: after the title where the title does not name it, with the title's own noun made singular.
 - 2026-10-11 · §8.2 · a makes: that opens with a number must name the thing ("16 bars", never "16").
@@ -283,12 +283,28 @@ argument and the rules each field is read by.
 - 2026-11-05 · §8.2 · #1462 · C2 — a scaled egg prints as a fraction — Asked how three eggs at two of four portions should read, Helen: "1 1/2 large eggs." The portion scaler does not round or refuse a whole …
 - 2026-11-06 · §8.2 · #1474 · the shopping list reads "approx" like ~, and a bracketed aside or a "per …" rate is not pluralised.
 - 2026-11-11 · §8.2 · #1481 · a per-person amount becomes the total for the people chosen, "per person" dropped.
-- 2026-12-23 · §8.3 · #1521 · food has the one shortlist it had before; named lists are taken out for now.
-- 2026-09-10 · §8.3 · #918 · shortlisted is a view, not a filter: it never combines with another filter.
-- 2026-09-15 · §8.3 · #1093 · a shortlist link is shown, not saved, and "keep these" makes it yours.
-- 2026-10-11 · §8.3 · opening a sent shortlist link shows the index with the shopping list open.
-- 2026-09-10 · §8.3 · #546 · Undated, #546 — the shortlist lives in one browser on one device, one list per site, with no account; that is a ceiling, not a first step.
-- 2026-10-10 · §8.3 · #1342 · the note over a shared shortlist and its "keep these" button keep the wording an agent wrote.
+- 2026-12-24 · §8.3 · #1603 · food's shortlists are one page: the lists on the left, the open list in the middle, the menu on the right.
+- 2026-12-24 · §8.3 · #546 · Undated, #546 — shortlists live in one browser on one device, with no account; that is a ceiling, not a first step.
+- 2026-12-24 · §8.3 · #1603 · lists, and the recipes on them, are arranged by hand; ticking still moves nothing.
+- 2026-12-24 · §8.3 · #1603 · ✕ crosses a recipe out in place; it goes only when asked.
+- 2026-12-24 · §8.3 · #1603 · what the ticked recipes make is a menu — Helen: "let's not make it a receipt.
+- 2026-12-24 · §8.3 · #1603 · cost stays out of sight until asked for, and an unticked row says what it adds, not what it costs.
+- 2026-12-25 · §8.3 · #1603 · a row and a dish quote one portion, and the menu has no total.
+- 2026-12-24 · §8.3 · #1603 · a recipe this site lacks is kept, greyed and named.
+- 2026-12-24 · §8.3 · #1603 · one key whose stored shape is the backup's; nothing clears storage and no cocktails key is touched.
+- 2026-12-25 · §8.3 · #1603 · a typed list name already in use is refused; a list that arrives in a batch takes "(2)".
+- 2026-12-25 · §8.3 · #1603 · the old single shortlist arrives ticked to cook, and an old link is shown, not saved.
+- 2026-12-18 · §8.3 · #1521 · no list colours — Helen: "Remove per-list colours completely".
+- 2026-12-18 · §8.3 · #1521 · no second person, and no possessive built from a list name.
+- 2026-12-24 · §8.3 · #1603 · on a food recipe page the pill names its one list, "see shortlists (n)" is back beside it, and the page is the same however it was reached.
+- 2026-12-25 · §8.3 · #1603 · the header's link is a tick and the count, and ?? never moves.
+- 2026-12-25 · §8.3 · #1603 · the "cook" and "menu" boxes are the shopping list's own box, ticking pink, and every quiet action in the feature is the link's pink.
+- 2026-12-26 · §8.3 · #1603 · a cooked row wears one of Helen's drawn highlighters, its ends held and its middle stretched.
+- 2026-12-22 · §8.3 · #1561 · a recipe that moves from serves: to makes: converts its saved numbers.
+- 2026-09-10 · §8.3 · #918 · on the cocktail index, shortlisted is a view, not a filter: it never combines with another filter.
+- 2026-09-15 · §8.3 · #1093 · on cocktails, a shortlist link is shown, not saved, and "keep these" makes it yours.
+- 2026-10-11 · §8.3 · opening a sent cocktail shortlist link shows the index with the shopping list open.
+- 2026-10-10 · §8.3 · #1342 · the note over a shared cocktail shortlist and its "keep these" button keep the wording an agent wrote.
 - 2026-08-16 · §9.1 · cocktail field names and vocabularies are public; only the drinks are private.
 - 2026-10-11 · §9.1 · the public repo's main moves only by a PR Helen merges; a small set of changes may be pushed straight to a private drafts repo's main.
 - 2026-09-02 · §9.1.1 · #668 · drinks carry food's three flags, every draft starts with all three false, and proofread gates publication on both sites.
@@ -592,7 +608,7 @@ argument and the rules each field is read by.
 - 2026-08-30 · §9.13 · the drinks index's three text inputs take food's input type and food's neutral grey underline, not a section hue.
 - 2026-09-02 · §9.13 · an index search input's placeholder disappears on focus, not on the first keystroke.
 - 2026-09-02 · §9.13 · a chosen filter chip keeps its chosen colours while the pointer is still over it.
-- 2026-09-05 · §9.13 · #729 #730 · / #730 — the shortlisted-only control is a bordered pill in the row under the count, on both indexes.
+- 2026-09-05 · §9.13 · #729 #730 · / #730 — the shortlisted-only control is a bordered pill in the row under the count, on the cocktail index
 - 2026-09-05 · §9.13 · on a narrow screen the universe line stacks in two stages and hides nothing.
 - undated · §9.13 · Undated — the universe line has no square brackets round the tape, and ingredients that are cut off end with an ellipsis and a closing round bracket.
 - 2026-10-30 · §9.13 · #541 · Undated, #541 — the drinks index clears all exactly as food does, with the same control in the same place.
@@ -903,7 +919,7 @@ argument and the rules each field is read by.
 - 2026-09-30 · §13 · #1210 · the four page actions are not one row: they were four controls of three kinds drawn alike, and no arrangement of them could settle.
 - 2026-10-30 · §13 · #1447 · print and pdf sit at the right, directly above the rule that ends a recipe's or drink's head.
 - 2026-09-30 · §13 · #1210 · the shortlist pair sits at the right of the first line under the head's rule: the toggle's line on a drink page, INGREDIENTS' line on food.
-- 2026-09-30 · §13 · #1210 · the shortlist button and the see-shortlist link are deliberately unmatched: a bordered pill, and quiet caps SEE SHORTLIST (N) with no arrow, absent while N is 0.
+- 2026-09-30 · §13 · #1210 · on a drink page the shortlist button and the see-shortlist link are deliberately unmatched (a food recipe page pairs its pill with "see shortlists (n)" the same way, §8.3): a …
 - 2026-10-10 · §13 · #1354 · once the footer stacks, a 2rem hairline sits over about.
 - undated · §13 · #387 · Undated, #387 — the back arrow returns through browser history when the reader came from the index in this tab, and is a plain link otherwise.
 - 2026-09-16 · §13 · #1119 · the back arrow is the header door's arrow graphic, mirrored, at 3rem.
