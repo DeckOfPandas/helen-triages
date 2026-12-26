@@ -1001,6 +1001,71 @@ def test_palette_is_the_only_place_hex_colours_are_written():
     )
 
 
+# A font's tick, as a character and in each way a stylesheet, a script or a
+# page can spell one: U+2713, U+2714, U+2705, U+2611 and U+1F5F8.
+FONT_TICK = re.compile(
+    "[\u2713\u2714\u2705\u2611\U0001F5F8]"
+    r"|\\0{0,2}(?:2713|2714|2705|2611)(?![0-9a-fA-F])"
+    r"|\\u\{?(?:2713|2714|2705|2611|1F5F8)\}?"
+    r"|&(?:check|checkmark);"
+    r"|&#(?:10003|10004|9989|9745|128504);"
+    r"|&#x0*(?:2713|2714|2705|2611|1F5F8);",
+    re.I)
+
+TICK_DRAWING = "M3.6 8.4l2.9 2.9 5.9-6.6"
+
+
+def _interface_sources():
+    """Every stylesheet, script, include, layout and page template."""
+    found = sorted((ROOT / "_sass").rglob("*.scss")) + sorted((ROOT / "assets" / "js").glob("*.js"))
+    for folder in ("_includes", "_layouts", "food", "cocktails", "_dev"):
+        found += sorted(p for p in (ROOT / folder).rglob("*") if p.suffix in {".html", ".svg", ".liquid", ".md"})
+    return found + sorted(ROOT.glob("*.html"))
+
+
+def test_no_interface_tick_is_a_fonts_glyph():
+    """A tick in the interface is the one drawn tick, on both sites.
+
+    No site face has a tick, so a glyph comes from whatever face the reader's
+    device substitutes and differs from one device to the next. Comments are
+    read too: a glyph in one is copied into a rule sooner or later.
+    """
+    sources = _interface_sources()
+    for kind in (".scss", ".js", ".html"):
+        assert any(p.suffix == kind for p in sources), (
+            f"found no {kind} file to read: this test would pass while checking nothing")
+    offenders = []
+    for path in sources:
+        for n, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+            if FONT_TICK.search(line):
+                offenders.append(f"{path.relative_to(ROOT).as_posix()}:{n}: {line.strip()[:110]}")
+    assert not offenders, (
+        "a font's tick glyph is written here:\n  " + "\n  ".join(offenders)
+        + "\n\nDraw the site's own tick instead: `@include shopping-tick-mark(...)` on a `::before` "
+          "or `::after` (_sass/shared/_rule.scss), which is the same drawing on every device. In a "
+          "comment, write the word \"tick\".")
+
+
+def test_the_tick_is_drawn_in_one_place():
+    """One drawing, in `shopping-tick-image`; the box and the mark both use it,
+    and both sites' shortlist buttons wear the mark.
+    """
+    holders = [p.relative_to(ROOT).as_posix() for p in _interface_sources()
+               if TICK_DRAWING in p.read_text(encoding="utf-8")]
+    assert holders == ["_sass/shared/_rule.scss"], (
+        f"the tick's drawing must be written once, in _sass/shared/_rule.scss, but is in {holders}")
+    rule = (ROOT / "_sass/shared/_rule.scss").read_text(encoding="utf-8")
+    assert rule.count(TICK_DRAWING) == 1, (
+        "_sass/shared/_rule.scss draws the tick more than once: `shopping-tick` and "
+        "`shopping-tick-mark` must both take it from `shopping-tick-image`")
+    for use, what in (("background-image: shopping-tick-image(", "`shopping-tick`, the box"),
+                      ("mask: shopping-tick-image(", "`shopping-tick-mark`, the mark beside a word")):
+        assert use in rule, f"{what}, must take its drawing from `shopping-tick-image`"
+    for sheet in ("_sass/food/_shortlist.scss", "_sass/cocktails/_shortlist.scss"):
+        assert "@include shopping-tick-mark(" in (ROOT / sheet).read_text(encoding="utf-8"), (
+            f"{sheet}: the shortlist button's \"on\" mark must be the drawn tick, `shopping-tick-mark`")
+
+
 # --- the pantry list stays honest -------------------------------------------
 
 def test_pantry_entries_are_actually_used():
