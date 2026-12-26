@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Sharp and bitter to cut through a sweeter plate."
 source: "Henry"
 source_type: person

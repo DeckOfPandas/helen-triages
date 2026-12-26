@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "Marvellous fun, but not a five-minute job."
 source: "Adapted from Delia Smith's Book of Cakes"
 source_type: book
