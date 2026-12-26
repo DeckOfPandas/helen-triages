@@ -135,6 +135,8 @@ SKIPS_WITHOUT_DRAFTS = {
 # real coverage and is the half that ships, so losing it to be honest about the
 # other half would be a bad trade. Each says so in its own docstring.
 PARTIAL_IN_CI = {
+    # Published slugs fail on a clash; a draft's is only reported.
+    "test_a_recipe_slug_names_one_recipe",
     "test_no_main_ingredient_spelling_collisions",
     "test_main_ingredients_use_the_lists_own_number",
     "test_no_ingredient_is_two_chips_by_number",

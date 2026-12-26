@@ -574,6 +574,11 @@ CONTROL_STATE_FIELDS = {
     "exclude-search-box": "isExcludeSearching",
 }
 
+# Text boxes on the index that filter nothing, so have no field to clear.
+NOT_FILTERS = {
+    "shortlist-picker-name": "names a new list in the shortlist picker (#1521)",
+}
+
 
 def test_every_text_input_on_the_index_has_state_behind_it(site):
     html = (site / "food" / "index.html").read_text(encoding="utf-8")
@@ -584,7 +589,7 @@ def test_every_text_input_on_the_index_has_state_behind_it(site):
         "below is now vacuous, which is exactly the trap it exists inside."
     )
 
-    unknown = sorted(ids - set(CONTROL_STATE_FIELDS))
+    unknown = sorted(ids - set(CONTROL_STATE_FIELDS) - set(NOT_FILTERS))
     assert not unknown, (
         f"the index page has text input(s) {unknown} that this test has never "
         f"been told about. Every box a user can type into needs a field in "
@@ -598,7 +603,7 @@ def test_every_text_input_on_the_index_has_state_behind_it(site):
     declared = set(re.findall(r"^\s{4}(\w+):\s*\{\s*empty:", spec, re.M))
     wiring = (ROOT / "assets" / "js" / "filters.js").read_text(encoding="utf-8")
 
-    for box_id in sorted(ids):
+    for box_id in sorted(ids - set(NOT_FILTERS)):
         field = CONTROL_STATE_FIELDS[box_id]
         assert field in declared, (
             f"#{box_id} is mapped to the state field '{field}', which "
@@ -2369,15 +2374,15 @@ def test_the_decoration_resolver_sees_a_cancelling_rule():
 # so the built page is the only place it can be checked; a Python copy of the
 # rule could pass while the site is wrong.
 
-def _shopping_blob(site, page="index.html"):
-    """The #recipe-ingredients JSON off the built food index."""
+def _shopping_blob(site, page="shortlists/index.html"):
+    """The #recipe-ingredients JSON off the built shortlists page (#1521)."""
     html = (site / "food" / page).read_text(encoding="utf-8")
     match = re.search(
         r'<script type="application/json" id="recipe-ingredients">(.*?)</script>',
         html, re.S)
     assert match, (
-        "the built food index has no #recipe-ingredients block, so the shopping "
-        "list has no data and silently shows nothing."
+        "the built shortlists page has no #recipe-ingredients block, so its "
+        "shopping lists have no data and silently show nothing."
     )
     return json.loads(match.group(1))
 
@@ -2436,7 +2441,7 @@ _in_the_fixture_build({"_food_recipes/zzz-liquid-marks.md": (
     '  awaiting_fix: false\n  proofread: true\n---\n')})
 
 
-def test_a_liquid_is_marked_on_the_built_index_and_a_solid_is_not(fixture_site):
+def test_a_liquid_is_marked_on_the_built_shortlists_page_and_a_solid_is_not(fixture_site):
     blob = _shopping_blob(fixture_site)
     recipe = next(v for k, v in blob.items() if k.rstrip("/").endswith("zzz-liquid-marks"))
     got = {i["n"]: bool(i.get("q")) for i in recipe["i"]}
@@ -2559,9 +2564,10 @@ def test_every_recipe_reaches_the_page_with_a_portion_count(site):
 def test_the_production_shopping_blob_holds_exactly_what_has_a_row(prod_site):
     """One row, one entry, in the build that ships.
 
-    An extra entry is the direction that matters: it can be a draft's or a
-    held-back recipe's ingredient list published on the live index, which only
-    the production build shows (#235's shape). A row with no entry is a
+    The blob is the shortlists page's, the rows the index's (#1521). An extra
+    entry is the direction that matters: it can be a draft's or a held-back
+    recipe's ingredient list published on the live site, which only the
+    production build shows (#235's shape). A row with no entry is a
     shortlisted recipe the shopping list silently ignores.
     """
     blob = _shopping_blob(prod_site)
@@ -3843,3 +3849,17 @@ def test_the_brine_formula_and_example_are_in_the_page_text(site):
     assert form and "hidden" in form.group(0), (
         "the brine calculator must ship hidden: brine-calculator.js shows it, so "
         "with JavaScript off there is no form that does nothing")
+
+def test_food_pages_carry_what_each_moved_recipe_served(site):
+    """`old_portions:` reaches the lists store by slug (MANUAL §8.9). Lose it
+    and a turkey saved at 8 portions becomes 8 turkeys, with no error."""
+    found = re.search(r'<meta name="old-portions" content="([^"]*)">', page(site, "/food/shortlists/"))
+    assert found, "the food pages no longer carry <meta name=\"old-portions\">"
+    carried = json.loads(html_module.unescape(found.group(1)))
+    wanted = {}
+    for md in sorted((ROOT / "_food_recipes").glob("*.md")):
+        fm = yaml.safe_load(md.read_text(encoding="utf-8").split("---")[1]) or {}
+        if "old_portions" in fm:
+            wanted[md.stem] = fm["old_portions"]
+    missing = {slug: n for slug, n in wanted.items() if carried.get(slug) != n}
+    assert not missing, f"moved recipes the page does not carry, or carries wrongly: {missing}"
