@@ -991,3 +991,92 @@ test('half_steps: a litre yield steps by half a recipe throughout (DECISIONS §8
   const plain = yieldMode({ kind: 'measure', base: 950, unit: 'ml' }, true);
   assert.strictEqual(plain.box(plain.step(950, 1)), '1900');
 });
+
+// --- #1617 group 1: a second amount in the line's words ------------------------
+
+test('#1617: a measured amount after "or", "plus", "mixed with" or "beaten with" scales', () => {
+  const said = (text, factor) => foodScale.scaleSecondAmounts(text, factor, WORDS);
+  assert.strictEqual(said(' whole milk mixed with 90 ml water', 2),
+    ' whole milk mixed with 180 ml water');
+  assert.strictEqual(said(' cornflour mixed with 3 tbsp water', 2),
+    ' cornflour mixed with 6 tbsp water');
+  assert.strictEqual(said(' egg yolks, beaten with 1 tbsp water', 0.5),
+    ' egg yolks, beaten with ½ tbsp water');
+  assert.strictEqual(said(' vin jaune plus 2 tbsp held back', 2),
+    ' vin jaune plus 4 tbsp held back');
+  assert.strictEqual(said(' whole coriander seeds or 2 tsp ground coriander', 3),
+    ' whole coriander seeds or 2 tbsp ground coriander');
+  assert.strictEqual(said(' lemon or 30 ml lemon juice', 2), ' lemon or 60 ml lemon juice');
+});
+
+test('#1617: every other number in the words stands still, and so does the recipe at its own count', () => {
+  const said = (text, factor) => foodScale.scaleSecondAmounts(text, factor, WORDS);
+  for (const text of [
+    ' lemons, both zested, 1 juiced',
+    ' salmon, cut into four 2-inch fillets',
+    ' stock powder or 1 stock cube',
+    ' large onions or 3 large shallots',
+    ' flour, plus extra for dusting',
+    ' unsalted butter, softened for 30 minutes'
+  ]) assert.strictEqual(said(text, 2), text);
+  assert.strictEqual(said(' whole milk mixed with 90 ml water', 1),
+    ' whole milk mixed with 90 ml water');
+});
+
+// --- #1617 group 3: no count of people that needs an amount nobody measures ---
+
+const fits = (amount, factor) => foodScale.fitsAmount(amount, factor, WORDS);
+
+test('#1617: a counted thing fits in quarters and no finer', () => {
+  assert.strictEqual(fits('3 large', 0.5), true);        // 1½ eggs, DECISIONS §8.2
+  assert.strictEqual(fits('1', 1.25), true);
+  assert.strictEqual(fits('1 large', 7 / 6), false);     // 1.17 onions
+  assert.strictEqual(fits('1 clove', 7 / 6), false);
+  assert.strictEqual(fits('2 x 400 g tins', 1.25), true);
+});
+
+test('#1617: a spoon fits in eighths of a teaspoon, and under one eighth is a pinch', () => {
+  assert.strictEqual(fits('1 tsp', 1.25), true);
+  assert.strictEqual(fits('1 tsp', 7 / 6), false);
+  assert.strictEqual(fits('1 tbsp', 4 / 3), true);       // 4 tsp
+  assert.strictEqual(fits('1 heaped tsp', 7 / 6), false);
+  assert.strictEqual(fits('¼ tsp', 0.25), true);         // a pinch
+  assert.strictEqual(fits('1–2 tsp', 1.5), true);
+  assert.strictEqual(fits('1–2 tsp', 7 / 6), false);
+});
+
+test('#1617: grams and millilitres fit on the half, and on the tenth under ten', () => {
+  assert.strictEqual(fits('125 g', 2.5), true);          // 312.5 g
+  assert.strictEqual(fits('100 g', 7 / 6), false);       // 116.67 g
+  assert.strictEqual(fits('1 kg', 7 / 6), false);
+  assert.strictEqual(fits('600 ml', 7 / 6), true);       // 700 ml
+  assert.strictEqual(fits('3 g', 1.5), true);            // 4.5 g
+  assert.strictEqual(fits('3 g', 1.25), false);          // 3.75 g
+});
+
+test('#1617: what steps for itself, has no count, or is a rate, a length or imperial always fits', () => {
+  assert.strictEqual(fits('1 handful', 7 / 6), true);
+  assert.strictEqual(fits('a pinch', 7 / 6), true);
+  assert.strictEqual(fits('some', 7 / 6), true);
+  assert.strictEqual(fits('250 g per person', 7 / 6), true);
+  assert.strictEqual(fits('2.5-cm piece', 7 / 6), true);
+  assert.strictEqual(fits('6 oz', 7 / 6), true);
+  assert.strictEqual(fits('2 tbsp plus 1 tsp', 1.5), true);
+  assert.strictEqual(fits('2 tbsp plus 1 tsp', 7 / 6), false);
+});
+
+test('#1617: minus and plus skip a count of people that does not fit, and a typed one goes to the nearest', () => {
+  // Six people, one onion: threes fit (½, 1½), nothing between does.
+  const onion = (factor) => fits('1 large', factor) && fits('300 g', factor);
+  const mode = portionsMode(6, onion);
+  assert.strictEqual(mode.step(6, 1), 9);
+  assert.strictEqual(mode.step(9, 1), 12);
+  assert.strictEqual(mode.step(6, -1), 3);
+  assert.strictEqual(mode.step(3, -1), 3);               // nothing lower fits: it stays
+  assert.strictEqual(mode.clamp(7), 6);
+  assert.strictEqual(mode.clamp(8), 9);
+  assert.strictEqual(mode.clamp(200), 99);
+  // The recipe's own count fits whatever it holds, and no rule means every count.
+  assert.strictEqual(portionsMode(5, () => false).clamp(5), 5);
+  assert.strictEqual(portionsMode(6).step(6, 1), 7);
+});

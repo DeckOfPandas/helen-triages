@@ -1532,12 +1532,24 @@ recipe's scale: portions wanted over portions made, or the batch count.
   written by its weight, "400 g can", is counted as one `x 400 g tin`, so it
   totals with "2 x 400 g tins" and the costing reads its size; "250 g per
   person", two words after the weight, stays a weight.
-- **Precision.** Nothing is rounded coarser than a gram: two thirds of 200 g
-  is 133 g. A sub-gram total keeps a decimal and is never `0 g`. Spoons and
-  counts keep cook's fractions (`⅔ tsp`, `3⅓`), which is notation, not
-  rounding: ⅔ prints only for exactly two thirds. Under ⅛ tsp is "a pinch",
-  on the recipe page and the list alike (`totalText`).
-- **Ranges, tildes, brackets.** Both ends of `30–50 g` scale; `~` is kept; a
+- **Precision** (`amountNumber`). Nothing is rounded coarser than a gram: two
+  thirds of 200 g is 133 g. Grams and millilitres keep an exact half (`312.5
+  g`) and print one decimal under ten (`0.6 g`); a bracket, being an
+  estimate, prints whole from ten up. A sub-gram total is never `0 g`. An
+  ounce in halves and quarters is a fraction (`4½ oz`), anything else one
+  decimal. Spoons and counts keep cook's fractions (`⅔ tsp`, `3⅓`), which is
+  notation, not rounding: ⅔ prints only for exactly two thirds. Under ⅛ tsp
+  is "a pinch", on the recipe page and the list alike (`totalText`).
+- **A scaled spoon on the recipe page** (`spoonText`) is said in spoons a
+  drawer holds: teaspoons that make whole tablespoons say so (`6 tsp` is `2
+  tbsp`), and a tablespoon figure that is neither whole nor a half is whole
+  tablespoons and the teaspoons over (`1 tbsp + 1 tsp`), or teaspoons under
+  one tablespoon. A spoon with its fullness (`heaped tsp`) keeps its spoon.
+- **Ranges, approximations, brackets.** Both ends of `30–50 g` scale. `~`,
+  `about` and `approx` open an approximate amount (`parseAmount`): the list
+  prints `~`, and a scaled amount on the recipe page says `about`, whichever
+  the recipe wrote. A bracket of a measure and words (`(about 25 g
+  unpeeled)`) rounds as the measure and keeps its words. A
   bracket that restates the quantity scales with it (`1 tbsp (6 g)`). On a
   count, the written count says what the bracket is. One thing's bracket is
   its size: scaled up it stays and says "each" (`1 (about 2 kg)` ×2 is "2
@@ -1736,9 +1748,27 @@ word with no plural.
 
 | recipe | box | steps |
 |---|---|---|
-| `serves:` with a number | portions | one portion at a time, floor 1 |
+| `serves:` with a number | portions | the next count of people whose amounts can all be measured, floor 1 |
 | `makes:` that `food_yield.rb` can read (`data-made`) | the thing made; the word "portions" is not printed | whole recipes |
 | anything else (a draft's `QQ`) | no box | |
+
+**Portions that fit** (`portionsMode`, `fitsAmount`): a count of people is
+offered only if every amount on the page stays one a cook can measure: a
+counted thing in quarters, a spoon in eighths of a teaspoon (under one eighth
+is a pinch), grams and millilitres on the half, or the tenth under ten. Plus
+and minus skip to the next count that fits and a typed number goes to the
+nearest; the recipe's own count always fits, and the box says nothing when
+there is nowhere to go. So a recipe for six with one onion steps 3, 6, 9, 12,
+and most recipes for two or four offer every count. By-eye measures step for
+themselves and never refuse; nor do an amount with no count, a per-person
+rate, a length or an imperial measure.
+
+**A second amount in a line's words** (`scaleSecondAmounts`) moves with the
+first: a spoon, weight or volume straight after "or", "plus", "mixed with"
+or "beaten with" ("whole milk mixed with 90 ml water"), and both halves of
+an amount written "6 fl oz plus 1 tbsp". Every other number in the words
+stands still, so a line like "2 lemons, both zested, 1 juiced" is written
+as two lines.
 
 **Whole recipes** (`wholeRecipes`): plus and minus multiply the recipe by 1,
 2, 3 and the box shows what that many make. The box is an input showing a

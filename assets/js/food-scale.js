@@ -452,6 +452,82 @@
     return name;
   }
 
+  /* A second measured amount in a line's words moves with the first
+     (DECISIONS §8.2): "whole milk mixed with 90 ml water" doubled is "…mixed
+     with 180 ml water". Only a spoon, weight or volume straight after "or",
+     "plus", "mixed with" or "beaten with"; every other number in the words
+     ("both zested, 1 juiced", "cut into four") is the recipe's to rewrite. */
+  var SECOND_AMOUNT = new RegExp(
+    '(\\b(?:or|plus|mixed with|beaten with)\\s+)' +
+    '((?:about\\s+|~)?(?=[\\d¼½¾⅓⅔⅛⅜⅝⅞])[\\d.¼½¾⅓⅔⅛⅜⅝⅞]+' +
+    '(?:\\s*[–-]\\s*[\\d.¼½¾⅓⅔⅛⅜⅝⅞]+)?' +
+    '\\s*(?:tsp|tbsp|fl oz|kg|ml|cl|oz|lb|g|l)(?![a-z]))', 'gi');
+
+  /**
+   * @param {string} text - an item's words, after its amount
+   * @param {number} factor
+   * @param {Object} [options] - as `scaleAmount` takes
+   * @returns {string} the words with each second amount scaled
+   */
+  function scaleSecondAmounts(text, factor, options) {
+    var written = String(text === undefined || text === null ? '' : text);
+    if (!(factor > 0) || factor === 1) return written;
+    return written.replace(SECOND_AMOUNT, function (all, lead, amount) {
+      var result = scaleAmount(amount, factor, options);
+      return lead + (result.scaled ? result.text : amount);
+    });
+  }
+
+  function onStep(quantity, step) {
+    return Math.abs(quantity / step - Math.round(quantity / step)) < 1e-6;
+  }
+
+  var PER = /\sper\s/i;
+  var SPOON_UNIT = /(?:^|\s)(tsp|tbsp)$/;
+
+  /**
+   * Whether an amount at this factor is one a cook can measure (DECISIONS
+   * §8.2): a counted thing in quarters, a spoon in eighths of a teaspoon (or
+   * under one eighth, a pinch), grams and millilitres on the half, or on the
+   * tenth under ten. By-eye measures step for themselves; an amount with no
+   * count, a rate, a length and an imperial measure are never refused.
+   * @param {string} amount - as the recipe wrote it
+   * @param {number} factor
+   * @param {{halfStep?: string[], quarterStep?: string[]}} [options]
+   * @returns {boolean}
+   */
+  function fitsAmount(amount, factor, options) {
+    var written = String(amount === undefined || amount === null ? '' : amount);
+    var plus = /^(.+?)\s+plus\s+(.+)$/i.exec(written);
+    if (plus && parseAmount(plus[1]) && parseAmount(plus[2])) {
+      return fitsAmount(plus[1], factor, options) && fitsAmount(plus[2], factor, options);
+    }
+    var parsed = parseAmount(written);
+    if (!parsed || PER.test(' ' + parsed.unit + ' ')) return true;
+    var split = splitParenthetical(parsed.unit);
+    var unit = split.lo === undefined ? parsed.unit : split.unit;
+    var byEye = measureWords(((options && options.halfStep) || [])
+      .concat((options && options.quarterStep) || []));
+    if (byEye && measurePattern(byEye).test(unit)) return true;
+
+    var spoon = SPOON_UNIT.exec(unit);
+    var canon = CANONICAL[unit];
+    var ends = [parsed.quantity, parsed.max === undefined ? parsed.quantity : parsed.max];
+    return ends.every(function (end) {
+      var n = end * factor;
+      if (spoon) {
+        var tsp = spoon[1] === 'tbsp' ? n * 3 : n;
+        return tsp < 0.125 || onStep(tsp, 0.125);
+      }
+      if (canon || unit === 'g' || unit === 'ml') {
+        var metric = n * (canon ? canon.factor : 1);
+        return onStep(metric, metric < 10 - 1e-9 ? 0.1 : 0.5);
+      }
+      if (METRIC[unit] || /^-|^(?:cm|mm|cups?)$/.test(unit)) return true;
+      return onStep(n, 0.25);
+    });
+  }
+
   /* The most a box can hold: 99 portions, or 99 times a `makes:` recipe. The
      shopping list stops at the same 99 (assets.js MAX_COUNT); past it a
      typed figure printed amounts like "6.2e+28 kg". */
@@ -490,15 +566,33 @@
   /**
    * The mode for a control that says "portions": a `serves:` recipe, one
    * portion at a time (#1005). A `makes:` recipe always has a `yieldMode`.
+   * With `fits`, a count of people whose amounts no cook could measure is
+   * never offered (DECISIONS §8.2): minus and plus skip to the next count
+   * that fits, and a typed figure goes to the nearest. The recipe's own
+   * count always fits.
    * @param {number} base - how many the recipe feeds
+   * @param {function(number): boolean} [fits] - asked with a factor
    */
-  function portionsMode(base) {
+  function portionsMode(base, fits) {
     var box = function (n) { return String(n); };
     var word = function () { return null; };       // the markup's word stands
+    var ok = function (n) { return n === base || !fits || fits(n / base); };
     return {
       base: base,
-      clamp: function (n) { return Math.min(MAX_MULTIPLE, Math.max(1, Math.round(n))); },
-      step: function (n, delta) { return n + delta; },
+      clamp: function (n) {
+        var wanted = Math.min(MAX_MULTIPLE, Math.max(1, Math.round(n)));
+        for (var d = 0; d < MAX_MULTIPLE; d += 1) {
+          if (wanted - d >= 1 && ok(wanted - d)) return wanted - d;
+          if (wanted + d <= MAX_MULTIPLE && ok(wanted + d)) return wanted + d;
+        }
+        return base;
+      },
+      step: function (n, delta) {
+        for (var m = n + delta; m >= 1 && m <= MAX_MULTIPLE; m += delta) {
+          if (ok(m)) return m;
+        }
+        return n;
+      },
       box: box,
       word: word
     };
@@ -580,6 +674,8 @@
 
   return {
     scaleAmount: scaleAmount,
+    fitsAmount: fitsAmount,
+    scaleSecondAmounts: scaleSecondAmounts,
     isImperial: isImperial,
     hasMetric: hasMetric,
     scaleLeadingMeasure: scaleLeadingMeasure,

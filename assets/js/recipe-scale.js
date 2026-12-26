@@ -49,7 +49,16 @@
     }
   } else {
     var people = parseInt(input.getAttribute('data-portions'), 10);
-    if (people > 0) mode = HTF.foodScale.portionsMode(people);
+    /* A count of people is offered only if every amount stays measurable
+       (HTF.foodScale.fitsAmount). A per-person amount is whole people's worth. */
+    if (people > 0) {
+      mode = HTF.foodScale.portionsMode(people, function (factor) {
+        return original.every(function (amount) {
+          if (HTF.foodShoppingList && HTF.foodShoppingList.perPerson(amount)) return true;
+          return HTF.foodScale.fitsAmount(amount, factor, words);
+        });
+      });
+    }
   }
   var base = mode ? mode.base : 1;
   // The box counts people, not batches: a per-person amount can be totalled.
@@ -202,10 +211,16 @@
         ? HTF.foodScale.scaleAmount(each, n, options)
         : HTF.foodScale.scaleAmount(original[index], factor, options);
       write(span, result.text);
-      if (result.one && item.node) {
-        item.node.nodeValue = HTF.foodScale.singularItem(item.written, singulars);
-      } else if (result.many && item.node) {
-        item.node.nodeValue = HTF.foodScale.pluralItem(item.written, countNouns);
+      if (item.node) {
+        var said = item.written;
+        if (result.one) {
+          said = HTF.foodScale.singularItem(said, singulars);
+        } else if (result.many) {
+          said = HTF.foodScale.pluralItem(said, countNouns);
+        }
+        // "…mixed with 90 ml water": the second amount moves with the first.
+        if (!each) said = HTF.foodScale.scaleSecondAmounts(said, factor, options);
+        item.node.nodeValue = said;
       }
       if (!result.scaled) {
         var row = span.closest ? span.closest('li.ingredient') : null;

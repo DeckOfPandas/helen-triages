@@ -1893,8 +1893,27 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   wherever a food amount is printed scaled, the recipe page and the list.
 - **2026-11-05, #1462 C2 — a scaled egg prints as a fraction.** Asked how
   three eggs at two of four portions should read, Helen: *"1 1/2 large
-  eggs."* The portion scaler does not round or refuse a whole thing; the cook
-  judges half an egg.
+  eggs."* The portion scaler does not round a whole thing; the cook judges
+  half an egg.
+- **2026-12-26, #1617 — the portion scaler offers no count of people that
+  needs a silly amount.** Shown `1.17 tsp`, `1.17 large onions` and `0.31
+  lemon` at one more portion, Helen: *"Don't allow scaling to portion numbers
+  that require silly ingredient amounts. Allow 1/4 of whole items. For more
+  continuous items, allow 0.5-g steps, 0.1-g steps under 10 g. Allow 1/8
+  tsp."* Nothing is rounded to get there: the count is skipped, as a drink's
+  multiple is (§9.13, #545). A session's calls: a typed number goes to the
+  nearest count that fits, under ⅛ tsp still fits as a pinch, and an imperial
+  measure never refuses.
+- **2026-12-26, #1617 — how a scaled line reads.** Helen ticked each: "about"
+  is read as "approx" is, and *"approximate amounts should always be written
+  as 'about'"*; halves and quarters of an ounce print as fractions; scaled
+  teaspoons that make whole tablespoons say so; eighths stay as they are; bay
+  leaf, carcass and rind take a plural and a "-cm piece" stays one piece; a
+  bracket's grams print whole, one decimal under 10 g; and a measured amount
+  after "or", "plus", "mixed with" or "beaten with" scales, with the counts
+  in a line's words rewritten in the recipes. Her *"I only measure in 1/8 tsp
+  at the smallest volume resolution"* (#1553) is why a scaled tablespoon is
+  never a third.
 - **2026-11-06, #1474 — the shopping list reads "approx" like `~`, and a
   bracketed aside or a "per …" rate is not pluralised.** Helen chose all three
   fixes she was offered: "approx 8 oz" totals as ~227 g; "2 oz (or 2 tbsp)"
