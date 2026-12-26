@@ -1864,10 +1864,11 @@ opens it again.
 #### Ticking rows off
 
 Every total on both sites' lists (this one and §9.13's) has a square tick box
-on its left (#1457). `HTF.shoppingTicks` in `assets.js` draws it and wires it
-for `filters.js` and `cocktail-index.js` alike; `@mixin shopping-tick` in
-`shared/_rule.scss` draws it for both stylesheets, in each site's shortlist
-"on" colour.
+on its left (#1457). `@mixin shopping-tick` in `shared/_rule.scss` draws it
+for both stylesheets, in each site's shortlist "on" colour. On cocktails
+`HTF.shoppingTicks` in `assets.js` draws and wires it for
+`cocktail-index.js`; food's shortlists page behaves the same from its own
+store (§8.9).
 
 **Every tick in the interface is that box's drawing, never a font's glyph**,
 on both sites. No site face has a tick, so a glyph comes from whatever face
@@ -1902,13 +1903,14 @@ or page.
 
 #### Storage
 
-`HTF.shortlist` (`assets/js/assets.js`) keeps the counts in localStorage keys
-of their own, per site: glasses, portions and batches. They are separate
-because a missing entry means something different in each: one glass; however
-many this recipe makes, so `1` is a real stored answer; one batch. A stored 6
-cannot say whether it meant people or batches. A half batch is storable;
-whether this recipe may have one is `filters.js`'s question. The ticks are a
-fourth key, a list of row keys.
+Food's counts are in its lists store (§8.9), one number per recipe on a
+list. A missing number is however many the recipe makes, or one batch, and
+`in_batches` says which a stored number counts: a stored 6 cannot say
+whether it meant people or batches. A half batch is storable; whether this
+recipe may have one is `food-shopping-rows.js`'s question. The ticks are in
+that store's second key, a list of row keys. Cocktails' glasses and ticks
+are `HTF.shortlist`'s and `HTF.shoppingTicks`' (`assets/js/assets.js`), a
+key each.
 
 #### Tests
 
@@ -1990,11 +1992,9 @@ door's word across the row and stand on that word's line, which is above
 the line `??` stands on. A recipe page has "see shortlists (n)" beside its pill. The food index
 only browses: no shortlisted view, no shopping list and no link of its own.
 
-**The tick beside a word is drawn, never a glyph.** No site face has a tick,
-so a font's differs by device. `shopping-tick-image` in
-`_sass/shared/_rule.scss` is the one drawing: the shopping list's box, the
-"cook" and "menu" boxes and the picker's (all `shopping-tick`), and the mark
-on the button, in the header and before "copied" on a shared menu
+**Every tick here is the one drawn tick** (§8.2, "Ticking rows off"): the
+"cook" and "menu" boxes and the picker's are the box (`shopping-tick`); the
+button, the header's link and "copied" on a shared menu wear the mark
 (`shopping-tick-mark`).
 
 **The shortlists page** (`food/shortlists.html`, `shortlists-page.js`) has

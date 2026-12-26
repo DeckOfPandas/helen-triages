@@ -410,23 +410,12 @@ def test_the_held_highlighters_are_every_drawing_but_4_and_7():
         "and 7, the flipped files included, so rows vary")
 
 
-def test_the_tick_in_the_header_and_on_the_button_is_the_drawn_one():
+def test_the_header_link_and_copied_wear_the_drawn_tick():
+    """What this feature adds to the tick's wearers. That no glyph is written
+    and the drawing is one are tests/test_site_config.py's."""
     sheet = (ROOT / "_sass/food/_shortlist.scss").read_text(encoding="utf-8")
-    code = "\n".join(line for line in sheet.splitlines() if not line.lstrip().startswith("//"))
-    assert "2713" not in code and "\u2713" not in code, (
-        "_shortlist.scss writes a tick as a glyph: no site face has one, so it differs by device; "
-        "use shopping-tick-mark")
-    assert code.count("@include shopping-tick-mark(") == 2, (
-        "the shortlist button's on mark and the header link's ::before both include "
-        f"shopping-tick-mark; found {code.count('@include shopping-tick-mark(')} include(s)")
-    rule = (ROOT / "_sass/shared/_rule.scss").read_text(encoding="utf-8")
-    assert rule.count("M3.6 8.4l2.9 2.9 5.9-6.6") == 1 and "background-image: shopping-tick-image($tick)" in rule, (
-        "the tick is drawn once, in shopping-tick-image, and the box and the mark both take it "
-        "from there: _rule.scss draws it elsewhere too, or the box no longer uses it")
-    for path in (ROOT / "assets/js/shortlists-view.js", PICKER_JS, ROOT / "assets/js/menu-page.js"):
-        text = path.read_text(encoding="utf-8")
-        assert "\\u2713" not in text and "\u2713" not in text, (
-            f"{path.name} writes the tick as a glyph: the stylesheet draws it")
+    assert re.search(r"\.site-shortlists-link::before \{\s*@include shopping-tick-mark\(", sheet), (
+        "_shortlist.scss must draw the header link's tick with shopping-tick-mark, on its ::before")
     assert "classList.add('is-copied')" in (ROOT / "assets/js/menu-page.js").read_text(encoding="utf-8"), (
         "menu-page.js must mark the button `is-copied` while it reads \"copied\": the class is what draws its tick")
     page_sheet = (ROOT / "_sass/food/_shortlists-page.scss").read_text(encoding="utf-8")
