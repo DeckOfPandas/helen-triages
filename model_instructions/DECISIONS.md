@@ -1905,54 +1905,112 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   (no `serves:`) it prints as written and is never multiplied by the scale.
   `perPerson` in `assets/js/food-shopping-list.js`.
 
-### §8.3 Shortlists: named lists on food, one list on cocktails — #1521, 2026-12-18
+### §8.3 Shortlists: lists and a menu on food, one list on cocktails — #1603, 2026-12-24
 
-- **2026-12-17, #1521 — food has named shortlists, and a recipe reaches the
-  shopping list only from a cook list.** Helen: *"A recipe is on a list
-  because I might cook it. Only the ones I pick are "cooking", and only those
-  reach the shopping list."* and *"each page does one job, and I want the
-  temperature turned down."* An overview, a page per list, and the shopping
-  list as a page of its own. Cocktails keep their single list until their
-  own move. MANUAL §8.9.
+- **2026-12-24, #1603 — food's shortlists are one page: the lists on the
+  left, the open list in the middle, the menu on the right.** Helen, choosing
+  from the prototype: *"option C feels much calmer, because I don't have to
+  constantly figure out where to find the lists. I assume we will hide the
+  shortlists link in the header when there are none."* Replaces #1521's
+  overview, page per list and separate shopping page. Cocktails keep their
+  single list until their own move. MANUAL §8.9.
 - **Undated, #546 — shortlists live in one browser on one device, with no
   account; that is a ceiling, not a first step.** Helen: *"one browser, one
   device, no sharing, no account etc is truly all I want -- I actively don't
-  want more."* `localStorage`, one store per site. Share links and the
-  backup block save nothing until "keep these". Do not propose sync or
-  sign-in. #1521 replaced only "one list per site", for food.
-- **2026-12-18, #1521 — a list's page ticks recipes onto its cook list in
-  place: nothing moves, nothing is regrouped, and there is no arranging.**
-  Helen: *"Ticking never reorders anything."*, *"No sideways movement,
-  ever."* and *"Arranging: none on list pages for now. Stored order is the
-  order recipes were added."* The ticked card's edge space is held on every
-  card. Removing needs no confirmation: a same-height slot reads "<recipe>
-  removed from <list> · undo". Only the overview arranges, and it arranges
-  whole lists.
+  want more."* `localStorage`, one store per site. A sent link saves nothing
+  until "keep these". Do not propose sync or sign-in.
+- **2026-12-24, #1603 — lists, and the recipes on them, are arranged by hand;
+  ticking still moves nothing.** Helen: *"When first thinking about a cook,
+  I'll add everything on my mind to one list. When that list becomes too long
+  to manage, I'll create a list per course and move everything onto it,
+  meaning the list of lists need to be orderable. Within a list, I'll then
+  rank by preference. This is the stage at which I'd like to see costings."*
+  So lists reorder, recipes reorder within a list and move between lists, and
+  a move carries the tick, the portions and the crossing out. *"Ticking never
+  reorders anything."* (2026-12-18) stands. Replaces that day's "no arranging
+  on list pages".
+- **2026-12-24, #1603 — ✕ crosses a recipe out in place; it goes only when
+  asked.** Helen: *"Crossing out is fantastic -- miles less stressful."* "put
+  back" and "remove" sit on the crossed-out row and "remove n crossed out"
+  under the list. Replaces the quiet remove with its undo slot.
+- **2026-12-24, #1603 — what the ticked recipes make is a menu.** Helen:
+  *"let's not make it a receipt. How about making it a menu -- that's what it
+  really is to me I think."* and *"me being able to make the pretty menu list
+  on the right show to-cook items from just the lists I choose would be
+  great. I can also imagine wanting to share that menu!"* The noun "cook
+  list" becomes "menu"; the tick box still says "cook", and each list has a
+  "menu" tick. On sharing: *"If sharing with family, I'd prefer no titles ...
+  a toggle for titles on or off would do it."* A shared menu is a read-only
+  page that carries no portions and saves nothing.
+- **2026-12-24, #1603 — cost stays out of sight until asked for, and an
+  unticked row says what it adds, not what it costs.** Helen: *"While cost is
+  important to me, I would prefer not to have it in my face all the time."*
+  and *"how about 'adds X new things', and dropping the price."* "show costs"
+  is off until pressed and exists only on a local build: *"Only being able to
+  see draft recipes and prices on my laptop is actually fine for how my life
+  works."*
+- **2026-12-25, #1603 — a row and a dish quote one portion, and the menu has
+  no total.** Helen: *"we can trust a user to multiply portion cost by number
+  of portions!"* #1458's rule (§8.2) wins over a figure that moves with the
+  box. The shopping list keeps its own total.
+- **2026-12-24, #1603 — a recipe this site lacks is kept, greyed and named.**
+  Helen: *"Definitely don't silently drop recipes, so greying out with a note
+  is clearest."* It reads "not on this site", is off the menu and the
+  shopping list, is counted under the list's name and survives a backup. On
+  the two defaults a design session had chosen, a stored title to name such a
+  recipe and the old keys removed by name: *"Yes okay. Having stand-in data
+  is useful and saves time."* (2026-12-25).
+- **2026-12-24, #1603 — one key whose stored shape is the backup's; nothing
+  clears storage and no cocktails key is touched.** The brief, a design
+  session's words with Helen: *"Never localStorage.clear(), never touch a
+  cocktails key, and keep a test for that."* Every site on the origin shares
+  the storage. "back up or bring in" is one text box: adding puts the
+  incoming lists at the end, replacing asks first with the count it removes,
+  and text that is not a backup changes nothing.
+- **2026-12-25, #1603 — a typed list name already in use is refused; a list
+  that arrives in a batch takes "(2)".** Helen's reply to the checkpoint, as
+  a design session relayed it: one principle for a new list and a rename.
+  Bring in, "keep these" and the first load number the newcomer.
+- **2026-12-25, #1603 — the old single shortlist arrives ticked to cook, and
+  an old link is shown, not saved.** Helen's reply, as relayed: both right as
+  built. The one list was its own shopping list, so it becomes "Shortlist"
+  with everything ticked; a recipe added from now on starts unticked. A
+  `?shortlist=…` link opens on the shortlists page and is kept only on "keep
+  these". Replaces the ruling of 2026-12-17 that it open the shopping list.
 - **2026-12-18, #1521 — no list colours.** Helen: *"Remove per-list colours
-  completely"*; *"Every list heading and the overview heading use the site's
-  ordinary heading rule."* The shopping breakdown names each recipe's list
-  in small grey text. Replaces the colours of 2026-11-22.
-- **2026-12-18, #1521 — the words: "cook list", no second person, and no
-  possessive built from a list name.** Helen: *"'Cook list' replaces
-  'cooking' everywhere in the feature."*, *"No second person in anything
-  this PR adds or changes."* and *"No possessives built from list names
-  anywhere."* Her own strings: *"Sent as a link. Nothing is saved until
-  "keep these"."*, *"add its recipes to "X" (portions on "X" stay)"*, *"all
-  shortlists →"*, *"Paste a link or a block from "share or back up"."* and
-  *"Put all 5 recipes back in the running? Shortlists and portions stay as
-  they are."* Replaces #1342's "a shared shortlist (N)" for food.
-- **2026-12-18, #1521 — on food the shortlist pill names its one list, and no
-  "see your shortlists" link sits beside it.** Helen: *"The shortlist pill
-  names the list when the recipe is on exactly one ("✓ christmas canapes"),
-  says "✓ 2 lists" for more, and "+ shortlist" for none."* and *"On food
-  recipe pages, drop the "your n shortlists →" link beside the pill. The
-  picker's own link stays. This replaces #1210 for food"*. The name is shown
-  as written, on one line, truncated, with the full name in its aria-label.
-- **2026-12-18, #1521 — a recipe page opened from a list carries the list
-  page's own "cook" box, labelled with the list's name, beside the scaler.**
-  Helen: *"replace "Saved on <list> · cook this" / "On <list>'s cook list ·
-  put back" with the list page's own "cook" checkbox, labelled with the list
-  name, beside the scaler."* The scaler saves that list's portions.
+  completely"*. The shopping breakdown names each recipe's list in small grey
+  text. Replaces the colours of 2026-11-22.
+- **2026-12-18, #1521 — no second person, and no possessive built from a
+  list name.** Helen: *"No second person in anything this PR adds or
+  changes."* and *"No possessives built from list names anywhere."* Her own
+  strings still on the page: *"Sent as a link. Nothing is saved until "keep
+  these"."* and *"all shortlists →"*. The rest of the words are the
+  prototype's of 2026-12-24.
+- **2026-12-24, #1603 — on a food recipe page the pill names its one list,
+  "see shortlists (n)" is back beside it, and the page is the same however
+  it was reached.** Helen, 2026-12-18: *"The shortlist pill names the list
+  when the recipe is on exactly one ("✓ christmas canapes"), says "✓ 2
+  lists" for more, and "+ shortlist" for none."* The link returns with
+  #1603's design, replacing its removal that day; the list page's "cook" box
+  beside the scaler goes, and the picker carries a "cook" tick per list.
+- **2026-12-25, #1603 — the header's link is a tick and the count, and `??`
+  never moves.** Helen: *"The ?? must stay in the same place."*; of
+  "SHORTLISTS (n)" in the header: *"The font is weird, and it's enormous!"*;
+  of a tick and the count in the face and size of `??`: *"Header link: A
+  please, I agree!"* The tick, there and on the pill, is the shopping list's
+  drawn one, so it is the same on every device (2026-12-26, as relayed).
+- **2026-12-25, #1603 — the "cook" and "menu" boxes are the shopping list's
+  own box, ticking pink, and every quiet action in the feature is the link's
+  pink.** Helen: *"Tick boxes pink please."* Of the menu card's pink links,
+  as relayed: right, and the rest follow them.
+- **2026-12-26, #1603 — a cooked row wears one of Helen's drawn
+  highlighters, its ends held and its middle stretched.** Helen: *"I'd love
+  to use one of my drawn highlights. Some I already have will probably work
+  stretched out, but others will have ends that don't stretch well. Can we
+  try them?"* Chosen from a sheet of all thirteen on three titles: every
+  drawing but 4 and 7, a stroke per line, the shape from the recipe's slug.
+  She asked for more variation between rows, so the flipped files are in and
+  each stroke's tilt, nudge and overshoot are fixed by the slug too.
 - **2026-12-22, #1561 — a recipe that moves from `serves:` to `makes:`
   converts its saved numbers.** Helen: *"stored portions ÷ the recipe's old
   base portions, rounded to the nearest whole, minimum 1."* So a turkey for 8
@@ -1961,27 +2019,14 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   for now: *"record when it can be removed … so it doesn't stay in the front
   matter for good."* From 1 July 2027, a session's date; MANUAL §8.9 has the
   conditions and what goes with it.
-- **2026-12-17, #1521 — a link opens the page it was copied from, carries the
-  cook list, and saves nothing until "keep these".** Helen: *"A link opens
-  the page it was copied from."* and *"Read both &cooking= and &cook= in
-  links and backups, so older backups still bring the cook list in. Write
-  &cook=."* When a merge clashes, the reader's own state and portions win.
-  The overview has one "copy all", with the raw links behind "show links".
-  The import preview says "all new, added at the end" once when nothing
-  clashes. Replaces #1093's link for food.
-- **2026-12-17, #1521 — an old `/food/?shortlist=…` link opens the shopping
-  list with every recipe it names on the cook list.** Helen: *"Old
-  /food/?shortlist=… links open the shopping list with every recipe on it.
-  This replaces my 2026-10-11 ruling."* `?shortlist=1` opens every cook
-  list's. The 2026-10-11 ruling below stands for cocktails.
 - **2026-09-10, #918 — on the cocktail index, `shortlisted` is a view, not a
   filter: it never combines with another filter.** Helen, after fourteen
   steps of weekend planning on both indexes, four of them surprising:
   *"I'll even say a bug not a preference."* Pressing it on clears every other
   filter and shows the whole shortlist; setting any other filter turns it
   off and applies that filter to the whole collection; a half-typed search
-  keeps it; `clear all` turns it off. The food index has no shortlisted view
-  since #1521: it only browses.
+  keeps it; `clear all` turns it off. The food index has no shortlisted view:
+  it only browses (#1603).
 - **2026-09-15, #1093 — on cocktails, a shortlist link is shown, not saved,
   and "keep these" makes it yours.** Helen chose *"Show it, don't save it"*
   over merging the list in, replacing the reader's own, or parking the
@@ -1992,8 +2037,8 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   the shopping list open.** Helen: *"when I enter a URL for a shortlist,
   please show the index page with the shortlist open (i.e. with shopping
   list open)"*. Opening still saves nothing. On 2026-11-03 (#1462 C4): *"Yes
-  shopping list shared link ruling covers cocktails."* Replaced for food by
-  #1521.
+  shopping list shared link ruling covers cocktails."* Food's rule is the
+  entry of 2026-12-25 above.
 - **2026-10-10, #1342 — the note over a shared cocktail shortlist and its
   "keep these" button keep the wording an agent wrote.** Helen, shown both:
   *"Both good, thanks!"* "a shared shortlist (N)" and "keep these" are
@@ -3993,8 +4038,8 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   `_sass/cocktails/_filters.scss` is load-bearing, because `:hover` and
   `.is-on` are equally specific.
 - **2026-09-05, #729 / #730 — the shortlisted-only control is a bordered pill
-  in the row under the count, on the cocktail index** (food's index has had
-  only a "shortlists" link since #1521, §8.3). Helen: *"Style it nicely.
+  in the row under the count, on the cocktail index** (food's index only
+  browses, §8.3). Helen: *"Style it nicely.
   Maybe as a toggle [show shortlist]. Possibly place it below X survivors."*
   From three treatments on the real index: *"pill same, perfect."*, and *"we
   don't use any others so I'm concerned about overload"*. For food: *"Same
@@ -5891,8 +5936,7 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   on both sites, *"Loading this shows recipes without saving them."* The fear
   the export was built for (*"I just KNOW that something will go wrong and I'll
   lose my shortlist"*) is served by the link, which keeps no portions or
-  glasses. Cocktails only since #1521: food's lists have "share or back up"
-  (§8.3).
+  glasses. Cocktails only: food's lists have "back up or bring in" (§8.3).
 - **2026-09-20, #1088 — "If you liked this, how about…" is final.** Helen:
   *"The if you like this text isn't a placeholder. Final version."* The words
   were hers from #927's title. A placeholder marker means she has not ruled,
@@ -6024,9 +6068,9 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   don't let them push INGREDIENTS downwards"*. Below 600px it takes the line
   above on both, so the shape never depends on width or count.
 - **2026-09-30, #1210 — on a drink page the shortlist button and the
-  see-shortlist link are deliberately unmatched (a food recipe page has the
-  pill alone since #1521, §8.3): a bordered pill, and quiet caps `SEE SHORTLIST (N)`
-  with no arrow, absent while N is 0.** Helen: *"I can't make them look
+  see-shortlist link are deliberately unmatched (a food recipe page pairs its
+  pill with "see shortlists (n)" the same way, §8.3): a bordered pill, and
+  quiet caps `SEE SHORTLIST (N)` with no arrow, absent while N is 0.** Helen: *"I can't make them look
   similar."* They are not similar: one changes this page, the other leaves it.
   *"I also dislike the -> arrow so please remove that at least"*. Word first,
   replacing #1164's count first.

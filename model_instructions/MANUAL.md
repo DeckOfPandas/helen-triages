@@ -1322,8 +1322,8 @@ and run `IS.create(vocab).search('chi', IS.buildMasterList(entries))` in Node.
 
 ### 8.2 The food shopping list and its scaler
 
-Two controls share one set of arithmetic: the shopping list at the foot of the
-food index, and the scaler on each recipe page. The list is costed on a local
+Two controls share one set of arithmetic: the shopping list on the shortlists
+page (§8.9), and the scaler on each recipe page. The list is costed on a local
 build only ("What it costs", below).
 The rulings behind every rule here are in DECISIONS §8.2.
 
@@ -1345,7 +1345,7 @@ The rulings behind every rule here are in DECISIONS §8.2.
 | `assets/js/ingredient-units.js` | the IMPERIAL / METRIC switch, on a recipe with an amount in `oz`, `lb`, `fl oz` or `pint` (`isImperial` in `food-scale.js`) |
 | `_sass/food/_ingredient-switches.scss` | both switches' look and the row they share |
 | `assets/js/food-hints.js`, `assets/js/recipe-hints.js`, `_data/food/ingredient_hints.yml`, `_sass/food/_ingredient-hints.scss` | the ingredient hints (stock, spices, vanilla, pastes), a ship-key box behind a ringed i on an ingredient line |
-| `assets/js/filters.js` | the shopping list's DOM half: the rows, their words, the painting |
+| `assets/js/food-shopping-rows.js` | the shopping list's words and markup, as strings; `shortlists-page.js` draws them (§8.9) |
 
 A tick box is the first child of its `<li>`, and `recipe-scale.js` steps over
 `.ingredient-tick` when it looks for a line's text, so the two work together.
@@ -1389,12 +1389,13 @@ draft twin, which lets a `QQ` yield through), asking `scripts/food_yield.rb`
 rather than copying its rule. `serves_estimate:` is retired (`RETIRED` in
 `tests/test_front_matter.py`).
 
-#### What the index is handed
+#### What the shortlists page is handed
 
-`food/index.html` writes `#recipe-ingredients`, one JSON object per recipe
-that has a row, keyed by `recipe.url`, and `#recipe-aisles` (the `order` list
-only). The page never sees the keyword table, so there is one implementation
-of the aisle rule.
+`_includes/food/recipe-data.html`, on `food/shortlists.html`, writes
+`#recipe-ingredients`, one JSON object per recipe that has an index row,
+keyed by `recipe.url`, and `#recipe-aisles` (the `order` list only). The page
+never sees the keyword table, so there is one implementation of the aisle
+rule. `t` is the recipe's title and `u` its link.
 
 | key | meaning |
 |---|---|
@@ -1404,7 +1405,8 @@ of the aisle rule.
 | `i` | the ingredients: `a` amount as written, `n` name, `s` aisle |
 | `pt`, `f`, `c`, `x` | on an ingredient: fruit parts, fruit, count, pointer (below) |
 
-The word lists reach the panel as attributes on `#shopping-list`:
+The word lists reach the page as attributes on `[data-shortlists]`
+(`_includes/food/shopping-measures.html`):
 `data-whole-measures` (`half_step_measures` and `half_step_counts`, joined),
 `data-quarter-measures`, `data-count-nouns`, `data-container-nouns`. With an
 attribute absent, the rule it feeds does nothing.
@@ -1425,74 +1427,33 @@ Two deliberate differences from the exclusion index: a cross-recipe link
 `other`, where the exclusion index drops it; and an `incidental:` item is
 skipped here and indexed there.
 
-#### The panel and its rows
+#### A row's count
 
-The panel is the last thing on the food index and is shown only in the
-shortlist view (§8.9). It totals the shortlist, in the order recipes were
-shortlisted, not the rows on screen.
+The shopping list is the shortlists page's `#shopping` view (§8.9) and totals
+what the menu buys, list by list in list order.
 
-**Each row says what its number counts.** A `serves:` recipe's box counts
-portions; a `makes:` recipe's (`w`) counts batches, from the same three
-figures the recipe's own page uses, so the two step alike.
+**Each count says what it counts**, after the number (`unitWord` in
+`shortlists-shop.js`), beside a cooked row's stepper and wherever else a
+dish's count is shown:
 
-    [7]   portions of Moules Marinière             serves:, one person at a time
-    [2]   batches of 18 Peanut Butter Cookies      makes: a count; the title names the thing
-    [1]   batch of 24 Guinness … Cake squares      the title does not name it: said after
-    [1]   batch of 3 dozen Homemade Florentines    a dozen stays a dozen
-    [0.5] batch of Ben's Chocolate Ice Cream       makes: a measure, or no count; ½ offered
-    [2]   × 8-inch Beetroot Chocolate Cake         makes: one thing the title names
-    [2]   jars of Peanut Sauce                     makes: one thing that holds it
-    [3]   Rainbow Confetti traybakes               makes: one thing that is it
+    4 portions                    serves:, one person at a time
+    2 batches of 18 cookies       makes: a count above one; the figure never moves
+    1 batch                       makes: a measure, or no count
+    1 turkey                      makes: one named thing
+    2 × 8-inch cakes              one thing whose name opens with its size
 
-`rowWords` in `filters.js` writes them:
-
-- **The figure after "of" is what one batch makes and never moves.** It is
-  shown only for a count above one, and not for a yield that itself counts
-  batches.
-- **The thing made is said once.** Where the title already names it (the
-  yield's last word found in the title, singular against singular) the noun is
-  dropped; a hyphened title word counts by its parts too, so "Sacher-Torte"
-  names a torte. Where it does not, the noun follows the title's own noun,
-  which goes singular if it is a plain plural (`singularHead`), and comes
-  before any " with …" (`thingAfterHead`): "batch of 16 … Brownie squares",
-  "batch of 30 Potato Cake pieces with Smoked Salmon …".
-- **A yield of one named thing is not a batch.** Named by the title, the row
-  is `×` and the title, which is not made plural. Not named, a container
-  (`yields.container_words`, a bowl or a tin, never a cake) goes first with
-  "of", "× 24-cm trifle bowl of Blackberry Syllabub …", and anything else
-  follows the title, plural above one.
-- **An "enough <thing> for" yield follows the name** as written: "batch of
-  Sticky Soy …, enough marinade for 4 portions of fish".
+- **A count steps as the recipe's own page does** (`stepCount` in
+  `food-shopping-rows.js`): a batch box goes ½ (only where `h`), 1, 2, 3 and
+  never 1½.
+- **A recipe with no portion count gets no stepper.** It still contributes
+  its ingredients at ×1.
 - **It needs the noun**, so a `makes:` that opens with a number names the
-  thing (`"16 bars"`, never `"16"`). A bare count has nothing to print and its
-  row is "batch of" the title.
-- **The batch rows come last, under a hairline** on the first of them
-  (`.shopping-list-recipe--first-batch`), drawn only when there are portions
-  rows above. Each group keeps shortlist order.
-- **Food's list has no "set all" box**, unlike the cocktails list: one number
-  cannot mean portions for some rows and batches for others. Each recipe is
-  set by its own box.
-- **A batch box steps ½ (only where `h`), 1, 2, 3 and never 1½.** The input's
-  step is a half where a half is offered, so its spinner lands on 1½;
-  `batchCount` sends that to the next whole batch in the direction of travel.
-  A typed figure is tidied on `change`, never under the cursor.
-- **A recipe with no portion count gets no box**, and its row says which key
-  to add. It still contributes its ingredients at ×1.
-- Every recipe name is a link (`.shopping-list-recipe-link`).
-
-**Trap: do not print the yield beside the recipe name.** A number at each end
-of a short line reads as one expression (`7 Moules Marinière serves 4` reads
-as 28 portions), and the row has to open with a number. The yield lives in the
-input's `title` and `aria-label`.
+  thing (`"16 bars"`, never `"16"`).
 
 **Trap: ask the recipe, not the store, whether it can be scaled.** A stored
 number is a preference; only the blob says whether there is a count to divide
 by (`hasPortions`), and a stored half batch is honoured only while the build
 still offers one.
-
-**Trap: an empty panel under a visible shortlist** means the plugin did not
-run, and the panel says so. Jekyll loads `_plugins/` once at start: restart
-the server (§1).
 
 #### The totals
 
@@ -1603,8 +1564,8 @@ greasing" is extra and stays counted.
 
 `site.show_costs` (`_config_local.yml` alone) puts each ingredient's rate
 (`r`) into `#recipe-ingredients` and the unit table into
-`#food-cost-units`; without that block `filters.js` costs nothing and draws
-no price. DECISIONS §8.2.
+`#food-cost-units`; without that block the shortlists page costs nothing,
+draws no price and has no "show costs". DECISIONS §8.2.
 
 - **Data**: `_data/food/costs.yml`. `prices:` are keyword rows, matched as
   `aisles.yml` is (longest whole-word keyword in the folded name), except
@@ -1899,25 +1860,41 @@ reaching both pages), `tests/test_food_shopping.py` (the data),
 **Food has named shortlists; cocktails keep one list per browser.** Both
 live in `localStorage` in one browser, with no account (DECISIONS §8.3).
 
-#### Food: named lists, a cook list, a shopping list
+#### Food: lists, a menu and its shopping
+
+The job is planning a meal: gather candidates onto lists, rank them, tick
+the ones to cook, and get a menu and a shopping list for exactly those, with
+every decision easy to reverse.
 
 **The store is `HTF.lists`** (`assets/js/shortlists-store.js`), one key,
-`htf-lists-food-v1`. It deletes food's older keys by name on load and never
-touches cocktails'. Its `core` is pure, so `tests/js/shortlists-store.test.js`
-needs no browser. A list has an id (`l<n>`, never reused), a name unique
-regardless of case, its recipes in the order they were added, and its
-shopping ticks. Each recipe has its portions and a `cooking` flag: on the
-list's cook list, or still in the running. A `makes:` recipe stores
-batches, and `HTF.listsView` converts them for the scaler. A recipe is
-known by its address, then by its slug, so a draft that moves or is
-published stays on its lists.
+`htf-lists-food-v2`. **The stored shape is the backup's:**
+
+    {"version":1,"menu":{"name":"…","show_list_names":true},
+     "lists":[{"name":"…","on_menu":true,
+       "recipes":[{"slug":"…","title":"…","portions":8,"cook":true,"crossed_out":true}]}]}
+
+- Order is the order in the file: lists, and recipes within a list.
+- A list is known by its name, unique whatever the case. A recipe is known
+  by its slug, so a draft that is published stays on its lists.
+- `title` is kept only to name a recipe this site lacks.
+- `core` is pure, so `tests/js/shortlists-store.test.js` needs no browser.
+- Shopping ticks, the costs switch and the open list live in a second key,
+  `htf-lists-aside-food-v1`, and are in no backup.
+
+**First load.** The single shortlist of before becomes a list called
+"Shortlist", every recipe ticked to cook, since that list was its own
+shopping list. Named lists left in storage by an earlier version follow, in their
+order. The old keys are removed by name, and only once the new store
+is written. Nothing calls `localStorage.clear()` and no cocktails key is
+read or written: every site on the origin shares the storage.
 
 **A recipe that moves from `serves:` to `makes:` keeps the number that opened
 its `serves:`, as `old_portions: 8`.** Every food page carries those by slug
 in `<meta name="old-portions">`. A number saved, linked or backed up before
 the move is divided by it once, to the nearest whole and never below one;
-`made` on the stored item, and `&made=` in a link, mark one already counted.
-Without the key a turkey saved at 8 portions becomes 8 turkeys.
+`in_batches` on the stored recipe, and `&made=` in an older link, mark one
+already counted. Without the key a turkey saved at 8 portions becomes 8
+turkeys.
 
 `old_portions:` is temporary: **remove it from 1 July 2027**, once every
 device with saved lists has changed one since the recipe moved (a change to
@@ -1928,81 +1905,138 @@ callers, and their tests, together.
 
 **Adding.** Every `.btn-shortlist` (index rows, recipe pages) is
 `shortlist-picker.js`'s:
-- The button reads "+ shortlist" or "✓ 2 lists"; on a recipe page on one
-  list, "✓ <list name>".
-- It opens a picker: one tick box per list, "+ new list", and "all
-  shortlists →".
-- With no lists, one tap makes "Shortlist" holding the recipe.
-- `?into=<id>` is the "adding to" mode: a bar names the list, and each
-  button ticks the recipe on or off it.
+- The button reads "+ shortlist", a tick and the list's name on one list, or
+  a tick and "2 lists" on more.
+- It opens a picker: a tick per list, a "cook" tick beside each list the
+  recipe is on, a box to name a new list (made with this recipe on it) and
+  "all shortlists →".
+- With no lists, the first tap makes "Shortlist" holding the recipe.
+- A recipe added to a list starts unticked.
+- A recipe page behaves the same however it was reached.
 
-The index has a "shortlists" link (`[data-shortlists-link]`) counting lists,
-and no shortlisted view.
+**Two links count lists**, both absent while there are none. The header
+carries a tick and the count after `??`, named "shortlists (n)" for a screen
+reader; `shortlist-picker.js` puts it there on food pages, so the shared
+header's markup is untouched and its row keeps one width and place on every
+page. A recipe page has "see shortlists (n)" beside its pill. The food index
+only browses: no shortlisted view, no shopping list and no link of its own.
 
-**The shortlists page** (`food/shortlists.html`, `shortlists-page.js`) is
-decided by its address:
-- **The overview** shows every list with its cook list. Lists can be
-  arranged here, and nowhere else.
-- **A list's page** (`?list=<id>`) shows its recipes as cards. A card has a
-  "cook" tick box, portions and remove. A tick changes the card in place, so
-  nothing moves. A removed recipe leaves a slot with "undo".
-- **A shared link** shows what it holds and keeps nothing until "keep
-  these".
+**The tick beside a word is drawn, never a glyph.** No site face has a tick,
+so a font's differs by device. `shopping-tick-image` in
+`_sass/shared/_rule.scss` is the one drawing: the shopping list's box, the
+"cook" and "menu" boxes and the picker's (all `shopping-tick`), and the mark
+on the button and in the header (`shopping-tick-mark`).
 
-There are no list colours.
+**The shortlists page** (`food/shortlists.html`, `shortlists-page.js`) has
+the lists on the left, the open list in the middle and the menu card on the
+right; it stacks on a phone. Each part is redrawn whole from the store after
+every change, and focus returns to the control that had it (`data-fk`). The
+words are `HTF.listsView`'s (`shortlists-view.js`), the sums
+`HTF.listsShop`'s (`shortlists-shop.js`).
 
-**On a recipe page opened from a list** (`?list=<id>`, `recipe-lists.js`):
-- a "← <list>" link goes back to the list;
-- the scaler shows and saves that list's portions;
-- the list page's own "cook" box, labelled with the list's name, sits at
-  the end of the scaler's row.
+- **Lists**: made, renamed, deleted after a confirmation in the page, and
+  reordered by dragging the handle or with the arrow keys on it
+  (`drag-reorder.js`). Each has a "menu" tick. A typed name already in use
+  is refused with a message, for a new list and a rename alike; a list that
+  arrives in a batch (bring in, "keep these", the first load) takes "(2)".
+- **A row** has a handle, a "cook" tick and ✕. Ticked, its name wears a
+  highlighter and it shows a stepper, the recipe scaler's, counting portions
+  or batches. Unticked, it says "adds n new things" or "adds nothing new",
+  counted against the menu's shopping list. A tick changes the row in place:
+  nothing moves.
+- **✕ crosses a recipe out in place**, with "put back" and "remove". A
+  crossed-out recipe is off the menu. "remove n crossed out" sits under the
+  list.
+- **"move recipes"** turns the cook boxes into move boxes: tick some, then
+  pick a list or name a new one, and the mode stays on. One recipe can also
+  be dragged by its handle onto a list on the left. A move carries the tick,
+  the portions and the crossing out; where the target already holds the
+  recipe, the target's copy stays.
+- **A recipe this site lacks** is kept, greyed and marked "not on this
+  site". It is off the menu and the shopping list, is counted under the
+  list's name, and survives a backup and a bring-in.
+- Drafts can be listed on a local build.
 
-Opened any other way, a note under the scaler ("in 2 lists") opens the
-picker. **No string builds a possessive from a list name.**
+There are no list colours. **No string builds a possessive from a list
+name, and nothing uses the second person.**
 
-**The shopping list** (`food/shortlists-shopping.html`, `shopping-page.js`)
-is for the cook lists: every list's, one list's at `?list=<id>`, or a shared
-link's.
-- Its words and figures are `HTF.foodShoppingRows`'s. Each line is one tick
-  target: the amount, then the name. Totals that share a unit are added;
-  the rest are joined with " + ", and an amount with no figure reads "some".
-- "2 recipes ▾" ("2 ▾" on a phone) opens which recipes use the line, and
-  from which lists.
-- A line shows one price ("from £x" when partial). The total is rough:
-  whole pounds, tens from £100, thousands commas, then the count of unpriced
-  lines.
+**The highlighter on a cooked row** is one of Helen's drawings
+(`assets/img/food/highlighters/`), put there by `HTF.highlightLines` in
+`decorations.js` after every draw, and again when the column's width, the
+face or the medium changes:
+- one stroke per line of the name, each in a `.highlighted` box with a
+  `.highlighter-slot` keyed `<slug>:<line>`;
+- the shape, how far the stroke runs past each end, its nudge up or down and
+  its tilt all come from the key, so a recipe wears the same stroke after
+  every draw and on every visit;
+- the shape is any drawing but 4 and 7, flipped files included
+  (`HELD_SHAPES`);
+- the stroke's two ends keep their drawn proportions and only the middle
+  stretches: three slices of the one drawing, laid out by
+  `.highlighter-slot.is-held` in `_sass/shared/_base.scss`.
+
+A recipe page's amounts use the same function with no key: shapes 2 to 12
+and their flips, shuffled per load and stretched whole.
+
+**The menu card** shows what is ticked to cook on the lists ticked "menu",
+grouped by list in list order, with a quiet dot between groups. Its name
+can be typed over, and "hide list names" takes the group names off. It
+leads to the shopping list and to "share".
+
+**The shopping list** is the same page at `#shopping`: the menu's dishes
+with their counts, by list, then what they buy, by aisle. List pages carry
+no shopping list.
+- Its words and figures are `HTF.foodShoppingRows`'s (§8.2). Each line is
+  one tick target: the amount, then the name.
+- "2 recipes" opens which recipes use the line, and from which lists.
 - The last group, "check the cupboard", holds the shelf-stable things in
   `_data/food/cupboard.yml` (whole-word `terms`, minus `never`), sorted
   alphabetically. `_data/food/pantry.yml` is a different list, for the
   index.
-- Ticks are kept per scope (each list, and everything). **Any change to a
-  recipe's portions or cook list, from any page, unticks its lines.** The
-  store notes the recipe in `changed`, and the shopping page's
-  `lists.settle()` unticks its line keys in every scope before drawing.
-  Only the shopping page knows which lines are a recipe's.
-- A shared link's ticks last the visit.
+- **A change to how much of a recipe is cooked, from any page, unticks its
+  lines** (`settleTicks`): the ticks are kept beside what the menu bought
+  when they were made.
 
-**Links and backup** (`HTF.listsShare`, `shortlists-share.js`).
-- A link is the address of the page it was copied from, plus
-  `?shortlist=slug,…&portions=…&cook=0,1&made=0,1&list=Name`. Reading also
-  accepts the older `&cooking=`.
-- "share or back up" on the overview copies every list as a block, one
-  "Name: link" line per list. "show links" shows the block where there is
-  no clipboard.
-- "bring in" pastes a link or a block and shows what would be kept. When no
-  incoming name clashes, the preview says once "all new, added at the end".
-  A clashing list can be renamed, merged into the list it clashes with (that
-  list's portions win) or skipped.
-- On the shopping page, "keep these" opens the shortlists page with
-  `&keep=1`, which asks at once.
-- **A link from before the shortlists page** (`food/?shortlist=…`) opens the
-  shopping list with every recipe it names on the cook list.
-  `?shortlist=1` opens every cook list's.
+**Costs** show only where the build has them (`site.show_costs`, a local
+build) and only after "show costs", which is off until pressed. A row and a
+dish on the menu then quote one portion, one batch or one named thing as
+written ("£1.80 a portion", "£29.62 a turkey"), from the recipe page's own
+`recipeCost` and `costOf` (§8.2), and the figure does not move with the box.
+The card has no total. The shopping list keeps its own.
+
+**A shared menu.** "share" copies a link to `food/menu.html`
+(`menu-page.js`): `?menu=<name>&names=1` or `0`, then one
+`&course=<list name>:slug,slug` per group, in order (`HTF.listsShare`,
+`shortlists-share.js`). It carries no portions. The page draws the card,
+reads no storage and saves nothing; a dish this site lacks is named from its
+slug and links nowhere.
+
+**A link from before this page**, `?shortlist=slug,slug` with or without the
+`&portions=`, `&cook=`, `&made=` and `&list=` an earlier version wrote, opens on the
+shortlists page as "a shared shortlist (n)" and is kept only on "keep
+these". `food/?shortlist=…` forwards there, and `?shortlist=1` opens the
+lists.
+
+**"back up or bring in"**, at the foot of the page, is one text box.
+- "copy backup" fills it with the store as it is.
+- "add to what's here" puts the incoming lists at the end; a name already in
+  use becomes "name (2)".
+- "replace what's here" asks first, with the count it removes, and takes the
+  menu's name and its toggle from the backup.
+- Text that is not a backup changes nothing, and the page says what is
+  wrong with it.
+
+**On paper** the open list, the menu card and the shopping list print; the
+lists on the left, the handles, ✕, the small actions and the backup box do
+not. A cooked row prints its count without its steps.
 
 Tests: `tests/js/shortlists-store.test.js`, `shortlists-view.test.js`,
-`shortlists-share.test.js` and `food-shopping-rows.test.js`;
-`tests/test_shortlists.py` holds the slugs unique, the key in one place,
-the old keys removed by name, and the pages' labels and wiring.
+`shortlists-share.test.js`, `food-shopping-rows.test.js` and
+`drag-reorder.test.js`; `tests/test_shortlists.py` holds the keys, the old
+keys removed by name, the pages' labels and wiring, and the look (one
+title, the site's own components, pink quiet actions, the one tick box, the
+drawn tick, the highlighter's shapes); `tests/test_browser_smoke.py` opens
+the page, a shared menu, and a cooked row's highlighter.
 
 #### Cocktails: one list, a view on the index
 
@@ -5286,20 +5320,22 @@ while the print button still is.
 
 #### The shortlist pair: `_includes/page-actions.html`
 
-`.page-actions`: on a drink page a button that changes this page and a link
-to another, deliberately not drawn alike; on a recipe page the button alone.
+`.page-actions`: a button that changes this page and a link to another,
+deliberately not drawn alike.
 
 - **`.btn-shortlist`** is a pill, the index's `.btn-shortlist-only` shape,
   bordered in `$color-border` on `$color-surface`; hover and on take the
   border to `currentColor`, so the site's own state colours drive it. On
-  food it is `shortlist-picker.js`'s: "+ shortlist", "✓ <list name>" on one
-  list, "✓ 2 lists" on more, and it opens the picker (§8.9).
-- **`.btn-see-shortlist`**, cocktails only, is a plain quiet-caps link in
-  the same face as print and pdf: "see shortlist (N)", word first, no arrow.
-  It links to the index with `?shortlist=1#results` (§8.9). N is the
-  store's count (`data-shortlist-total`, from `HTF.shortlist.count()`), not
-  the page's. **It stays hidden while N is 0**; `paintCounts()` in
-  `shortlist.js` decides on every change.
+  food it is `shortlist-picker.js`'s: "+ shortlist", a drawn tick and the
+  list's name on one list, a tick and "2 lists" on more, and it opens the
+  picker (§8.9).
+- **`.btn-see-shortlist`** is a plain quiet-caps link in the same face as
+  print and pdf, word first, no arrow, **hidden while N is 0**. On a drink
+  page it reads "see shortlist (N)" and links to the index with
+  `?shortlist=1#results`; N is the store's count (`data-shortlist-total`,
+  from `HTF.shortlist.count()`), and `paintCounts()` in `shortlist.js`
+  decides on every change. On a recipe page it reads "see shortlists (N)",
+  counts lists and links to the shortlists page (§8.9).
 - Both ship `hidden` and a script reveals them: a control that silently
   fails is worse than no control.
 
