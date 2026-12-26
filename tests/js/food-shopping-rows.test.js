@@ -425,6 +425,37 @@ test('− and + step a portion or a batch, down to a half batch only where one i
   assert.strictEqual(r.stepCount('/food/recipes/a/', 99, 1), 99, '99 is the ceiling');
 });
 
+// Feeds 6 with one onion, so it offers 3, 6, 9 and 12: at 7 the onion would
+// be 1.17 of one. The per-person mussels are whole people's worth at any count.
+function sixWithOneOnion() {
+  return rowsModule.create({
+    recipes: { '/r/': { p: 6, y: '6', k: 'serves', i: [
+      { a: '300 g', n: 'plain flour', s: 'cupboard' },
+      { a: '1', n: 'onion', s: 'produce' },
+      { a: '250 g per person', n: 'mussels', s: 'produce' }] } },
+    titles: {}, escape: esc, buildOptions: { aisles: AISLES }
+  });
+}
+
+test('#1617: − and + skip to the next count of people the recipe offers', () => {
+  const r = sixWithOneOnion();
+  assert.strictEqual(r.stepCount('/r/', 6, 1), 9);
+  assert.strictEqual(r.stepCount('/r/', 9, 1), 12);
+  assert.strictEqual(r.stepCount('/r/', 6, -1), 3);
+  assert.strictEqual(r.stepCount('/r/', 3, -1), 3, 'nothing below three fits: the same number back');
+});
+
+test('#1617: a stored count of people is read as the nearest one the recipe offers', () => {
+  const r = sixWithOneOnion();
+  assert.strictEqual(r.count('/r/', 7), 6);
+  assert.strictEqual(r.count('/r/', 8), 9);
+  assert.strictEqual(r.count('/r/', 6), 6, 'the recipe\'s own count always fits');
+  const n = r.count('/r/', 8);
+  const said = text(r.aislesHtml(r.build(r.entries('/r/', r.scale('/r/', n))), ticks([])));
+  assert.match(said, /450 g plain flour/, said);
+  assert.match(said, /1½ onions/, said);
+});
+
 test('with no cost units nothing is costed or totalled', () => {
   assert.strictEqual(rows().total([{ label: 'x', cost: { min: 1, max: 1 } }]), null);
 });

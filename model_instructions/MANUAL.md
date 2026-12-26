@@ -1522,9 +1522,9 @@ recipe's scale: portions wanted over portions made, or the batch count.
   tablespoons and the teaspoons over (`1 tbsp + 1 tsp`), or teaspoons under
   one tablespoon. A spoon with its fullness (`heaped tsp`) keeps its spoon.
 - **Ranges, approximations, brackets.** Both ends of `30–50 g` scale. `~`,
-  `about` and `approx` open an approximate amount (`parseAmount`): the list
-  prints `~`, and a scaled amount on the recipe page says `about`, whichever
-  the recipe wrote. A bracket of a measure and words (`(about 25 g
+  `about` and `approx` open an approximate amount (`parseAmount`), and both
+  the list and a scaled amount on the recipe page say `about`, whichever the
+  recipe wrote. A bracket of a measure and words (`(about 25 g
   unpeeled)`) rounds as the measure and keeps its words. A
   bracket that restates the quantity scales with it (`1 tbsp (6 g)`). On a
   count, the written count says what the bracket is. One thing's bracket is
@@ -1737,7 +1737,10 @@ says nothing when there is nowhere to go. So a recipe for six with one onion
 steps 3, 6, 9, 12, and most recipes for two or four offer every count. Grams
 and millilitres round to the half gram, so they never refuse; nor do a by-eye
 measure, which steps for itself, an amount with no count, a per-person rate,
-a length or an imperial measure.
+a length or an imperial measure. A recipe's count on the shortlists page
+(§8.9) holds to the same rule, asked of the same amounts (`portionMode` in
+`food-shopping-rows.js`): − and + skip to the next count the recipe offers,
+and a number stored, linked or backed up is read as the nearest.
 
 **A second amount in a line's words** (`scaleSecondAmounts`) moves with the
 first: a spoon, weight or volume straight after "or", "plus", "mixed with"
@@ -1839,7 +1842,8 @@ then, so it follows the scaler and the metric switch.
   coriander, fennel or fenugreek, so theirs is the seed's weight per tsp:
   near enough for weighing seeds to grind, and Helen kept it. Ginger adds the
   classic fresh figure, 1 tbsp grated per ¼ tsp ground; nutmeg adds how much
-  of a nutmeg (one grates to about 2½ tsp). Paprika and blends get none.
+  of a nutmeg (one grates to about 2½ tsp). Paprika, blends and whole dried
+  ginger pieces get none.
 - **Whole spices** (#1528): seeds by the spoon get their weight and the
   ground spoonfuls they grind to, "About 2.1 g, or 1 tsp ground cumin"; a
   counted nutmeg gets its weight (4.5 g each, the Indian Institute of Spices

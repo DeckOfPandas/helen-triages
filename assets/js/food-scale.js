@@ -109,7 +109,7 @@
     return new RegExp('(^|[^a-z])(' + words + ')(?:e?s)?(?![a-z])', 'i');
   }
 
-  /* A numbered amount in a stepped measure: "1 handful", "~2 handfuls",
+  /* A numbered amount in a stepped measure: "1 handful", "about 2 handfuls",
      "1–2 pinches", "1 large handful each". The number is stepped, and the
      measure word, wherever it sits in the unit, takes the plural of the
      number it ends up beside. Null when the unit holds no such measure. */
@@ -124,7 +124,7 @@
       return before + unitLabel(measure.toLowerCase(), hi);
     });
     var number = hi > lo ? numberText(lo) + '–' + numberText(hi) : numberText(lo);
-    return { text: (parsed.approx ? '~' : '') + number + ' ' + unit, scaled: true };
+    return { text: (parsed.approx ? 'about ' : '') + number + ' ' + unit, scaled: true };
   }
 
   /* The same measure written with no number: "a handful of fresh parsley".
@@ -224,22 +224,6 @@
     if (factor !== 1 && shownHi > 1 && isCount(unit)) paren.total = true;
   }
 
-  /**
-   * @param {string} amount - as the recipe wrote it: "200 g", "30–50 g", "2 large"
-   * @param {number} factor - portions wanted over portions the recipe makes
-   * @param {{halfStep?: string[], quarterStep?: string[], metric?: boolean}}
-   *        [options] - the `half_step_measures` and `quarter_step_measures` of
-   *        scaling.yml; `metric` prints imperial measures in metric
-   * @returns {{text: string, scaled: boolean}} an amount with no count in it
-   *        comes back as written with `scaled: false`
-   */
-  function scaleAmount(amount, factor, options) {
-    var result = scaleWritten(amount, factor, options);
-    // An approximate amount is written "about" on a recipe page (DECISIONS §8.2).
-    if (result.scaled) result.text = result.text.replace(/^~/, 'about ');
-    return result;
-  }
-
   /* A scaled spoon in spoons a drawer holds (DECISIONS §8.2): teaspoons that
      make whole tablespoons say so ("6 tsp" is "2 tbsp"), and a tablespoon
      figure that is neither whole nor a half is whole tablespoons and the
@@ -259,12 +243,21 @@
     if (total.unit !== 'tbsp' || (halves(total.lo) && halves(total.hi))) return null;
     if (total.lo !== total.hi || total.lo < 1) return as('tsp', 3);
     var whole = Math.floor(total.lo + 1e-9);
-    return (total.approx ? '~' : '') + whole + ' tbsp + ' +
+    return (total.approx ? 'about ' : '') + whole + ' tbsp + ' +
       numberText((total.lo - whole) * 3) + ' tsp' +
       (total.paren ? ' ' + parenText(total.paren) : '');
   }
 
-  function scaleWritten(amount, factor, options) {
+  /**
+   * @param {string} amount - as the recipe wrote it: "200 g", "30–50 g", "2 large"
+   * @param {number} factor - portions wanted over portions the recipe makes
+   * @param {{halfStep?: string[], quarterStep?: string[], metric?: boolean}}
+   *        [options] - the `half_step_measures` and `quarter_step_measures` of
+   *        scaling.yml; `metric` prints imperial measures in metric
+   * @returns {{text: string, scaled: boolean}} an amount with no count in it
+   *        comes back as written with `scaled: false`
+   */
+  function scaleAmount(amount, factor, options) {
     var written = String(amount === undefined || amount === null ? '' : amount);
     if (!(factor > 0)) return { text: written, scaled: false };
 
@@ -273,8 +266,8 @@
     var plus = /^(.+?)\s+plus\s+(.+)$/i.exec(written);
     if (plus && parseAmount(plus[1]) && parseAmount(plus[2])) {
       return {
-        text: scaleWritten(plus[1], factor, options).text + ' plus ' +
-          scaleWritten(plus[2], factor, options).text,
+        text: scaleAmount(plus[1], factor, options).text + ' plus ' +
+          scaleAmount(plus[2], factor, options).text,
         scaled: true
       };
     }

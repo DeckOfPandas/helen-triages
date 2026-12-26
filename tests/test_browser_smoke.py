@@ -539,6 +539,46 @@ def test_no_count_of_people_shows_an_amount_nobody_measures(chromium, visit, pro
     assert moved, "no press of minus or plus moved any box: the scaler did nothing"
 
 
+def test_a_shortlisted_recipe_steps_through_the_counts_the_recipe_page_offers(
+        chromium, visit, prod_site):
+    """#1617. A cooked row on the shortlists page holds to the recipe page's
+    rule: one press of + lands where the recipe page's plus does, and minus
+    comes back the same way."""
+    index = INDEXES["food"]
+    people = 6
+    skipping = []
+    for url, serves in _serves_recipe_pages(prod_site):
+        if serves != people or skipping:
+            continue
+        v = visit(url)
+        v.page.wait_for_load_state("networkidle")
+        _settle(v.page)
+        v.page.locator(".recipe-scale-plus").click()
+        after = int(v.page.locator(".recipe-scale-portions").input_value())
+        if after != people + 1:
+            skipping.append((url, after))
+    assert skipping, "no recipe for six skips a count: nothing was tested"
+    url, after = skipping[0]
+
+    v = visit(index["url"])
+    v.wait_for_script(index["canary"])
+    slug = url.rstrip("/").split("/")[-1]
+    v.page.goto(v.page.url.split("?")[0] + "?shortlist=" + slug)
+    v.page.wait_for_url("**/food/shortlists/**")
+    v.page.wait_for_selector("[data-act=keep-shared]")
+    v.page.click("[data-act=keep-shared]")
+    _settle(v.page)
+    v.page.locator("input[data-chg=cook]").first.set_checked(True)
+    _settle(v.page)
+    count = v.page.locator(".shortlists-step-n").first
+    assert count.inner_text() == str(people)
+    v.page.locator("[data-act=more]").first.click()
+    assert count.inner_text() == str(after), f"{url}: the row's count, one step up"
+    v.page.locator("[data-act=less]").first.click()
+    assert count.inner_text() == str(people), f"{url}: the row's count, one step back"
+    assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
+
+
 # --- The IMPERIAL / METRIC switch (MANUAL §8.2) ------------------------------
 
 AMOUNTS = """() => [...document.querySelectorAll('.ingredient-amount-number')]

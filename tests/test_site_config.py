@@ -448,12 +448,15 @@ def test_the_food_shopping_scripts_load_in_dependency_order(page, wiring):
     """Each script reads the one before it as it parses.
 
     The shopping list (#801) is a chain: the amount parser (shopping-list.js),
-    the food arithmetic (food-shopping-list.js), the rows' words and markup
-    (food-shopping-rows.js) and the page's wiring. A script loaded before the
-    one it reads throws as it parses and kills the page's whole startup.
+    the food arithmetic (food-shopping-list.js), the scaler that says which
+    counts of people a recipe offers (food-scale.js, #1617), the rows' words
+    and markup (food-shopping-rows.js) and the page's wiring. A script loaded
+    before the one it reads throws as it parses and kills the page's whole
+    startup.
     """
     html = read(*page)
-    order = ["shopping-list.js", "food-shopping-list.js", "food-shopping-rows.js", wiring]
+    order = ["shopping-list.js", "food-shopping-list.js", "food-scale.js",
+             "food-shopping-rows.js", wiring]
     found = {}
     for name in order:
         # `shopping-list\.js` would also match `food-shopping-list.js`; the

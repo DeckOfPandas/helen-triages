@@ -1925,7 +1925,7 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   measure never refuses, and the list's totals stay in whole grams.
 - **2026-12-26, #1617 — how a scaled line reads.** Helen ticked each: "about"
   is read as "approx" is, and *"approximate amounts should always be written
-  as 'about'"*; halves and quarters of an ounce print as fractions; scaled
+  as 'about'"*, on the shopping list too, where it printed `~`; halves and quarters of an ounce print as fractions; scaled
   teaspoons that make whole tablespoons say so; eighths stay as they are; bay
   leaf, carcass and rind take a plural and a "-cm piece" stays one piece; a
   bracket's grams print whole, one decimal under 10 g; and a measured amount
@@ -1935,7 +1935,7 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   never a third.
 - **2026-11-06, #1474 — the shopping list reads "approx" like `~`, and a
   bracketed aside or a "per …" rate is not pluralised.** Helen chose all three
-  fixes she was offered: "approx 8 oz" totals as ~227 g; "2 oz (or 2 tbsp)"
+  fixes she was offered: "approx 8 oz" totals as about 227 g; "2 oz (or 2 tbsp)"
   prints as written. `UNIT_TAIL` in `assets/js/shopping-list.js`.
 - **2026-11-11, #1481 — a per-person amount becomes the total for the people
   chosen, "per person" dropped.** "250 g per person" for four is 1 kg on the
