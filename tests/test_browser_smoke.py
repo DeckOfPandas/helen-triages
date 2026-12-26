@@ -784,3 +784,84 @@ def test_a_title_that_only_just_fits_wears_its_rule_under_one_line(chromium, vis
         f"{url}: \"{words}\" should split into \"{earlier}\" and \"{last}\" at the width "
         f"chosen, and split into \"{got['earlier']}\" and \"{got['last']}\"")
     assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
+
+
+COOKED_STROKES = """() => [...document.querySelectorAll('.shortlists-row.is-cook .highlighter-slot')].map(s => ({
+  key: s.getAttribute('data-highlighter-key'),
+  shape: s.getAttribute('data-highlighter-shape'),
+  slices: s.querySelectorAll('svg').length,
+  sits: ['left', 'right', 'nudge', 'tilt'].map(n => s.style.getPropertyValue('--highlighter-' + n)).join(' '),
+}))"""
+
+NAME_HEIGHT = """() => document.querySelector('.shortlists-row .shortlists-row-title').getBoundingClientRect().height"""
+
+NARROWED = """() => {
+  const name = document.querySelector('.shortlists-row.is-cook .shortlists-row-title > span');
+  name.closest('.shortlists-row-main').style.maxWidth = '9em';
+  HTF.highlightLines(name, name.closest('.shortlists-row').getAttribute('data-slug'));
+  const boxes = [...name.querySelectorAll('.highlighted')];
+  return {
+    tops: new Set(boxes.map(b => Math.round(b.getBoundingClientRect().top))).size,
+    boxes: boxes.length,
+    slots: boxes.map(b => b.querySelectorAll('.highlighter-slot').length),
+    text: name.textContent.replace(/\\s+/g, ' ').trim(),
+    was: name.getAttribute('data-highlight-text'),
+  };
+}"""
+
+
+def test_a_cooked_row_wears_a_held_stroke_on_each_line_and_moves_nothing(chromium, visit, prod_site):
+    """Ticking "cook" draws a highlighter behind the name (#1603): three slices
+    a line, the same stroke after every draw, and the name's box unmoved. The
+    shopping view then draws what that one recipe buys."""
+    v = visit(_first_page(prod_site, "food"))
+    _settle(v.page)
+    v.page.click(".page-actions .btn-shortlist")
+    v.page.goto(v.page.url.split("/food/")[0] + "/food/shortlists/", wait_until="load")
+    _settle(v.page)
+    opener = v.page.locator("[data-act=open]")
+    if opener.count():
+        opener.first.click()
+    before = v.page.evaluate(NAME_HEIGHT)
+    v.page.check(".shortlists-row .shortlists-tick input")
+    v.page.wait_for_selector(".shortlists-row.is-cook .highlighter-slot svg")
+    after = v.page.evaluate(NAME_HEIGHT)
+    assert abs(after - before) < 0.6, (
+        f"ticking \"cook\" changed the height of the row's name from {before}px to {after}px: "
+        "the highlighter must sit behind the letters and move nothing")
+
+    strokes = v.page.evaluate(COOKED_STROKES)
+    assert strokes, "a row ticked to cook has no .highlighter-slot: shortlists-page.js must call HTF.highlightLines"
+    for s in strokes:
+        assert s["slices"] == 3, (
+            f"the stroke {s['key']} is drawn in {s['slices']} piece(s): a keyed slot holds its two "
+            "ends and stretches only the middle, so it is three")
+        assert s["shape"] and not re.fullmatch(r"highlighter-(4|7)(-flip)?", s["shape"]), (
+            f"the stroke {s['key']} wears {s['shape']}: 4 and 7 thin to a waist when stretched and are left out")
+
+    v.page.reload(wait_until="load")
+    _settle(v.page)
+    if v.page.locator("[data-act=open]").count():
+        v.page.locator("[data-act=open]").first.click()
+    v.page.wait_for_selector(".shortlists-row.is-cook .highlighter-slot svg")
+    again = v.page.evaluate(COOKED_STROKES)
+    assert again == strokes, (
+        "a row's stroke changed when the page was loaded again: its shape and how it sits come "
+        f"from the recipe's slug alone. Before: {strokes}. After: {again}")
+
+    narrow = v.page.evaluate(NARROWED)
+    assert narrow["tops"] > 1, f"the name did not wrap at 9em, so this test measures no second line: {narrow}"
+    assert narrow["boxes"] == narrow["tops"] and set(narrow["slots"]) == {1}, (
+        f"a wrapped name must wear one stroke per line: {narrow['tops']} lines, {narrow['boxes']} "
+        f"boxes, slots per box {narrow['slots']}")
+    assert narrow["text"] == narrow["was"], (
+        f"splitting the name into lines changed its words: \"{narrow['was']}\" became \"{narrow['text']}\"")
+
+    v.page.click('.shortlists-menu a[href="#shopping"]')
+    v.page.wait_for_function("() => location.hash === '#shopping'")
+    _settle(v.page)
+    lines = v.page.locator(".shopping-list-row").count()
+    assert lines, (
+        "the shopping view, opened from the menu card with one recipe ticked to cook, lists no "
+        "line: the view did not draw. Errors seen: " + ("; ".join(v.errors) or "none"))
+    assert not v.errors, "/food/shortlists/: " + "\n  ".join(v.errors)

@@ -429,7 +429,8 @@
       '<ol class="shortlists-rows">' + shared.recipes.map(function (r) {
         var known = site.known(r.slug);
         var n = known ? site.count(r.slug, r.portions) : 0;
-        return '<li class="shortlists-row' + (known ? ' is-cook' : ' is-missing') + '"><div class="shortlists-row-main">' +
+        return '<li data-slug="' + esc(r.slug) + '" class="shortlists-row' + (known ? ' is-cook' : ' is-missing') +
+          '"><div class="shortlists-row-main">' +
           (known ? '<a class="shortlists-row-title" href="' + esc(site.href(r.slug)) + '"><span>' + esc(site.title(r.slug)) + '</span></a>'
             : '<span class="shortlists-row-title"><span>' + esc(V.nameOf(r)) + '</span></span>') +
           '<div class="shortlists-row-sub">' + fact(known ? (n === 0.5 ? '½' : n) + ' ' + site.unitWord(r.slug, n) : 'not on this site') +
@@ -460,6 +461,7 @@
       if (again) again.focus({ preventScroll: true });
     }
     markTitle();
+    markCooked();
     if (HTF.tagShapes) HTF.tagShapes();
   }
 
@@ -468,6 +470,17 @@
   function markTitle() {
     var title = root.querySelector('[data-title]');
     if (title && HTF.lastLineRule && !root.hidden) HTF.lastLineRule.mark(title);
+  }
+
+  // A cooked row's name wears a drawn highlighter stroke on each line, keyed
+  // by its recipe so the stroke is the same after every draw. decorations.js
+  // loads after this file, and a line is only known once it is measured.
+  function markCooked() {
+    if (!HTF.highlightLines || root.hidden) return;
+    Array.prototype.forEach.call(root.querySelectorAll('.shortlists-row.is-cook'), function (row) {
+      var name = row.querySelector('.shortlists-row-title > span');
+      if (name) HTF.highlightLines(name, row.getAttribute('data-slug'));
+    });
   }
 
   // --- changes ---------------------------------------------------------------
@@ -781,9 +794,24 @@
   if (!shared) lists.fillTitles(site.title);
   render();
   root.hidden = false;
-  // Both loaded after this file: the title's rule, and the chips' tape.
-  document.addEventListener('DOMContentLoaded', function () {
+  // All loaded after this file: the title's rule, the highlighter and the
+  // chips' tape. A line of a name moves with the column's width, with the
+  // face and on paper, so the strokes are measured again at each.
+  function markDrawn() {
     markTitle();
+    markCooked();
     if (HTF.tagShapes) HTF.tagShapes();
+  }
+  document.addEventListener('DOMContentLoaded', markDrawn);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(markCooked);
+  var wide = window.innerWidth;
+  var resized = null;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === wide) return;
+    wide = window.innerWidth;
+    clearTimeout(resized);
+    resized = setTimeout(markCooked, 120);
   });
+  window.addEventListener('beforeprint', markCooked);
+  window.addEventListener('afterprint', markCooked);
 })();

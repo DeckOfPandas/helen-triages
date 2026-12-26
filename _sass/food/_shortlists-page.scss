@@ -352,15 +352,13 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 
 a.shortlists-row-title:hover { color: $color-star-root; }
 
-// Ticked to cook: the highlighter's yellow behind each line of the name, as
-// a wash, and nothing moves.
-.shortlists-row.is-cook .shortlists-row-title span {
-  padding: 0 $space-xs;
-  margin: 0 (-$space-xs);
-  border-radius: $radius-sm;
-  background: $color-blazing-banana;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+// Ticked to cook: a drawn highlighter stroke behind each line of the name
+// (decorations.js fills the slots), and nothing moves. Each line is its own
+// stacking context, so its stroke sits over the row's ground and under its
+// letters; a word too long for the column still wraps inside its box.
+.shortlists-row-title .highlighted {
+  isolation: isolate;
+  max-width: 100%;
 }
 
 // Crossed out, as a ticked shopping line is.
