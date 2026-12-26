@@ -2040,7 +2040,8 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   drawn one, so it is the same on every device (2026-12-26, as relayed). Seen
   built, the mark was right but read too large beside the door's word, so the
   tick keeps the height of `??` and the count drops to the height of that
-  word's capitals, on its line (2026-12-26, as relayed).
+  word's capitals, on its line (2026-12-26, as relayed). Shown the tick at
+  that smaller size beside it, she kept the tall one: *"I prefer header A"*.
 - **2026-12-25, #1603 — the "cook" and "menu" boxes are the shopping list's
   own box, ticking pink, and every quiet action in the feature is the link's
   pink.** Helen: *"Tick boxes pink please."* Of the menu card's pink links,
