@@ -8,7 +8,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 
 const {
-  stockHint, spiceHint, wholeSpiceHint, pasteHint, vanillaHint
+  stockHint, spiceHint, wholeSpiceHint, pasteHint, vanillaHint, hintFor, statesItsOwn
 } = require('../../assets/js/food-hints.js');
 
 const DATA = {
@@ -235,4 +235,33 @@ test('spice: a whole spice, a fresh one, two spices or no spoon gets none', () =
   assert.strictEqual(spice('1 tsp', 'ground cumin and ground cinnamon'), null);
   assert.strictEqual(spice('a pinch', 'ground cinnamon'), null);
   assert.strictEqual(spice('1 tsp', 'paprika'), null);
+});
+
+function lineTitle(amount, item, note) {
+  const h = hintFor(amount, item, note, DATA);
+  return h && h.title;
+}
+
+test('a spice or paste line that states its own "or" gets no hint (#1617)', () => {
+  assert.strictEqual(lineTitle('1¼ tsp', 'whole cumin seeds', ''),
+    'About 2.6 g, or 1¼ tsp ground cumin.');
+  assert.strictEqual(lineTitle('1¼ tsp', 'whole cumin seeds', 'or 1 tsp ground cumin'), null);
+  assert.strictEqual(lineTitle('½', 'whole nutmeg',
+    '12–15 passes across a microplane grater, or 1 tsp ground nutmeg'), null);
+  assert.strictEqual(lineTitle('2 cm', 'piece ginger, peeled and chopped', 'or 4 tsp paste from a jar'), null);
+  assert.strictEqual(lineTitle('1 tsp', 'ground cinnamon (or 2.6 g cinnamon stick, ground)', ''), null);
+  assert.strictEqual(lineTitle('1 tsp', 'ground cinnamon', 'or about 3 g'), null);
+});
+
+test('an "or" with no amount after it states nothing, so the hint stays', () => {
+  assert.strictEqual(lineTitle('1 tsp', 'ground cinnamon', 'or leave it out'), 'About 2.6 g.');
+  assert.strictEqual(lineTitle('2 cm', 'piece ginger, grated or chopped', ''), 'Or 2 tsp ginger paste.');
+  assert.strictEqual(statesItsOwn('black peppercorns', 'for the mill'), false);
+  assert.strictEqual(statesItsOwn('whole cumin seeds', 'or 1 tsp ground cumin'), true);
+});
+
+test('stock and vanilla keep their hint beside an "or" with an amount', () => {
+  assert.ok(lineTitle('200 ml', 'vegetable or chicken stock (or 325 ml if not using wine)', ''));
+  assert.strictEqual(lineTitle('1', 'vanilla pod, seeds scraped out, or 1 tsp vanilla paste', ''),
+    'Or 1 tsp vanilla extract.');
 });

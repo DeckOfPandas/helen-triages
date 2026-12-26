@@ -8,7 +8,8 @@
 //   pasteHint       fresh root, cloves or stalks: the paste, and back
 // Each takes the amount AS SHOWN (scaled, or in metric) and the item's text,
 // and returns { title, rows, lines } or null: rows are { amount, what } pairs,
-// lines are sentences. Loaded as a plain <script> attaching
+// lines are sentences. hintFor picks the one a line gets, given its note
+// too. Loaded as a plain <script> attaching
 // to window.HTF, and via require() for tests/js/food-hints.test.js.
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) {
@@ -313,8 +314,27 @@
     };
   }
 
+  /* A spice or paste line that states its own alternative, "or 4 tsp ground
+     coriander" in its item or its note, gets no hint: the cook's figure wins
+     over the table's (DECISIONS §8.2). Stock is no conversion of the line, and
+     vanilla already gives only the forms the line does not name. */
+  var OWN_OR = /\bor\s+(?:about\s+)?[\d½¼¾⅓⅔⅛]/i;
+
+  function statesItsOwn(item, note) {
+    return OWN_OR.test(String(item || '')) || OWN_OR.test(String(note || ''));
+  }
+
+  function hintFor(amount, item, note, data) {
+    var own = statesItsOwn(item, note);
+    return stockHint(amount, item, data) ||
+      (own ? null : spiceHint(amount, item, data) || wholeSpiceHint(amount, item, data)) ||
+      vanillaHint(amount, item, data) ||
+      (own ? null : pasteHint(amount, item, data));
+  }
+
   return {
     stockHint: stockHint, spiceHint: spiceHint, wholeSpiceHint: wholeSpiceHint,
-    pasteHint: pasteHint, vanillaHint: vanillaHint, volume: volume
+    pasteHint: pasteHint, vanillaHint: vanillaHint, volume: volume,
+    statesItsOwn: statesItsOwn, hintFor: hintFor
   };
 });

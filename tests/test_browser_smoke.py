@@ -644,6 +644,30 @@ def test_a_stock_hint_opens_and_follows_the_scaler(chromium, visit, prod_site, w
     assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
 
 
+OWN_OR_NOTE = re.compile(r'annotation-mark" aria-hidden="true"></span>or [\d½¼¾][^<]* ground ')
+
+def _recipe_with_a_spice_line_stating_its_own_or(prod_site):
+    """A published recipe with a note like "or 4 tsp ground coriander"."""
+    for path in sorted(prod_site.glob("food/recipes/*/index.html")):
+        if OWN_OR_NOTE.search(path.read_text(encoding="utf-8")):
+            return "/" + str(path.parent.relative_to(prod_site)) + "/"
+    raise AssertionError("no recipe with a spice line stating its own 'or' built")
+
+
+def test_a_spice_line_that_states_its_own_or_has_no_hint(chromium, visit, prod_site):
+    """Helen (#1617): "keep the 'or' and show no hint on a line that states
+    its own". The note is read off the page, so only a browser sees it."""
+    url = _recipe_with_a_spice_line_stating_its_own_or(prod_site)
+    v = visit(url)
+    v.page.wait_for_load_state("networkidle")
+    _settle(v.page)
+    note = v.page.locator(".ingredient-annotation", has_text=re.compile(r"\bor [\d½¼¾].* ground "))
+    rows = v.page.locator("li.ingredient", has=note)
+    assert rows.count(), f"{url}: no line with its own 'or'"
+    assert rows.locator(".ingredient-hint-open").count() == 0, f"{url}: a hint beside the line's own 'or'"
+    assert not v.errors, f"{url}: " + "\n  ".join(v.errors)
+
+
 @pytest.mark.parametrize("width", sorted(VIEWPORTS))
 def test_doneness_pressed_in_a_section_changes_the_page_and_keeps_its_place(chromium, visit, prod_site, width):
     """The doneness buttons are drawn again under each group heading whose rows

@@ -71,14 +71,13 @@
     return copy.textContent.replace(/\s+/g, ' ').trim();
   }
 
+  function noteOf(row) {
+    var note = row.querySelector('.ingredient-annotation');
+    return note ? note.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+
   function hintFor(row) {
-    var amount = amountOf(row);
-    var item = itemOf(row);
-    return HTF.foodHints.stockHint(amount, item, data) ||
-      HTF.foodHints.spiceHint(amount, item, data) ||
-      HTF.foodHints.wholeSpiceHint(amount, item, data) ||
-      HTF.foodHints.vanillaHint(amount, item, data) ||
-      HTF.foodHints.pasteHint(amount, item, data);
+    return HTF.foodHints.hintFor(amountOf(row), itemOf(row), noteOf(row), data);
   }
 
   function fill(row, hint) {
