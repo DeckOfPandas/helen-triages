@@ -729,7 +729,8 @@ fruit_prices:
   raspberries:    { gbp_min: 0.05, gbp_max: 0.10, basis: "GBP 2-3 / 150 g punnet of about 30-40 berries", confidence: medium }
   cucumber:       { gbp_min: 0.03, gbp_max: 0.05, basis: "per wheel: GBP 0.60-0.90 a cucumber, about 20 wheels", confidence: low }
   pineapple:      { gbp_min: 0.03, gbp_max: 0.05, basis: "per cube: GBP 1.00-1.50 a pineapple, about 30-40 cubes", confidence: low }
-  # Estimates (#1302): the slice is the `orange` row divided by eight.
+  # Estimates (#1302): the slice, or wheel, is the `orange` row divided by eight.
+  orange wheel:      { gbp_min: 0.04, gbp_max: 0.07, basis: "per wheel: as a slice", confidence: low }
   orange slice:      { gbp_min: 0.04, gbp_max: 0.07, basis: "per slice: GBP 0.35-0.55 an orange, about 8 slices", confidence: low }
   maraschino cherry: { gbp_min: 0.05, gbp_max: 0.25, basis: "per cherry: GBP 2 / jar of about 40 to GBP 10-12 / 400 g Luxardo jar of about 50", confidence: low }
   clementine:     { gbp_min: 0.15, gbp_max: 0.35, basis: "placeholder, not shop-checked: a net of clementines", confidence: low }

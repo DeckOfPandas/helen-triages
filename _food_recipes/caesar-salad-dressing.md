@@ -18,7 +18,7 @@ ingredient_groups:
     - amount: "1 tsp"
       item: Worcestershire sauce
     - amount: "1 tsp"
-      item: anchovy paste (or 2 anchovies from a jar if using a blender)
+      item: "anchovy paste (or 2 anchovies from a jar for each tsp, if using a blender)"
     - amount: "1 clove"
       item: "garlic, minced"
     - amount: ¼ tsp

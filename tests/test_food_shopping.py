@@ -240,6 +240,16 @@ def test_never_is_matched_on_the_whole_name_and_stays_short():
     )
 
 
+def test_shopping_rows_name_each_food_once():
+    """_data/food/shopping_rows.yml: a name joins one row, and no row's own name joins another."""
+    declared = yaml.safe_load((ROOT / "_data/food/shopping_rows.yml").read_text(encoding="utf-8"))
+    names = [n for kinds in declared.values() for listed in kinds.values() for n in listed]
+    twice = sorted({n for n in names if names.count(n) > 1} | (set(names) & set(declared)))
+    assert not twice, f"named under more than one row: {twice}"
+    untidy = [n for n in [*names, *declared] if n != " ".join(n.lower().split())]
+    assert not untidy, f"matched lowercase, so never found: {untidy}"
+
+
 # --- one bird's weight, for the calculator link --------------------------------
 
 def test_a_range_passes_its_lower_weight_to_the_calculator():

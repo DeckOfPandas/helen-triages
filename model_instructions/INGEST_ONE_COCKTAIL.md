@@ -506,8 +506,8 @@ does not give one you cannot pick: that is a `QQ`.
 **Fruit and herbs:** `lime` · `pineapple` · `passion fruit` · `raspberries` ·
 `blackberries` · `pear` · `dried apricots` · `lemon zest` · `grapefruit zest` ·
 `lime zest with flesh` · `mint` · `basil` · `rosemary` · `fruit purée` ·
-`maraschino cherry` · `orange slice` · `cucumber` · `kaffir lime leaves` ·
-`clementine` · `bay leaves` · `fresh ginger`
+`maraschino cherry` · `orange slice` · `orange wheel` · `cucumber` ·
+`kaffir lime leaves` · `clementine` · `bay leaves` · `fresh ginger`
 
 **Other:** `soda water` · `ginger beer` · `coconut water` · `birch water` ·
 `natural yoghurt` · `water` · `black tea` · `espresso` · `cola` ·
@@ -579,7 +579,8 @@ pineapple wedge on rim or edible flower · apricot wedge on rim ·
 pineapple wheel · blackberry · blackberries · dried cranberries ·
 dried apple slice · apple slice · banana chip · skewered raspberry ·
 skewered blueberry · three skewered maraschino cherries and a pineapple frond ·
-raspberries · fruit wedges · half an empty passion fruit shell
+raspberries · fruit wedges · half an empty passion fruit shell ·
+fresh cherry tomato
 
 **Cherries:** brandied cherry · maraschino cherry · Luxardo maraschino cherry ·
 skewered maraschino cherry · skewered brandied cherry ·
@@ -593,10 +594,10 @@ edible violet · edible orchid · mint leaf · thyme sprig · basil leaf (floate
 thin cucumber slice (floated) · length of cucumber peel
 
 **Spice and other:** grated nutmeg · grated chocolate · grated cinnamon ·
-a whisper of cinnamon or a twist of lime · Angostura bitters · whipped cream ·
-cinnamon stick · ginger wheel · stem ginger slice ·
-skewered crystallised ginger · desiccated coconut · star anise (floated) ·
-skewered green olive · skewered black olives ·
+cracked black pepper · a whisper of cinnamon or a twist of lime ·
+Angostura bitters · whipped cream · cinnamon stick · ginger wheel ·
+stem ginger slice · skewered crystallised ginger · desiccated coconut ·
+star anise (floated) · skewered green olive · skewered black olives ·
 small stuffed dead Norwegian Blue · three coffee beans · cocoa powder ·
 icing sugar · ice cone · After Eight
 <!-- vocab:garnish end -->

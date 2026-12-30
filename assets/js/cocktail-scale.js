@@ -2,14 +2,14 @@
 // multiple. The arithmetic is assets/js/scale.js (HTF.scale), tested in
 // tests/js/scale.test.js; this file holds none of it.
 //
-// The box holds whole recipes, never below one: an amount on the 2.5 ml grid
-// stays on it at an integer multiple, so no ratio moves.
+// The box counts drinks and steps by whole recipes, never below one: 1, 2, 3,
+// or 4, 8, 12 where `serves:` is 4 (the input's `data-serves`). An amount on
+// the 2.5 ml grid stays on it at an integer multiple, so no ratio moves.
 //
 // The written amounts are stashed in `data-amount` on first run and every
 // redraw scales from those; scaling the displayed text would compound.
 //
-// The control ships `hidden` and this reveals it, so a page whose script did
-// not run shows no dead control.
+// The control ships `hidden` and this reveals it: no script, no dead control.
 //
 // An empty or half-typed box is no change, never a refusal: `input` fires on
 // every keystroke. The box is tidied on `change` and `blur`.
@@ -43,6 +43,8 @@
     return span.getAttribute('data-amount');
   });
 
+  // Drinks in one recipe. `last`, and every `n` below, counts recipes.
+  var serves = parseInt(input.getAttribute('data-serves'), 10) || 1;
   var last = 1;
   input.value = box(last);
   control.hidden = false;
@@ -51,7 +53,7 @@
      HTF.scale can still snap to fractional multiples, but this page never
      asks it to. */
   function box(n) {
-    return String(n);
+    return String(n * serves);
   }
 
   /* The box is never written to while it has focus: typing is the one thing
@@ -84,12 +86,12 @@
     if (slot && parts.unit) slot.textContent = parts.unit;
   }
 
-  /** Render the drink at a whole multiple, or leave it as it is. */
-  function apply(wanted) {
-    /* Rounded to a whole recipe, never below one and never above 99 (the
-       shopping list's own ceiling): `1.5` becomes 2, and `settle` writes the
-       rounded number back so the reader sees it. */
-    var n = Math.min(99, Math.max(1, Math.round(wanted)));
+  /** Render the drink for this many drinks, or leave it as it is. */
+  function apply(drinks) {
+    /* `1.5` drinks is 2, then up to a whole recipe (HTF.shoppingList's rule,
+       the shopping list's too). `settle` writes the number made back into the
+       box, so the reader sees it. */
+    var n = HTF.shoppingList.recipesFor(Math.round(drinks), serves);
 
     var verdict = HTF.scale.scale(original, n);
     if (!verdict.ok) {
@@ -169,11 +171,11 @@
   input.addEventListener('blur', settle);
 
   /* The − and + buttons (#731) go through `apply`, the function a typed value
-     reaches, so the ×1 minimum is one piece of code. Minus at ×1 asks for 0,
-     which `apply` clamps back to 1. */
+     reaches, so the one-recipe minimum is one piece of code. Minus at one
+     recipe asks for 0, which `apply` brings back to one. */
   function step(delta) {
     return function () {
-      apply(last + delta);
+      apply((last + delta) * serves);
     };
   }
 
