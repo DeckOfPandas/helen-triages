@@ -97,8 +97,9 @@ ruling.
   the SAME commit.** Helen proofreads every one by hand before it goes live;
   if Claude changes the file afterwards, her proofread no longer covers what
   is in it. **This applies to any change, including ones that look safe.**
-  The one standing exception: a tag or star change Helen has agreed row by
-  row keeps her flag, and `BASELINE_COMMIT` moves to it in the next commit.
+  Two standing exceptions: a tag or star change Helen has agreed row by row,
+  and a change to the source line alone, keep her flag, and
+  `BASELINE_COMMIT` moves to the commit in the next one.
   DECISIONS §4.0.
 - **THE GATE FAILS CLOSED: a food or cocktail recipe publishes only if it
   says `awaiting_fix: false` AND `proofread: true`, and a cocktail must also

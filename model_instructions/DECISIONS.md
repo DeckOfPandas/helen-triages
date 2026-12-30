@@ -816,6 +816,13 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `proofread` alone and `BASELINE_COMMIT` moves to it in the next commit,
   quoting her rows and proved with the old value. A tag change she has not
   answered for, or any change to another key in the same commit, still flips.
+- **2026-12-30 — a change to a published recipe's source line alone needs no
+  flip.** Helen: *"there's no need to take them down from the live site when
+  it's juts the source line that changes."* It covers `source`,
+  `source_type` and `source_url`; any other key, or the body, changed in the
+  same commit still flips. The mechanism is the tag rule's: the source commit
+  leaves `proofread` alone, and `BASELINE_COMMIT` moves to it in the next
+  commit, proved with the old value.
 - **2026-09-20 — there is no per-recipe exemption list: `HELEN_CLEARED` is
   deleted and is not rebuilt in that shape.** Helen: *"I don't want a
   permanent exemption list. If I change one of those files again, the flag

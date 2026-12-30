@@ -132,6 +132,7 @@ argument and the rules each field is read by.
 - 2026-09-14 · §4.0 · an agent asked to promote a food draft copies it and never sets rewritten or proofread.
 - 2026-11-12 · §4.0 · food's rewritten is not a publish-gate leg: a recipe saying false publishes, and is left off the food index and search.
 - 2026-10-21 · §4.0 · a tag or star change Helen has agreed with a session row by row needs no flip.
+- 2026-12-30 · §4.0 · a change to a published recipe's source line alone needs no flip.
 - 2026-09-20 · §4.0 · there is no per-recipe exemption list: HELEN_CLEARED is deleted and is not rebuilt in that shape.
 - 2026-10-08 · §4.0 · #1089 · if Helen reads the rendered pages on the branch and says so, the flags go back in a second commit and the baseline moves in a third.
 - 2026-10-10 · §4.0 · a grant to edit live files without the flip is Helen's, is given per batch, and covers only what she named.
