@@ -105,6 +105,8 @@ canonical:
     # maker. A known exception, not a precedent for another vague garnish.
     - "fruit wedges"
     - "half an empty passion fruit shell"
+    # Fresh, as against anything pickled or dried.
+    - "fresh cherry tomato"
 
   # The qualified cherries stay apart: a Luxardo is a different object from a
   # cocktail cherry, and `skewered` says how it is served.
@@ -146,6 +148,8 @@ canonical:
     - "grated nutmeg"
     - "grated chocolate"
     - "grated cinnamon"
+    # A mass noun, so it is in `no_article` below.
+    - "cracked black pepper"
     # Maker's choice, one string, in the source's words (the Stronsay Beast).
     - "a whisper of cinnamon or a twist of lime"
     # A garnish here, not a pour: dashed over the top with no count.
@@ -194,6 +198,7 @@ no_article:
   - grated nutmeg
   - grated chocolate
   - grated cinnamon
+  - cracked black pepper                # a mass noun
   - a whisper of cinnamon or a twist of lime   # brings its own "a"
   - whipped cream                       # a mass noun
   - desiccated coconut                  # a mass noun

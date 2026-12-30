@@ -46,9 +46,9 @@ ingredient_groups:
       item: "golden caster sugar"
     - amount: "2 (about 80 ml juice)"
       item: "clementines, zest and juice"
-    - amount: "2 g"
-      item: "cinnamon stick or whole cloves"
-      note: "a 2-g piece of stick, or 2 cloves"
+    - amount: "2"
+      item: "whole cloves"
+      note: "or 2 g cinnamon stick"
   - name: "to serve"
     items:
     - amount: "about 100 g"
