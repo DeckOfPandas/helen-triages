@@ -258,8 +258,9 @@
     }
     if (leg) return [legLine];
     if (Array.isArray(n.rests_to)) {
+      // `held`: below 70°C the breast is safe only once it has been held there.
       return [{ who: "", act: "out at " + degrees(n.out_at[c]),
-                rest: " → rest to " + degrees(n.rests_to) }];
+                rest: " → rest to " + degrees(n.rests_to) + (n.held ? ", " + n.held : "") }];
     }
     var out = n.out_at[c] && n.out_at[c][doneness];
     if (!out) {

@@ -6482,6 +6482,13 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   measured on a band of weights names the band when the weight is outside
   it, and keeps its times.
   `test_no_method_takes_the_crown_off_a_roasting_bird`.
+- **2026-12-30, #1632 — a cockerel crown is timed by its own recipe, and
+  cooked to chicken's temperature.** Helen: *"Please use the chicken internal
+  temperature for cockerel, and whatever approximate time is in the recipe. We
+  should add a line on the chicken table on our ref page to say that timings
+  are even more approximate for cockerel than chicken."* `cockerel_crown` in
+  `cooking_methods.yml` is one crown of about 3.5 kg, a rough guide, out at
+  63°C and held at 65°C. `test_a_crown_recipe_never_links_to_the_whole_bird`.
 - **2026-12-23 — a turkey crown's time is a range between two straight lines,
   with no weight threshold.** Helen: *"I understand the 4kg cliff edge for the
   crown cooking time, but that doesn't feel right."* The shortest is 15 min/kg
