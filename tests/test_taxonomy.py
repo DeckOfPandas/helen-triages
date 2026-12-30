@@ -945,7 +945,7 @@ _CORIANDER_HERB_SIGNAL = re.compile(r"\b(fresh|handful|leaves|garnish|to serve)\
 # the order convention does not apply to them.
 _SPICE_BLEND_RECIPES = {
     "chai-spice-powder", "five-spice-powder", "mixed-spice-powder",
-    "garam-masala-powder",
+    "garam-masala-powder", "shawarma-spice-mix",
 }
 
 
