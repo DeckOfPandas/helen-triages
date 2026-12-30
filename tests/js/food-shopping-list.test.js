@@ -831,6 +831,61 @@ test('#1486: the cost line names what it could not price', () => {
   assert.strictEqual(F.unpricedText(null), '');
 });
 
+test('#1468: "to taste" is printed, and priced as the amount before it', () => {
+  const row = costed([{ amount: '20–30 g, to taste', name: 'poppy seeds', aisle: 'cupboard', rate: { g: [0.01, 0.01] } }])[0];
+  assert.strictEqual(row.text, '20–30 g, to taste');
+  assert.strictEqual(row.cost.text, '£0.25 (£0.20–£0.30)');
+});
+
+test('#1468: "4 x 100–150 g" is priced at the middle of its size', () => {
+  assert.strictEqual(priced('4 x 100–150 g', { g: [0.01, 0.01] }).text, '£5.00');
+});
+
+test('#1468: two names on one row pool their units, and a free one does not make it free', () => {
+  const pair = (first, second) => costed([
+    { amount: '100 g', name: 'garlic', row: 'garlic', aisle: 'produce', rate: first },
+    { amount: '2', name: 'garlic cloves', row: 'garlic', aisle: 'produce', rate: second }
+  ])[0].cost;
+  assert.strictEqual(pair({ g: [0.01, 0.01] }, { each: [0.05, 0.05] }).text, '£1.10');
+  assert.strictEqual(pair({ g: [0.01, 0.01] }, { free: true }).text, 'from £1.00');
+});
+
+// A batch of flour and oil that costs £1.00 and weighs 200 g going in.
+const BATCH = [
+  { amount: '100 g', name: 'flour', aisle: 'cupboard', rate: { g: [0.005, 0.005] } },
+  { amount: '100 ml', name: 'oil', aisle: 'cupboard', rate: { ml: [0.005, 0.005] } }
+];
+const fromBatch = (amount, made, rows) => F.build(
+  [{ amount, name: 'sauce', aisle: 'other', from: '/sauce/' }],
+  { aisles: AISLES, costUnits: UNITS, recipeOf: (url) => (url === '/sauce/' ? { rows: rows || BATCH, made } : null) }
+)[0].items[0].cost;
+
+test('#1468: a line that names a recipe costs its share of that recipe', () => {
+  assert.strictEqual(fromBatch('1 lot').text, '£1.00');
+  assert.strictEqual(fromBatch('2 lots').text, '£2.00');
+  // Its stated yield, in grams, millilitres or litres.
+  assert.strictEqual(fromBatch('50 ml', { kind: 'measure', unit: 'ml', base: 100 }).text, '£0.50');
+  assert.strictEqual(fromBatch('100 ml', { kind: 'measure', unit: 'l', base: 1 }).text, '£0.10');
+  // A count of things, and nothing stated: what went in.
+  assert.strictEqual(fromBatch('1', { kind: 'count', base: 4 }).text, '£0.25');
+  assert.strictEqual(fromBatch('50 g', { kind: 'count', base: 4 }).text, '£0.25');
+  assert.strictEqual(fromBatch('50 g').text, '£0.25');
+});
+
+test('#1468: a counted ingredient weighs what its two prices say', () => {
+  // Two star anise at 5p, or £25 a kilo, are 2 g each: 104 g in all, for £0.60.
+  const spice = [BATCH[0], { amount: '2', name: 'star anise', aisle: 'spices', rate: { each: [0.05, 0.05], g: [0.025, 0.025] } }];
+  assert.strictEqual(fromBatch('104 g', null, spice).text, '£0.60');
+});
+
+test('#1468: a recipe partly unpriced says "from", and one that names itself ends', () => {
+  const partly = BATCH.concat([{ amount: '2', name: 'kohlrabi', aisle: 'produce' }]);
+  assert.strictEqual(fromBatch('1 lot', null, partly).text, 'from £1.00');
+  const itself = BATCH.concat([{ amount: '1 lot', name: 'sauce', aisle: 'other', from: '/sauce/' }]);
+  assert.strictEqual(fromBatch('1 lot', null, itself).text, 'from £1.00');
+  assert.strictEqual(costed([{ amount: '1 lot', name: 'sauce', aisle: 'other', from: '/x/' }])[0].cost.unpriced, true);
+});
+
 test('#1458: no portion count, or no unit table, is no recipe figure at all', () => {
   const lines = [{ amount: '500 g', name: 'flour', aisle: 'cupboard', rate: FLOUR }];
   assert.strictEqual(F.recipeCost(lines, 0, { costUnits: UNITS }), null);

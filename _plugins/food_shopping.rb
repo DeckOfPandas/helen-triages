@@ -152,10 +152,10 @@ module HelenTriages
 
         row = { "amount" => amount.to_s, "name" => name, "aisle" => aisle }
         row.merge!(@rows[fold(name)] || {})
-        # A link is another recipe, never priced by a word in its title
-        # (_plugins/food_costs.rb).
-        if raw.to_s.strip.match?(LINK)
-          row["link"] = true
+        # A link is another recipe, priced from that recipe and never by a word
+        # in its title (_plugins/food_costs.rb), which reads the slug here.
+        if (link = raw.to_s.strip.match(LINK))
+          row["link"] = link.post_match[/\A[^)]*/].split("/").reject { |bit| bit == ".." }.first.to_s
         else
           mark_fruit(row, raw.to_s)
         end

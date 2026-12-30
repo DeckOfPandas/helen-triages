@@ -5,7 +5,9 @@
 # wins, so `butter beans` beats `butter`; a keyword also matches its plural,
 # so a row is written singular. A row gives any of `kg`, `l`,
 # `each`, `pack` or a named unit (`head`, `cm`), each `[low, high]` in GBP.
-# A spoon of a thing priced by weight is costed at 1 ml to 1 g.
+# A spoon of a thing priced by weight is costed at 1 ml to 1 g. `weighs` says
+# what one of a unit weighs in grams, `{ handful: 30 }`, always an estimate:
+# it turns a price a kilo into a price for that unit, or the other way.
 #
 # A unit written as a food's name, `kg: "goose"`, was researched: the range
 # comes at build from that food's shop prices in price_research.yml (MANUAL
@@ -34,6 +36,8 @@ units:
   g piece: [g, 1]
   g bunch: [g, 1]
   knob: [g, 15]
+  pat: [g, 10]
+  large pat: [g, 15]
   ml: [ml, 1]
   ml can: [ml, 1]
   pint: [ml, 568]
@@ -61,6 +65,7 @@ units:
   medium: [each, 1]
   small: [each, 1]
   piece: [each, 1]
+  ball: [each, 1]
   clove: [each, 1]
   stick: [each, 1]
   stalk: [each, 1]
@@ -77,6 +82,9 @@ units:
   small handful: [pack, 0.33]
   large handful: [pack, 0.75]
   good handful: [pack, 0.6]
+  # Two herbs, or three, sharing a line: "parsley sprigs, thyme and sage".
+  large handful each: [pack, 1.5]
+  small handful each: [pack, 1]
   pinch: [free, 0]
   good pinch: [free, 0]
   dash: [free, 0]
@@ -97,13 +105,16 @@ free:
   - lemon zest
   - lime zest
   - orange zest
+  # Left over from something already bought.
+  - cockerel carcass
+  - parmesan rind
 
 prices:
 
   # --- produce -----------------------------------------------------------
   apple: { each: "apple", kg: "apple" }
   apricots: { kg: "apricots", each: [0.20, 0.50] }
-  asparagus: { kg: "asparagus" }
+  asparagus: { kg: "asparagus", weighs: { pack: 250 } }
   aubergine: { each: "aubergine" }
   avocado: { each: "avocado" }
   banana: { each: "banana" }
@@ -119,7 +130,7 @@ prices:
   sprouts: { kg: "brussels sprouts" }
   butternut squash: { kg: "butternut squash", each: "butternut squash" }
   squash: { kg: "butternut squash", each: "butternut squash" }
-  cabbage: { each: "cabbage" }
+  cabbage: { each: "cabbage", weighs: { each: 800 } }
   carrot: { kg: "carrot", each: "carrot" }
   cauliflower: { each: "cauliflower" }
   cavolo nero: { kg: "cavolo nero" }
@@ -132,10 +143,10 @@ prices:
   coriander: { pack: "coriander", kg: "coriander" }
   courgette: { each: "courgette", kg: "courgette" }
   cranberries: { kg: "cranberries" }
-  cucumber: { each: "cucumber" }
+  cucumber: { each: "cucumber", weighs: { each: 330 } }
   dill: { pack: "dill", kg: "dill" }
-  fennel: { each: "fennel" }
-  garlic: { head: "garlic", kg: "garlic", each: [0.03, 0.10] }
+  fennel: { each: "fennel", weighs: { each: 250 } }
+  garlic: { head: "garlic", kg: "garlic", each: [0.03, 0.10], weighs: { large head: 60 } }
   garlic clove: { each: [0.03, 0.10] }
   ginger: { kg: "ginger", cm: [0.03, 0.08], each: [0.20, 0.50] }
   green beans: { kg: "green beans" }
@@ -158,7 +169,7 @@ prices:
   parsley: { pack: "parsley", kg: "parsley" }
   parsnip: { each: "parsnip", kg: "parsnip" }
   peaches: { each: "peaches" }
-  pear: { each: "pear" }
+  pear: { each: "pear", weighs: { each: 170 } }
   red pepper: { each: "red pepper" }
   peppers: { each: "red pepper" }
   pineapple: { each: "pineapple" }
@@ -173,7 +184,7 @@ prices:
   rhubarb: { kg: "rhubarb" }
   rocket: { kg: "rocket" }
   rosemary: { pack: "rosemary", each: [0.05, 0.12] }
-  sage: { pack: "sage", each: [0.02, 0.05] }
+  sage: { pack: "sage", each: [0.02, 0.05], weighs: { pack: 20, tbsp: 2.5 } }
   shallot: { kg: "shallot", each: [0.10, 0.30] }
   banana shallots: { kg: "banana shallots", each: [0.20, 0.50] }
   sorrel: { kg: "sorrel", pack: "sorrel" }
@@ -181,12 +192,16 @@ prices:
   spring onion: { pack: "spring onion", each: [0.06, 0.15] }
   strawberries: { kg: "strawberries" }
   tarragon: { pack: "tarragon", kg: "tarragon", each: [0.03, 0.08] }
-  thyme: { pack: "thyme", each: [0.03, 0.08] }
+  thyme: { pack: "thyme", each: [0.03, 0.08], weighs: { pack: 20, tbsp: 2.5 } }
   tomato: { each: "tomato", kg: "tomato" }
   turnip: { each: "turnip", kg: "turnip" }
   watercress: { kg: "watercress" }
-  galangal: { kg: "galangal, fresh" }
+  galangal: { kg: "galangal, fresh", weighs: { cm: 5 } }
   curry leaves: { kg: "curry leaves, fresh" }
+  fresh horseradish: { kg: "piece of horseradish" }
+  lamb's lettuce: { kg: "lamb's lettuce", weighs: { handful: 20 } }
+  pea shoots: { kg: "pea shoots", weighs: { handful: 20 } }
+  frozen lingonberries: { kg: "frozen lingonberries" }
 
   # --- meat --------------------------------------------------------------
   bacon: { kg: "smoked back bacon, standard", each: "back bacon, standard" }
@@ -196,12 +211,13 @@ prices:
   prosciutto: { kg: "parma ham / prosciutto", each: "parma ham / prosciutto" }
   fillet of beef: { kg: "beef fillet (whole)" }
   beef mince: { kg: "beef mince 10–12%" }
-  short ribs: { kg: "beef short ribs" }
+  short ribs: { kg: "beef short ribs", weighs: { each: 350 } }
   steak: { kg: "sirloin steak" }
   chicken: { kg: "whole chicken" }
   chicken breast: { kg: "chicken breast", each: "chicken breast" }
   chicken thighs: { kg: "chicken thighs, bone-in", each: [0.50, 1.20] }
   chicken legs: { kg: "chicken legs", each: [0.90, 1.80] }
+  cockerel: { kg: "cockerel" }
   chorizo: { kg: "cooking chorizo" }
   duck: { kg: "whole duck", each: "whole duck" }
   duck breast: { kg: "duck breast", each: "duck breast" }
@@ -246,8 +262,8 @@ prices:
   muntjac: { kg: "venison haunch" }
 
   # --- fish --------------------------------------------------------------
-  anchovies: { kg: "anchovy fillets in oil (gross tin)" }
-  cod: { kg: "cod fillets" }
+  anchovies: { kg: "anchovy fillets in oil (gross tin)", weighs: { each: 4 } }
+  cod: { kg: "cod fillets", weighs: { each: 140 } }
   haddock: { kg: "haddock fillets" }
   mackerel: { kg: "mackerel fillets" }
   smoked mackerel: { kg: "smoked mackerel" }
@@ -263,7 +279,7 @@ prices:
   tuna steak: { kg: "tuna steaks" }
   king prawns: { kg: "raw king prawns" }
   cooked prawns: { kg: "cooked prawns" }
-  anchovy fillets: { kg: "anchovy fillets in oil (gross tin)" }
+  anchovy fillets: { kg: "anchovy fillets in oil (gross tin)", weighs: { each: 4 } }
   scallop: { kg: "king scallops", each: "king scallop" }
   white crab meat: { kg: "white crab meat" }
   white crabmeat: { kg: "white crab meat" }
@@ -297,8 +313,8 @@ prices:
   creme fraiche: { l: "crème fraîche" }
   egg: { each: "egg" }
   duck egg: { each: "egg" }
-  egg white: { each: "egg" }
-  egg yolk: { each: "egg" }
+  egg white: { each: "egg", weighs: { each: 35 } }
+  egg yolk: { each: "egg", weighs: { each: 18 } }
   feta: { kg: "feta" }
   goat's cheese: { kg: "goat's cheese, soft" }
   gruyère: { kg: "gruyère" }
@@ -306,11 +322,12 @@ prices:
   halloumi: { kg: "halloumi" }
   mascarpone: { kg: "mascarpone" }
   milk: { l: "milk" }
-  mozzarella: { kg: "mozzarella" }
+  mozzarella: { kg: "mozzarella", weighs: { ball: 125 } }
   parmesan: { kg: "parmesan (Parmigiano Reggiano)" }
   pecorino: { kg: "pecorino romano" }
   ricotta: { kg: "ricotta" }
   stilton: { kg: "stilton" }
+  stichelton: { kg: "stichelton" }
   yoghurt: { kg: "yoghurt" }
   yogurt: { kg: "yoghurt" }
   greek yoghurt: { kg: "greek yoghurt" }
@@ -339,7 +356,7 @@ prices:
   breadcrumbs: { kg: "breadcrumbs" }
   puff pastry: { kg: "puff pastry" }
   shortcrust pastry: { kg: "shortcrust pastry" }
-  filo pastry: { kg: "filo pastry" }
+  filo pastry: { kg: "filo pastry", weighs: { sheet: 39 } }
 
   # --- frozen ------------------------------------------------------------
   frozen peas: { kg: "frozen peas" }
@@ -357,7 +374,7 @@ prices:
   cannellini beans: { kg: "cannellini beans" }
   chickpeas: { kg: "chickpeas", each: "chickpeas" }
   capers: { kg: "capers" }
-  cashews: { kg: "cashews" }
+  cashews: { kg: "cashews", weighs: { handful: 30 } }
   chestnuts: { kg: "chestnuts" }
   chocolate: { kg: "dark cooking chocolate" }
   dark chocolate: { kg: "dark cooking chocolate" }
@@ -388,6 +405,9 @@ prices:
   marmalade: { kg: "marmalade" }
   mayonnaise: { kg: "mayonnaise" }
   mixed peel: { kg: "mixed peel" }
+  candied peel: { kg: "candied peel, whole" }
+  chopped candied peel: { kg: "mixed peel" }
+  angelica: { kg: "candied angelica" }
   noodles: { kg: "noodles" }
   oats: { kg: "oats" }
   orzo: { kg: "orzo" }
@@ -413,6 +433,7 @@ prices:
   fish stock: { l: "fish stock", each: "fish stock" }
   lemon curd: { kg: "lemon curd" }
   orange curd: { kg: "lemon curd" }
+  clementine curd: { kg: "lemon curd" }
   ketchup: { kg: "ketchup" }
   chilli sauce: { l: "chilli sauce" }
   sriracha: { l: "sriracha" }
@@ -423,7 +444,7 @@ prices:
   sugar snap peas: { kg: "sugar snap peas" }
   rice wine: { l: "rice wine" }
   orange blossom water: { l: "orange blossom water" }
-  sultanas: { kg: "sultanas" }
+  sultanas: { kg: "sultanas", weighs: { handful: 40 } }
   tahini: { kg: "tahini" }
   tomato purée: { kg: "tomato purée" }
   tomato puree: { kg: "tomato purée" }
@@ -431,10 +452,11 @@ prices:
   yeast: { kg: "yeast" }
   chocolate chips: { kg: "dark chocolate chips" }
   dark chocolate chips: { kg: "dark chocolate chips" }
-  macadamia: { kg: "macadamia nuts" }
+  macadamia: { kg: "macadamia nuts", weighs: { each: 2.5 } }
   cashew nuts: { kg: "cashews" }
   walnut: { kg: "walnuts" }
   porcini: { kg: "dried porcini" }
+  dried morels: { kg: "dried morels" }
   harissa: { kg: "harissa" }
   gochujang: { kg: "gochujang" }
   kecap manis: { l: "kecap manis" }
@@ -499,7 +521,7 @@ prices:
   miso paste: { kg: "miso" }
   mustard: { kg: "mustard" }
   mustard powder: { kg: "mustard powder" }
-  curry paste: { kg: "curry paste" }
+  curry paste: { kg: "curry paste", weighs: { jar: 180 } }
   tamarind paste: { kg: "tamarind paste" }
   vanilla extract: { l: "vanilla extract" }
   vanilla bean paste: { l: "vanilla bean paste" }
@@ -560,6 +582,7 @@ prices:
   bamboo shoots from a can: { kg: "bamboo shoots from a can" }
   bao buns: { each: "bao buns" }
   bart bouquet garni bags: { each: "bart bouquet garni bags" }
+  bouquet garni: { each: "bart bouquet garni bags" }
   bean curd skin: { kg: "bean curd skin" }
   black or red seedless grapes: { kg: "black or red seedless grapes" }
   bocconcini: { kg: "bocconcini" }
@@ -571,6 +594,7 @@ prices:
   camp coffee: { l: "camp coffee" }
   camp coffee or espresso: { l: "camp coffee" }
   can sweetcorn: { kg: "can sweetcorn" }
+  canned sweetcorn: { kg: "can sweetcorn" }
   caper berries: { kg: "caper berries" }
   caramel: { kg: "caramel" }
   chai spice powder: { kg: "chai spice powder" }
@@ -585,7 +609,7 @@ prices:
   chopped fresh oregano: { kg: "chopped fresh oregano" }
   chopped nuts: { kg: "chopped nuts" }
   citrus fruit: { each: "citrus fruit" }
-  clementines: { each: "clementines", kg: "clementines" }
+  clementine: { each: "clementines", kg: "clementines" }
   conchiglie: { kg: "conchiglie" }
   cooked grains: { kg: "cooked grains" }
   corn cobs: { each: "corn cobs" }
@@ -603,9 +627,13 @@ prices:
   date molasses: { l: "date molasses" }
   pomegranate molasses: { l: "date molasses" }
   digestive biscuits: { kg: "digestive biscuits" }
+  biscuits: { kg: "digestive biscuits" }
   ginger nuts: { kg: "digestive biscuits" }
+  amaretti: { kg: [8.00, 16.00] }
+  hobnob: { kg: [4.00, 8.00] }
+  oreo: { kg: [7.00, 14.00] }
   dried fenugreek leaves: { kg: "dried fenugreek leaves" }
-  dried juniper berries: { kg: "dried juniper berries" }
+  dried juniper berries: { kg: "dried juniper berries", weighs: { each: 0.25 } }
   dry pitted black olives: { kg: "dry pitted black olives" }
   earl grey teabags: { each: "earl grey teabags" }
   echalion: { kg: "echalion" }
@@ -623,7 +651,7 @@ prices:
   fresh or frozen blackcurrants: { kg: "fresh or frozen blackcurrants" }
   fresh pesto: { kg: "fresh pesto" }
   frozen chips: { kg: "frozen chips" }
-  frozen edamame: { kg: "frozen edamame" }
+  frozen edamame: { kg: "frozen edamame", weighs: { handful: 50 } }
   frozen or canned sweetcorn: { kg: "frozen sweetcorn" }
   frozen oven chips: { kg: "frozen chips" }
   frozen sweetcorn: { kg: "frozen sweetcorn" }
@@ -653,7 +681,7 @@ prices:
   instant espresso powder: { kg: "instant espresso powder" }
   instant polenta or cornmeal: { kg: "instant polenta or cornmeal" }
   jerusalem artichokes: { kg: "jerusalem artichokes" }
-  juniper berries: { kg: "juniper berries" }
+  juniper berries: { kg: "juniper berries", weighs: { each: 0.25 } }
   kalamata olives: { kg: "kalamata olives" }
   kimchee: { kg: "kimchee" }
   kirsch: { l: "kirsch" }
@@ -662,7 +690,7 @@ prices:
   lager: { l: "lager" }
   loose black tea leaves: { kg: "loose black tea leaves" }
   loose-leaf black tea: { kg: "loose black tea leaves" }
-  mace: { kg: "mace" }
+  mace: { kg: "mace", weighs: { strand: 0.3 } }
   mangetout: { kg: "mangetout" }
   margarine: { kg: "margarine" }
   marinated artichokes: { kg: "marinated artichokes" }
@@ -672,7 +700,7 @@ prices:
   mayo: { kg: "mayo" }
   medium curry powder: { kg: "medium curry powder" }
   "medium–hot curry powder": { kg: "medium–hot curry powder" }
-  menma: { kg: "menma" }
+  menma: { kg: "menma", weighs: { each: 5 } }
   mild curry powder: { kg: "mild curry powder" }
   mixed berries: { kg: "mixed berries" }
   mixed dried fruit: { kg: "mixed dried fruit" }
@@ -682,12 +710,12 @@ prices:
   mooli: { each: "mooli", kg: "mooli" }
   nam pla: { l: "nam pla" }
   okra: { kg: "okra" }
-  oregano: { kg: "oregano" }
-  oregano sprigs: { pack: "oregano sprigs", kg: "oregano sprigs" }
+  oregano: { kg: "oregano", each: [0.03, 0.08] }
+  oregano sprigs: { pack: "oregano sprigs", kg: "oregano sprigs", each: [0.03, 0.08] }
   ox cheek: { kg: "ox cheek", each: "ox cheek" }
   pack fresh tagliatelle: { kg: "pack fresh tagliatelle" }
   packs ready-to-cook udon: { each: "packs ready-to-cook udon", kg: "packs ready-to-cook udon" }
-  pak choi: { kg: "pak choi" }
+  pak choi: { kg: "pak choi", weighs: { each: 125 } }
   pak choi bulb: { kg: "pak choi bulb" }
   pandan leaf: { kg: "pandan leaf" }
   passion fruits: { each: "passion fruits" }
@@ -771,16 +799,17 @@ prices:
   watermelon: { each: "watermelon" }
   wheatberries: { kg: "wheatberries" }
   white chicory or endive: { kg: "white chicory or endive", pack: "white chicory or endive" }
-  whole black loomi: { kg: "whole black loomi" }
+  whole black loomi: { kg: "whole black loomi", weighs: { each: 5 } }
   wholemeal spaghetti: { kg: "wholemeal spaghetti" }
   xanthan gum: { kg: "xanthan gum" }
   yakitori sauce: { l: "yakitori sauce" }
-  yellow loomi: { kg: "yellow loomi" }
+  yellow loomi: { kg: "yellow loomi", weighs: { each: 5 } }
 
   # --- drinks ------------------------------------------------------------
   beer: { l: "beer" }
   brandy: { l: "brandy" }
   armagnac: { l: "brandy" }
+  cognac: { l: "cognac" }
   cider: { l: "cider" }
   port: { l: "port" }
   rum: { l: "rum" }
@@ -789,6 +818,12 @@ prices:
   wine: { l: "wine" }
   red wine: { l: "red wine" }
   white wine: { l: "white wine" }
+  riesling: { l: "riesling, Alsace" }
+  sauternes: { l: "sauternes" }
+  vin jaune: { l: "vin jaune" }
+  dry vermouth: { l: "dry vermouth" }
+  bailey's: { l: "irish cream" }
+  crème de mûre: { l: "crème de mûre" }
   orange juice: { l: "orange juice" }
   lemon juice: { l: "lemon juice" }
   lime juice: { l: "lime juice" }

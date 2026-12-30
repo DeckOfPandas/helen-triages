@@ -105,7 +105,7 @@ def test_a_researched_unit_is_priced_from_its_research_bracket():
     wrong = []
     for word, row in rows.items():
         for unit, food in row.items():
-            if not isinstance(food, str) or unit == "confidence":
+            if not isinstance(food, str) or unit in ("confidence", "weighs"):
                 continue
             vals = [float(str(p).split(" ", 1)[0]) for p in RESEARCH[food][unit]]
             base, per = {"kg": ("g", 1000), "l": ("ml", 1000)}.get(unit, (unit, 1))
@@ -126,6 +126,15 @@ def test_every_price_is_a_low_and_high_range_in_a_known_unit():
             if unit == "confidence":
                 if value not in ("low", "medium", "high"):
                     bad.append(f"{word}: confidence {value!r}")
+                continue
+            if unit == "weighs":
+                # Grams for one of a unit; it needs a kilo's price, or that
+                # unit's own, to turn into the other.
+                if not isinstance(value, dict) or not all(
+                        isinstance(g, (int, float)) and g > 0 for g in value.values()):
+                    bad.append(f"{word}: weighs {value!r} is not {{unit: grams}}")
+                elif "kg" not in row and not set(value) & set(row):
+                    bad.append(f"{word}: weighs {value!r} has no price to work from")
                 continue
             if unit not in BASES and unit not in COSTS["units"] and unit not in ("head", "cm"):
                 bad.append(f"{word}: unit {unit!r} is neither a base nor a declared unit")
@@ -202,7 +211,11 @@ MATCHES = {
     "cherries": "g",
     "bay leaves": "each",
     "red peppers": "each",
-    # Another recipe, linked, is never priced by a word in its title.
+    # `weighs` turns a kilo's price into one of a thing, and the other way.
+    "pak choi": "each",
+    "fennel": "g",
+    # Another recipe, linked, is never priced by a word in its title: the page
+    # prices it from that recipe.
     "[grandma's lemon curd](../grandmas-lemon-curd/)": None,
     "kohlrabi": None,
 }
@@ -243,6 +256,56 @@ def test_a_name_is_priced_as_the_thing_bought_not_its_modifier():
     assert not wrong, "\n".join(wrong)
 
 
+def test_a_weight_turns_one_price_into_the_other():
+    answers = _ask(["cucumber", "pak choi"])
+    cucumber, pak_choi = answers["cucumber"], answers["pak choi"]
+    grams = {word: COSTS["prices"][word]["weighs"]["each"] for word in answers}
+    for got, per_gram, weight in (
+            (cucumber["each"], cucumber["g"], grams["cucumber"]),
+            (pak_choi["each"], pak_choi["g"], grams["pak choi"])):
+        assert got == pytest.approx([g * weight for g in per_gram], abs=0.001)
+
+
+LINKED = '''
+module Jekyll
+  class Generator; def self.safe(*); end; def self.priority(*); end; end
+  def self.logger; @logger ||= Class.new { def info(*); end }.new; end
+end
+require "json"
+require "./_plugins/food_shopping.rb"
+require "./_plugins/food_costs.rb"
+Doc = Struct.new(:basename_without_ext, :url, :data)
+row = ->(name, link = nil) { { "amount" => "1 lot", "name" => name }.merge(link ? { "link" => link } : {}) }
+docs = [
+  Doc.new("pie", "/pie/", { "title" => "Pie", "shopping" => [row["a crust", "crust"], row["kohlrabi sauce"]] }),
+  Doc.new("crust", "/crust/", { "title" => "Crust", "made" => { "kind" => "count" }, "shopping" => [row["butter"], row["kohlrabi sauce"]] }),
+  Doc.new("sauce", "/sauce/", { "title" => "Kohlrabi sauce", "shopping" => [row["Kohlrabi sauce"], row["a pie", "pie"]] }),
+  Doc.new("butter", "/butter/", { "title" => "Butter", "shopping" => [] })
+]
+key = HelenTriages::FoodShopping::COLLECTIONS.first
+site = Struct.new(:data, :collections).new(
+  { "food" => { "costs" => { "prices" => { "butter" => { "kg" => [8, 10] } } } } },
+  { key => Struct.new(:docs).new(docs) })
+HelenTriages::FoodCostsGenerator.new.generate(site)
+puts JSON.generate(docs.to_h { |d|
+  [d.basename_without_ext, { "from" => d.data["shopping"].map { |r| r["from"] }, "behind" => d.data["cost_recipes"].keys }] })
+'''
+
+
+def test_a_line_that_names_a_recipe_carries_it_and_everything_it_needs():
+    """By its link, or by a name that is exactly a recipe's title and has no
+    shop price (`butter` has one). Two recipes naming each other end."""
+    if shutil.which("ruby") is None and not os.environ.get("CI"):
+        pytest.skip("no ruby on this machine; the plugin is Ruby")
+    result = subprocess.run(["ruby", "-e", LINKED], cwd=ROOT, capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr[-2000:]
+    got = json.loads(result.stdout)
+    assert got["pie"]["from"] == ["/crust/", "/sauce/"]
+    assert got["crust"]["from"] == [None, "/sauce/"]
+    assert got["sauce"]["from"] == [None, "/pie/"], "a recipe never prices itself"
+    assert set(got["pie"]["behind"]) == {"/crust/", "/sauce/", "/pie/"}
+
+
 def test_prices_reach_the_page_only_behind_show_costs():
     """A production build must carry no rate and no unit table (DECISIONS
     §8.2): `site.show_costs` is declared in _config_local.yml alone."""
@@ -252,6 +315,8 @@ def test_prices_reach_the_page_only_behind_show_costs():
     data = (ROOT / "_includes" / "food" / "recipe-data.html").read_text(encoding="utf-8")
     assert '{% if site.show_costs and ing.rate %},"r":' in data, (
         "_includes/food/recipe-data.html emits a rate without the show_costs gate")
+    assert '{% if site.show_costs and ing.from %},"l":' in data, (
+        "_includes/food/recipe-data.html emits a priced recipe without the show_costs gate")
     _assert_gated(data, 'id="food-cost-units"', "_includes/food/recipe-data.html")
     for name in ("index.html", "shortlists.html"):
         page = (ROOT / "food" / name).read_text(encoding="utf-8")

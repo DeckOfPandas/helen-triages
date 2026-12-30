@@ -1580,6 +1580,9 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   ready-made liquid stock.** Helen: *"Stock: use the stock cube price.
   Pre-made liquid stock is invariably horrible!"* A litre's price is the
   cube's at the packet's dilution.
+- **2026-12-30, #1468 — a line that names one of our recipes is priced from
+  that recipe.** Helen: *"please take Wagamama sauce cost from its own recipe
+  page. Same for any other ingredient line that names one of our recipes."*
 - **2026-11-04, #1468 — shop prices are what a household pays, not trade
   prices.** Of sorrel: *"Commercial buyers can get it for about £20/kg but
   that's not us."*

@@ -267,6 +267,8 @@
         // The food's shared row, and what a bare count of this name counts.
         row: entry.row,
         each: entry.each,
+        // The recipe this line names, which prices it.
+        from: entry.from,
         // Carried through for build(), which names it beside an unscaled row.
         recipe: entry.recipe,
         parts: Array.isArray(entry.parts) ? entry.parts : [],
@@ -377,16 +379,17 @@
   }
 
   /* "2 x 400 g cans" totals as 2 of the unit `x 400 g can`: that is 400 g
-     apiece, whatever the container is called. Read off the unit's own words
-     so no can, tin or pack size needs a row in costs.yml. */
-  var PACKED = /^x\s*(\d+(?:\.\d+)?)\s*(g|kg|ml|l)(?:\s|$)/;
+     apiece, whatever the container is called, and a range ("4 x 100–150 g")
+     is its middle. Read off the unit's own words so no can, tin or pack size
+     needs a row in costs.yml. */
+  var PACKED = /^x\s*(\d+(?:\.\d+)?)(?:[–-](\d+(?:\.\d+)?))?\s*(g|kg|ml|l)(?:\s|$)/;
   var PACKED_BASE = { g: ['g', 1], kg: ['g', 1000], ml: ['ml', 1], l: ['ml', 1000] };
 
   function packUnit(unit) {
     var m = PACKED.exec(String(unit || ''));
     if (!m) return null;
-    var base = PACKED_BASE[m[2]];
-    return [base[0], Number(m[1]) * base[1]];
+    var base = PACKED_BASE[m[3]];
+    return [base[0], (Number(m[1]) + Number(m[2] || m[1])) / 2 * base[1]];
   }
 
   /* What one row's totals cost (#1458). `rate` is GBP per base unit; `units`
@@ -396,12 +399,17 @@
      by its bracket: "1 (about 2 kg)" of a thing sold by the kilo. Unquantified
      lines cost nothing. Returns null where nothing could be priced, with
      `unpriced` saying whether something should have been. */
-  function rowCost(totals, rate, units) {
+  function rowCost(printed, rate, units) {
     var min = 0;
     var max = 0;
     var priced = false;
     var unpriced = false;
     if (rate && rate.free) return { min: 0, max: 0, partial: false, free: true };
+
+    // The list prints "20–30 g, to taste"; its price is that of 20–30 g.
+    var totals = printed.map(function (t) {
+      return Object.assign({}, t, { unit: t.unit.replace(/,? to taste$/, '') });
+    });
 
     // GBP for one of a unit, as [low, high]; null where the rate has none.
     function perOne(unit) {
@@ -415,26 +423,72 @@
       return per ? [per[0] * spec[1], per[1] * spec[1]] : null;
     }
 
+    /* What one of a unit weighs, for rateFrom's batch: a counted thing priced
+       both ways weighs what its two prices say. */
+    function gramsOf(unit) {
+      var spec = units[unit] || packUnit(unit) || [];
+      if (spec[0] === 'g' || spec[0] === 'ml') return spec[1];
+      var one = perOne(unit);
+      return one && rate.g ? (one[0] + one[1]) / (rate.g[0] + rate.g[1]) : 0;
+    }
+
+    var grams = 0;
     totals.forEach(function (t) {
       if ((units[t.unit] || [])[0] === 'free') return;
       var lo = t.lo;
       var hi = t.hi;
-      var per = perOne(t.unit);
+      var unit = t.unit;
+      var per = perOne(unit);
       if (!per && t.paren) {
         // A bracket that sizes each thing counts once per thing; any other is
         // already the total.
-        per = perOne(t.paren.unit);
+        unit = t.paren.unit;
+        per = perOne(unit);
         lo = t.paren.lo * (t.paren.each ? t.lo : 1);
         hi = t.paren.hi * (t.paren.each ? t.hi : 1);
       }
       if (!per) { unpriced = true; return; }
       min += lo * per[0];
       max += hi * per[1];
+      grams += (lo + hi) / 2 * gramsOf(unit);
       priced = true;
     });
 
     if (!priced) return unpriced ? { unpriced: true } : null;
-    return { min: min, max: max, partial: unpriced };
+    return { min: min, max: max, partial: unpriced || !!(rate && rate.partial), grams: grams };
+  }
+
+  /* The rate of a thing one of our recipes makes, from that recipe's own
+     ingredients: `lot` is all of it, and a gram, millilitre or piece its share
+     of the stated yield. With no yield in grams or millilitres, the share is of
+     what went in. `partial` where some of that is unpriced. Null where the page
+     does not hold the recipe, or a recipe names itself. */
+  function rateFrom(url, opts) {
+    var within = opts.within || [];
+    var source = opts.recipeOf && within.indexOf(url) === -1 ? opts.recipeOf(url) : null;
+    if (!source) return null;
+    var rows = [];
+    var lines = source.rows.map(function (row) { return Object.assign({}, row, { recipe: url }); });
+    build(lines, Object.assign({}, opts, { within: within.concat(url) }))
+      .forEach(function (aisle) { rows = rows.concat(aisle.items); });
+    var sum = costTotal(rows);
+    if (!sum) return null;
+
+    var share = function (n) { return [sum.min / n, sum.max / n]; };
+    var weight = function (unit, n) {
+      var whole = CANONICAL[unit] || { unit: unit, factor: 1 };
+      var spec = opts.costUnits[whole.unit] || packUnit(whole.unit) || [];
+      return spec[0] === 'g' || spec[0] === 'ml' ? n * whole.factor * spec[1] : 0;
+    };
+    var made = source.made || {};
+    var rate = { lot: share(1), partial: sum.partial };
+    if (made.kind === 'count' && made.base > 0) rate.each = share(made.base);
+    var amount = made.kind === 'measure' ? weight(made.unit, Number(made.base)) : 0;
+    if (!amount) {
+      rows.forEach(function (row) { amount += (row.cost && row.cost.grams) || 0; });
+    }
+    if (amount) rate.g = rate.ml = share(amount);
+    return rate;
   }
 
   /** What a list of rows comes to (#1458): the priced rows summed, and how
@@ -578,6 +632,8 @@
    * @param {Array} [options.quarterMeasures] - `quarter_step_measures`, bought in whole ones too
    * @param {Array} [options.countNouns] - `count_nouns` in scaling.yml: a row label may change number
    * @param {Array} [options.aisles] - [{key, label}] in display order; an unknown aisle falls to the last
+   * @param {Function} [options.recipeOf] - a url to `{rows, made}`, the recipe
+   *   an entry's `from` names, for rateFrom
    * @param {Object} [options.costUnits] - `units` from _data/food/costs.yml; absent, no row is costed
    * @returns {Array} [{ key, label, items: [{ key, label, text, aside, totals, unquantified, recipes, cost? }] }] */
   function build(entries, options) {
@@ -620,14 +676,17 @@
           unquantifiedOrder: [],
           unscaledRecipes: [],
           recipes: [],
-          // One name, one keyword, one rate: the first one met stands.
-          rate: entry.rate || null
+          rate: null
         };
         order.push(key);
       }
       var group = groups[key];
       if (group.spellings.indexOf(name) === -1) group.spellings.push(name);
-      if (!group.rate && entry.rate) group.rate = entry.rate;
+      /* The first rate met stands. Another name for the same food adds only
+         the units it lacks: "garlic" has a price a head, "garlic cloves" none. */
+      var rate = entry.rate || (opts.costUnits && entry.from ? rateFrom(entry.from, opts) : null);
+      if (rate && !group.rate) group.rate = rate;
+      else if (rate && !rate.free && !group.rate.free) group.rate = Object.assign({}, rate, group.rate);
       if (entry.recipe !== undefined && entry.recipe !== null &&
           group.recipes.indexOf(entry.recipe) === -1) {
         group.recipes.push(entry.recipe);
