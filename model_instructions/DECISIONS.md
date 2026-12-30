@@ -1131,6 +1131,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   unqualified butter takes the house default with a note saying so (§4). Butter that is only for greasing is
   exempt (Helen, 2026-10-13); "plus extra for greasing" is not, because that
   line is also in the dish.
+- **2026-12-30, #1635 — a "thumb-sized" piece of ginger is `5 cm (15–25 g)`.**
+  Helen: *"5 cm, 15-25 g -- use this across the whole site for
+  'thumb-sized'"*. In the amount, never in the ingredient's name, so it scales
+  and the shopping list can add it.
 - **#136, 2026-11-11 — ginger says fresh, ground, paste, dried or stem, in the
   ingredient list as well as in `main_ingredients`.** A prep word alone does
   not say which kind was used: "grated ginger" fails and "grated fresh
@@ -2338,9 +2342,12 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   express line"* — "Express the lemon twist over the drink then drop it in."
   The layout swaps the garnish, less its `(discarded)` tail, into the declared
   sentence.
-- **2026-09-06, #297 — `serves:` exists on punch bowls and other shared
-  drinks, and the scaler does not read it.** Helen's call. Optional; absent
-  means one glass.
+- **2026-12-30, #1631 — a drink made for several opens at its `serves:` and
+  steps by it, on the drink page and the shopping list.** Helen: *"Agree,
+  mulled wine goes 4, 8, 12. There are some punches and a couple of tiki drinks
+  I believe that will need similar treatment."* `serves:` is optional; absent
+  means one glass. A saved count stays whole recipes, so no saved list moved.
+  (Replaces #297's "the scaler does not read it".)
 - **2026-09-06, #754 — an ingredient may carry `as:`, a closed vocabulary.**
   Asked whether a field earned its place for three floats, a rinse and some
   muddles, against `card_order:` by hand or leaving the card order wrong,
@@ -5070,20 +5077,21 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   (*"I want you to run the promotion rules against drafts I progress from
   the main pool"*, 2026-11-04), which sorts FIX, HELEN'S and AT 3-KEEP; a
   `2-make/` draft is also checked to render and read for sense. PIPELINE.md §3.
-- **2026-09-14 — never create issues or PRs in a burst: a batch of issues is
-  one issue with a checklist.** Twenty issues and two PRs in under an hour got
-  the agent account flagged as spam, and GitHub hid everything it had ever
-  written from everyone but itself while its own API listed it all as open.
-  Helen said three times that there were no PRs and was twice answered with
+- **2026-12-30 — split issues sensibly and raise them slowly; never pack
+  separate work into one issue to save a creation.** Helen: *"That rule is a
+  harder edge than I intended … I'd much rather have a sensible split of issues
+  even if we then raise them slowly."* A burst is still refused: twenty issues
+  and two PRs in under an hour once got the agent account flagged as spam, and
+  GitHub hid everything it had ever written from everyone but itself while its
+  own API listed it all as open. Helen said three times that there were no PRs and was twice answered with
   API output. So: believe her first and check the page logged out
   (`sh scripts/github-public-status.sh <url>`). Branches are never hidden, so
   a compare link still opens a PR by hand.
-- **2026-11-07, #1438 — the kit's `guard-github-burst.py` enforces the burst
-  rule, with its 5-minute gap between creations.** Helen chose it over a
-  configurable gap: *"I almost never need several issues at once, and a batch
-  is one issue with a checklist anyway."* It replaces her 2026-09-15 ruling
-  that separate issues could go 10–30 seconds apart when she asked. The hook
-  also caps a day at 20 issues and 5 PRs, and refuses a script that creates.
+- **2026-12-30 — the kit's `guard-github-burst.py` spaces creations: a second
+  may follow the first in 30 seconds after 10 quiet minutes, then each waits 2
+  minutes.** Helen, of that spacing: *"which is fine"*. There is no daily cap.
+  The hook also refuses a script that creates, since a script can loop.
+  (Replaces the 5-minute gap and daily caps of 2026-11-07, #1438.)
 - **2026-09-15 — the account GitHub recorded is read off what a write
   returns, never assumed.** Helen made a new agent account,
   `DeckOfPandas-agentic-claude`, after the first was flagged. Its first PR

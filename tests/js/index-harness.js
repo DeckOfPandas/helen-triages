@@ -199,6 +199,7 @@ function addCard(doc, list, spec) {
   const card = doc.createElement('li');
   card.setAttribute('class', 'drink-card');
   card.setAttribute('data-url', spec.url);
+  if (spec.serves) card.setAttribute('data-serves', String(spec.serves));
   card.setAttribute('data-name', spec.name);
   card.setAttribute('data-moods', (spec.moods || []).join('|') + '|');
   card.setAttribute('data-chaos', spec.chaos || 'good');

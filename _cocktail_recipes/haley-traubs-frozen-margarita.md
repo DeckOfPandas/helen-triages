@@ -3,10 +3,11 @@ title: "Haley Traub's Frozen Margarita"
 tagline: "I wonder if Rob will lend me his Ninja Slushi machine thing."
 glass:
   - "double old fashioned"
-garnish: []
+garnish:
+  - "lime wheel"
 serve:
   ice: "crushed"
-  rim: "optional half-rim of kosher salt, wet with a lime wheel"
+  rim: "kosher salt half-rim"
 ingredients:
   - amount: "45 ml"
     generic: "blanco tequila"

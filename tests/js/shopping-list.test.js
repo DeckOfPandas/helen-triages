@@ -995,6 +995,15 @@ test('no topUpMl at all leaves every existing answer alone', () => {
   assert.strictEqual(rows[0].millilitres, 0);
 });
 
+// --- a drink made for several is stored in recipes, shown in drinks (#1631) ---
+
+test('recipesFor: whole recipes, up to the next one, and never past two digits', () => {
+  assert.deepStrictEqual([1, 2, 3, 99, 500].map((n) => SL.recipesFor(n)), [1, 2, 3, 99, 99]);
+  assert.deepStrictEqual([0, 1, 4, 5, 8, 12, 500].map((n) => SL.recipesFor(n, 4)),
+    [1, 1, 1, 2, 2, 3, 24]);
+  assert.strictEqual(SL.recipesFor(7, 6), 2);
+});
+
 // --- the golden file both languages read (#1199) -------------------------------
 // tests/fixtures/amounts.json holds every distinct amount a published drink
 // writes, with what `_plugins/amount.rb` reads and what `parseAmount` reads.

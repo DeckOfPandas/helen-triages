@@ -158,7 +158,7 @@ layout: default
   {% if page.ingredients.size > 0 %}
     {% comment %} The scaler sits under the list it re-reads: a box, a word and
        two step buttons, no other text (the `aria-label`s carry the sentences).
-       Whole multiples of the recipe as written; `serves:` is not read here.
+       Whole multiples of the recipe as written, counted in drinks (`serves:`).
        `hidden` until assets/js/cocktail-scale.js reveals it. MANUAL §9.13. {% endcomment %}
     <h2 class="cocktail-section-heading cocktail-section-heading--ingredients"><span>Ingredients</span></h2>
     <ul class="cocktail-ingredients">
@@ -307,18 +307,20 @@ layout: default
          reveal shows all three. `−` is U+2212, not a hyphen. Wordless on
          purpose; each click goes through `apply()`, the function a typed value
          reaches (#731). {% endcomment %}
-      <button type="button" class="cocktail-scale-step cocktail-scale-minus" aria-label="one fewer">−</button>
+      {% assign serves = page.units.serves | default: 1 %}
+      <button type="button" class="cocktail-scale-step cocktail-scale-minus" aria-label="{% if serves > 1 %}{{ serves }}{% else %}one{% endif %} fewer">−</button>
       <label class="cocktail-scale">
-        {% comment %} Whole recipes only. `type="text"` (no spinner at two
-           characters wide) with `inputmode="numeric"`; the script rounds and
-           clamps, so the input type enforces nothing. {% endcomment %}
-        <input type="text" value="1" inputmode="numeric" class="cocktail-scale-multiple" aria-label="make this many times the recipe">
+        {% comment %} Whole recipes only, so `serves: 4` opens at 4 and steps by
+           4. `type="text"` (no spinner at two characters wide) with
+           `inputmode="numeric"`; the script rounds and clamps, so the input
+           type enforces nothing. {% endcomment %}
+        <input type="text" value="{{ serves }}" data-serves="{{ serves }}" inputmode="numeric" class="cocktail-scale-multiple" aria-label="how many drinks to make">
         {% comment %} "drinks" is final (#1088). Markup, not CSS `content:`, so
            the word can be found, selected and translated; `aria-hidden` because
            the input's `aria-label` already names the count. {% endcomment %}
         <span class="cocktail-scale-mark" aria-hidden="true">drinks</span>
       </label>
-      <button type="button" class="cocktail-scale-step cocktail-scale-plus" aria-label="one more">+</button>
+      <button type="button" class="cocktail-scale-step cocktail-scale-plus" aria-label="{% if serves > 1 %}{{ serves }}{% else %}one{% endif %} more">+</button>
     </div>
     {% comment %} The batch note is the bitters caveat and nothing else, and
        only on a drink with an amount in dashes or drops: a caveat that fires

@@ -3,7 +3,9 @@ title: "Tomato Martini"
 tagline: "Atone for this with a Bloody Mary tomorrow."
 glass:
   - "martini"
-garnish: []
+garnish:
+  - "fresh cherry tomato"
+  - "cracked black pepper"
 serve:
   ice: "none"
 ingredients:

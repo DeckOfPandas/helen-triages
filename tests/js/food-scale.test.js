@@ -702,6 +702,10 @@ test('#1286: a dozen stays a dozen -- "1 dozen" doubled is "2 dozen"', () => {
     invariable: true, singular: true, times: false, plus: false });
   assert.strictEqual(reads(mode, mode.base), '1 dozen mince pies');
   assert.strictEqual(reads(mode, press(mode, 1, 1)), '2 dozen mince pies');
+  // Half of 3 dozen is 18 (#1636), not "1–2 dozen".
+  const three = yieldMode({ kind: 'count', base: 3, stem: 'dozen', rest: '',
+    invariable: true, singular: false, times: false, plus: false }, true);
+  assert.strictEqual(reads(three, press(three, 3, -1)), '1½ dozen');
   assert.strictEqual(press(mode, 1, 1) / mode.base, 2);
 });
 
@@ -1020,6 +1024,17 @@ test('#1617: a measured amount after "or", "plus", "mixed with" or "beaten with"
   // Both halves of an alternative move together.
   assert.strictEqual(said('or 50 ml red wine and 25 ml port for a richer version', 2),
     'or 100 ml red wine and 50 ml port for a richer version');
+  // The other words that join a second amount to the first.
+  assert.strictEqual(said(' bicarbonate of soda dissolved in 3 fl oz milk (any kind)', 2),
+    ' bicarbonate of soda dissolved in 6 fl oz milk (any kind)');
+  assert.strictEqual(said(' saffron threads, soaked in 1 tbsp boiling water', 2),
+    ' saffron threads, soaked in 2 tbsp boiling water');
+  assert.strictEqual(said(' egg whites, with 90 g caster sugar whisked in', 2),
+    ' egg whites, with 180 g caster sugar whisked in');
+  assert.strictEqual(said('or swap 25 g for fine semolina', 2), 'or swap 50 g for fine semolina');
+  assert.strictEqual(said('or another 1 tbsp olive oil', 2), 'or another 2 tbsp olive oil');
+  assert.strictEqual(said(' stock cube or 1 level tbsp stock powder', 2),
+    ' stock cube or 2 level tbsp stock powder');
   // A rate is per one of the thing, however many there are.
   assert.strictEqual(said(' cinnamon stick or 1 tbsp ground cinnamon per stick', 2),
     ' cinnamon stick or 1 tbsp ground cinnamon per stick');
@@ -1033,10 +1048,17 @@ test('#1617: every other number in the words stands still, and so does the recip
     ' stock powder or 1 stock cube',
     ' large onions or 3 large shallots',
     ' flour, plus extra for dusting',
-    ' unsalted butter, softened for 30 minutes'
+    ' unsalted butter, softened for 30 minutes',
+    ' stock powder, or 1 stock cube for each tbsp',
+    ' tin with 2 handles, soaked in 3 changes of water'
   ]) assert.strictEqual(said(text, 2), text);
   assert.strictEqual(said(' whole milk mixed with 90 ml water', 1),
     ' whole milk mixed with 90 ml water');
+});
+
+test('#1634: a length is not a count, so its bracket is never "total"', () => {
+  assert.strictEqual(scaleAmount('5 cm (15–25 g)', 2, WORDS).text, '10 cm (30–50 g)');
+  assert.strictEqual(scaleAmount('2 large (about 400 g)', 2, WORDS).text, '4 large (about 800 g total)');
 });
 
 // --- #1617 group 3: no count of people that needs an amount nobody measures ---

@@ -495,12 +495,15 @@ test('#1297: a row with a second total says which unit the bracket is about', ()
   ], 'thyme'), '2 sprigs + 10 g (1¼ sprigs in the recipes)');
 });
 
-test('#1297: nothing else is rounded -- grams, spoons and counts are as they were', () => {
+test('#1297: grams and spoons are not rounded, and a count only where no fraction says it', () => {
   const other = (amount, scale) => bought(
     [{ amount: amount, name: 'thing', aisle: 'produce', scale: scale }], 'thing');
   assert.strictEqual(other('200 g', 2 / 3), '133 g');
   assert.strictEqual(other('1 tsp', 2 / 3), '⅔ tsp');
-  assert.strictEqual(other('1', 7 / 6), '1.17', 'a chicken a sixth bigger');
+  // #1636. Up to the next quarter: enough to buy, and never "1.17".
+  assert.strictEqual(other('1', 7 / 6), '1¼', 'a chicken a sixth bigger');
+  assert.strictEqual(other('1', 11 / 6), '2');
+  assert.strictEqual(other('1', 4 / 3), '1⅓', 'a fraction a cook reads stands');
   assert.strictEqual(other('3 cloves', 0.5), '1½ cloves');
 });
 
@@ -1047,4 +1050,39 @@ test('a cost is of a portion, a batch, or the one bird or joint a recipe makes',
   assert.strictEqual(F.costOf(true, made('batch'), NOUNS), 'a batch');
   assert.strictEqual(F.costOf(true, made('geese', '', 2), NOUNS), 'a batch');
   assert.strictEqual(F.costOf(true, null, NOUNS), 'a batch');
+});
+
+// --- one food, one row (#1634) ----------------------------------------------------
+// `row` and `each` are _plugins/food_shopping.rb's, from _data/food/shopping_rows.yml.
+
+const garlic = (amount, name, each) =>
+  Object.assign(ing(amount, name, 'produce'), name === 'garlic' ? {} : { row: 'garlic', each: each });
+
+test('#1634: two names for one food are one row, and a bare count says what it counts', () => {
+  const built = rows([garlic('3 cloves', 'garlic'), garlic('2', 'garlic cloves', 'clove'),
+    garlic('1 large', 'garlic clove', 'clove'), garlic('2 cloves', 'fresh garlic')], opts);
+  assert.deepStrictEqual(built.map((r) => r.label + ': ' + r.text), ['garlic: 8 cloves']);
+});
+
+test('#1634: a food whose first line has another name still takes the row\'s own', () => {
+  assert.strictEqual(rows([garlic('2', 'garlic cloves', 'clove')], opts)[0].label, 'garlic');
+});
+
+test('#1634: lengths add up however they are written', () => {
+  assert.strictEqual(textOf([ing('5-cm piece', 'fresh ginger', 'produce'),
+    ing('2.5 cm', 'fresh ginger', 'produce'), ing('5 cm piece', 'fresh ginger', 'produce'),
+    ing('1 inch', 'fresh ginger', 'produce')], 'fresh ginger'), '15 cm');
+});
+
+test('#1634: a gill is millilitres, and a bracket saying the same is not said again', () => {
+  assert.strictEqual(textOf([ing('½ gill (2½ fl oz)', 'brandy', 'produce'),
+    ing('60 ml', 'brandy', 'produce')], 'brandy'), '131 ml');
+});
+
+test('#1634: a bracket that covers only some of a total is not printed, but still prices it', () => {
+  const two = [ing('5 cm (15–25 g)', 'fresh ginger', 'produce'), ing('5 cm', 'fresh ginger', 'produce')];
+  assert.strictEqual(textOf(two, 'fresh ginger'), '10 cm');
+  assert.strictEqual(textOf(two.slice(0, 1), 'fresh ginger'), '5 cm (15–25 g)');
+  assert.strictEqual(textOf([ing('1 tbsp (6 g)', 'salt', 'produce'), ing('1 tbsp', 'salt', 'produce')],
+    'salt'), '2 tbsp');
 });
