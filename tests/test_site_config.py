@@ -557,8 +557,8 @@ def test_a_drink_cards_tagline_is_a_reveal_and_never_shown_at_rest():
     """#1292: a card's tagline is a reveal, in the markup and hidden at rest.
 
     Three things fail quietly on their own: the line's base rule is
-    `display: none`, or every card shows it at rest (#512); both card
-    templates emit it through the one include (#991); and the shared layout
+    `display: none`, or every card shows it at rest (#512); the card
+    emits both halves through the one include (#991); and the shared layout
     loads card-tagline.js, or the `?` stays hidden where there is no hover.
     """
     scss = read("_sass", "cocktails", "_cards.scss")
@@ -570,16 +570,15 @@ def test_a_drink_cards_tagline_is_a_reveal_and_never_shown_at_rest():
         "removed and Helen declined again on 2026-10-04."
     )
 
-    for parts in (("cocktails", "index.html"), ("_layouts", "cocktail.html")):
-        html = read(*parts)
-        for part in ("line", "mark"):
-            assert re.search(
-                r'include cocktails/card-tagline\.html doc=\w+ part="' + part + '"', html
-            ), (
-                f"{'/'.join(parts)} no longer includes cocktails/card-tagline.html "
-                f'with part="{part}". The index card and the related card must '
-                "both carry the tagline and its mark, through the one include."
-            )
+    html = read("_includes", "cocktails", "drink-card.html")
+    for part in ("line", "mark"):
+        assert re.search(
+            r'include cocktails/card-tagline\.html doc=\w+ part="' + part + '"', html
+        ), (
+            "_includes/cocktails/drink-card.html no longer includes "
+            f'cocktails/card-tagline.html with part="{part}". A card must '
+            "carry the tagline and its mark."
+        )
 
     layout = read("_layouts", "default.html")
     assert re.search(r"<script src=[^>]*/card-tagline\.js", layout), (
@@ -910,6 +909,10 @@ def test_filter_sections_carry_the_id_their_badges_and_chips_link_to():
         "_layouts/cocktail.html's mood chip no longer ends its href in "
         '"#filter-{{ chip }}" -- #1059. `chip` is already "mood" or "hassle", '
         "the same word cocktails/index.html's two section ids use."
+    )
+    assert '#filter-{{ _chip }}"' in read("_includes", "cocktails", "drink-card.html"), (
+        "a related card's mood chip no longer ends its href in "
+        '"#filter-{{ _chip }}" (_includes/cocktails/drink-card.html).'
     )
 
 
@@ -3138,9 +3141,9 @@ def test_the_cocktail_card_ingredient_attribute_is_self_delimiting():
     downcasing live in _plugins/cocktail_card_ingredients.rb (#567, #691);
     the template only prints what it is handed.
     """
-    html = read("cocktails", "index.html")
+    html = read("_includes", "cocktails", "drink-card.html")
     tag = re.search(r'data-ing="\{\{[^"]*"', html)
-    assert tag, "cocktails/index.html no longer writes a data-ing attribute."
+    assert tag, "_includes/cocktails/drink-card.html no longer writes a data-ing attribute."
     assert "ing.search" in tag.group(0), (
         "data-ing no longer emits the plugin's `search` value unchanged. It must "
         "keep its `|` separators: assets/js/cocktail-index.js splits it with "

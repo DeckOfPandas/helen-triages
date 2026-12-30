@@ -3626,7 +3626,8 @@ The rules for the awkward cases:
 
 ### 9.13 The cocktails visual language, and the index and drink page built from it
 
-Markup is `cocktails/index.html` and `_layouts/cocktail.html`; style is
+Markup is `cocktails/index.html` and `_layouts/cocktail.html`, with the card
+they share in `_includes/cocktails/drink-card.html`; style is
 `_sass/cocktails/`, one partial per part named below. Sizes live in the Sass.
 This section says what each part is and the invariants no test holds.
 
@@ -3974,11 +3975,10 @@ Four related cocktails after the footer.
   the production build and counts the name links only, since a card carries
   chip links too.
 
-**The four are index cards, not a variant.** They are plain `.drink-card`,
-the same classes in the same order, and every rule is `_cards.scss`'s. Two
-differences, neither geometry: the chips are links to the filtered index, and
-the index's `data-*` search attributes are absent, which is why the markup is
-written in the layout and only the stylesheet is shared. **Do not add a card
+**The four are index cards, not a variant**: the same include, and every rule
+is `_cards.scss`'s. Two differences, neither geometry: given `links`, the
+include writes the chips and the ship as links to the filtered index, and the
+index's `data-*` search attributes (`attrs`) are absent. **Do not add a card
 modifier for this page** (DECISIONS §9.13). Four is the count because the row
 wraps two and two.
 
@@ -4000,7 +4000,8 @@ although the powder's tagline links the tea. Nothing is stored:
 `_plugins/related_lists.rb` searches the recipes for `](../<slug>/)` at
 build time (`page.goes_with_entries`), so a promoted draft's links
 appear by themselves, and a pairing no recipe states needs another source
-when it comes. The rows are `_includes/food/recipe-row.html`, the related row's own markup;
+when it comes. The rows are `_includes/food/recipe-row.html`, the one recipe row, which
+the index draws too;
 `test_every_link_between_recipes_shows_on_the_page_it_points_at` holds every
 link to its row.
 

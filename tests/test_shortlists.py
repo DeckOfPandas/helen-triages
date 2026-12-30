@@ -224,7 +224,7 @@ def test_nothing_the_feature_says_uses_the_second_person():
     assert not offenders, f"no second person in the shortlists feature, comments included (#1603): {offenders}"
 
 
-FOOD_BUTTONS = ["food/index.html", "_includes/food/recipe-row.html", "_includes/page-actions.html"]
+FOOD_BUTTONS = ["_includes/food/recipe-row.html", "_includes/page-actions.html"]
 
 
 @pytest.mark.parametrize("source", FOOD_BUTTONS)
@@ -240,6 +240,20 @@ def test_every_food_shortlist_button_says_what_it_is_and_where_it_starts(source)
                 f"{source}'s shortlist button has no {attribute}: the picker needs the "
                 "recipe's key, its name and the portions it starts at, and the button "
                 "ships hidden until the script that works it has run")
+
+
+@pytest.mark.parametrize("page, include", [
+    ("food/index.html", "food/recipe-row.html"),
+    ("_layouts/recipe.html", "food/recipe-row.html"),
+    ("cocktails/index.html", "cocktails/drink-card.html"),
+    ("_layouts/cocktail.html", "cocktails/drink-card.html"),
+])
+def test_a_row_and_a_card_are_written_once(page, include):
+    """A second copy of the markup drifts from the first in silence (#1639)."""
+    text = (ROOT / page).read_text(encoding="utf-8")
+    assert "{% include " + include in text, f"{page} no longer draws {include}"
+    for own in ('class="recipe-row-content"', 'class="drink-card-body"'):
+        assert own not in text, f"{page} writes its own {own}: it belongs in {include}"
 
 
 # --- the look: the site's own components and tokens (#1603) ------------------

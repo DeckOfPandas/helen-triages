@@ -5303,11 +5303,14 @@ def test_nothing_on_the_not_on_cards_list_reaches_a_card_or_the_search():
         "everything through."
     )
 
-    template = (ROOT / "cocktails" / "index.html").read_text(encoding="utf-8")
-    assert template.count("drink.card_ingredients") == 2, (
-        "cocktails/index.html no longer reads `card_ingredients` in BOTH places. "
-        "It is needed for the `searchable` capture (what the filter matches) and "
-        "for the card's ingredient line (what a reader sees); one without the "
+    index = (ROOT / "cocktails" / "index.html").read_text(encoding="utf-8")
+    card = (ROOT / "_includes" / "cocktails" / "drink-card.html").read_text(encoding="utf-8")
+    template = index + card
+    assert ("for ing in drink.card_ingredients" in index
+            and "for ing in _drink.card_ingredients" in card), (
+        "`card_ingredients` is no longer read in BOTH places: cocktails/index.html's "
+        "`searchable` capture (what the filter matches) and drink-card.html's "
+        "ingredient line (what a reader sees). One without the "
         "other means a word is either invisible but filterable, or printed but "
         "unsearchable -- and looping `drink.ingredients` directly skips the "
         "suppression and the ordering together."

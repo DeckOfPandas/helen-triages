@@ -239,19 +239,16 @@ TRUSTED_DYNAMIC = (
     # The footer's reference links.
     re.compile(r"^\{\{\s*link\.url\s*\|\s*relative_url\s*\}\}$"),
     re.compile(r"^\{\{\s*(?:recipe|cocktail)\.url\s*\|\s*relative_url\s*\}\}$"),
-    # The related-drinks row on a drink page (#927, _layouts/cocktail.html).
-    # Also checked on the production build, since the row is chosen by a
-    # score: test_every_published_drink_page_offers_four_other_published_drinks
-    # in tests/test_rendered_pages.py.
-    re.compile(r"^\{\{\s*rel\.url\s*\|\s*relative_url\s*\}\}$"),
-    # The related-recipes row on a recipe page (#1005, _layouts/recipe.html),
-    # checked on the production build by
+    # A drink's card (_includes/cocktails/drink-card.html). A draft's card is
+    # emitted only under `site.show_drafts`, which only _config_local.yml
+    # sets. The related row is checked on the production build too, being
+    # chosen by a score:
+    # test_every_published_drink_page_offers_four_other_published_drinks.
+    re.compile(r"^\{\{\s*_drink\.url\s*\|\s*relative_url\s*\}\}$"),
+    # A recipe's row (_includes/food/recipe-row.html). The related row on a
+    # recipe page (#1005) is checked on the production build by
     # test_every_published_recipe_page_offers_three_other_published_recipes.
     re.compile(r"^\{\{\s*_rel\.url\s*\|\s*relative_url\s*\}\}$"),
-    # A card on the cocktails index. A draft's card is emitted only under
-    # `site.show_drafts`, which only _config_local.yml sets, so its href never
-    # reaches a production build.
-    re.compile(r"^\{\{\s*drink\.url\s*\|\s*relative_url\s*\}\}$"),
     # A drink's or a recipe's source link (_layouts/cocktail.html,
     # _layouts/recipe.html). Unlike the rest, this is
     # unchecked, not checked elsewhere: `source_url` is an external address in
@@ -263,21 +260,22 @@ TRUSTED_DYNAMIC = (
     # same reason.
     re.compile(r"^\{\{\s*r\.url\s*\}\}$"),
     # A drink page's mood chips, linking to the cocktails index filtered by
-    # that mood. `index_home` is `site.data.sites[page.site_key].home`. The
+    # that mood, and its related cards' (`include.links`, the same address).
+    # `index_home` is `site.data.sites[page.site_key].home`. The
     # `?mood=` query does not change the page fetched, and a stale mood is a
     # taxonomy question for tests/test_cocktails.py. `chip` is "mood" or
     # "hassle", and `filter-` plus either is an id on the index
     # (test_filter_sections_carry_the_id_their_badges_and_chips_link_to,
     # tests/test_site_config.py).
-    re.compile(r"^\{\{\s*index_home\s*\|\s*relative_url\s*\}\}\?mood="
-               r"\{\{\s*m\s*\|\s*url_encode\s*\}\}#filter-\{\{\s*chip\s*\}\}$"),
+    re.compile(r"^\{\{\s*(?:index_home|include\.links)\s*\|\s*relative_url\s*\}\}\?mood="
+               r"\{\{\s*m\s*\|\s*url_encode\s*\}\}#filter-\{\{\s*_?chip\s*\}\}$"),
     # A drink page's SHIP IT? word and its related cards' ship marks, linking to
     # the index filtered to that ship value (#1412, #1433). Same `index_home`;
     # `?ship=` does not change the page fetched, `#results` is the count line's
     # id on the index, and test_every_related_cards_ship_filters_the_index_to_its_value
     # (tests/test_rendered_pages.py) checks each value is one an index card carries.
-    re.compile(r"^\{\{\s*index_home\s*\|\s*relative_url\s*\}\}\?ship="
-               r"\{\{\s*(page|rel)_ship\s*\|\s*url_encode\s*\}\}#results$"),
+    re.compile(r"^\{\{\s*(?:index_home|include\.links)\s*\|\s*relative_url\s*\}\}\?ship="
+               r"\{\{\s*(?:page)?_ship\s*\|\s*url_encode\s*\}\}#results$"),
     # A temperature chart label linking up to its own section (#1501). The
     # include is handed a node's `chart_anchor`, and
     # test_chart_anchors_point_at_sections_that_exist (tests/test_reference_data.py)
