@@ -233,24 +233,7 @@ permalink: /cocktails/
     {% assign sorted_drinks = all_drinks | sort: "title" %}
     {% for drink in sorted_drinks %}
 
-      {% comment %} Glass is an ordered list and the first with artwork wins, as
-         in _layouts/cocktail.html; "any" is a real member with no icon. The
-         accumulator starts "" and is tested against "", never truth-tested: an
-         empty string is truthy in Liquid, and an empty filename sent to the
-         include tag takes the build down (MANUAL §9.7). A comment never quotes
-         a tag: delimiters are parsed inside a comment block. {% endcomment %}
-      {% assign glass_icon = "" %}
-      {% for g in drink.glass %}
-        {% if glass_icon == "" %}
-          {% assign found = glasses.icons[g] %}
-          {% if found %}{% assign glass_icon = found %}{% endif %}
-        {% endif %}
-      {% endfor %}
-
       {% assign ship = drink.meta.ship | default: "who knows" %}
-      {% comment %} `ship` is assigned here although
-         _includes/cocktails/ship.html derives the word: it also drives
-         `data-ship` below, for filtering. {% endcomment %}
 
       {% comment %} Which of taxonomy.yml's `chaos` lists the drink's ship is
          in; `middle` is neither, and only `open` shows it. {% endcomment %}
@@ -270,116 +253,15 @@ permalink: /cocktails/
 
       {% comment %} `data-url` is the shortlist's key (#546): `drink.url`, not its
          `relative_url`, to match the key the drink's own page emits. {% endcomment %}
-      {% comment %} `.drink-card--draft` is what cocktail-index.js reads for the
-         hide-drafts toggle; it and the badge both ask `collection` (#562). {% endcomment %}
-      <li class="drink-card{% if drink.collection == 'cocktail_drafts' %} drink-card--draft{% endif %}{% if drink.tagline and drink.tagline != 'QQ' %} drink-card--tagline{% endif %}"
+      {% capture card_attrs %}
           data-url="{{ drink.url }}"{% if drink.serves %}
           data-serves="{{ drink.serves }}"{% endif %}
           data-ship="{{ ship }}"
           data-chaos="{{ chaos }}"
           data-moods="{% for m in drink.mood %}{{ m }}|{% endfor %}"
           data-ingredients="{{ searchable | downcase }}"
-          data-name="{{ drink.title | downcase }}">
-
-        {% if glass_icon != "" %}
-          {% comment %} The height is compressed, not proportional: true
-             relative height reads as a stripe at card size, so the ratio is
-             mapped onto 0.5–1.0 for every glass. `display_scale` in glasses.yml
-             is a per-glass cheat that composes with it. Not the drink page's
-             curve (0.32–1.0): there the one glass is the hero, here the short
-             end has to stay legible in a grid. Headroom is `$card-glass-scale`
-             in _cards.scss, not a second multiplier here. {% endcomment %}
-          {% assign icon_mm = glasses.heights_mm[glass_icon] %}
-          {% assign ratio = 1.0 %}
-          {% if icon_mm and tallest_mm > 0 %}
-            {% assign ratio = icon_mm | times: 1.0 | divided_by: tallest_mm %}
-            {% assign ratio = ratio | times: 0.5 | plus: 0.5 %}
-          {% endif %}
-          {% assign cheat = glasses.display_scale[glass_icon] | default: 1.0 %}
-          {% capture icon_file %}icons/glasses/{{ glass_icon }}.svg{% endcapture %}
-          <span class="drink-card-glass" style="--glass-ratio: {{ ratio }}; --glass-cheat: {{ cheat }};">
-            {% include {{ icon_file }} %}
-          </span>
-        {% else %}
-          {% comment %} No artwork: the column still exists, so the title's left
-             edge does not move between cards. Absent means no icon, never a
-             broken one. {% endcomment %}
-          <span class="drink-card-glass"></span>
-        {% endif %}
-
-        <div class="drink-card-body">
-          {% comment %} The name sits on punched tape (#469). The empty span is
-             a slot that decorations.js fills with a tape SVG; absent JavaScript
-             it is plain lettering on the card. The word is wrapped, not the
-             anchor styled, because the tape needs a flex item it can let shrink
-             (min-width: 0) for the ellipsis to fire. {% endcomment %}
-          <p class="drink-card-name">
-            <span class="drink-card-tape">
-              <span class="drink-card-tape-bg" data-card-tape="{{ forloop.index }}"></span>
-              <span class="drink-card-tape-word"><a href="{{ drink.url | relative_url }}">{{ drink.title }}</a></span>
-            </span>
-          </p>
-          {% comment %} No tagline at rest (#512): the ingredients are what the
-             card is for. It is in the markup after them as a reveal (#1292), on
-             hover or by the card's tagline mark where there is no hover; the
-             include is below and _cards.scss has the rest. {% endcomment %}
-          {% if drink.ingredients.size > 0 %}
-            {% comment %} Items only, no amounts. `data-ing` is one ingredient's
-               `|`-separated search terms, so a chip is matched per ingredient,
-               never by a substring probe across two of them. {% endcomment %}
-            {% comment %} `card_ingredients` arrives sorted by
-               _plugins/cocktail_card_ingredients.rb (#691): do not re-sort it. {% endcomment %}
-            {% comment %} No whitespace between the <p> tag and the loop, on either
-               side (#917): the universe pick's `::before` inserts "(" ahead of
-               the content, and leading whitespace renders as a gap after it. {% endcomment %}
-            <p class="drink-card-ingredients">{% for ing in drink.card_ingredients %}{% unless forloop.first %} <span class="drink-card-sep">·</span> {% endunless %}<span class="drink-card-ing" data-ing="{{ ing.search }}">{{ ing.label }}</span>{% endfor %}</p>
-          {% endif %}
-          {% include cocktails/card-tagline.html doc=drink part="line" %}
-        </div>
-
-        <div class="drink-card-foot">
-          {% comment %} No gate badges on a card, as on food's rows (#562): the
-             flags live in the file and the build log, and the card is for
-             choosing a drink. {% endcomment %}
-          <span class="drink-card-moods">
-            {% comment %} The chip's group is derived from taxonomy.yml here,
-               not stored on the drink. A real <button>: cocktail-index.js
-               delegates one listener on the list and paints `is-match` from
-               state in apply(). Alphabetical by `sort_natural`, as on the drink
-               page (#710): `sort` is ASCII and puts the capitalised `I want to
-               faff` first. card-line-budget.js then packs the chips to the
-               card's width (#1308), so this is what a card shows only with no
-               script. {% endcomment %}{% assign card_moods = drink.mood | sort_natural %}{% for m in card_moods %}{% if groups.hassle contains m %}{% assign chip = "hassle" %}{% else %}{% assign chip = "mood" %}{% endif %}<button type="button" class="drink-card-mood drink-card-mood--{{ chip }}" data-mood="{{ m }}" aria-pressed="false">{{ m }}</button>{% endfor %}
-          </span>
-          {% comment %} The ship mark and its word come from
-             _includes/cocktails/ship.html, which the drink page also calls, so
-             the two cannot render a different word for the same rung. A <button>: pressing
-             it filters the index to this exact ship value (#1412), which
-             cocktail-index.js reads off its `data-ship`. {% endcomment %}
-          <button type="button" class="drink-card-ship" data-ship="{{ ship }}" aria-pressed="false" aria-label="ship it? {{ ship }}: show only these">{% include cocktails/ship.html ship=ship %}</button>
-        </div>
-
-        {% comment %} The shortlist toggle, top right (#546). The mark alone,
-           without the word: anything in this corner is paid for out of the
-           title, so the word is a real `aria-label` naming the drink. Last in
-           the markup and absolutely positioned, so the tab order runs name,
-           ingredients, chips, then this. {% endcomment %}
-        <button type="button"
-                class="btn-shortlist btn-shortlist--card"
-                data-shortlist-key="{{ drink.url }}"
-                aria-label="shortlist {{ drink.title }}"
-                aria-pressed="false"
-                hidden></button>
-        {% comment %} The tagline mark, left of the `+` (#1292). Only where
-           there is no hover, and only on a card with a written tagline; the
-           include emits nothing otherwise. After the `+` in the markup so the
-           tab order is name, chips, shortlist, then this. {% endcomment %}
-        {% include cocktails/card-tagline.html doc=drink part="mark" %}
-        {% comment %} The draft mark, top left over the glass (#1162),
-           positioned in _sass/cocktails/_cards.scss. It is a label, so its
-           place in the source does not matter to the tab order. {% endcomment %}
-        {% include cocktails/draft-badge.html doc=drink %}
-      </li>
+          data-name="{{ drink.title | downcase }}"{% endcapture %}
+      {% include cocktails/drink-card.html drink=drink attrs=card_attrs tallest_mm=tallest_mm tape=forloop.index %}
     {% endfor %}
   </ul>
 

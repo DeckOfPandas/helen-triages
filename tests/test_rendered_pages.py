@@ -963,16 +963,16 @@ def test_the_magic_bag_mark_is_the_draft_marks_look_and_is_written_last(fixture_
         "bag the draft mark's own look; style both in one rule."
     )
 
-    template = (ROOT / "food" / "index.html").read_text(encoding="utf-8")
+    template = (ROOT / "_includes" / "food" / "recipe-row.html").read_text(encoding="utf-8")
     slots = [m for m in MARK_SLOT.findall(template) if "badge" in m]
     assert len(slots) == 1, (
-        f"food/index.html has {len(slots)} .badge-group-meta slots holding a "
+        f"food/recipe-row.html has {len(slots)} .badge-group-meta slots holding a "
         "mark; there should be exactly one."
     )
     slot = slots[0]
     assert MAGIC_BAG_MARK in slot and DRAFT_MARK in slot, (
         "The `magic bag` and `draft` marks are no longer written into the same "
-        ".badge-group-meta on food/index.html, so they cannot sit side by side."
+        ".badge-group-meta in food/recipe-row.html, so they cannot sit side by side."
     )
     assert slot.index(DRAFT_MARK) < slot.index(MAGIC_BAG_MARK), (
         "`magic bag` is written before `draft` in the slot, which puts it on "

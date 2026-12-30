@@ -296,69 +296,8 @@ permalink: /food/
       {% assign _untried = false %}
       {% if site.show_drafts and recipe.meta.made_before != true %}{% assign _untried = true %}{% endif %}
       {% if is_magic_bag %}{% assign _untried = false %}{% endif %}
-      <li data-url="{{ recipe.url }}" data-tags="{{ recipe.tags | join: ',' }}" data-star="{{ recipe.star_ingredient }}"{% if _star_also != "" %} data-star-also="{{ _star_also }}"{% endif %} data-ingredients="{{ recipe.main_ingredients | join: ',' }}" data-all-ingredients="{{ _all_ing | escape }}"{% if _untried %} data-untried{% endif %}>
-
-        <div class="recipe-row-content">
-        <a class="recipe-title-link" href="{{ recipe.url | relative_url }}">{{ recipe.title }}</a>
-
-        {% if recipe.main_ingredients and recipe.main_ingredients.size > 0 %}
-        {% comment %} Order is a PRESENTATION concern — main_ingredients stays an
-           unordered set in the front matter. Pantry staples listed in
-           _data/food/pantry.yml sink to the end so the eye meets the
-           distinctive ingredients first: identify, then warn, then trail off.
-           Authored order is preserved within each half, and the data-ingredients
-           attribute above is left untouched because filters.js reads it as a set.
-        {% endcomment %}
-        {% assign _pantry = site.data.food.pantry %}
-        {% assign _lead = "" %}
-        {% assign _tail = "" %}
-        {% for ing in recipe.main_ingredients %}
-          {% assign _key = ing | downcase %}
-          {% if _pantry contains _key %}
-            {% assign _tail = _tail | append: ing | append: "|" %}
-          {% else %}
-            {% assign _lead = _lead | append: ing | append: "|" %}
-          {% endif %}
-        {% endfor %}
-        {% assign _lead_count = _lead | split: "|" | size %}
-        {% assign _ordered = _lead | append: _tail | split: "|" %}
-        <div class="ingredient-list">
-          {% for ing in _ordered %}
-            {% if forloop.index0 < _lead_count %}<span class="ingredient-pill">{{ ing }}</span>{% else %}<span class="ingredient-pill ingredient-pill--pantry">{{ ing }}</span>{% endif %}{% unless forloop.last %}<span class="ingredient-sep">,</span>{% endunless %}
-          {% endfor %}
-        </div>
-        {% endif %}
-
-        <div class="badge-group">
-          <div class="badge-group-content">
-            {% include recipe_badges.html recipe=recipe %}
-          </div>
-          {% comment %} Two badges, and both say what you are about to click (#562): `magic bag`
-             that there is no method behind the link, `draft` that the row is not on the
-             live site. One look for both, in _sass/food/_badges.scss. The magic bag mark
-             is a mark and never a filter (#1201): do not add a control that reads it.
-             Magic bag is written last, so it is always on the right: the container is a
-             flex row packed to its right-hand end. tests/test_rendered_pages.py pins it
-             in a production build and a local one. {% endcomment %}
-          <div class="badge-group-meta">
-            {% if is_draft %}<span class="badge badge-draft">draft</span>{% endif %}
-            {% if is_magic_bag %}<span class="badge badge-magic-bag">magic bag</span>{% endif %}
-          </div>
-        </div>
-        </div>
-
-        {% comment %} The shortlist button is a sibling of `.recipe-row-content`, not inside it:
-           the `<li>` is a flex row, so a long ingredient line pushes against the
-           button instead of running under it. `hidden` until shortlist-picker.js
-           reveals it: CSS cannot ask whether JavaScript ran. {% endcomment %}
-        <button type="button"
-                class="btn-shortlist"
-                data-shortlist-key="{{ recipe.url }}"
-                data-shortlist-title="{{ recipe.title | escape }}"
-                data-portions="{% include food/default-portions.html recipe=recipe %}"
-                aria-label="shortlist {{ recipe.title | escape }}"
-                hidden>shortlist</button>
-      </li>
+      {% capture _row_attrs %} data-tags="{{ recipe.tags | join: ',' }}" data-star="{{ recipe.star_ingredient }}"{% if _star_also != "" %} data-star-also="{{ _star_also }}"{% endif %} data-ingredients="{{ recipe.main_ingredients | join: ',' }}" data-all-ingredients="{{ _all_ing | escape }}"{% if _untried %} data-untried{% endif %}{% endcapture %}
+      {% include food/recipe-row.html recipe=recipe attrs=_row_attrs draft=is_draft magic_bag=is_magic_bag %}
     {% endif %}
   {% endfor %}
 </ul>

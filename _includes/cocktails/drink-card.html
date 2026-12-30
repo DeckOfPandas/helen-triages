@@ -1,0 +1,93 @@
+{% comment %} One drink as a card: on the index (cocktails/index.html) and under "if you
+   liked this" on a drink's page (_layouts/cocktail.html). Takes `drink`,
+   `tallest_mm` (the tallest glass) and `tape` (a number stable on the page).
+   The index gives `attrs`, its search and filter attributes; a drink's page
+   gives `links`, the index's address, and its chips and ship are links to the
+   index filtered. {% endcomment %}
+{% assign _drink = include.drink %}
+{% assign _glasses = site.data.cocktails.glasses %}
+{% comment %} Glass is an ordered list and the first with artwork wins; "any" is a
+   real member with no icon. Tested against "", never truth-tested: an empty
+   string is truthy in Liquid, and an empty filename sent to the include tag
+   takes the build down (MANUAL §9.7). {% endcomment %}
+{% assign _icon = "" %}
+{% for g in _drink.glass %}
+  {% if _icon == "" %}
+    {% assign _found = _glasses.icons[g] %}
+    {% if _found %}{% assign _icon = _found %}{% endif %}
+  {% endif %}
+{% endfor %}
+{% assign _ship = _drink.meta.ship | default: "who knows" %}
+{% comment %} `.drink-card--draft` is what cocktail-index.js reads for the
+   hide-drafts toggle; it and the badge both ask `collection` (#562). {% endcomment %}
+<li class="drink-card{% if _drink.collection == 'cocktail_drafts' %} drink-card--draft{% endif %}{% if _drink.tagline and _drink.tagline != 'QQ' %} drink-card--tagline{% endif %}"{{ include.attrs }}>
+
+  {% if _icon != "" %}
+    {% comment %} The height is compressed, not proportional: true relative height
+       reads as a stripe at card size, so the ratio is mapped onto 0.5–1.0.
+       `display_scale` in glasses.yml is a per-glass cheat on top. Not the
+       drink page's curve (0.32–1.0): there the one glass is the hero.
+       Headroom is `$card-glass-scale` in _cards.scss. {% endcomment %}
+    {% assign _mm = _glasses.heights_mm[_icon] %}
+    {% assign _ratio = 1.0 %}
+    {% if _mm and include.tallest_mm > 0 %}
+      {% assign _ratio = _mm | times: 1.0 | divided_by: include.tallest_mm %}
+      {% assign _ratio = _ratio | times: 0.5 | plus: 0.5 %}
+    {% endif %}
+    {% assign _cheat = _glasses.display_scale[_icon] | default: 1.0 %}
+    {% capture _icon_file %}icons/glasses/{{ _icon }}.svg{% endcapture %}
+    <span class="drink-card-glass" style="--glass-ratio: {{ _ratio }}; --glass-cheat: {{ _cheat }};">{% include {{ _icon_file }} %}</span>
+  {% else %}
+    {% comment %} No artwork: the column still exists, so the title's left edge does
+       not move between cards. {% endcomment %}
+    <span class="drink-card-glass"></span>
+  {% endif %}
+
+  <div class="drink-card-body">
+    {% comment %} The name sits on punched tape (#469). decorations.js fills the empty
+       span with a tape SVG; absent JavaScript it is plain lettering. The word
+       is wrapped, not the anchor styled, because the tape needs a flex item it
+       can let shrink (min-width: 0) for the ellipsis to fire. {% endcomment %}
+    <p class="drink-card-name">
+      <span class="drink-card-tape">
+        <span class="drink-card-tape-bg" data-card-tape="{{ include.tape }}"></span>
+        <span class="drink-card-tape-word"><a href="{{ _drink.url | relative_url }}">{{ _drink.title }}</a></span>
+      </span>
+    </p>
+    {% comment %} Items only, no amounts, in the order _plugins/cocktail_card_ingredients.rb
+       gives (#691). `data-ing` is one ingredient's `|`-separated search terms.
+       No whitespace inside the <p> (#917): the universe pick's `::before`
+       inserts "(" there, and a leading space renders as a gap. {% endcomment %}
+    {% if _drink.card_ingredients.size > 0 %}
+      <p class="drink-card-ingredients">{% for ing in _drink.card_ingredients %}{% unless forloop.first %} <span class="drink-card-sep">·</span> {% endunless %}{% if include.links %}{{ ing.label }}{% else %}<span class="drink-card-ing" data-ing="{{ ing.search }}">{{ ing.label }}</span>{% endif %}{% endfor %}</p>
+    {% endif %}
+    {% comment %} No tagline at rest (#512): a reveal, on hover or by the card's
+       tagline mark where there is no hover (#1292). {% endcomment %}
+    {% include cocktails/card-tagline.html doc=_drink part="line" %}
+  </div>
+
+  <div class="drink-card-foot">
+    {% comment %} A chip's group is derived from taxonomy.yml, not stored on the drink.
+       Alphabetical by `sort_natural` (#710): `sort` is ASCII and puts the
+       capitalised `I want to faff` first. card-line-budget.js then packs the
+       index's chips to the card's width (#1308). {% endcomment %}
+    <span class="drink-card-moods">{% assign _moods = _drink.mood | sort_natural %}{% for m in _moods %}{% if site.data.cocktails.taxonomy.mood_groups.hassle contains m %}{% assign _chip = "hassle" %}{% else %}{% assign _chip = "mood" %}{% endif %}{% if include.links %}<a class="drink-card-mood drink-card-mood--{{ _chip }}" href="{{ include.links | relative_url }}?mood={{ m | url_encode }}#filter-{{ _chip }}">{{ m }}</a>{% else %}<button type="button" class="drink-card-mood drink-card-mood--{{ _chip }}" data-mood="{{ m }}" aria-pressed="false">{{ m }}</button>{% endif %}{% endfor %}</span>
+    {% comment %} The ship filters the index to this exact value, by a press there and
+       by a link elsewhere (#1412, #1433). {% endcomment %}
+    {% if include.links %}<a class="drink-card-ship" href="{{ include.links | relative_url }}?ship={{ _ship | url_encode }}#results">{% include cocktails/ship.html ship=_ship %}</a>{% else %}<button type="button" class="drink-card-ship" data-ship="{{ _ship }}" aria-pressed="false" aria-label="ship it? {{ _ship }}: show only these">{% include cocktails/ship.html ship=_ship %}</button>{% endif %}
+  </div>
+
+  {% comment %} The shortlist toggle, top right (#546): the mark alone, the word in its
+     `aria-label`, because anything in this corner is paid for out of the
+     title. Late in the markup and absolutely positioned, so the tab order runs
+     name, chips, this, then the tagline mark. {% endcomment %}
+  <button type="button"
+          class="btn-shortlist btn-shortlist--card"
+          data-shortlist-key="{{ _drink.url }}"
+          aria-label="shortlist {{ _drink.title }}"
+          aria-pressed="false"
+          hidden></button>
+  {% include cocktails/card-tagline.html doc=_drink part="mark" %}
+  {% comment %} The draft mark, top left over the glass (#1162). {% endcomment %}
+  {% include cocktails/draft-badge.html doc=_drink %}
+</li>
