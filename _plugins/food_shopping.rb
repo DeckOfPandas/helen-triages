@@ -7,7 +7,8 @@
 # The name is cut at its first comma or open bracket, exactly as food/index.html
 # derives `data-all-ingredients`, so two recipes writing one bean with different
 # notes total onto one line
-# (test_the_shopping_list_and_the_ingredient_index_agree_on_a_name).
+# (test_the_shopping_list_and_the_ingredient_index_agree_on_a_name). Names that
+# buy the same food share a `row` (_data/food/shopping_rows.yml).
 # A cross-recipe link (`[grandma's lemon curd](../...)`) is kept, shown as its
 # link text and filed under `other`; #273 drops it from the exclusion index.
 # An `incidental:` item is skipped: the list answers "what do I buy".
@@ -49,6 +50,7 @@ module HelenTriages
         [/(?<![a-z0-9])#{Regexp.escape(word)}(?![a-z0-9])/, aisle]
       end
 
+      @rows = shared_rows(site.data.dig("food", "shopping_rows"))
       yields = site.data.dig("food", "scaling", "yields")
       @fruit = fruit_vocabulary(site.data.dig("food", "scaling", "whole_fruit"))
 
@@ -149,6 +151,7 @@ module HelenTriages
         next if name.nil?
 
         row = { "amount" => amount.to_s, "name" => name, "aisle" => aisle }
+        row.merge!(@rows[fold(name)] || {})
         # A link is another recipe, never priced by a word in its title
         # (_plugins/food_costs.rb).
         if raw.to_s.strip.match?(LINK)
@@ -159,6 +162,18 @@ module HelenTriages
         rows << row
       end
       rows
+    end
+
+    # shopping_rows.yml turned round: each other name to the row it joins, with
+    # what a bare count of it counts ("each"), when it counts something.
+    def shared_rows(data)
+      (data || {}).each_with_object({}) do |(row, kinds), out|
+        kinds.each do |kind, names|
+          joined = { "row" => row }
+          joined["each"] = kind unless kind == "same"
+          Array(names).each { |name| out[fold(name)] = joined }
+        end
+      end
     end
 
     # Marks which part of which whole fruit a line uses (#1297), so

@@ -203,9 +203,9 @@
 
   /* A count ("2", "1 large", "1 bunch") as opposed to a measure: its bracket
      is a sum of several things once there are several of them. */
-  var SPOON = /^(?:tsp|tbsp|cups?)$/;
+  var MEASURE = /^(?:tsp|tbsp|cups?|cm)$/;
   function isCount(unit) {
-    return !foldFor(unit, true) && !SPOON.test(unit);
+    return !foldFor(unit, true) && !MEASURE.test(unit);
   }
 
   function isOne(parsed) {
@@ -663,10 +663,12 @@
         function (n) { return unitLabel(unit, n); }, half, halves);
     }
 
-    // A count. The `+` of "64+" travels with the figure.
+    /* A count. The `+` of "64+" travels with the figure. Half of 3 dozen is
+       1½ dozen, which is 18 and no range. */
     var more = spec.plus ? '+' : '';
+    var figure = spec.invariable ? numberText : yieldBox;
     return wholeRecipes(base,
-      function (n) { return yieldBox(n) + more; },
+      function (n) { return figure(n) + more; },
       function (n) { return thingText(spec, n); }, half, halves);
   }
 
