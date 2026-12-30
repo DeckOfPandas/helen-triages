@@ -93,6 +93,7 @@ function page(pours, opts) {
      `.cocktail-scale-minus` and `.cocktail-scale-plus` it finds on the page. */
   const minus = control.add(el('cocktail-scale-step cocktail-scale-minus'));
   const input = control.add(el('cocktail-scale-multiple'));
+  if (opts.serves) input.setAttribute('data-serves', opts.serves);
   const plus = control.add(el('cocktail-scale-step cocktail-scale-plus'));
   /* No `.cocktail-scale-note` (#1088): the shipped layout has none. A fixture
      that supplied one would go on passing if cocktail-scale.js's init guard
@@ -372,6 +373,40 @@ test('a refusal reached by clicking − behaves exactly like a refusal reached b
   assert.deepStrictEqual(p.amounts(), ['105 ml', '30 ml', '15 ml', '30 ml'],
     'and the amounts stay at the multiple that worked, rather than being ' +
     'redrawn from a verdict that said no');
+});
+
+// --- a drink made for several (#1631) -----------------------------------------
+// The box counts drinks and the recipe is multiplied whole: 4, 8, 12.
+
+const MULLED = [['200 ml', 'red wine'], ['2 dashes', 'aromatic bitters', null, 'dashes']];
+
+test('#1631: a drink for four opens at 4, as written, and steps by 4', () => {
+  const p = page(MULLED, { serves: 4, hasDashes: true });
+  assert.strictEqual(p.input.value, '4');
+  assert.deepStrictEqual(p.amounts(), ['200 ml', '2 dashes']);
+  assert.strictEqual(p.stars[0].hidden, true, 'one recipe, so no bitters star at four drinks');
+  p.click(p.plus);
+  assert.strictEqual(p.input.value, '8');
+  assert.deepStrictEqual(p.amounts(), ['400 ml', '4 dashes']);
+  assert.strictEqual(p.stars[0].hidden, false);
+  p.click(p.plus);
+  assert.strictEqual(p.input.value, '12');
+  p.click(p.minus);
+  p.click(p.minus);
+  p.click(p.minus);
+  assert.strictEqual(p.input.value, '4', 'never below one recipe');
+  assert.deepStrictEqual(p.amounts(), ['200 ml', '2 dashes']);
+});
+
+test('#1631: a count between two goes up, so nobody is left without a drink', () => {
+  const p = page(MULLED, { serves: 4 });
+  for (const [typed, made, wine] of [['1', '4', '200 ml'], ['5', '8', '400 ml'],
+    ['8', '8', '400 ml'], ['500', '96', '4800 ml']]) {
+    p.type(p.input, typed);
+    p.leave(p.input);
+    assert.strictEqual(p.input.value, made, `${typed} typed`);
+    assert.strictEqual(p.amounts()[0], wine);
+  }
 });
 
 // --- leaving the box ---------------------------------------------------------

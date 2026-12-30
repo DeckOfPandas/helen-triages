@@ -2337,9 +2337,12 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   express line"* — "Express the lemon twist over the drink then drop it in."
   The layout swaps the garnish, less its `(discarded)` tail, into the declared
   sentence.
-- **2026-09-06, #297 — `serves:` exists on punch bowls and other shared
-  drinks, and the scaler does not read it.** Helen's call. Optional; absent
-  means one glass.
+- **2026-12-30, #1631 — a drink made for several opens at its `serves:` and
+  steps by it, on the drink page and the shopping list.** Helen: *"Agree,
+  mulled wine goes 4, 8, 12. There are some punches and a couple of tiki drinks
+  I believe that will need similar treatment."* `serves:` is optional; absent
+  means one glass. A saved count stays whole recipes, so no saved list moved.
+  (Replaces #297's "the scaler does not read it".)
 - **2026-09-06, #754 — an ingredient may carry `as:`, a closed vocabulary.**
   Asked whether a field earned its place for three floats, a rinse and some
   muddles, against `card_order:` by hand or leaving the card order wrong,

@@ -16,6 +16,22 @@
 (function (root) {
   'use strict';
 
+  var MOST_DRINKS = 99;
+
+  /**
+   * Whole recipes for a count of drinks. A count is stored, and scaled, in
+   * RECIPES and shown in DRINKS, recipes times `serves:`, so a recipe for four
+   * goes 4, 8, 12. A count between two goes up: nobody is left without one.
+   * @param {number} drinks - a whole number
+   * @param {number} [serves] - drinks in one recipe; absent is one
+   * @returns {number} at least 1, and no more than fills a two-digit box
+   */
+  function recipesFor(drinks, serves) {
+    var per = serves > 1 ? serves : 1;
+    var most = Math.max(1, Math.floor(MOST_DRINKS / per));
+    return Math.min(most, Math.max(1, Math.ceil(drinks / per)));
+  }
+
   /** Anything YAML gave us as scalar-or-list-or-nothing, as a list. */
   function asList(value) {
     if (value === null || value === undefined || value === '') return [];
@@ -729,6 +745,7 @@
 
   var api = {
     build: build,
+    recipesFor: recipesFor,
     total: total,
     unpricedLine: unpricedLine,
     drawTotal: drawTotal,

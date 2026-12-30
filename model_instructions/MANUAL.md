@@ -2496,7 +2496,8 @@ serve:                           # OPTIONAL — omit the key entirely if nobody
                                  # `filled` in the composed clause, so it means
                                  # something only with `cubed` or `crushed`.
 serves: 8                        # OPTIONAL, a recipe that makes more than one
-                                 # glass (punch bowls); absent means one
+                                 # glass (punch bowls); absent means one. The
+                                 # scaler opens at it and steps by it
 method:                          # ORDERED LIST — the steps are sequential
   - "Pour absinthe into ice-filled glass."
   - step: "Muddle the lime chunks hard with the sugar."  # a step is a string OR
@@ -2986,7 +2987,8 @@ the units line, and a price in the shortlist. Data in
   the glass.
 - The shopping list's rate table carries `fruit` and `weight` maps beside
   `generics` and `bottles`, and multiplies.
-- **The figure is per glass and does not move with the scaler.**
+- **The figure is per glass, divided by `serves:` where present, and does not
+  move with the scaler.**
 - **`cost.complete` withholds a figure known to be wrong**: a drink whose
   ingredient-sized excluded pours (`CocktailCosts::SUBSTANTIAL`) are not
   outnumbered by its priced ones. `cost.exact` prints one figure instead of a
@@ -3885,10 +3887,16 @@ hidden until `assets/js/cocktail-scale.js` reveals it. The word is final.
 - **Whole recipes only**: an integer multiple, never below 1. Counts multiply
   and re-pluralise; an amount with no measure (`(top)`, `(rinse)`, `to taste`)
   passes through.
+- **The box counts drinks, a recipe's worth at a time.** One recipe makes
+  `serves:` drinks, absent meaning one, so most drinks go 1, 2, 3 and the
+  mulled wine goes 4, 8, 12. A number typed between two goes up to the next
+  (`recipesFor` in `shopping-list.js`), and the box stops below 100.
+- **The index's shopping list counts the same way**, and "set all to" goes up
+  to each drink's next whole recipe. The store (`HTF.shortlist.glasses`) holds
+  RECIPES on both, never drinks, so a saved list means the same whatever a
+  drink's `serves:` says.
 - A value the scaler cannot apply is refused silently: the box returns to the
   last multiple that worked.
-- **`serves:` is not read.** "How many does this make" and "how much am I
-  making" are different questions.
 - **Bitters do not scale linearly.** The layout marks an amount in dashes or
   drops `data-dashes` and prints a hidden `*` beside it. Above ×1 the script
   sets `data-struck`, which strikes the amount through and shows the star. The

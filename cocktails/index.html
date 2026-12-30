@@ -273,7 +273,8 @@ permalink: /cocktails/
       {% comment %} `.drink-card--draft` is what cocktail-index.js reads for the
          hide-drafts toggle; it and the badge both ask `collection` (#562). {% endcomment %}
       <li class="drink-card{% if drink.collection == 'cocktail_drafts' %} drink-card--draft{% endif %}{% if drink.tagline and drink.tagline != 'QQ' %} drink-card--tagline{% endif %}"
-          data-url="{{ drink.url }}"
+          data-url="{{ drink.url }}"{% if drink.serves %}
+          data-serves="{{ drink.serves }}"{% endif %}
           data-ship="{{ ship }}"
           data-chaos="{{ chaos }}"
           data-moods="{% for m in drink.mood %}{{ m }}|{% endfor %}"
@@ -409,7 +410,8 @@ permalink: /cocktails/
       <h2 class="drink-field-label"><span class="drink-field-label-text">Shopping list</span></h2>
       {% comment %} Set all, not a multiplier: it writes every drink's own count
          and has no further opinion, so there is one number per drink and one
-         place it lives. {% endcomment %}
+         place it lives. A drink that serves several goes up to its next whole
+         recipe. {% endcomment %}
       <label class="shopping-list-setall">
         <span>set all to</span>
         <input type="number" id="shopping-list-setall" value="1" min="1" max="99" step="1" inputmode="numeric">

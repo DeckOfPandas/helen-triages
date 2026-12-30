@@ -59,11 +59,13 @@ module HelenTriages
       COLLECTIONS.each do |key|
         next unless site.collections[key]
         site.collections[key].docs.each do |doc|
-          cost = cost_for(doc.data["ingredients"])
+          # Per glass, as the units line is: a punch divides by its `serves:`.
+          serves = [doc.data["serves"].to_i, 1].max
+          cost = cost_for(doc.data["ingredients"], serves)
           next unless cost
           # Beside the cost, not inside it (#818): only the index's shopping list
           # reads `choices`.
-          choices = choices_for(doc.data["ingredients"])
+          choices = choices_for(doc.data["ingredients"], serves)
           cost["choices"] = choices unless choices.empty?
           doc.data["cost"] = cost
           counted += 1
@@ -219,7 +221,7 @@ module HelenTriages
     # one pour. The browser only does arithmetic with it:
     #
     #     lo' = drink.lo - choice.lo + choice.bottles[chosen]
-    def choices_for(ingredients)
+    def choices_for(ingredients, serves)
       return [] unless ingredients.is_a?(Array)
 
       out = []
@@ -229,7 +231,7 @@ module HelenTriages
         generics = Array(ing["generic"]).map(&:to_s)
 
         range = ml_range(amount, generics) or next
-        lo_ml, hi_ml = range
+        lo_ml, hi_ml = range.map { |ml| ml / serves }
 
         names = suggested_bottles(ing).uniq
         priced = names.filter_map { |n| [n, bottle_rate(n)] if bottle_rate(n) }
@@ -250,7 +252,7 @@ module HelenTriages
       out
     end
 
-    def cost_for(ingredients)
+    def cost_for(ingredients, serves)
       return nil unless ingredients.is_a?(Array) && !ingredients.empty?
 
       min = 0.0
@@ -311,6 +313,9 @@ module HelenTriages
       end
 
       return nil if priced.zero?
+
+      min /= serves
+      max /= serves
 
       {
         "min"      => min.round(2),

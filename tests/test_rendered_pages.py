@@ -3393,6 +3393,33 @@ def _topped_pages(built_site):
     return pages
 
 
+# --- a drink made for several opens at its `serves:` (#1631) -------------------
+
+SCALE_BOX = re.compile(r'<input type="text" value="(\d+)" data-serves="(\d+)"')
+CARD_SERVES = re.compile(r'<li class="drink-card[^>]*?data-url="([^"]+)"([^>]*)>')
+
+
+def test_a_drink_made_for_several_is_counted_in_drinks(prod_site):
+    """The drink page's box and the index's card both carry the front matter's
+    `serves:`; the two scripts step by it, and one alone would disagree."""
+    index = (prod_site / "cocktails" / "index.html").read_text(encoding="utf-8")
+    cards = dict(CARD_SERVES.findall(index))
+    several = 0
+    for md in sorted((ROOT / "_cocktail_recipes").glob("*.md")):
+        page = prod_site / "cocktails" / "recipes" / md.stem / "index.html"
+        if not page.exists():
+            continue
+        fm = yaml.safe_load(FRONT_MATTER.match(md.read_text(encoding="utf-8")).group(1))
+        serves = str(fm.get("serves", 1))
+        several += serves != "1"
+        box = SCALE_BOX.search(page.read_text(encoding="utf-8"))
+        assert box, f"{md.stem}: no scaler box with `data-serves`"
+        assert box.groups() == (serves, serves), f"{md.stem}: the box says {box.groups()}"
+        card = re.search(r'data-serves="(\d+)"', cards[f"/cocktails/recipes/{md.stem}/"])
+        assert (card.group(1) if card else "1") == serves, f"{md.stem}: the card disagrees"
+    assert several, "no published drink carries `serves:`, so nothing was checked"
+
+
 # --- a `(top)` is sized from its glass (#1179) --------------------------------
 # `fitted_top_ml` in _plugins/cocktail_units.rb is the rule; these read what it
 # printed. Where the glass gives no answer a top falls back to the midpoint of
