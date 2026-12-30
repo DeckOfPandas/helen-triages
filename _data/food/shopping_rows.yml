@@ -1,0 +1,100 @@
+# Names that buy the same food, so the shopping list gives it one row. Read by
+# _plugins/food_shopping.rb; recipes and the ingredient index keep the name as
+# written. #1634.
+#
+# Under each row's name, `same` lists the other names for it, and any other key
+# is what a bare count of those names counts: "2 garlic cloves" is 2 cloves of
+# garlic. Names are lowercase, as a recipe's line reads up to its first comma or
+# bracket, each plural written out.
+#
+# Only for names a shopper would put in one basket. Dried and fresh stay apart,
+# and so do frozen peas, unwaxed lemons and a "good" wine.
+
+basil:
+  leaf: [basil leaves, fresh basil leaves]
+
+beef stock:
+  same: [good beef stock, organic beef stock, hot beef stock]
+
+black peppercorns:
+  same: [whole black peppercorns, freshly ground black peppercorns]
+
+celery:
+  stalk: [celery stick, celery sticks]
+
+coriander:
+  same: [fresh coriander, coriander leaves, chopped coriander]
+
+coriander seeds:
+  same: [whole coriander seeds]
+
+cumin seeds:
+  same: [whole cumin seeds]
+
+dill:
+  same: [fresh dill, dill fronds]
+
+fennel seeds:
+  same: [whole fennel seeds]
+
+flat-leaf parsley:
+  same: [fresh flat-leaf parsley, flat-leaf parsley leaves]
+
+fresh ginger:
+  same: [grated fresh ginger, piece of fresh ginger]
+
+galangal:
+  same: [fresh galangal, grated fresh galangal]
+
+garlic:
+  same: [fresh garlic]
+  clove: [garlic clove, garlic cloves, fresh garlic cloves]
+
+juniper berries:
+  same: [dried juniper berries]
+
+loose-leaf black tea:
+  same: [loose black tea leaves]
+
+mint:
+  same: [fresh mint]
+  leaf: [mint leaves, fresh mint leaves]
+
+oregano:
+  sprig: [oregano sprigs, fresh oregano sprigs]
+
+parmesan:
+  same: [grated parmesan]
+
+parsley:
+  same: [fresh parsley]
+  sprig: [parsley sprigs]
+
+parsley stalks:
+  same: [a few parsley stalks]
+
+pears:
+  same: [ripe pears]
+
+rosemary:
+  same: [fresh rosemary, a few sprigs of fresh rosemary]
+  sprig: [rosemary sprig, rosemary sprigs]
+
+sage:
+  leaf: [sage leaves, fresh sage leaves]
+
+tarragon:
+  same: [fresh tarragon]
+  leaf: [tarragon leaves]
+  sprig: [tarragon sprigs]
+
+thyme:
+  same: [fresh thyme, a few thyme sprigs, a few sprigs of fresh thyme, thyme leaves,
+         fresh thyme leaves, chopped fresh thyme leaves]
+  sprig: [thyme sprig, thyme sprigs, fresh thyme sprigs]
+
+unsalted butter:
+  same: [cold unsalted butter, unsalted butter straight from the fridge]
+
+vegetable stock:
+  same: [hot vegetable stock]

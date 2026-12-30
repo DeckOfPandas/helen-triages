@@ -1332,6 +1332,7 @@ The rulings behind every rule here are in DECISIONS §8.2.
 | file | is |
 |---|---|
 | `_data/food/aisles.yml` | the aisles in shop order (`order`), a keyword table (`keywords`), and `never` (things that are not shopping) |
+| `_data/food/shopping_rows.yml` | names that buy the same food, so the shopping list gives them one row |
 | `_data/food/scaling.yml` | every word list the scalers and the judge read: stepped measures, `yields`, `half_recipe`, `count_nouns`, `whole_fruit` |
 | `serves:` / `makes:` in each recipe | the yield (§4) |
 | `_plugins/food_shopping.rb` | at build: assigns each ingredient its aisle, resolves the portion count, and hangs `shopping`, `portions`, `made`, `whole_recipes`, `half_recipe` on every document. No arithmetic on amounts |
@@ -1419,7 +1420,10 @@ the exclusion index makes
 longest keyword wins**, matched on whole words: `milk` is dairy and
 `coconut milk` is a tin. An exception is an entry, never a precedence rule.
 `never` matches the whole name and drops the ingredient. Nothing matching is
-`other`. `tests/test_rendered_pages.py` is the only place the Ruby matcher can
+`other`. **Names that buy the same food share a row**, declared in
+`_data/food/shopping_rows.yml`: "2 garlic cloves", "2 cloves" of garlic and
+"fresh garlic" are one row of cloves. The plugin sends the row's name (`j`) and
+what a bare count counts (`e`) beside the written name, which never changes. `tests/test_rendered_pages.py` is the only place the Ruby matcher can
 be checked.
 
 Two deliberate differences from the exclusion index: a cross-recipe link
@@ -1502,7 +1506,8 @@ recipe's scale: portions wanted over portions made, or the batch count.
   `tests/test_style.py::test_egg_size_is_stated` keeps a whole egg sized.
 - **One spelling per unit on the list** (`shoppingUnit`): a spoon's fullness
   goes (`heaped`, `level`, `rounded`, `slightly rounded`, `good`, `generous`
-  or `large` before `tsp` or `tbsp`), `can` is `tin`, and `×` is `x`. A pack
+  or `large` before `tsp` or `tbsp`), `can` is `tin`, `5-cm piece` is `5 cm`,
+  and `×` is `x`. A pack
   written by its weight, "400 g can", is counted as one `x 400 g tin`, so it
   totals with "2 x 400 g tins" and the costing reads its size; "250 g per
   person", two words after the weight, stays a weight.
@@ -1514,7 +1519,9 @@ recipe's scale: portions wanted over portions made, or the batch count.
   sub-gram total is never `0 g`. An
   ounce in halves and quarters is a fraction (`4½ oz`), anything else one
   decimal. Spoons and counts keep cook's fractions (`⅔ tsp`, `3⅓`), which is
-  notation, not rounding: ⅔ prints only for exactly two thirds. Under ⅛ tsp
+  notation, not rounding: ⅔ prints only for exactly two thirds. A count on the
+  list that no such fraction says goes up to the next quarter (`shownTotal`:
+  1.83 nutmegs are 2). Under ⅛ tsp
   is "a pinch", on the recipe page and the list alike (`totalText`).
 - **A scaled spoon on the recipe page** (`spoonText`) is said in spoons a
   drawer holds: teaspoons that make whole tablespoons say so (`6 tsp` is `2
@@ -1534,7 +1541,8 @@ recipe's scale: portions wanted over portions made, or the batch count.
   scaled (`2 (about 300 g)` ×2 is "4 (about 600 g total)"), unless it ends
   "each", which never scales and is dropped at exactly one. A spoon's bracket
   is never "each" or "total". On the list a size "each" adds up only with the
-  same size (`splitParenthetical`, `markTotal`, `isOne`).
+  same size (`splitParenthetical`, `markTotal`, `isOne`). A bracket that covers
+  only some of what the row added up is not printed.
 - **A line with no amount is counted, not summed**: `×3`, or `some (×2)`.
 
 **What the numbers did not reach is named under the rows**: `(Not scaled:
@@ -1802,7 +1810,8 @@ And the yield must halve to at least one of itself: `one 8-inch cake`,
 `halvable_yields`, which is `batch`: a batch is mixture, not an object, so
 `1 batch` halves to `½ batch` (`yieldBox` prints `½`). An odd count halves to
 a range of one (`yieldBox`: 5 is `2–3`, `125 ml` is `62–63 ml`, `64+` is
-`32+`). A `serves:` portions box is never offered ×½.
+`32+`), and an odd count of dozens to a fraction (3 dozen is `1½ dozen`). A
+`serves:` portions box is never offered ×½.
 
 - `egg` is off `halvable` on purpose, and that one word decides most refusals.
 - `halvable` is about ingredients: a yield of `1 jar` still does not halve.

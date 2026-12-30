@@ -61,6 +61,7 @@
     lb: { unit: 'g', factor: 453.592 },
     'fl oz': { unit: 'ml', factor: 28.4131 },
     pint: { unit: 'ml', factor: 568.261 },
+    gill: { unit: 'ml', factor: 142.065 },
     cup: { unit: 'ml', factor: 240 },
     inch: { unit: 'cm', factor: 2.54 }
   };
@@ -75,7 +76,7 @@
 
   /* One spelling per unit on the shopping list (#1462 D3): how full a spoon
      is goes, so a heaped and a level tablespoon of flour are one row; a can
-     is a tin; `×` is `x`, the form packUnit reads. */
+     is a tin; a "5-cm piece" is 5 cm; `×` is `x`, the form packUnit reads. */
   var SPOON_QUALIFIER = /^(?:slightly rounded|rounded|heaped|level|good|generous|large) (tsp|tbsp)$/;
 
   function shoppingUnit(unit) {
@@ -84,7 +85,8 @@
       .replace(/(\d)-(g|ml)\b/g, '$1 $2')
       .replace(/^(tsp|tbsp), slightly rounded$/, '$1')
       .replace(SPOON_QUALIFIER, '$1')
-      .replace(/(^| )can$/, '$1tin');
+      .replace(/(^| )can$/, '$1tin')
+      .replace(/^-?cm[ -]piece$/, 'cm');
   }
 
   // A size standing in for a noun nobody writes: "2 large" counts the item.
@@ -174,6 +176,22 @@
     return total.approx ? 'about ' + text : text;
   }
 
+  /* A total as the list prints it. A bracket that covers only some of what was
+     added up says nothing true of the sum, so it goes unsaid (the costing still
+     reads it). A count no cook's fraction can say, 1.83 nutmegs, goes up to the
+     next quarter: enough to buy, never a decimal. */
+  function shownTotal(total) {
+    var up = function (n) {
+      return /\./.test(fractionText(n)) ? Math.ceil(n * 4 - 1e-9) / 4 : n;
+    };
+    var counted = DECIMALS[total.unit] === undefined && !SPOON_ML[total.unit];
+    return {
+      unit: total.unit, approx: total.approx,
+      lo: counted ? up(total.lo) : total.lo, hi: counted ? up(total.hi) : total.hi,
+      paren: total.unbracketed && !(total.paren || {}).each ? null : total.paren
+    };
+  }
+
   /* The restating bracket, `{unit, lo, hi, about?, each?, total?}`, as
      "(about 12.5 g)", "(about 2 kg each)" or "(about 800 g total)". */
   function parenText(paren) {
@@ -246,6 +264,9 @@
         // the page carries no costs.
         rate: entry.rate,
         liquid: !!entry.liquid,
+        // The food's shared row, and what a bare count of this name counts.
+        row: entry.row,
+        each: entry.each,
         // Carried through for build(), which names it beside an unscaled row.
         recipe: entry.recipe,
         parts: Array.isArray(entry.parts) ? entry.parts : [],
@@ -539,12 +560,13 @@
     delete group.units.tbsp;
     var merged = {
       unit: unit, lo: big ? lo / 3 : lo, hi: big ? hi / 3 : hi,
-      approx: (tsp && tsp.approx) || tbsp.approx, paren: paren
+      approx: (tsp && tsp.approx) || tbsp.approx, paren: paren,
+      unbracketed: (tsp && tsp.unbracketed) || tbsp.unbracketed
     };
     if (!big && lo === hi && lo > 3) {
       var whole = Math.floor(lo / 3 + 1e-9);
       merged.spoken = (merged.approx ? 'about ' : '') + whole + ' tbsp + ' +
-        fractionText(lo - whole * 3) + ' tsp' + (paren ? ' ' + parenText(paren) : '');
+        fractionText(lo - whole * 3) + ' tsp' + (paren && !merged.unbracketed ? ' ' + parenText(paren) : '');
     }
     group.units[unit] = merged;
   }
@@ -582,7 +604,7 @@
     reunite(entries).forEach(function (entry) { lines = lines.concat(plusParts(entry)); });
 
     lines.forEach(function (entry) {
-      var name = entry.name;
+      var name = entry.row || entry.name;
 
       var key = foldName(name);
       if (!groups[key]) {
@@ -647,6 +669,8 @@
 
       var split = splitParenthetical(parsed.unit);
       var written = shoppingUnit(split.lo === undefined ? parsed.unit : split.unit);
+      // "2 large" garlic cloves are 2 cloves of garlic.
+      if (entry.each && (written === '' || SIZE_UNITS[written])) written = entry.each;
 
       /* "400 g tin" is one 400 g tin: counted as `x 400 g tin`, the form
          "2 x 400 g tins" takes, so the two total together and packUnit can
@@ -667,8 +691,9 @@
 
       /* Things of a stated size each total only with things of the same size:
          two 2-kg joints are not one 4-kg one. One counted thing's bracket is
-         its size, as on the recipe page (DECISIONS §5). */
-      var spoon = /^(?:tsp|tbsp|cups?)$/.test(unit);
+         its size, as on the recipe page (DECISIONS §5). A spoon or a length
+         is a measure, not a thing. */
+      var spoon = /^(?:tsp|tbsp|cups?|cm)$/.test(unit);
       var perItem = split.lo !== undefined && (split.each || (!canon && !spoon &&
         scale >= 1 && parsed.quantity === 1 && parsed.max === undefined));
       var key = perItem
@@ -690,8 +715,11 @@
 
       var pcanon = CANONICAL[split.unit2] || METRIC[split.unit2];
       var punit = pcanon ? pcanon.unit : split.unit2;
-      // "1 tbsp (15 ml)" of a liquid is 15 ml: its bracket has said so already.
-      if (split.lo !== undefined && !(liquidSpoon && punit === 'ml')) {
+      /* "1 tbsp (15 ml)" of a liquid is 15 ml, and "¼ gill (1¼ fl oz)" is
+         36 ml: the bracket has said so already. */
+      if (split.lo === undefined || (canon && punit === unit)) {
+        total.unbracketed = true;
+      } else {
         var pfactor = pcanon ? pcanon.factor : 1;
         if (!total.paren) {
           total.paren = { unit: punit, lo: 0, hi: 0 };
@@ -748,7 +776,7 @@
           hi: tidy(total.hi),
           approx: total.approx,
           paren: total.paren,
-          text: total.spoken || totalText(total)
+          text: total.spoken || totalText(shownTotal(total))
         };
       });
 
