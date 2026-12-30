@@ -653,7 +653,8 @@ Meanings you would not guess:
   **an overnight marinade is not make-ahead** (the dish still has to be made
   at serving time).
 - **`freezable`** and **`make-ahead`** are separate axes. Neither implies the
-  other.
+  other. **From Good Food, take `freezable` whenever the page gives it**, by
+  the snowflake badge or in words. From any other source, propose it.
 - **`drinks`** is anything drinkable that is not a cocktail — a cordial, a hot
   chocolate, a frappé, a spiced tea. The rough line is alcohol: a drink with
   none is a food recipe, a drink with some goes to the cocktails site.

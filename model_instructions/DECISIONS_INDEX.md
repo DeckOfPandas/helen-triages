@@ -200,6 +200,7 @@ argument and the rules each field is read by.
 - 2026-11-19 · §7 · goose is poultry — Helen: "Goose is poultry, I was wrong earlier.
 - 2026-10-21 · §7 · knife and fork and herbivore-ish are moods.
 - 2026-08-09 · §7 · #72 · per-recipe tag calls stand and are not "fixed" for consistency.
+- 2026-12-30 · §7 · freezable is taken from Good Food without asking.
 - 2026-08-12 · §7 · #187 · eggs is a star ingredient only where the dish is about the egg.
 - 2026-10-08 · §7 · food gets no tag deriver; it gets a report.
 - 2026-10-10 · §7 · food tags are proposed by a session reading the draft against each tag's written meaning, for Helen's yes or no.

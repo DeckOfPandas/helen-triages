@@ -589,7 +589,9 @@ that has been read as a budget, and her own recipes run to fourteen.
 
 Rewriting a method step into her voice. `incidental:` on anything but the
 tin-and-pan fats and flour TIER 1 names. The case-by-case tags
-(`freezable`, `virtuous`, `one-handed food`). Inventing a temperature, or a
+(`virtuous`, `one-handed food`, and `freezable` unless the source is Good Food
+and its page says so, by the snowflake or in words: then set it, unasked).
+Inventing a temperature, or a
 time that does not say so: an unprinted time is written `Estimated N mins`
 (DECISIONS §4), and `test_no_estimated_time_reaches_promotion` holds it at
 `4-promote/`. Setting `meta.rewritten` or
