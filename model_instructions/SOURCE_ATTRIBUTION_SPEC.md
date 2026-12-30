@@ -191,8 +191,10 @@ it; only tests do. It is listed in `INVISIBLE_KEYS` in
 `meta.proofread`. `test_invisible_keys_are_really_invisible` greps the render
 surface and fails if anything starts reading the key.
 
-Any other edit to a recipe, `source` included, sets `meta.proofread: false` in
-the same commit. See CLAUDE.md.
+`source` and `source_url` do render, but a commit that changes only the source
+line keeps the flag too, with a `BASELINE_COMMIT` move after it (DECISIONS
+§4.0). Any other edit to a recipe sets `meta.proofread: false` in the same
+commit. See CLAUDE.md.
 
 ---
 

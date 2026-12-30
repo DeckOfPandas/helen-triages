@@ -6,8 +6,8 @@ meta:
   awaiting_fix: false
   proofread: true
 tagline: "Trout > chicken."
-source: "Adapted from Good Food"
-source_type: website
+source: "Adapted from Good Food, September 2025"
+source_type: publication
 serves: "2"
 prep_time: "5 mins"
 cook_time: "20 mins"

@@ -1,8 +1,8 @@
 ---
 title: "Pineapple and Ginger Spatchcock Chicken"
 tagline: "Pineapple and ginger instead of the normal pimento and Scotch bonnets in jerk, with Sichuan pepper because we all need to feel something."
-source: "Adapted from delicious. magazine"
-source_type: website
+source: "Adapted from delicious. magazine, February 2025"
+source_type: publication
 makes: "1 chicken"
 old_portions: 6
 prep_time: "40 mins"
