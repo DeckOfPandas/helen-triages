@@ -242,9 +242,9 @@ milk will do.
 <!-- vocab:qualifiers start -->
 **Butter:** `clarified butter` · `salted butter` · `unsalted butter`
 
-**Flour:** `dark rye flour` · `gluten-free flour` · `plain flour` ·
-`rice flour` · `self-raising flour` · `semolina flour` · `spelt flour` ·
-`strong white bread flour` · `wholemeal flour`
+**Flour:** `'00' flour` · `dark rye flour` · `gluten-free flour` ·
+`plain flour` · `rice flour` · `self-raising flour` · `semolina flour` ·
+`spelt flour` · `strong white bread flour` · `wholemeal flour`
 
 **Sugar:** `coconut palm sugar` · `dark brown muscovado sugar` ·
 `dark brown soft sugar` · `demerara sugar` · `golden caster sugar` ·
@@ -280,9 +280,9 @@ milk will do.
 
 **Soy sauce:** `dark soy sauce` · `light soy sauce`
 
-**Vinegar:** `apple cider vinegar` · `balsamic vinegar` · `coconut vinegar` ·
-`malt vinegar` · `red wine vinegar` · `rice vinegar` · `sherry vinegar` ·
-`white wine vinegar`
+**Vinegar:** `Chinese black vinegar` · `apple cider vinegar` ·
+`balsamic vinegar` · `coconut vinegar` · `malt vinegar` · `red wine vinegar` ·
+`rice vinegar` · `sherry vinegar` · `white wine vinegar`
 
 **Chocolate:** `dark chocolate` · `milk chocolate` · `unsweetened chocolate` ·
 `very dark chocolate` · `white chocolate`

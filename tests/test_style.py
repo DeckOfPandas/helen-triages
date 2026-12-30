@@ -501,7 +501,8 @@ _QUALIFIED_BUTTER = {"salted butter", "unsalted butter", "clarified butter"}
 # line is an ingredient of the dish too, so it does not match.
 _ONLY_FOR_GREASING = re.compile(r"^(?!.*\bplus\b).*,\s*(?:extra,\s*)?(?:for greasing|to grease)\b", re.I)
 _QUALIFIED_FLOUR = {"plain flour", "self-raising flour", "rice flour", "gluten-free flour", "wholemeal flour", "dark rye flour",
-                    "strong white bread flour", "spelt flour", "semolina flour"}
+                    "strong white bread flour", "spelt flour", "semolina flour",
+                    "'00' flour"}
 _QUALIFIED_SUGAR = {
     "golden caster sugar", "golden granulated sugar", "white caster sugar",
     "light brown soft sugar", "dark brown soft sugar",
@@ -528,7 +529,7 @@ _COMPOUND_EXCLUDE = {
 def _unqualified(recipe, word: str, allowed: set[str]) -> list[str]:
     exclude = _COMPOUND_EXCLUDE.get(word)
     allowed_pattern = re.compile(
-        "|".join(rf"\b{re.escape(phrase)}\b" for phrase in allowed), re.I,
+        "|".join(rf"(?<!\w){re.escape(phrase)}(?!\w)" for phrase in allowed), re.I,
     )
     fields = [
         ("main_ingredients", [str(x) for x in (recipe.fm.get("main_ingredients") or [])]),
@@ -717,7 +718,7 @@ def test_cardamom_specifies_type(recipe):
 _QUALIFIED_VINEGAR = {
     "apple cider vinegar", "balsamic vinegar", "red wine vinegar",
     "rice vinegar", "sherry vinegar", "white wine vinegar", "malt vinegar",
-    "coconut vinegar",
+    "coconut vinegar", "Chinese black vinegar",
 }
 
 

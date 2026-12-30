@@ -745,6 +745,8 @@ fruit_prices:
 weight_prices:
   honey:               { gbp_per_kg_min: 9.00, gbp_per_kg_max: 18.00, basis: "GBP 3-6 / 340 g jar (supermarket clear honey to Acacia)", confidence: medium }
   dark brown soft sugar: { gbp_per_kg_min: 0, gbp_per_kg_max: 0, basis: "excluded by Helen's ruling", confidence: high }
+  light brown soft sugar: { gbp_per_kg_min: 0, gbp_per_kg_max: 0, basis: "excluded by Helen's ruling", confidence: high }
+  fresh ginger:        { gbp_per_kg_min: 2.50, gbp_per_kg_max: 6.00, basis: "placeholder, not shop-checked: loose root ginger", confidence: low }
   white sugar:         { gbp_per_kg_min: 0, gbp_per_kg_max: 0, basis: "excluded by Helen's ruling", confidence: high }
   golden caster sugar: { gbp_per_kg_min: 0, gbp_per_kg_max: 0, basis: "excluded by Helen's ruling", confidence: high }
   palm sugar:          { gbp_per_kg_min: 0, gbp_per_kg_max: 0, basis: "excluded by Helen's ruling", confidence: high }
@@ -901,6 +903,7 @@ generics:
   # Four of Helen's figures (#1351), each a point price with its undeclared
   # bottle in the basis. The kümmel is a 50cl bottle and the sake 72cl.
   black raspberry liqueur: { gbp_per_litre_min: 35.71, gbp_per_litre_max: 35.71, basis: "Chambord, GBP 25 / 70cl", confidence: high }
+  hazelnut liqueur:   { gbp_per_litre_min: 28.57, gbp_per_litre_max: 40.00, basis: "placeholder, not shop-checked: GBP 20-28 / 70cl", confidence: low }
   crème de myrtille:  { gbp_per_litre_min: 32.86, gbp_per_litre_max: 32.86, basis: "Briottet Crème de Myrtille, GBP 23 / 70cl", confidence: high }
   kümmel:             { gbp_per_litre_min: 56.00, gbp_per_litre_max: 56.00, basis: "Mentzendorff Kümmel, GBP 28 / 50cl", confidence: high }
   sake:               { gbp_per_litre_min: 58.33, gbp_per_litre_max: 58.33, basis: "Akashi-Tai Daiginjo Genshu, GBP 42 / 72cl", confidence: high }
