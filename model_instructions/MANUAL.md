@@ -1618,8 +1618,11 @@ draws no price and has no "show costs". DECISIONS §8.2.
   so a row is written singular and a plural row exists only to price
   differently (`peppers` beside the free `pepper`). Each row gives
   any of `kg`, `l`, `each`, `pack` or a named unit (`head`, `cm`) as
-  a `[low, high]` GBP range. `free:` names cost nothing. `units:` says what
-  every folded unit is in grams, millilitres, pieces or packs, or `free`.
+  a `[low, high]` GBP range. `weighs: { handful: 30 }` says what one of a
+  unit weighs in grams, by eye, so a kilo's price gives a handful's and a
+  cucumber's price gives 100 g of it. `free:` names cost nothing. `units:`
+  says what every folded unit is in grams, millilitres, pieces or packs, or
+  `free`.
 - **Where a range comes from**: a unit written as a food's name
   (`kg: "goose"`) is researched. `_data/food/price_research.yml` lists that
   food's shop prices with the shop beside each, and the plugin takes the
@@ -1630,15 +1633,25 @@ draws no price and has no "show costs". DECISIONS §8.2.
   unit written as `[low, high]` is an estimate, unless its row says
   `confidence`. Stock is priced from cubes: its `l` prices are a cube at the
   packet's dilution, never ready-made liquid stock. Prices are retail, never
-  trade. To re-price, edit the research file's list and its
+  trade. A food that was hard to find keeps its shops' pages in `links`, and
+  the day they were read in `found`; a supermarket's food needs neither. To
+  re-price, edit the research file's list and its
   `checked`; `python3 scripts/food_price_table.py` writes the table, prices
   and bracket per food, to `tmp/food-price-research.md` for reading.
 - **Matching**: `_plugins/food_costs.rb`, after `food_shopping.rb`, adds a
   `rate` to each shopping row in GBP per g, ml, piece or pack. A fruit row is
-  priced by its fruit; a cross-recipe link (`link: true`) never is. The build
+  priced by its fruit. The build
   log's `Food costs:` line says how many names were priced and how long ago
   the prices were checked. `ruby scripts/food_costs.rb "<name>" ...` asks the
   matcher without a build.
+- **A line that names one of our recipes** is priced from that recipe: a
+  link by its slug, or a plain name that is exactly a recipe's title and has
+  no shop price. The plugin puts the recipe's url on the row (`from`, `l` in
+  the page's JSON) and `rateFrom` in `food-shopping-list.js` costs that
+  recipe's own rows: `1 lot` is all of it, and grams, millilitres, spoons or
+  pieces are a share of its stated yield, or of what went in where it states
+  none by weight or volume. A recipe page carries the recipes behind it in
+  `#recipe-cost-data`; the shortlists page already holds them all.
 - **Arithmetic**: `rowCost` in `food-shopping-list.js` multiplies each total
   by its unit's rate, or its family's, with a gram and a millilitre standing
   in for each other. A counted thing with no price each is priced by the

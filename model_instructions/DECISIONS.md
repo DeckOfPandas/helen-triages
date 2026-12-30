@@ -1580,10 +1580,17 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   bracket and confidence from the list, so re-pricing is editing one list.
   Where to look first, for every food: *"Use Ocado and Farm Direct where
   possible, then e.g. Tesco, Asda, etc as you did before."*
+- **2026-12-30, #1468 — a hard-to-find food's price keeps its links.** Helen:
+  *"please save the sources for harder to find ingredients. I'm sure those
+  will go out of date too, but we may as well save our future selves the
+  work."* Supermarket food keeps the shop's name and pack alone.
 - **2026-11-04, #1468 — stock is priced as made up from cubes, never as
   ready-made liquid stock.** Helen: *"Stock: use the stock cube price.
   Pre-made liquid stock is invariably horrible!"* A litre's price is the
   cube's at the packet's dilution.
+- **2026-12-30, #1468 — a line that names one of our recipes is priced from
+  that recipe.** Helen: *"please take Wagamama sauce cost from its own recipe
+  page. Same for any other ingredient line that names one of our recipes."*
 - **2026-11-04, #1468 — shop prices are what a household pays, not trade
   prices.** Of sorrel: *"Commercial buyers can get it for about £20/kg but
   that's not us."*
