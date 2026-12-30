@@ -27,11 +27,12 @@ ingredient_groups:
   - name: "to serve"
     items:
     - item: "spring onions, finely chopped"
-    - item: "fresh ginger, julienned"
+    - amount: "1 inch"
+      item: "fresh ginger, julienned"
     - item: "white pepper, freshly ground"
 method:
   - "Cut the pork belly into 2.5-cm chunks. Blanch in boiling water for about 2 mins to clean, then drain and rinse well."
-  - "Slice the ginger coarsely, skin included. Reserve a thumb-sized portion to peel and julienne for garnish, along with the finely chopped green spring onion tops."
+  - "Slice the ginger for the pork coarsely, skin included. Peel and julienne the extra ginger for garnish, and set it aside with the finely chopped green spring onion tops."
   - "Fry the ginger pieces until golden and fragrant. Move aside and add the pork belly, frying until lightly browned."
   - "Combine the barley miso, light soy sauce, mirin and a splash of water in a separate bowl and stir well."
   - "Add the miso mixture to the pork and bring to a boil. Then cover and turn the heat down to low. Simmer gently for 2½ hours, until the pork is very tender."
@@ -42,6 +43,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---
