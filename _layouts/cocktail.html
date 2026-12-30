@@ -307,7 +307,7 @@ layout: default
          reveal shows all three. `−` is U+2212, not a hyphen. Wordless on
          purpose; each click goes through `apply()`, the function a typed value
          reaches (#731). {% endcomment %}
-      {% assign serves = page.serves | default: 1 %}
+      {% assign serves = page.units.serves | default: 1 %}
       <button type="button" class="cocktail-scale-step cocktail-scale-minus" aria-label="{% if serves > 1 %}{{ serves }}{% else %}one{% endif %} fewer">−</button>
       <label class="cocktail-scale">
         {% comment %} Whole recipes only, so `serves: 4` opens at 4 and steps by
