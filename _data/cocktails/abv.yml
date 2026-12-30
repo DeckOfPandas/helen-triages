@@ -213,6 +213,8 @@ bottles:
   "Briottet Crème de Violette":       { abv: 16,   confidence: medium }
   # Helen's figure (#1351).
   "Briottet Crème de Myrtille":       { abv: 18,   confidence: high }
+  # Helen's figure. The one bottle under its generic, which has no row below.
+  "Briottet Crème de Noisette":       { abv: 25,   confidence: high }
   "Gabriel Boudier Crème de Banane":  { abv: 25,   confidence: medium }
 
   # --- amari and bitter aperitivi ----------------------------------------
@@ -292,7 +294,6 @@ generics:
   # Helen's figures (#1351); the tsipouro's she confirmed without a bottle.
   # `crème de myrtille` has no row here: its declared bottle carries the figure.
   black raspberry liqueur: { abv: 16.5, confidence: high }
-  hazelnut liqueur:       { abv: 20,   confidence: low, qq: "placeholder: Frangelico is 20%; check the bottle Helen uses" }
   kümmel:                 { abv: 38,   confidence: high }
   sake:                   { abv: 17,   confidence: high }
   tsipouro:               { abv: 42,   confidence: medium }

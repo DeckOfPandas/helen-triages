@@ -543,6 +543,9 @@ bottles:
   "Briottet Crème de Myrtille":
     generic: "crème de myrtille"
     aliases: ["Briottet Creme de Myrtille"]
+  "Briottet Crème de Noisette":
+    generic: "hazelnut liqueur"
+    aliases: ["Briottet Creme de Noisette"]
   # A bare house alias, safe because Luxardo only ever means the maraschino
   # here. A second Luxardo product is a second entry, and the alias comes off.
   "Luxardo Maraschino":
