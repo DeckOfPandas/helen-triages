@@ -461,7 +461,7 @@ does not give one you cannot pick: that is a `QQ`.
 `ginger liqueur` · `passion fruit liqueur` · `gentian liqueur` ·
 `apple schnapps` · `peach schnapps` · `mastiha liqueur` · `allspice dram` ·
 `black raspberry liqueur` · `crème de myrtille` · `kümmel` · `tomato liqueur` ·
-`amaretto`
+`amaretto` · `hazelnut liqueur`
 
 **Herbal liqueurs:** `Chartreuse Verte` · `Chartreuse Jaune` · `Bénédictine` ·
 `Galliano` · `Strega` · `Jägermeister` · `liqueur de sapin` ·
@@ -495,8 +495,8 @@ does not give one you cannot pick: that is a `QQ`.
 `honey water 3:1`
 
 **Sugars:** `white sugar` · `raw sugar` · `golden caster sugar` ·
-`molasses sugar` · `dark brown soft sugar` · `palm sugar` · `sugar cube` ·
-`powdered sugar`
+`molasses sugar` · `dark brown soft sugar` · `light brown soft sugar` ·
+`palm sugar` · `sugar cube` · `powdered sugar`
 
 **Juices:** `lime juice` · `lemon juice` · `orange juice` ·
 `blood orange juice` · `pineapple juice` · `grapefruit juice` ·
@@ -507,7 +507,7 @@ does not give one you cannot pick: that is a `QQ`.
 `blackberries` · `pear` · `dried apricots` · `lemon zest` · `grapefruit zest` ·
 `lime zest with flesh` · `mint` · `basil` · `rosemary` · `fruit purée` ·
 `maraschino cherry` · `orange slice` · `orange wheel` · `cucumber` ·
-`kaffir lime leaves` · `clementine` · `bay leaves`
+`kaffir lime leaves` · `clementine` · `bay leaves` · `fresh ginger`
 
 **Other:** `soda water` · `ginger beer` · `coconut water` · `birch water` ·
 `natural yoghurt` · `water` · `black tea` · `espresso` · `cola` ·

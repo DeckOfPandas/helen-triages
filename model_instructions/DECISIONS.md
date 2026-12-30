@@ -1126,7 +1126,8 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   not bare": "caster sugar" and "muscovado sugar" are qualified and still
   wrong, because the cook is left guessing golden or white, soft or
   muscovado. `_QUALIFIED_BUTTER`, `_QUALIFIED_SUGAR` and `_QUALIFIED_FLOUR` in
-  `tests/test_style.py`; a new name joins a list on her say. At ingest an
+  `tests/test_style.py`; a new name joins a list on her say, as `'00' flour`
+  and `Chinese black vinegar` did on 2026-12-30. At ingest an
   unqualified butter takes the house default with a note saying so (§4). Butter that is only for greasing is
   exempt (Helen, 2026-10-13); "plus extra for greasing" is not, because that
   line is also in the dish.
@@ -2784,6 +2785,7 @@ No live ruling. The layering, its helpers and the traps met building it are in `
 
 - **2026-10-19 — a list of source wordings, approved as a list.** Helen approved four groups, so `source_wordings.yml` gained twelve (Rye Whiskey, Sweet Red Vermouth, Plain Water, Vodka Citron, Becherovka liqueur, Créole Shrubb liqueur, Apple Schnapps liqueur, Pimento dram/Allspice liqueur, Clear apple juice (not cloudy), Orange flower/blossom water, and more); eleven were there already. IBA's ratio-less "Sugar Syrup" is `cane sugar syrup 1:1`. A bare IBA "Gin" is NOT mapped: *"Not all IBA gin is London Dry, so QQ every time please unless you happen to know which it is!"*
 - **2026-10-19 — four new generics: raspberry syrup, orange flower water, vanilla extract, powdered sugar.** Each Helen's yes. "Bourbon or Rye Whiskey" is the OR list `[bourbon, rye]`; navy rum with no bottle stays `QQ`.
+- **2026-12-30 — three new generics: fresh ginger, light brown soft sugar, hazelnut liqueur.** The first two on her *"Yes please"*. A source that says only "tequila", "brandy" or "herbal liqueur" takes generics rather than a `QQ`: *"Can't we use generics for those?"*
 - **2026-10-23 — a batch syrup a drink makes is a note; the ingredient list is one glass.** On the Pear and Rosemary Bellini, whose list was the whole batch: *"put the syrup recipe in a note, then add 25 ml syrup to the ingredient line"*, the note titled with the syrup's name (*"Pear, apricot and rosemary syrup"*) and saying how many portions it makes, and the ingredient carrying *"See below for the recipe."* A homemade syrup is declared with no strength or price: *"Declare, but it's homemade, so no ABV or price"* (lemongrass syrup): `non_alcoholic` in `abv.yml`, 0 in `costs.yml`.
 
 ### §9.3.2 The bottle dictionary

@@ -201,6 +201,7 @@ not_on_cards:
   - golden caster sugar
   - molasses sugar
   - dark brown soft sugar
+  - light brown soft sugar
   - palm sugar
   - sugar cube
   - honey
@@ -697,6 +698,7 @@ liqueurs:
   - "kümmel"
   - "tomato liqueur"
   - "amaretto"
+  - "hazelnut liqueur"
 
 # Own generics, family `herbal`. None is substitutable for another, so each is
 # a proper noun and the group is a filing drawer, never a category a drink is
@@ -826,6 +828,7 @@ sugars:
   - "golden caster sugar"
   - "molasses sugar"
   - "dark brown soft sugar"
+  - "light brown soft sugar"
   - "palm sugar"
   - "sugar cube"
   # Measured by the spoon, as a dry sugar (`1 tsp`), never in millilitres.
@@ -898,6 +901,8 @@ fruit_and_herbs:
   # Mulled whole, halved and studded with cloves.
   - "clementine"
   - "bay leaves"
+  # Sliced into a mulled drink, by weight.
+  - "fresh ginger"
 
 other:
   - "soda water"
@@ -1148,6 +1153,7 @@ shelf_of:
   Strega: liqueurs
   Swedish flaggpunsch: liqueurs
   amaretto: liqueurs
+  hazelnut liqueur: liqueurs
   apple schnapps: liqueurs
   apricot liqueur: liqueurs
   blue Curaçao: liqueurs
@@ -1235,6 +1241,7 @@ shelf_of:
   apple and ginger tea: larder
   clementine: fresh produce
   bay leaves: fresh produce
+  fresh ginger: fresh produce
   salt: larder
   vanilla extract: larder
   xanthan gum: larder
@@ -1262,6 +1269,7 @@ shelf_of:
   pineapple syrup: sugar syrup
   molasses sugar: sugar syrup
   dark brown soft sugar: sugar syrup
+  light brown soft sugar: sugar syrup
   orgeat: sugar syrup
   palm sugar: sugar syrup
   passion fruit syrup: sugar syrup

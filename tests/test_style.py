@@ -501,7 +501,8 @@ _QUALIFIED_BUTTER = {"salted butter", "unsalted butter", "clarified butter"}
 # line is an ingredient of the dish too, so it does not match.
 _ONLY_FOR_GREASING = re.compile(r"^(?!.*\bplus\b).*,\s*(?:extra,\s*)?(?:for greasing|to grease)\b", re.I)
 _QUALIFIED_FLOUR = {"plain flour", "self-raising flour", "rice flour", "gluten-free flour", "wholemeal flour", "dark rye flour",
-                    "strong white bread flour", "spelt flour", "semolina flour"}
+                    "strong white bread flour", "spelt flour", "semolina flour",
+                    "'00' flour"}
 _QUALIFIED_SUGAR = {
     "golden caster sugar", "golden granulated sugar", "white caster sugar",
     "light brown soft sugar", "dark brown soft sugar",
@@ -528,7 +529,7 @@ _COMPOUND_EXCLUDE = {
 def _unqualified(recipe, word: str, allowed: set[str]) -> list[str]:
     exclude = _COMPOUND_EXCLUDE.get(word)
     allowed_pattern = re.compile(
-        "|".join(rf"\b{re.escape(phrase)}\b" for phrase in allowed), re.I,
+        "|".join(rf"(?<!\w){re.escape(phrase)}(?!\w)" for phrase in allowed), re.I,
     )
     fields = [
         ("main_ingredients", [str(x) for x in (recipe.fm.get("main_ingredients") or [])]),
@@ -717,7 +718,7 @@ def test_cardamom_specifies_type(recipe):
 _QUALIFIED_VINEGAR = {
     "apple cider vinegar", "balsamic vinegar", "red wine vinegar",
     "rice vinegar", "sherry vinegar", "white wine vinegar", "malt vinegar",
-    "coconut vinegar",
+    "coconut vinegar", "Chinese black vinegar",
 }
 
 
@@ -922,6 +923,7 @@ def test_chocolate_percentage_matches_type(recipe):
 # #144, #145, #147. The rules are about whole eggs; a yolk or white has only
 # the size rule, in its own test.
 _EGG_SIZE_RE = re.compile(r"\b(small|medium|large|extra large)\b", re.I)
+_NOT_A_WHOLE_EGG = re.compile(r"\b(yolks?|whites?|egg noodles?)\b", re.I)
 
 
 def _whole_egg_items(recipe):
@@ -931,7 +933,7 @@ def _whole_egg_items(recipe):
             if not isinstance(item, dict):
                 continue
             name = str(item.get("item", ""))
-            if re.search(r"\begg", name, re.I) and not re.search(r"\b(yolks?|whites?)\b", name, re.I):
+            if re.search(r"\begg", name, re.I) and not _NOT_A_WHOLE_EGG.search(name):
                 out.append(item)
     return out
 
@@ -1004,7 +1006,7 @@ def test_main_ingredients_egg_count_agrees(recipe):
     """
     main = [str(m) for m in (recipe.fm.get("main_ingredients") or [])]
     egg_entries = [m for m in main if re.search(r"\begg", m, re.I)
-                   and not re.search(r"\b(yolks?|whites?)\b", m, re.I)]
+                   and not _NOT_A_WHOLE_EGG.search(m)]
     if not egg_entries:
         return
     items = _whole_egg_items(recipe)
