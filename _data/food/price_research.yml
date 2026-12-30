@@ -7,7 +7,9 @@
 #
 # Each price is "GBP-per-unit shop and pack". Shelf prices, never offers; FD
 # is Farm Direct. Add, correct or remove a price and move `checked`; costs.yml
-# follows on the next build. `scripts/food_price_table.py` writes the table.
+# follows on the next build. A food that was hard to find keeps its shops'
+# pages in `links` and the day they were read in `found`.
+# `scripts/food_price_table.py` writes the table.
 
 checked: "2026-11-03"
 
@@ -4764,10 +4766,18 @@ foods:
 
   # --- the last unpriced names in published recipes ----------------------------
   candied angelica:
+    found: "2026-12-30"
+    links:
+      - https://www.grapetree.co.uk/candied-angelica-400g
+      - https://www.grapetree.co.uk/glace-angelica-200g
     kg:
       - "24.98 Grape Tree 400 g"
       - "29.95 Grape Tree 200 g"
   candied peel, whole:
+    found: "2026-12-30"
+    links:
+      - https://healthysupplies.co.uk/candied-orange-peel-sussex-250g.html
+      - https://healthysupplies.co.uk/candied-lemon-peel-sussex-250g.html
     note: "organic orange, and lemon"
     thin: true
     kg:
@@ -4776,6 +4786,13 @@ foods:
       - "17.96 Healthy Supplies lemon 250 g"
       - "15.90 Healthy Supplies lemon 500 g"
   cockerel:
+    found: "2026-12-30"
+    links:
+      - https://www.ocado.com/products/packington-free-range-cockerel/100212011
+      - https://shop.fordhallfarm.com/p/Free_Range_Cockerel
+      - https://shop.fordhallfarm.com/p/Free_Range_Apple_Fed_Cockerel/2fa10b456e264ddc8638b1a7b5bf0943
+      - https://hartley-farm.co.uk/?p=20117
+      - https://farm-direct.com/category/9-poultry
     note: "whole birds; a crown costs the same a kilo, and its legs are another meal"
     kg:
       - "13.11 Ocado Packington"
@@ -4797,6 +4814,10 @@ foods:
     l:
       - "28.57 Giffard 70 cl"
   dried morels:
+    found: "2026-12-30"
+    links:
+      - https://www.finefoodspecialist.co.uk/medium-morels-dried
+      - https://www.thegoodfoodnetwork.com/?p=213279
     kg:
       - "518.00 Fine Food Specialist giant 25 g"
       - "900.00 The Good Food Network Plantin 25 g"
@@ -4807,6 +4828,9 @@ foods:
       - "18.33 Noilly Prat Trolley 75 cl"
       - "19.93 Noilly Prat Milroy's 75 cl"
   frozen lingonberries:
+    found: "2026-12-30"
+    links:
+      - https://www.scandikitchen.co.uk/
     note: "Helen's find"
     thin: true
     kg:
@@ -4830,11 +4854,21 @@ foods:
       - "33.33 Sainsbury's TTD 37.5 cl"
       - "28.00 Co-op Château Roumieu 37.5 cl"
   stichelton:
+    found: "2026-12-30"
+    links:
+      - https://paxtonandwhitfield.co.uk/collections/british-irish-cheese
+      - https://lovecheese.co.uk/?p=15044
+      - https://gridironmeat.co.uk/product/stichelton-250g/
     kg:
       - "49.00 Paxton & Whitfield 250 g"
       - "48.00 Love Cheese 200 g"
       - "38.00 Gridiron 250 g"
   vin jaune:
+    found: "2026-12-30"
+    links:
+      - https://hedonism.co.uk/product/vin-jaune-dugois-2016
+      - https://secretbottleshop.co.uk/products/domaine-rolet-arbois-vin-jaune-2015-62cl
+      - https://www.gourmethunters.com/en_GB/Domaine+De+La+Pinte+Arbois+Vin+Jaune+2016+62+cl
     note: "62 cl bottles from wine merchants; no supermarket sells it"
     l:
       - "88.87 Dugois Hedonism"

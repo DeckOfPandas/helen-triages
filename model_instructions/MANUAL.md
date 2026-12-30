@@ -1632,7 +1632,9 @@ draws no price and has no "show costs". DECISIONS §8.2.
   unit written as `[low, high]` is an estimate, unless its row says
   `confidence`. Stock is priced from cubes: its `l` prices are a cube at the
   packet's dilution, never ready-made liquid stock. Prices are retail, never
-  trade. To re-price, edit the research file's list and its
+  trade. A food that was hard to find keeps its shops' pages in `links`, and
+  the day they were read in `found`; a supermarket's food needs neither. To
+  re-price, edit the research file's list and its
   `checked`; `python3 scripts/food_price_table.py` writes the table, prices
   and bracket per food, to `tmp/food-price-research.md` for reading.
 - **Matching**: `_plugins/food_costs.rb`, after `food_shopping.rb`, adds a

@@ -67,6 +67,8 @@ def test_every_researched_price_is_a_positive_number_then_its_shop():
                 continue
             if unit == "note":
                 continue
+            if unit in ("found", "links"):
+                continue  # test_a_hard_to_find_foods_links_are_dated
             if unit not in BASES and unit not in COSTS["units"] and unit not in ("head", "cm"):
                 bad.append(f"{food}: unit {unit!r} is neither a base nor a declared unit")
             if not isinstance(prices, list) or not prices:
@@ -80,6 +82,25 @@ def test_every_researched_price_is_a_positive_number_then_its_shop():
                     ok = False
                 if not ok:
                     bad.append(f"{food}: {unit} {item!r} is not '<price> <shop>'")
+    assert not bad, "_data/food/price_research.yml:\n  " + "\n  ".join(bad)
+
+
+def test_a_hard_to_find_foods_links_are_dated():
+    """`links` are the shop pages its prices were read on, `found` the day: a
+    dead link is still worth the shop's name, and an undated price is not."""
+    linked = {food: entry for food, entry in RESEARCH.items()
+              if "links" in entry or "found" in entry}
+    assert linked, "no food in price_research.yml keeps its links"
+    bad = []
+    for food, entry in linked.items():
+        links = entry.get("links")
+        if not isinstance(links, list) or not links or not all(
+                str(link).startswith("https://") for link in links):
+            bad.append(f"{food}: links {links!r} is not a list of https addresses")
+        try:
+            datetime.date.fromisoformat(str(entry.get("found")))
+        except ValueError:
+            bad.append(f"{food}: found {entry.get('found')!r} is not a date")
     assert not bad, "_data/food/price_research.yml:\n  " + "\n  ".join(bad)
 
 

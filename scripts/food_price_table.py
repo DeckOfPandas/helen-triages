@@ -65,7 +65,7 @@ def main(out: Path) -> None:
             lines += ["", f"### {current.capitalize()}", "",
                       "| food | prices found | median | confidence |", "|---|---|---|---|"]
         for unit, prices in entry.items():
-            if unit in ("thin", "note"):
+            if unit in ("thin", "note", "found", "links"):
                 continue
             found = [p.split(" ", 1) for p in prices]
             vals = [float(v) for v, *_ in found]
