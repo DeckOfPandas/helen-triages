@@ -751,8 +751,8 @@ argument and the rules each field is read by.
 - 2026-10-11 · §11 · 0-not-made/ in the cocktails drafts repo is a temporary bucket for drinks Helen has never made.
 - 2026-09-14 · §11 · #1008 · Claude moves a draft between the staging folders on Helen's word: rewrite, make, keep, ready or bin, followed by a slug.
 - 2026-11-12 · §11 · the suite holds a food draft in 3-keep/ or 4-promote/ to every published-recipe rule; the rules only Helen settles bite at 4-promote/.
-- 2026-09-14 · §11 · never create issues or PRs in a burst: a batch of issues is one issue with a checklist.
-- 2026-11-07 · §11 · #1438 · the kit's guard-github-burst.py enforces the burst rule, with its 5-minute gap between creations.
+- 2026-12-30 · §11 · split issues sensibly and raise them slowly; never pack separate work into one issue to save a creation.
+- 2026-12-30 · §11 · the kit's guard-github-burst.py spaces creations: a second may follow the first in 30 seconds after 10 quiet minutes, then each waits 2 minutes.
 - 2026-09-15 · §11 · the account GitHub recorded is read off what a write returns, never assumed.
 - 2026-09-15 · §11 · a command that builds a path at run time gets a committed wrapper, not a prompt.
 - 2026-09-15 · §11 · every Bash description says what the call reads or writes and where, because a prompt nobody reads guards nothing.

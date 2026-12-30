@@ -4274,8 +4274,10 @@ tool call. Two matter most here:
   clone that is absent, with its clone command: here, the two drafts repos.
   **Its first line names the checkout: if that is not the worktree you are
   in, trust nothing else in the report.**
-- **`guard-github-burst.py`** spaces issue and PR creations at least five
-  minutes apart, and caps a day at 20 issues and 5 PRs (DECISIONS §11).
+- **`guard-github-burst.py`** spaces issue and PR creations: 30 seconds for a
+  second one after 10 quiet minutes, 2 minutes for every other. Several issues
+  that are separate work are raised separately, one slot at a time (DECISIONS
+  §11).
 
 **Branch names**: `<type>/<what-its-about>`, lowercase, hyphens, one concern.
 **Commit subjects**: `(type) lowercase description`, no full stop, saying what
