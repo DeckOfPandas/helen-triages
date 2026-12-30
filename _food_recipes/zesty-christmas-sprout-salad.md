@@ -15,7 +15,7 @@ ingredient_groups:
     - amount: "350 g"
       item: Brussels sprouts
     - amount: "½"
-      item: "red onion, finely sliced (¼ or skip is fine)"
+      item: "red onion, finely sliced (half that, or none, is fine)"
     - amount: "1"
       item: "apple, cut into thin matchsticks"
     - amount: "75 g"
@@ -52,6 +52,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

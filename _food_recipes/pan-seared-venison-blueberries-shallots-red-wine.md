@@ -24,7 +24,8 @@ ingredient_groups:
       item: "shallots, peeled and finely sliced"
     - amount: "1 clove"
       item: "garlic, peeled and finely sliced"
-    - item: "a glass of robust red wine, preferably Cab or Merlot"
+    - amount: "175 ml"
+      item: "robust red wine, preferably Cab or Merlot"
     - amount: "200 g"
       item: fresh blueberries
       note: "thaw and drain well if using frozen"
@@ -47,6 +48,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

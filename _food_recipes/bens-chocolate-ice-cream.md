@@ -23,7 +23,7 @@ ingredient_groups:
       item: whipping cream, about 38% fat
     - amount: "1 tsp"
       item: vanilla extract
-    - amount: "some"
+    - amount: "a pinch"
       item: salt
       note: "you're more likely to under-salt than over-salt, and given that salt brings out chocolate flavour under-salting would be a crime"
 method:
@@ -40,6 +40,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

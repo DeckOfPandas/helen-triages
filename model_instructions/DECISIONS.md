@@ -1130,6 +1130,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   unqualified butter takes the house default with a note saying so (§4). Butter that is only for greasing is
   exempt (Helen, 2026-10-13); "plus extra for greasing" is not, because that
   line is also in the dish.
+- **2026-12-30, #1635 — a "thumb-sized" piece of ginger is `5 cm (15–25 g)`.**
+  Helen: *"5 cm, 15-25 g -- use this across the whole site for
+  'thumb-sized'"*. In the amount, never in the ingredient's name, so it scales
+  and the shopping list can add it.
 - **#136, 2026-11-11 — ginger says fresh, ground, paste, dried or stem, in the
   ingredient list as well as in `main_ingredients`.** A prep word alone does
   not say which kind was used: "grated ginger" fails and "grated fresh

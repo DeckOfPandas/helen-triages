@@ -889,6 +889,8 @@ fruit_and_herbs:
   # (#1079): citrus fruits are not interchangeable.
   - "maraschino cherry"
   - "orange slice"
+  # Mulled whole and studded with cloves.
+  - "orange wheel"
   # `kaffir lime leaves` is not a variety of `lime`: the leaf is an aromatic,
   # and excluding one must not drop drinks built on the other.
   - "cucumber"
@@ -1220,6 +1222,7 @@ shelf_of:
   olive oil: larder
   orange flower water: larder
   orange slice: fresh produce
+  orange wheel: fresh produce
   passion fruit: fresh produce
   pear: fresh produce
   pineapple: fresh produce

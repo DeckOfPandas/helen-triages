@@ -85,6 +85,16 @@
   }
  },
  {
+  "amount": "1 each",
+  "number": 1.0,
+  "unit": "each",
+  "ml": null,
+  "js": {
+   "quantity": 1,
+   "unit": "each"
+  }
+ },
+ {
   "amount": "1 heaping oz",
   "number": 1.0,
   "unit": "oz",
@@ -382,6 +392,16 @@
   "js": {
    "quantity": 3,
    "unit": "leaf"
+  }
+ },
+ {
+  "amount": "3 whole",
+  "number": 3.0,
+  "unit": "whole",
+  "ml": null,
+  "js": {
+   "quantity": 3,
+   "unit": "whole"
   }
  },
  {

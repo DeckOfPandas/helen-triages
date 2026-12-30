@@ -27,7 +27,8 @@ ingredient_groups:
       item: toasted sesame oil
     - amount: "1 large"
       item: "garlic clove, grated"
-    - item: "thumb-sized piece of fresh ginger, grated"
+    - amount: "5 cm (15–25 g)"
+      item: "fresh ginger, grated"
   - name: "to serve"
     items:
     - amount: "2 large"
@@ -54,6 +55,6 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 
 ---

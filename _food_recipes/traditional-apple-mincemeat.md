@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "This does pip Robertson's to the post, even if I say so myself."
 source: "Henry, after Delia Smith, Mrs Beeton, Darina Allen (Ballymaloe), and Anna Higham."
 source_type: person
@@ -17,7 +17,7 @@ tags: ["extras", "festive", "make-ahead"]
 ingredient_groups:
   - name: "fruit"
     items:
-    - amount: "300 g, about 1 large"
+    - amount: "about 1 large (300 g)"
       item: "Bramley apple, cored and finely chopped, unpeeled"
     - amount: "250 g"
       item: "raisins"

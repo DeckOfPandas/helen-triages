@@ -25,6 +25,11 @@ ingredients:
     generic: "apple juice"
   - amount: "2 dashes"
     generic: "aromatic bitters"
+  - amount: "1 each"
+    generic: "orange wheel"
+    note: "Studded with the cloves."
+  - amount: "3 whole"
+    generic: "cloves"
 method:
   - "Make the tea first."
   - "Add all ingredients in the order given."
@@ -46,5 +51,5 @@ meta:
   ship: "oh gods yes"
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 ---
