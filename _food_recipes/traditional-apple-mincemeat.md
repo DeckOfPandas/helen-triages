@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "This does pip Robertson's to the post, even if I say so myself."
 source: "Henry, after Delia Smith, Mrs Beeton, Darina Allen (Ballymaloe), and Anna Higham."
 source_type: person

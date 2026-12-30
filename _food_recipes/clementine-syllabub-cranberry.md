@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: false
+  proofread: true
 tagline: "How could this possibly be more Christmassy."
 source: "Henry"
 source_type: person
