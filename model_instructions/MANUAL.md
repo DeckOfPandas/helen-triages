@@ -1743,11 +1743,12 @@ a length or an imperial measure. A recipe's count on the shortlists page
 and a number stored, linked or backed up is read as the nearest.
 
 **A second amount in a line's words** (`scaleSecondAmounts`) moves with the
-first: a spoon, weight or volume straight after "or", "plus", "mixed with"
-or "beaten with" ("whole milk mixed with 90 ml water"), and both halves of
-an amount written "6 fl oz plus 1 tbsp". Every other number in the words
-stands still, so a line like "2 lemons, both zested, 1 juiced" is written
-as two lines.
+first: a spoon, weight or volume straight after "or" (or "or swap", "or
+use", "or another", "or an extra"), "plus", "and", "with", "dissolved in" or
+"soaked in" ("whole milk mixed with 90 ml water"), and both halves of an
+amount written "6 fl oz plus 1 tbsp". Every other number in the words stands
+still, so a line like "2 lemons, both zested, 1 juiced" is written as two
+lines, and a counted alternative as a rate: "or 1 stock cube for each tbsp".
 
 **Whole recipes** (`wholeRecipes`): plus and minus multiply the recipe by 1,
 2, 3 and the box shows what that many make. The box is an input showing a
