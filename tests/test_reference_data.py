@@ -358,6 +358,21 @@ def test_relative_methods_can_find_a_base(cooking_methods):
     )
 
 
+def test_a_crown_recipe_never_links_to_the_whole_bird(cooking_methods):
+    """A crown at a whole bird's rate is hours out (#1632), so a recipe that
+    makes a crown names a crown's entry on the methods page."""
+    crowns, wrong = 0, []
+    for path, fm in _published_recipes():
+        entry = fm.get("cooking_methods")
+        if not entry or "crown" not in f"{fm.get('title')} {fm.get('makes')}".lower():
+            continue
+        crowns += 1
+        if not entry.endswith("_crown") or entry not in cooking_methods:
+            wrong.append(f"{path.name}: cooking_methods: {entry}")
+    assert crowns, "no crown recipe names a methods entry: this test checked nothing"
+    assert not wrong, "\n  ".join(wrong)
+
+
 def test_every_method_names_its_temperature(cooking_methods, internal_temperatures):
     """Every row carries `temp_ref`, null only for a fork test, or a map of
     parts cooked apart ({breast: ref, leg: ref}). A ref that does not resolve
@@ -706,13 +721,13 @@ def test_the_data_file_is_not_empty(cooking_methods):
     Almost every other test here is "for every method…", which is trivially
     true of an empty file, so the shape is asserted before anything about it.
     """
-    assert len(cooking_methods) == 13, (
-        f"expected 13 proteins with timings, found {len(cooking_methods)}: "
+    assert len(cooking_methods) == 14, (
+        f"expected 14 proteins with timings, found {len(cooking_methods)}: "
         f"{sorted(cooking_methods)}"
     )
     total = sum(len(node["methods"]) for node in cooking_methods.values())
-    assert total == 84, (
-        f"expected 84 methods, found {total}: the rows the temperature "
+    assert total == 85, (
+        f"expected 85 methods, found {total}: the rows the temperature "
         f"research settled (model_instructions/RECORD.md), a jointed row per "
         f"whole bird, and a row per crown"
     )

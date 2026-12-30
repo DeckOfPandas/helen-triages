@@ -5653,7 +5653,8 @@ temperature lines, `assets/js/cook-timer.js` the page wiring.
   uppercase, violet), the method's name, then the oven stages. The right
   column is one line per temperature instruction, the figure to act on bold
   in `$color-sparkling-spirulina-dark` (the one text-safe blue): "out at
-  46–48°C → rest to 54–57°C", "→ finishes at" after a blast; a whole bird
+  46–48°C → rest to 54–57°C", "→ finishes at" after a blast; a breast taken
+  out below 70°C adds its node's `held`, "held 65°C+ for 10 min"; a whole bird
   has a "breast" line and a "leg out at 75°C or more" line; a duck or goose
   "leg out at 75°C or more, best 79–82°C"; a `slow_cooked` row "tender at
   90–95°C"; a row with no `temp_ref` "until fork-tender"; a level a row has

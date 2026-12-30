@@ -418,6 +418,7 @@ argument and the rules each field is read by.
 - 2026-10-11 · §9.3.1 · a made ingredient is named plainly, and how to make it or what stands in for it is a note.
 - 2026-10-19 · §9.3.1 · a list of source wordings, approved as a list.
 - 2026-10-19 · §9.3.1 · four new generics: raspberry syrup, orange flower water, vanilla extract, powdered sugar.
+- 2026-12-30 · §9.3.1 · three new generics: fresh ginger, light brown soft sugar, hazelnut liqueur.
 - 2026-10-23 · §9.3.1 · a batch syrup a drink makes is a note; the ingredient list is one glass.
 - 2026-08-30 · §9.3.2 · every bottle a drink names is declared in bottles.yml and classified; never derive a bottle's category from the ingredient beside it.
 - 2026-08-30 · §9.3.2 · #534 · a suggested bottle may sit outside the generic's category, and then the ingredient must carry a note; QQ counts.
@@ -978,6 +979,7 @@ argument and the rules each field is read by.
 - 2026-12-18 · §14 · one chart, one cut; the bars are always ways of cooking it.
 - 2026-12-18 · §14 · a bird whose breast and legs want different temperatures is jointed before it cooks, never roasted whole with the crown taken off early.
 - 2026-12-20 · §14 · a crown is its own WHAT choice, where the weight is the crown's; a whole bird's weight is the whole bird's.
+- 2026-12-30 · §14 · #1632 · a cockerel crown is timed by its own recipe, and cooked to chicken's temperature.
 - 2026-12-23 · §14 · a turkey crown's time is a range between two straight lines, with no weight threshold.
 - 2026-12-18 · §14 · Kitchen Notes' equilibrium brine has a calculator, in half-gram steps.
 - 2026-12-18 · §14 · a recipe step says its temperature one way, and never links to the methods page.

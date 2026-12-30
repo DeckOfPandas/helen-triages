@@ -324,6 +324,17 @@ test('a jointed row puts the rest on its crown line', () => {
     'legs: in with the crown · about 50m – 55m in all · rough guide']);
 });
 
+test('a breast taken out below 70°C says how long it must hold', () => {
+  const temps = { poultry: { breast_held_65: { out_at: { hot_oven: [63, 63] },
+    rests_to: [66, 68], held: 'held 65°C+ for 10 min', rest: { cockerel: 30 } } } };
+  const ref = 'poultry.breast_held_65.hot_oven';
+  assert.deepStrictEqual(CS.tempLines(temps, ref, null),
+    [{ who: '', act: 'out at 63°C', rest: ' → rest to 66–68°C, held 65°C+ for 10 min' }]);
+  const row = { shape: 'total', total_min: 80, total_max: 95, confidence: 'low', temp_ref: ref };
+  assert.match(CS.timingLines(temps, row, 3.5, null, [row], 'cockerel').map(text).join(' '),
+    /rest 30m.*rough guide/);
+});
+
 test('the doneness buttons are only the levels the animal has', () => {
   const beef = [{ temp_ref: 'beef.joint.hot_oven' }, { temp_ref: 'slow_cooked' }, { temp_ref: null }];
   assert.deepStrictEqual(CS.levelsFor(TEMPS, beef), ['rare', 'medium_rare', 'well_done']);

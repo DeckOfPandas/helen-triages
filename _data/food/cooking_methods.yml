@@ -17,6 +17,8 @@ chicken:
   label: Chicken (whole)
   noun: chicken
   chart_anchor: chicken-and-turkey
+  group_notes:
+    Whole bird, roasting methods: Timings are even more approximate for cockerel than for chicken, so always cook to temperature.
   methods:
   - id: standard_constant_roast
     name: Standard constant roast
@@ -649,6 +651,32 @@ chicken_crown:
     temp_ref: poultry.crown.hot_oven
     confidence: medium
     sources: [M22, M23]
+
+cockerel_crown:
+  label: Cockerel crown
+  noun: cockerel crown
+  chart_anchor: chicken-and-turkey
+  group_notes:
+    Crown, roasted: Timings are even more approximate for cockerel than for chicken, so always cook to temperature.
+  methods:
+  - id: crown_roast
+    shape: total
+    timing: 80–95 min for a crown of about 3.5 kg
+    group: Crown, roasted
+    outcome: Breast only, easiest carving
+    oven:
+    - 220°C fan for 20 min
+    - 160°C fan for the rest
+    oven_basis: stated
+    covering: Foil loosely over the breast if it browns too fast
+    weight_min: 3.5
+    weight_max: 3.5
+    measured_on: one crown of about 3.5 kg
+    total_min: 80
+    total_max: 95
+    notes: One recipe's figure, this site's Dry-Brined Roast Cockerel Crown. 20 min hot, then 1–1¼ hours.
+    temp_ref: poultry.breast_held_65.hot_oven
+    confidence: low
 
 turkey_crown:
   label: Turkey crown

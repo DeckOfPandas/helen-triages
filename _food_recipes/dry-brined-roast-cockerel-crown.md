@@ -16,7 +16,7 @@ main_ingredients: ["cockerel crown", "fine salt", "salted butter", "lemon", "thy
 star_ingredient: "poultry"
 internal_temp_ref: poultry.crown
 temp_this_recipe: held_65
-cooking_methods: chicken
+cooking_methods: cockerel_crown
 tags: ["main", "knife and fork"]
 ingredient_groups:
   - name: "crown"
