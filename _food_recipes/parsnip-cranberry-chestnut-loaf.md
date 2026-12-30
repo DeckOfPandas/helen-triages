@@ -1,8 +1,8 @@
 ---
 title: "Parsnip, Cranberry and Chestnut Loaf"
 tagline: "I promise this is delicious."
-source: "Adapted from Good Food, recipe Sarah Cook"
-source_type: website
+source: "Adapted from Good Food, December 2012, Sarah Cook"
+source_type: publication
 serves: "4–6"
 prep_time: "30 mins"
 cook_time: "1 hr 30 mins"

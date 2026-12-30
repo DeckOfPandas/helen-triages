@@ -1,8 +1,8 @@
 ---
 title: "Classic Masala Chai"
 tagline: "You'll still find me gazing longingly at the door of Caffè Nero, but less now I can make this."
-source: "Adapted from delicious. magazine"
-source_type: website
+source: "Adapted from delicious. magazine, February 2025"
+source_type: publication
 serves: "4"
 prep_time: "5 mins"
 cook_time: "10 mins"
