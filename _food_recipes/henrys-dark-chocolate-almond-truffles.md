@@ -13,9 +13,8 @@ ingredient_groups:
   - items:
     - amount: "175 g"
       item: "dark chocolate, 70% cacao"
-    - amount: "3 tbsp"
-      item: "flavouring to taste"
-      note: "ginger, cinnamon, Bailey's, Cointreau, anything"
+    - item: "flavouring to taste"
+      note: "ginger, cinnamon, Bailey's (3 tbsp), Cointreau, anything"
     - amount: "40 g"
       item: salted butter
     - amount: "80 g"
