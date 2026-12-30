@@ -5069,20 +5069,21 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   (*"I want you to run the promotion rules against drafts I progress from
   the main pool"*, 2026-11-04), which sorts FIX, HELEN'S and AT 3-KEEP; a
   `2-make/` draft is also checked to render and read for sense. PIPELINE.md §3.
-- **2026-09-14 — never create issues or PRs in a burst: a batch of issues is
-  one issue with a checklist.** Twenty issues and two PRs in under an hour got
-  the agent account flagged as spam, and GitHub hid everything it had ever
-  written from everyone but itself while its own API listed it all as open.
-  Helen said three times that there were no PRs and was twice answered with
+- **2026-12-30 — split issues sensibly and raise them slowly; never pack
+  separate work into one issue to save a creation.** Helen: *"That rule is a
+  harder edge than I intended … I'd much rather have a sensible split of issues
+  even if we then raise them slowly."* A burst is still refused: twenty issues
+  and two PRs in under an hour once got the agent account flagged as spam, and
+  GitHub hid everything it had ever written from everyone but itself while its
+  own API listed it all as open. Helen said three times that there were no PRs and was twice answered with
   API output. So: believe her first and check the page logged out
   (`sh scripts/github-public-status.sh <url>`). Branches are never hidden, so
   a compare link still opens a PR by hand.
-- **2026-11-07, #1438 — the kit's `guard-github-burst.py` enforces the burst
-  rule, with its 5-minute gap between creations.** Helen chose it over a
-  configurable gap: *"I almost never need several issues at once, and a batch
-  is one issue with a checklist anyway."* It replaces her 2026-09-15 ruling
-  that separate issues could go 10–30 seconds apart when she asked. The hook
-  also caps a day at 20 issues and 5 PRs, and refuses a script that creates.
+- **2026-12-30 — the kit's `guard-github-burst.py` spaces creations: a second
+  may follow the first in 30 seconds after 10 quiet minutes, then each waits 2
+  minutes.** Helen, of that spacing: *"which is fine"*. There is no daily cap.
+  The hook also refuses a script that creates, since a script can loop.
+  (Replaces the 5-minute gap and daily caps of 2026-11-07, #1438.)
 - **2026-09-15 — the account GitHub recorded is read off what a write
   returns, never assumed.** Helen made a new agent account,
   `DeckOfPandas-agentic-claude`, after the first was flagged. Its first PR
