@@ -4811,10 +4811,6 @@ foods:
     thin: true
     kg:
       - "14.98 Scandi Kitchen 500 g"
-  irish cream:
-    l:
-      - "24.29 Baileys Tesco 70 cl"
-      - "25.00 Baileys Co-op 70 cl"
   lamb's lettuce:
     kg:
       - "20.00 Tesco Fresh & Naked 60 g"

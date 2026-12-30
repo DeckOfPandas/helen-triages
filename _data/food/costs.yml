@@ -105,6 +105,8 @@ free:
   - lemon zest
   - lime zest
   - orange zest
+  # The cook's choice of anything.
+  - flavouring to taste
   # Left over from something already bought.
   - cockerel carcass
   - parmesan rind
@@ -822,7 +824,6 @@ prices:
   sauternes: { l: "sauternes" }
   vin jaune: { l: "vin jaune" }
   dry vermouth: { l: "dry vermouth" }
-  bailey's: { l: "irish cream" }
   crème de mûre: { l: "crème de mûre" }
   orange juice: { l: "orange juice" }
   lemon juice: { l: "lemon juice" }
