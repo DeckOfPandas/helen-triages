@@ -268,6 +268,7 @@
       /* The shortlist's key (#546). Whether it is shortlisted is asked in
          matches(), because that can change under the page. */
       url: card.dataset.url || '',
+      serves: parseInt(card.dataset.serves, 10) || 1,
       key: Math.random(),
       nameEl: nameEl,
       /* The unmarked title. The highlight rebuilds from this, never from the
@@ -428,10 +429,13 @@
   /* The card's own unmarked title, so a drink found by a name search still
      lists under its real name. */
   var hrefByUrl = {};
+  // Drinks in one recipe, for the few that make several.
+  var servesByUrl = {};
   var titleByUrl = (function () {
     var map = {};
     model.forEach(function (d) {
       if (!d.url) return;
+      servesByUrl[d.url] = d.serves;
       map[d.url] = d.title || d.url;
       // The card link's href carries the base URL; the store's key does not.
       hrefByUrl[d.url] = (d.nameEl && d.nameEl.getAttribute('href')) || d.url;
@@ -445,6 +449,17 @@
     return (sharedKeys || HTF.shortlist.list()).filter(function (url) {
       return Object.prototype.hasOwnProperty.call(INGREDIENTS, url);
     });
+  }
+
+  /* The store counts whole recipes; the box counts drinks
+     (HTF.shoppingList.recipesFor). */
+  function drinksOf(url) {
+    return HTF.shortlist.glasses(url) * (servesByUrl[url] || 1);
+  }
+
+  function setDrinks(url, drinks) {
+    HTF.shortlist.setGlasses(url,
+      HTF.shoppingList.recipesFor(Math.floor(Number(drinks)), servesByUrl[url]));
   }
 
   function renderShoppingList() {
@@ -464,9 +479,11 @@
        replacing the node loses the caret. Those handlers call renderTotals(). */
     if (shoppingDrinks) {
       shoppingDrinks.innerHTML = urls.map(function (url) {
+        var serves = servesByUrl[url] || 1;
         return '<li>' +
-          '<input type="number" class="shopping-list-glasses" min="1" max="99" step="1" ' +
-          'inputmode="numeric" value="' + HTF.shortlist.glasses(url) + '" ' +
+          '<input type="number" class="shopping-list-glasses" min="' + serves +
+          '" max="99" step="' + serves + '" ' +
+          'inputmode="numeric" value="' + drinksOf(url) + '" ' +
           'data-url="' + HTF.escapeHtml(url) + '" ' +
           'aria-label="glasses of ' + HTF.escapeHtml(titleByUrl[url] || url) + '">' +
           '<span><a class="shopping-list-drink-link" href="' +
@@ -585,7 +602,7 @@
       if (!input.classList || !input.classList.contains('shopping-list-glasses')) return;
       var url = input.dataset.url;
       var before = HTF.shortlist.glasses(url);
-      HTF.shortlist.setGlasses(url, input.value);
+      setDrinks(url, input.value);
       // A new count is a new shop for that drink's rows (#1457).
       if (HTF.shortlist.glasses(url) !== before) HTF.shoppingTicks.recount(shownRows, [url]);
       // Totals only. Re-rendering the drinks list would replace the very input
@@ -597,9 +614,10 @@
        so the radio just chosen keeps its focus. */
     shoppingDrinks.addEventListener('change', function (ev) {
       var input = ev.target;
-      // A glasses box shows what it was taken as: "2.5" is 2, "500" is 99.
+      // A glasses box shows what it was taken as: "2.5" is 2, "500" is 99, and
+      // "5" of a recipe for four is 8.
       if (input.classList && input.classList.contains('shopping-list-glasses')) {
-        input.value = String(HTF.shortlist.glasses(input.dataset.url));
+        input.value = String(drinksOf(input.dataset.url));
         return;
       }
       if (!input.dataset || !input.dataset.generic) return;
@@ -630,7 +648,7 @@
       var changed = [];
       shortlistedDrinks().forEach(function (url) {
         var before = HTF.shortlist.glasses(url);
-        HTF.shortlist.setGlasses(url, n);
+        setDrinks(url, n);
         if (HTF.shortlist.glasses(url) !== before) changed.push(url);
       });
       HTF.shoppingTicks.recount(shownRows, changed);

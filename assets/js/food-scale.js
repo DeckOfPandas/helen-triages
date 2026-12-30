@@ -203,9 +203,9 @@
 
   /* A count ("2", "1 large", "1 bunch") as opposed to a measure: its bracket
      is a sum of several things once there are several of them. */
-  var SPOON = /^(?:tsp|tbsp|cups?)$/;
+  var MEASURE = /^(?:tsp|tbsp|cups?|cm)$/;
   function isCount(unit) {
-    return !foldFor(unit, true) && !SPOON.test(unit);
+    return !foldFor(unit, true) && !MEASURE.test(unit);
   }
 
   function isOne(parsed) {
@@ -450,15 +450,16 @@
 
   /* A second measured amount in a line's words moves with the first
      (DECISIONS §8.2): "whole milk mixed with 90 ml water" doubled is "…mixed
-     with 180 ml water". Only a spoon, weight or volume straight after "or",
-     "plus", "and", "mixed with" or "beaten with", and never a rate ("1 tbsp
-     per stick"); every other number in the words ("both zested, 1 juiced",
-     "cut into four") is the recipe's to rewrite. */
+     with 180 ml water". Only a spoon, weight or volume straight after one of
+     these joining words, and never a rate ("1 tbsp per stick"); every other
+     number in the words ("both zested, 1 juiced", "cut into four") is the
+     recipe's to rewrite. */
   var SECOND_AMOUNT = new RegExp(
-    '(\\b(?:or|plus|and|mixed with|beaten with)\\s+)' +
+    '(\\b(?:or(?: (?:swap|use|another|an extra))?|plus|and|with|' +
+    '(?:dissolved|soaked) in)\\s+)' +
     '((?:about\\s+|~)?(?=[\\d¼½¾⅓⅔⅛⅜⅝⅞])[\\d.¼½¾⅓⅔⅛⅜⅝⅞]+' +
     '(?:\\s*[–-]\\s*[\\d.¼½¾⅓⅔⅛⅜⅝⅞]+)?' +
-    '\\s*(?:tsp|tbsp|fl oz|kg|ml|cl|oz|lb|g|l)(?![a-z])' +
+    '\\s*(?:(?:level|heaped|rounded) )?(?:tsp|tbsp|fl oz|kg|ml|cl|oz|lb|g|l)(?![a-z])' +
     '(?:\\s*\\((?:about\\s+)?[\\d.¼½¾⅓⅔⅛⅜⅝⅞]+\\s*(?:g|ml)\\))?)', 'gi');
 
   /**
@@ -662,10 +663,12 @@
         function (n) { return unitLabel(unit, n); }, half, halves);
     }
 
-    // A count. The `+` of "64+" travels with the figure.
+    /* A count. The `+` of "64+" travels with the figure. Half of 3 dozen is
+       1½ dozen, which is 18 and no range. */
     var more = spec.plus ? '+' : '';
+    var figure = spec.invariable ? numberText : yieldBox;
     return wholeRecipes(base,
-      function (n) { return yieldBox(n) + more; },
+      function (n) { return figure(n) + more; },
       function (n) { return thingText(spec, n); }, half, halves);
   }
 

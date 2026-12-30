@@ -117,6 +117,8 @@
       var batches = n > 1 ? 'batches' : 'batch';
       if (!made || made.kind !== 'count' || !made.stem || /^batch/i.test(made.stem)) return batches;
       if (Number(made.base) !== 1) return batches + ' of ' + made.box + ' ' + made.stem;
+      // "2 dozen mince pies": it is the dozen that is counted.
+      if (made.invariable) return String(made.stem);
       return (/^\d/.test(made.stem) ? '× ' : '') + HTF.shoppingList.unitLabel(String(made.stem), n);
     }
 

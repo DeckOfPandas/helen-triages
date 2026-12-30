@@ -17,7 +17,7 @@ tags: ["extras", "festive", "make-ahead"]
 ingredient_groups:
   - name: "fruit"
     items:
-    - amount: "300 g, about 1 large"
+    - amount: "about 1 large (300 g)"
       item: "Bramley apple, cored and finely chopped, unpeeled"
     - amount: "250 g"
       item: "raisins"

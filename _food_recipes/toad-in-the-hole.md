@@ -25,7 +25,7 @@ ingredient_groups:
     - amount: "6 tbsp"
       item: balsamic vinegar
     - amount: "1 level tbsp"
-      item: vegetable stock powder or 1 organic vegetable stock cube
+      item: "vegetable stock powder, or 1 organic vegetable stock cube for each tbsp"
   - name: "batter"
     items:
     - amount: "285 ml"

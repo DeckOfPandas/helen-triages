@@ -1332,6 +1332,7 @@ The rulings behind every rule here are in DECISIONS §8.2.
 | file | is |
 |---|---|
 | `_data/food/aisles.yml` | the aisles in shop order (`order`), a keyword table (`keywords`), and `never` (things that are not shopping) |
+| `_data/food/shopping_rows.yml` | names that buy the same food, so the shopping list gives them one row |
 | `_data/food/scaling.yml` | every word list the scalers and the judge read: stepped measures, `yields`, `half_recipe`, `count_nouns`, `whole_fruit` |
 | `serves:` / `makes:` in each recipe | the yield (§4) |
 | `_plugins/food_shopping.rb` | at build: assigns each ingredient its aisle, resolves the portion count, and hangs `shopping`, `portions`, `made`, `whole_recipes`, `half_recipe` on every document. No arithmetic on amounts |
@@ -1419,7 +1420,10 @@ the exclusion index makes
 longest keyword wins**, matched on whole words: `milk` is dairy and
 `coconut milk` is a tin. An exception is an entry, never a precedence rule.
 `never` matches the whole name and drops the ingredient. Nothing matching is
-`other`. `tests/test_rendered_pages.py` is the only place the Ruby matcher can
+`other`. **Names that buy the same food share a row**, declared in
+`_data/food/shopping_rows.yml`: "2 garlic cloves", "2 cloves" of garlic and
+"fresh garlic" are one row of cloves. The plugin sends the row's name (`j`) and
+what a bare count counts (`e`) beside the written name, which never changes. `tests/test_rendered_pages.py` is the only place the Ruby matcher can
 be checked.
 
 Two deliberate differences from the exclusion index: a cross-recipe link
@@ -1502,7 +1506,8 @@ recipe's scale: portions wanted over portions made, or the batch count.
   `tests/test_style.py::test_egg_size_is_stated` keeps a whole egg sized.
 - **One spelling per unit on the list** (`shoppingUnit`): a spoon's fullness
   goes (`heaped`, `level`, `rounded`, `slightly rounded`, `good`, `generous`
-  or `large` before `tsp` or `tbsp`), `can` is `tin`, and `×` is `x`. A pack
+  or `large` before `tsp` or `tbsp`), `can` is `tin`, `5-cm piece` is `5 cm`,
+  and `×` is `x`. A pack
   written by its weight, "400 g can", is counted as one `x 400 g tin`, so it
   totals with "2 x 400 g tins" and the costing reads its size; "250 g per
   person", two words after the weight, stays a weight.
@@ -1514,7 +1519,9 @@ recipe's scale: portions wanted over portions made, or the batch count.
   sub-gram total is never `0 g`. An
   ounce in halves and quarters is a fraction (`4½ oz`), anything else one
   decimal. Spoons and counts keep cook's fractions (`⅔ tsp`, `3⅓`), which is
-  notation, not rounding: ⅔ prints only for exactly two thirds. Under ⅛ tsp
+  notation, not rounding: ⅔ prints only for exactly two thirds. A count on the
+  list that no such fraction says goes up to the next quarter (`shownTotal`:
+  1.83 nutmegs are 2). Under ⅛ tsp
   is "a pinch", on the recipe page and the list alike (`totalText`).
 - **A scaled spoon on the recipe page** (`spoonText`) is said in spoons a
   drawer holds: teaspoons that make whole tablespoons say so (`6 tsp` is `2
@@ -1534,7 +1541,8 @@ recipe's scale: portions wanted over portions made, or the batch count.
   scaled (`2 (about 300 g)` ×2 is "4 (about 600 g total)"), unless it ends
   "each", which never scales and is dropped at exactly one. A spoon's bracket
   is never "each" or "total". On the list a size "each" adds up only with the
-  same size (`splitParenthetical`, `markTotal`, `isOne`).
+  same size (`splitParenthetical`, `markTotal`, `isOne`). A bracket that covers
+  only some of what the row added up is not printed.
 - **A line with no amount is counted, not summed**: `×3`, or `some (×2)`.
 
 **What the numbers did not reach is named under the rows**: `(Not scaled:
@@ -1743,11 +1751,12 @@ a length or an imperial measure. A recipe's count on the shortlists page
 and a number stored, linked or backed up is read as the nearest.
 
 **A second amount in a line's words** (`scaleSecondAmounts`) moves with the
-first: a spoon, weight or volume straight after "or", "plus", "mixed with"
-or "beaten with" ("whole milk mixed with 90 ml water"), and both halves of
-an amount written "6 fl oz plus 1 tbsp". Every other number in the words
-stands still, so a line like "2 lemons, both zested, 1 juiced" is written
-as two lines.
+first: a spoon, weight or volume straight after "or" (or "or swap", "or
+use", "or another", "or an extra"), "plus", "and", "with", "dissolved in" or
+"soaked in" ("whole milk mixed with 90 ml water"), and both halves of an
+amount written "6 fl oz plus 1 tbsp". Every other number in the words stands
+still, so a line like "2 lemons, both zested, 1 juiced" is written as two
+lines, and a counted alternative as a rate: "or 1 stock cube for each tbsp".
 
 **Whole recipes** (`wholeRecipes`): plus and minus multiply the recipe by 1,
 2, 3 and the box shows what that many make. The box is an input showing a
@@ -1802,7 +1811,8 @@ And the yield must halve to at least one of itself: `one 8-inch cake`,
 `halvable_yields`, which is `batch`: a batch is mixture, not an object, so
 `1 batch` halves to `½ batch` (`yieldBox` prints `½`). An odd count halves to
 a range of one (`yieldBox`: 5 is `2–3`, `125 ml` is `62–63 ml`, `64+` is
-`32+`). A `serves:` portions box is never offered ×½.
+`32+`), and an odd count of dozens to a fraction (3 dozen is `1½ dozen`). A
+`serves:` portions box is never offered ×½.
 
 - `egg` is off `halvable` on purpose, and that one word decides most refusals.
 - `halvable` is about ingredients: a yield of `1 jar` still does not halve.
@@ -2496,7 +2506,8 @@ serve:                           # OPTIONAL — omit the key entirely if nobody
                                  # `filled` in the composed clause, so it means
                                  # something only with `cubed` or `crushed`.
 serves: 8                        # OPTIONAL, a recipe that makes more than one
-                                 # glass (punch bowls); absent means one
+                                 # glass (punch bowls); absent means one. The
+                                 # scaler opens at it and steps by it
 method:                          # ORDERED LIST — the steps are sequential
   - "Pour absinthe into ice-filled glass."
   - step: "Muddle the lime chunks hard with the sugar."  # a step is a string OR
@@ -2986,7 +2997,8 @@ the units line, and a price in the shortlist. Data in
   the glass.
 - The shopping list's rate table carries `fruit` and `weight` maps beside
   `generics` and `bottles`, and multiplies.
-- **The figure is per glass and does not move with the scaler.**
+- **The figure is per glass, divided by `serves:` where present, and does not
+  move with the scaler.**
 - **`cost.complete` withholds a figure known to be wrong**: a drink whose
   ingredient-sized excluded pours (`CocktailCosts::SUBSTANTIAL`) are not
   outnumbered by its priced ones. `cost.exact` prints one figure instead of a
@@ -3885,10 +3897,16 @@ hidden until `assets/js/cocktail-scale.js` reveals it. The word is final.
 - **Whole recipes only**: an integer multiple, never below 1. Counts multiply
   and re-pluralise; an amount with no measure (`(top)`, `(rinse)`, `to taste`)
   passes through.
+- **The box counts drinks, a recipe's worth at a time.** One recipe makes
+  `serves:` drinks, absent meaning one, so most drinks go 1, 2, 3 and the
+  mulled wine goes 4, 8, 12. A number typed between two goes up to the next
+  (`recipesFor` in `shopping-list.js`), and the box stops below 100.
+- **The index's shopping list counts the same way**, and "set all to" goes up
+  to each drink's next whole recipe. The store (`HTF.shortlist.glasses`) holds
+  RECIPES on both, never drinks, so a saved list means the same whatever a
+  drink's `serves:` says.
 - A value the scaler cannot apply is refused silently: the box returns to the
   last multiple that worked.
-- **`serves:` is not read.** "How many does this make" and "how much am I
-  making" are different questions.
 - **Bitters do not scale linearly.** The layout marks an amount in dashes or
   drops `data-dashes` and prints a hidden `*` beside it. Above ×1 the script
   sets `data-struck`, which strikes the amount through and shows the star. The
