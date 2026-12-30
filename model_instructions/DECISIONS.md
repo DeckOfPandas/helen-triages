@@ -678,6 +678,7 @@ No live ruling. The layering, its helpers and the traps met building it are in `
 - **2026-09-11, #406 — `source: "unknown"` is the closed answer, and only
   Helen closes it.** Helen, with the apple coleslaw ready to publish and its
   source still `QQ`: *"Please write 'unknown' for the source on coleslaw."*
+  (It has since turned out to be her own, and says `Henry`.)
   `source_type: unknown` takes exactly `QQ` while the question is open and
   exactly `unknown` once she has ruled nobody will know. Lowercase, no
   "Adapted from", and the only unknown-typed value that may reach

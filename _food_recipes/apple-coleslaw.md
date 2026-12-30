@@ -1,8 +1,8 @@
 ---
 title: "Apple Coleslaw"
 tagline: "To be frank, this is the only coleslaw I've ever actively enjoyed."
-source: "unknown"
-source_type: unknown
+source: "Henry"
+source_type: person
 serves: "4"
 prep_time: "10 mins"
 cook_time: "None"
