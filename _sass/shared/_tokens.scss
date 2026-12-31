@@ -31,7 +31,16 @@ $spacing-section-top: 4.5rem;    // above a section heading. Was 3rem, when a
 $width-content: 900px;
 
 // --- Typography Scale --------------------------------------------------------
-$font-size-body-sm:  0.92rem;    // notes, method-short, body content prose
+// The text sizes, smallest first: every size from a label to body text is one
+// of these. A heading or a title is not a step. Each of those has a size of
+// its own, named where it is set (#1638).
+$text-xxs: 0.7rem;
+$text-xs:  0.78rem;
+$text-sm:  0.85rem;
+$text-md:  0.92rem;
+$text-lg:  1rem;
+
+$font-size-body-sm:  $text-md;   // notes, method-short, body content prose
 $line-height-body:   1.65;       // instructions, method-short, notes, body prose
 
 // --- Label Style (metadata, group headings) ----------------------------------
