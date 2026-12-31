@@ -30,9 +30,6 @@ KNOWN = {
     # The letter inside the (i) ring, drawn to fit a ring smaller than any step.
     "_sass/cocktails/_ship-key.scss": 1,
     "_sass/food/_ingredient-hints.scss": 1,
-    # The section heading: its nearest step is the narrow-phone title's, and
-    # size is all that keeps a title above it. Helen's to choose.
-    "_sass/food/_recipe-header.scss": 1,
     # The back arrow is a drawing sized by its font-size, at Helen's number.
     "_sass/shared/_chrome.scss": 1,
     # The wordmark's two sizes: lettering, fitted to the header by its own sums.

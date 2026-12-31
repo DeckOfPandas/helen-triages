@@ -5283,8 +5283,8 @@ sizes, `$text-xxs` (0.7rem) to `$text-lg` (1rem), and six heading sizes,
 step and never writes a rem figure, in every stylesheet.
 `tests/test_type_scale.py` holds that: its `KNOWN` counts the few sizes that
 are deliberately not steps, each with its reason (the wordmark, the back
-arrow, the 404's numeral, the letter in the (i) ring, and food's section
-heading until Helen chooses its step), and a count never rises. A size
+arrow, the 404's numeral and the letter in the (i) ring), and a count never
+rises. A size
 relative to its parent, an em or a percentage, is not a step. A nearest step
 is found by distance, and a tie goes to the smaller one, which cannot make a
 line wrap.

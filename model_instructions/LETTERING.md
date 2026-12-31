@@ -131,7 +131,7 @@ Files, not lines: grep the selector.
 | `.site-logo-top` (HELEN TRIAGES) | `_sass/shared/_layout.scss` | 2rem; two thirds of that below 600px † | display |
 | `h1, h2, h3` (unstyled fallback) | `_sass/shared/_base.scss` | browser default (1rem or more) | heading |
 | `.recipe-title-text` | `_sass/food/_recipe-header.scss` | 2.2rem; 1.9rem at 400px and under | display (offset-lg) |
-| `.recipe-section-heading` | `_sass/food/_recipe-header.scss` | 1.8rem | heading (offset-lg) |
+| `.recipe-section-heading` | `_sass/food/_recipe-header.scss` | 1.9rem | heading (offset-lg) |
 | `.recipe-meta li strong` (SERVES/PREP/COOK) | `_sass/food/_recipe-header.scss` | 0.85rem | label |
 | `.category-label` (index filter heading) | `_sass/food/_category-labels.scss` | 1.3rem | heading |
 | `.ct-field > span` (timings field label) | `_sass/food/_timings.scss` | 0.7rem | label |

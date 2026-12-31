@@ -231,7 +231,7 @@ article.recipe a:not(.badge, .shortlists-link, .btn-pdf, .tc-row-link) {
   // below the lettering. Roughly three to one, above to below, is what makes
   // a heading belong to what follows it.
   margin: $spacing-section-top 0 $space-xxl 0;
-  font-size: 1.8rem;
+  font-size: $head-md;
   letter-spacing: 0.08em;
   color: $color-text;
   // Heading tier. See LETTERING.md.
@@ -397,9 +397,10 @@ article.recipe a:not(.badge, .shortlists-link, .btn-pdf, .tc-row-link) {
 }
 
 // A narrow phone steps the title down a size and tightens its leading (#1086),
-// so a title wrapping to several lines still reads as one. It stays above
-// .recipe-section-heading. last-line-rule.js re-measures on load, so
-// the mark still finds the last line.
+// so a title wrapping to several lines still reads as one. That is
+// .recipe-section-heading's size, by Helen's choice (DECISIONS §13.10).
+// last-line-rule.js re-measures on load, so the mark still finds the last
+// line.
 @media (max-width: 400px) {
   .recipe-title-text {
     font-size: $head-md;

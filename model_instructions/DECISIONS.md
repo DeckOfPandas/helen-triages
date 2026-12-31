@@ -5917,8 +5917,10 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   for her between them. A size ruled before this date gave way to its nearest
   step, and its entry now names the step. Not steps, on purpose: the
   wordmark, the back arrow's 3rem (#411), the 404's numeral and the letter in
-  the (i) ring. Food's section heading is still 1.8rem: its nearest step is
-  the narrow-phone title's 1.9rem, and that one is hers to choose.
+  the (i) ring. Food's section heading was 1.8rem, and its nearest step
+  is the narrow-phone title's; given that and 1.5rem, the drink page's
+  heading size, Helen: *"1.9rem for food headings"*. It is `$head-md`, level
+  with the recipe title at 400px and under.
 - **2026-08-26, #373 — three self-hosted faces: Selawik, Courier Prime, IBM
   Plex Mono.** With no `@font-face` every reader saw a different typeface.
   Rejected: Open Sans (*"aggressively blah"*), Cousine, Myriad Pro.
