@@ -283,6 +283,20 @@ $tc-gridlines: ();
   }
 }
 
+// On a phone the next way's word and figure sit between two bars, where one
+// shared box would cross them, so there each bar has a box in its own track,
+// no taller than the track.
+.tc-rested--lane {
+  display: none;
+  top: 0;
+  bottom: 0;
+}
+
+@media (max-width: $tc-narrow) {
+  .tc-rested--lane { display: block; }
+  .tc-rested--shared { display: none; }
+}
+
 // The ALL chart's B form puts the box in the bar's own track, behind it.
 .tc-rested--inline {
   z-index: -1;
