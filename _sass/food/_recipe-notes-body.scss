@@ -64,7 +64,7 @@
   // Courier, not $font-label: a note label is a word, not a number you act
   // on (the rule is at $font-label in _palette.scss; MANUAL §13.10.1).
   font-family: $font-headings;
-  font-size: 0.62rem;
+  font-size: $text-xxs;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: $letter-spacing-label;
@@ -90,7 +90,7 @@ article.recipe .recipe-body-content {
   // never fights that class on specificity.
   h2:not(.recipe-section-heading) {
     @extend %heading-base;
-    font-size: 1rem;
+    font-size: $text-lg;
     letter-spacing: $letter-spacing-label;
     color: $color-text;
     @include lettering(heading);
@@ -104,7 +104,7 @@ article.recipe .recipe-body-content {
   // $space-xl (#339); $space-lg reads as the first line of the paragraph
   // that follows.
   .recipe-section-subtitle {
-    font-size: 0.9rem;
+    font-size: $text-md;
     font-style: italic;
     color: lightness.shift($color-text, 20%);
     margin: -0.75rem 0 $space-xl 0;
@@ -115,7 +115,7 @@ article.recipe .recipe-body-content {
   // colour to full $color-text.
   h3 {
     @extend %heading-base;
-    font-size: 0.78rem;
+    font-size: $text-xs;
     letter-spacing: 0.08em;
     color: lightness.shift($color-clear-text, 10%);
     @include lettering(label);
@@ -217,7 +217,7 @@ article.recipe .recipe-body-content {
       > strong:first-child {
         font-family: $font-headings;
         font-weight: 700;
-        font-size: 1.06rem;
+        font-size: $text-lg;
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: $color-text;
@@ -274,7 +274,7 @@ article.recipe .recipe-body-content {
 
   th {
     font-family: $font-headings;
-    font-size: 0.7rem;
+    font-size: $text-xxs;
     letter-spacing: $letter-spacing-label;
     text-transform: uppercase;
     color: $color-clear-text;
@@ -292,7 +292,7 @@ article.recipe .recipe-body-content {
   display: block;
   margin-top: $spacing-block-gap;
   margin-bottom: $space-md;
-  font-size: 1rem;
+  font-size: $text-lg;
   letter-spacing: $letter-spacing-label;
   color: $color-text;
   @include lettering(heading);

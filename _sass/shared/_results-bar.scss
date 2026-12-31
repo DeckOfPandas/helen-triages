@@ -53,7 +53,7 @@ $results-pill-ink: $color-bg;
   background: $color-accent;
   color: $results-pill-ink;
   font-family: $font-body;
-  font-size: 0.875rem;
+  font-size: $text-sm;
   line-height: 1;
   white-space: nowrap;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
@@ -98,7 +98,7 @@ button.results-pill-part {
 .results-pill-clear {
   border-left: 1px solid currentColor;
   border-radius: 0 999px 999px 0;
-  font-size: 1rem;
+  font-size: $text-lg;
 }
 
 .results-pill:not(.results-pill--clear) .results-pill-clear { display: none; }

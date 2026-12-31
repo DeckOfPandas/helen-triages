@@ -23,14 +23,14 @@
 // `cursor: pointer` because a summary does not get one in every browser.
 .shortlist-export > summary {
   font-family: $font-label;
-  font-size: 0.9rem;
+  font-size: $text-md;
   color: $color-clear-text;
   cursor: pointer;
 }
 
 .shortlist-export-hint {
   margin: $space-sm 0 0;
-  font-size: 0.9rem;
+  font-size: $text-md;
   color: $color-clear-text;
 }
 
@@ -44,7 +44,7 @@
   padding: $space-xs $space-sm;
   box-sizing: border-box;
   font-family: $font-label;
-  font-size: 0.82rem;
+  font-size: $text-sm;
   color: $color-text;
   background: $color-surface;
   border: 1px solid $color-border;
@@ -65,7 +65,7 @@
 // and giving the same gap to the list below.
 .shared-shortlist {
   margin: 0 0 $space-lg;
-  font-size: 0.9rem;
+  font-size: $text-md;
   color: $color-clear-text;
 
   .btn-shared-keep { margin-left: $space-sm; }
@@ -82,7 +82,7 @@
 .btn-shortlist-copy,
 .btn-shared-keep {
   font-family: $font-label;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
   background: none;
   border: 1px solid $color-border;

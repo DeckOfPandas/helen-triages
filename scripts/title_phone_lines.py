@@ -26,6 +26,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COCKTAIL_SCSS = os.path.join(ROOT, "_sass", "cocktails", "_cocktail.scss")
+TOKENS_SCSS = os.path.join(ROOT, "_sass", "shared", "_tokens.scss")
 
 ROOT_PX = 16
 ADVANCE = 0.6 + 0.03       # em: Courier Prime's advance plus the name's tracking
@@ -36,10 +37,15 @@ CANDIDATES = (2.0, 1.9, 1.8, 1.75, 1.7, 1.6, 1.5)
 
 
 def declared(name, unit, default):
+    """A variable's figure, read through one step of the type scale if it names one."""
     try:
         text = open(COCKTAIL_SCSS, encoding="utf-8").read()
+        tokens = open(TOKENS_SCSS, encoding="utf-8").read()
     except OSError:
         return default
+    step = re.search(r"\$%s:\s*\$([\w-]+)" % re.escape(name), text)
+    if step:
+        name, text = step.group(1), tokens
     m = re.search(r"\$%s:\s*([\d.]+)%s" % (re.escape(name), unit), text)
     return float(m.group(1)) if m else default
 

@@ -6,9 +6,9 @@ in it, a `$size:` argument with one, and a variable whose name ends in `size`
 set to one. An em or a percentage is not read, because it is a size relative
 to its parent and not a step.
 
-`KNOWN` is what predates the scale, as a count per file. A count never rises,
-and a file not named has none. When a page type is folded into the scale its
-count falls: lower it here in the same commit, and delete the line at zero.
+`KNOWN` is the sizes that are deliberately not steps, as a count per file,
+each with its reason. A count never rises, and a file not named has none.
+When one of them joins the scale, lower its count in the same commit.
 """
 import re
 from pathlib import Path
@@ -27,42 +27,18 @@ OFF_SCALE = (
 )
 
 KNOWN = {
-    # The title's two sizes: scripts/title_phone_lines.py reads the phone one
-    # as a figure, so they move with that script.
-    "_sass/cocktails/_cocktail.scss": 2,
-    # Not folded into the scale yet (#1638).
-    "_sass/cocktails/_cards.scss": 6,
-    "_sass/cocktails/_filters.scss": 11,
-    "_sass/cocktails/_reference.scss": 10,
-    "_sass/cocktails/_ship-key.scss": 7,
-    "_sass/cocktails/_shortlist.scss": 13,
-    "_sass/cocktails/_universe.scss": 3,
-    "_sass/food/_about.scss": 2,
-    "_sass/food/_active-filter-states.scss": 1,
-    "_sass/food/_badges.scss": 1,
-    "_sass/food/_category-labels.scss": 4,
-    "_sass/food/_ingredient-hints.scss": 7,
-    "_sass/food/_ingredient-switches.scss": 1,
-    "_sass/food/_recipe-annotations.scss": 2,
-    "_sass/food/_recipe-header.scss": 7,
-    "_sass/food/_recipe-ingredients-method.scss": 3,
-    "_sass/food/_recipe-list.scss": 5,
-    "_sass/food/_recipe-notes-body.scss": 7,
-    "_sass/food/_recipe-scale.scss": 2,
-    "_sass/food/_search.scss": 1,
-    "_sass/food/_shopping-list.scss": 12,
-    "_sass/food/_shortlist-picker.scss": 3,
-    "_sass/food/_shortlist.scss": 2,
-    "_sass/food/_shortlists-page.scss": 15,
-    "_sass/food/_temperature-chart.scss": 15,
-    "_sass/food/_timings.scss": 13,
+    # The letter inside the (i) ring, drawn to fit a ring smaller than any step.
+    "_sass/cocktails/_ship-key.scss": 1,
+    "_sass/food/_ingredient-hints.scss": 1,
+    # The section heading: its nearest step is the narrow-phone title's, and
+    # size is all that keeps a title above it. Helen's to choose.
+    "_sass/food/_recipe-header.scss": 1,
+    # The back arrow is a drawing sized by its font-size, at Helen's number.
     "_sass/shared/_chrome.scss": 1,
-    "_sass/shared/_furniture.scss": 4,
-    "_sass/shared/_layout.scss": 6,
-    "_sass/shared/_not-found.scss": 3,
-    "_sass/shared/_results-bar.scss": 2,
-    "_sass/shared/_rule.scss": 4,
-    "_sass/shared/_shortlist-export.scss": 5,
+    # The wordmark's two sizes: lettering, fitted to the header by its own sums.
+    "_sass/shared/_layout.scss": 2,
+    # The 404's numeral, which scales with the window.
+    "_sass/shared/_not-found.scss": 1,
 }
 
 
