@@ -257,10 +257,9 @@
     var off = out || !here;
     var data = { list: list.name, slug: r.slug };
     var n = here ? site.count(r.slug, r.portions) : 0;
-    var remove = act('remove', data, 'remove');
     var sub;
-    if (!here) sub = fact('not on this site') + remove;
-    else if (out) sub = fact('crossed out') + act('put-back', data, 'put back') + SEP + remove;
+    if (out) sub = fact(V.offText(r, here)) + act('put-back', data, 'put back') + SEP + act('remove', data, 'remove');
+    else if (!here) sub = fact(V.offText(r, here));
     else if (r.cook === true) sub = (site.scalable(r.slug) ? stepperHtml(list.name, r, n) : '') + priceHtml(r.slug);
     else sub = fact(V.addsText(V.newThings(site.lineKeys(r.slug), have))) + priceHtml(r.slug);
 
@@ -273,20 +272,19 @@
       ? '<a class="shortlists-row-title" href="' + esc(site.href(r.slug)) + '"><span>' + esc(title) + '</span></a>'
       : '<span class="shortlists-row-title"><span>' + esc(title) + '</span></span>';
     return '<li' + (plain ? '' : ' data-reorder-item') + ' data-slug="' + esc(r.slug) + '" class="shortlists-row' +
-      (r.cook === true && !off ? ' is-cook' : '') + (out && here ? ' is-out' : '') + (here ? '' : ' is-missing') + '">' +
+      (r.cook === true && !off ? ' is-cook' : '') + (out ? ' is-out' : '') + (here ? '' : ' is-missing') + '">' +
       (plain ? '' : '<button type="button" class="reorder-grip" data-fk="grip|' + esc(list.name + '|' + r.slug) +
         '" aria-describedby="shortlists-move-help" aria-label="' +
         esc('move ' + title + ': drag to reorder, or onto another list; arrow keys reorder') + '"></button>') +
       box + '<div class="shortlists-row-main">' + name + (plain ? '' : mainsHtml(r.slug)) + '<div class="shortlists-row-sub">' + sub + '</div></div>' +
-      (plain || off ? '' : '<button type="button" class="shortlists-cross" data-act="cross-out" data-list="' + esc(list.name) +
+      (plain || out ? '' : '<button type="button" class="shortlists-cross" data-act="cross-out" data-list="' + esc(list.name) +
         '" data-slug="' + esc(r.slug) + '" data-fk="cross|' + esc(list.name + '|' + r.slug) +
         '" aria-label="' + esc('cross out ' + title) + '"></button>') + '</li>';
   }
 
   function rowsHtml(list, have) {
     if (!list.recipes.length) {
-      return '<p class="shortlists-empty">Nothing on ' + esc(list.name) + ' yet. Every + SHORTLIST button offers it. ' +
-        browseLink() + '</p>';
+      return '<p class="shortlists-empty">' + esc(V.emptyText(list)) + ' ' + browseLink() + '</p>';
     }
     var outs = V.crossed(list).length;
     return '<ol class="shortlists-rows" data-sort="recipes">' +

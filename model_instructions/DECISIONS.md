@@ -2058,6 +2058,12 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   words: *"Copy the data for these lists"* with a copy icon, *"Import this
   data to these lists without deleting anything"* and *"Replace these lists
   with this data"*. What each does is unchanged.
+- **2026-12-31, #1673 — the line under the open list reads "8 recipes, 1
+  staged for cooking (8 not on this site)", and an empty list says "Nothing
+  on [list name] yet. browse recipes ->".** Both strings are Helen's. A
+  session's reading: a recipe counts unless it is crossed out, and "staged
+  for cooking" replaces "ticked to cook" in the menu's and the shopping
+  view's lines too.
 - **2026-12-25, #1603 — a typed list name already in use is refused; a list
   that arrives in a batch takes "(2)".** Helen's reply to the checkpoint, as
   a design session relayed it: one principle for a new list and a rename.

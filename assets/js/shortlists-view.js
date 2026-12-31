@@ -36,17 +36,32 @@
     return list.recipes.filter(function (r) { return r.crossed_out === true; });
   }
 
+  // What a list counts as its recipes: all it holds that is not crossed out,
+  // on this site or not.
+  function kept(list) {
+    return list.recipes.filter(function (r) { return r.crossed_out !== true; });
+  }
+
   function railText(list, known) {
-    var all = live(list, known).length;
-    var ticked = cooked(list, known).length;
-    return ticked ? ticked + ' of ' + all + ' ticked to cook' : plural(all, 'recipe');
+    var staged = cooked(list, known).length;
+    return plural(kept(list).length, 'recipe') + (staged ? ', ' + staged + ' staged' : '');
   }
 
   function countText(list, known) {
-    var lacking = missing(list, known).length;
-    return plural(live(list, known).length, 'recipe') + ' · ' + cooked(list, known).length + ' ticked to cook' +
-      (lacking ? ' · ' + lacking + ' not on this site' : '') +
+    var lacking = missing({ recipes: kept(list) }, known).length;
+    return plural(kept(list).length, 'recipe') + ', ' + cooked(list, known).length + ' staged for cooking' +
+      (lacking ? ' (' + lacking + ' not on this site)' : '') +
       (list.on_menu === false ? ' · this list is not on the menu' : '');
+  }
+
+  // Why a row is off the menu, under its name.
+  function offText(recipe, here) {
+    if (recipe.crossed_out === true) return here ? 'crossed out' : 'crossed out · not on this site';
+    return 'not on this site';
+  }
+
+  function emptyText(list) {
+    return 'Nothing on ' + list.name + ' yet.';
   }
 
   // The menu's groups: each list ticked "menu" that has something ticked
@@ -61,7 +76,7 @@
     if (!lists.some(function (list) { return list.on_menu !== false; })) {
       return 'No list is on the menu. Tick “menu” beside a list.';
     }
-    return courses(lists, known).length ? '' : 'Nothing ticked to cook yet.';
+    return courses(lists, known).length ? '' : 'Nothing staged for cooking yet.';
   }
 
   // A recipe button's word, for the lists it is on. The mark before it is
@@ -110,7 +125,7 @@
   }
 
   function shopCountText(recipes, lists) {
-    return plural(recipes, 'recipe') + ' ticked to cook, from ' + plural(lists, 'list') + ' on the menu';
+    return plural(recipes, 'recipe') + ' staged for cooking, from ' + plural(lists, 'list') + ' on the menu';
   }
 
   function crossedText(n) { return 'remove ' + n + ' crossed out'; }
@@ -132,8 +147,9 @@
   }
 
   return {
-    plural: plural, live: live, cooked: cooked, missing: missing, crossed: crossed,
-    railText: railText, countText: countText, courses: courses, menuEmptyText: menuEmptyText,
+    plural: plural, live: live, cooked: cooked, missing: missing, crossed: crossed, kept: kept,
+    railText: railText, countText: countText, offText: offText, emptyText: emptyText,
+    courses: courses, menuEmptyText: menuEmptyText,
     buttonWords: buttonWords, headerText: headerText, headerLabel: headerLabel, seeText: seeText,
     newThings: newThings, addsText: addsText,
     deleteQuestion: deleteQuestion, replaceQuestion: replaceQuestion, broughtText: broughtText,

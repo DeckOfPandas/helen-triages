@@ -2044,15 +2044,20 @@ words are `HTF.listsView`'s (`shortlists-view.js`), the sums
   (`drag-reorder.js`). Each has a "menu" tick. A typed name already in use
   is refused with a message, for a new list and a rename alike; a list that
   arrives in a batch (bring in, "keep these", the first load) takes "(2)".
+- **Under the open list's name** is one line: its recipes, how many are
+  staged for cooking and, in brackets, how many this site lacks ("8 recipes,
+  1 staged for cooking (3 not on this site)"). A recipe counts unless it is
+  crossed out. An empty list says "Nothing on ‹name› yet." and links to the
+  index.
 - **A row** has a handle, a "cook" tick and ✕. Ticked, its name wears a
   highlighter and it shows a stepper, the recipe scaler's, counting portions
   or batches. Unticked, it says "adds n new things" or "adds nothing new",
   counted against the menu's shopping list. A tick changes the row in place:
   nothing moves. Under the name is the index row's line of main ingredients;
   the shopping view leaves it out.
-- **✕ crosses a recipe out in place**, with "put back" and "remove". A
-  crossed-out recipe is off the menu. "remove n crossed out" sits under the
-  list.
+- **✕ crosses a recipe out in place**, on every row, with "put back" and
+  "remove". A crossed-out recipe is off the menu. "remove n crossed out"
+  sits under the list.
 - **"move recipes"** turns the cook boxes into move boxes: tick some, then
   pick a list or name a new one, and the mode stays on. One recipe can also
   be dragged by its handle onto a list on the left. A move carries the tick,
@@ -2060,7 +2065,8 @@ words are `HTF.listsView`'s (`shortlists-view.js`), the sums
   recipe, the target's copy stays.
 - **A recipe this site lacks** is kept, greyed and marked "not on this
   site". It is off the menu and the shopping list, is counted under the
-  list's name, and survives a backup and a bring-in.
+  list's name, is crossed out and removed like any other, and survives a
+  backup and a bring-in.
 - Drafts can be listed on a local build.
 
 There are no list colours. **No string builds a possessive from a list
