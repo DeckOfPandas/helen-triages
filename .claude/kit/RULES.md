@@ -163,9 +163,12 @@ project. A project's own rules, and any it sets against these, are in its
 - **Never print, echo, log or commit the token, and never put its name in an
   `echo` or `printf`.** `guard-token-expansion.py` enforces it. To find out
   whether it works, use it and read the 401/403.
-- **Never create issues or PRs in a burst.** Many creations in an hour get the
-  account flagged as spam, and GitHub then hides everything it ever wrote. A
-  batch is ONE issue with a checklist. `guard-github-burst.py` enforces it.
+- **Raise issues and PRs slowly, never in a burst.** A burst gets the account
+  flagged as spam, and GitHub then hides everything it ever wrote.
+  `guard-github-burst.py` spaces them: 30 seconds for a second one after 10
+  quiet minutes, 2 minutes for every other. **Split issues sensibly all the
+  same**: separate pieces of work are separate issues, raised one slot at a
+  time. A checklist is for steps of one piece of work, not a way round the wait.
   **When I say I cannot see something the API says exists, believe me** and
   check it logged out: `sh scripts/github-public-status.sh <url>`. A 404
   there beside a 200 from the API is the flag. Only I can appeal it.

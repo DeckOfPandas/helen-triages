@@ -94,7 +94,7 @@ def reason(verdict: dict | None) -> str:
 def test_a_second_creation_within_30_seconds_is_refused(guard, project, config):
     assert not denied(check(guard, project, config, CREATE_PR))
     why = reason(check(guard, project, config, CREATE_ISSUE))
-    assert "checklist" in why and "30 seconds" in why, why
+    assert "one slot at a time" in why and "30 seconds" in why, why
     assert logged(config) == 1, "a refused creation must not be counted"
 
 

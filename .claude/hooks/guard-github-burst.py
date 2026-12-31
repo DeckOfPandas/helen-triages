@@ -147,8 +147,8 @@ def _deny(reason: str) -> int:
 
 
 BATCH_ADVICE = (
-    "CLAUDE.md: never create issues or PRs in a burst. A batch is ONE issue "
-    "with a checklist, and a piece of work is ONE PR."
+    "Separate pieces of work are still separate issues: raise them one slot at "
+    "a time, never in a burst. A piece of work is ONE PR."
 )
 SPAM = (
     "GitHub flags a burst as spam and then hides everything the account ever "
@@ -179,8 +179,8 @@ def judge(kinds: list[str], now: float) -> str | None:
                 f"{_span(gap)} ago. After {QUIET // 60} quiet minutes a second "
                 f"may follow in {_span(QUICK_GAP)}; otherwise each waits "
                 f"{_span(MIN_GAP)}. {SPAM}\n\n{BATCH_ADVICE}\n\n"
-                "WHAT TO DO NOW: fold this into an issue or PR that already "
-                "exists, or wait. The next slot opens in about "
+                "WHAT TO DO NOW: get on with other work and make this call "
+                "again then. The next slot opens in about "
                 f"{_when(latest + gap - now)}."
             )
         entries.append((now, kinds[0]))
