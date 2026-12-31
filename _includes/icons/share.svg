@@ -1,0 +1,1 @@
+<svg viewBox="0 0 24 24" class="{{ include.class | default: 'share-mark' }}" aria-hidden="true" focusable="false"><path d="M12 15V3M8 7L12 3L16 7M8 11H6C5.44772 11 5 11.4477 5 12V20C5 20.5523 5.44772 21 6 21H18C18.5523 21 19 20.5523 19 20V12C19 11.4477 18.5523 11 18 11H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>

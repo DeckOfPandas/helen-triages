@@ -130,6 +130,18 @@ def test_the_backup_box_holds_the_lists_and_its_buttons_say_what_they_do():
         "showData must leave the box alone once something else is pasted over what the page put there")
 
 
+def test_the_open_list_goes_as_one_link_from_beside_its_name():
+    """#1674. The link's shape is tests/js/shortlists-share.test.js's."""
+    js = PAGE_JS.read_text(encoding="utf-8")
+    head = re.search(r"function headHtml\(list\) \{(.*?)\n  \}", js, re.S)
+    assert head and 'class="shortlists-share" data-act="share"' in head.group(1) and "aria-label" in head.group(1), (
+        "the open list's head must draw the share button beside its name, named for a screen reader")
+    assert js.count("HTF.listsShare.listLink(pageUrl, list)") == 2, (
+        "the link copied and the link shown in the box are both listLink() of the open list")
+    assert 'template data-icon="share"' in PAGE.read_text(encoding="utf-8"), (
+        "food/shortlists.html must carry the share icon in a <template> for the script to draw")
+
+
 def test_the_lists_the_open_list_the_menu_and_its_shopping_are_one_page():
     assert not (ROOT / "food/shortlists-shopping.html").exists(), (
         "the shopping list is a view of the shortlists page, opened from the menu "
@@ -373,7 +385,7 @@ def test_nothing_on_the_shortlists_page_is_underlined(path):
 
 def test_every_button_the_page_draws_is_a_known_control():
     known = {"quiet-action", "recipe-scale-step", "btn-tag", "reorder-grip", "shortlists-cross",
-             "shortlists-list-link", "shortlists-menu-name", "shortlists-group-name", "shopping-list-untick"}
+             "shortlists-share", "shortlists-list-link", "shortlists-menu-name", "shortlists-group-name", "shopping-list-untick"}
     sources = {p.name: p.read_text(encoding="utf-8") for p in (PAGE_JS, PAGE, MENU, PICKER)}
     found, offenders = 0, []
     for name, text in sources.items():

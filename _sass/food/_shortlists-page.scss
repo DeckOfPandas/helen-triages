@@ -121,6 +121,52 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
   .recipe-main-title:focus { outline: none; }
 }
 
+// The open list's name with, at its right, the button that sends the list.
+.shortlists-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-sm;
+
+  .shortlists-title {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// A drawn mark in a 44px box, as the ✕ is.
+.shortlists-share {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-clear-text;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-expanded="true"] { color: $color-recipe-link; }
+
+  &:focus-visible {
+    outline: 2px solid $color-recipe-link;
+    outline-offset: -4px;
+  }
+}
+
+.shortlists-share-mark {
+  width: $page-search-mark-size;
+  height: $page-search-mark-size;
+}
+
+// The list's link, in the export panel's box, and how copying it went.
+.shortlists-share-panel {
+  max-width: $index-search-max-width;
+  margin: 0 0 $space-sm;
+
+  p { margin: $space-xs 0 0; }
+}
+
 // --- what the page says about itself -----------------------------------------
 // One grey size for every fact: counts, what a recipe adds, why a row is off.
 .shortlists-fact {
@@ -689,9 +735,10 @@ p.shortlists-menu-name { cursor: auto; }
   margin-top: $space-lg;
 }
 
-// "copied" wears the drawn tick before it for the moment it shows
-// (menu-page.js sets the class). The margin is the shortlist button's.
-.shortlists-menu-page-acts .is-copied::before {
+// "copied" wears the drawn tick before it while it shows (the page's script
+// sets the class). The margin is the shortlist button's.
+.shortlists-menu-page-acts .is-copied::before,
+.shortlists-share-panel .is-copied::before {
   @include shopping-tick-mark(0.85em, 135%);
   margin: -0.15em 0.25em 0 0;
   vertical-align: -0.08em;

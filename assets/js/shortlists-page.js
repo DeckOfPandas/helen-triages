@@ -26,12 +26,15 @@
   var liveEl = root.querySelector('[data-shortlists-live]');
   var indexUrl = root.getAttribute('data-index-url') || '';
   var menuUrl = root.getAttribute('data-menu-url') || '';
+  var pageUrl = location.origin + location.pathname;
   var CUPBOARD = 'check the cupboard';
   var SEP = '<span class="page-print-sep" aria-hidden="true">·</span>';
   var ARROW = '<span aria-hidden="true">&nbsp;→</span>';
+  var shareIcon = root.querySelector('template[data-icon="share"]');
+  var SHARE = shareIcon ? shareIcon.innerHTML : '';
 
-  // What is being typed, asked or moved: this visit's, never stored.
-  var ui = { edit: '', confirm: false, move: null, problem: '', said: '' };
+  // What is being typed, asked, moved or sent: this visit's, never stored.
+  var ui = { edit: '', confirm: false, move: null, problem: '', said: '', share: null };
 
   function announce(text) {
     liveEl.textContent = '';
@@ -64,7 +67,8 @@
       recipes: fromLink.items.map(function (item) {
         // A number the link does not mark is from before a recipe's move.
         var n = item.portions && !item.made ? lists.inBatches(item.slug, item.portions) : item.portions;
-        var recipe = { slug: item.slug, title: site.title(item.slug), cook: true };
+        // A link that says nothing of ticks is one list that was all for cooking.
+        var recipe = { slug: item.slug, title: site.title(item.slug), cook: fromLink.ticks ? item.cooking : true };
         if (n > 0) recipe.portions = n;
         return recipe;
       })
@@ -92,6 +96,7 @@
     ui.confirm = false;
     ui.move = null;
     ui.problem = '';
+    ui.share = null;
     if (view() === 'shop') {
       history.pushState(null, '', location.pathname + location.search);
     }
@@ -194,13 +199,28 @@
 
   // --- the open list, in the middle ------------------------------------------
 
+  // The list as one link, in a box to copy it from: ui.share.said is how the
+  // copying went.
+  function shareHtml(list) {
+    if (!ui.share) return '';
+    return '<div class="shortlists-share-panel"><input type="text" readonly class="shortlist-share-link" data-share-link ' +
+      'aria-label="' + esc('a link to ' + list.name) + '" value="' + esc(HTF.listsShare.listLink(pageUrl, list)) + '">' +
+      '<p class="shortlists-fact' + (ui.share.said === 'copied' ? ' is-copied' : '') + '" role="status">' +
+      esc(ui.share.said === 'copied' ? 'link copied' : ui.share.said === 'refused' ? 'Copying was refused here: select the link and copy it.'
+        : 'Select the link and copy it.') + '</p></div>';
+  }
+
   function headHtml(list) {
+    var sendable = V.kept(list).length > 0;
     var name = ui.edit === 'list'
       ? titleHtml(list.name, '', true) +
         '<form class="shortlists-new" data-form="rename"><label class="visually-hidden" for="shortlists-rename">list name</label>' +
         '<input type="text" id="shortlists-rename" class="shortlists-name-input" data-edit maxlength="' +
         lists.NAME_MAX + '" value="' + esc(list.name) + '" autocomplete="off"></form>'
-      : titleHtml(list.name);
+      : '<div class="shortlists-title-row">' + titleHtml(list.name) +
+        (sendable ? '<button type="button" class="shortlists-share" data-act="share" data-fk="share-list" aria-expanded="' + !!ui.share +
+          '" aria-label="' + esc('copy a link to ' + list.name) + '">' + SHARE + '</button>' : '') + '</div>' +
+        (sendable ? shareHtml(list) : '');
     var problem = ui.problem ? '<p class="shortlists-name-problem" role="status">' + esc(ui.problem) + '</p>' : '';
     var confirm = ui.confirm
       ? '<div class="shortlists-confirm" role="alertdialog" aria-label="delete list"><span>' + esc(V.deleteQuestion(list)) +
@@ -426,23 +446,24 @@
   // --- a link from before this page, shown and not kept -----------------------
 
   function sharedHtml() {
-    var here = V.live(shared, site.known);
+    var staged = V.cooked(shared, site.known);
     var lacking = V.missing(shared, site.known).length;
-    return '<div class="shortlists-head">' + titleHtml('a shared shortlist (' + shared.recipes.length + ')') +
-      '<p class="shortlists-count shortlists-fact">Sent as a link. Nothing is saved until “keep these”.' +
+    return '<div class="shortlists-head">' + titleHtml(fromLink.name || 'a shared shortlist (' + shared.recipes.length + ')') +
+      '<p class="shortlists-count shortlists-fact">' + (fromLink.name ? esc(V.plural(shared.recipes.length, 'recipe')) + '. ' : '') +
+      'Sent as a link. Nothing is saved until “keep these”.' +
       (lacking ? ' ' + esc(V.plural(lacking, 'recipe')) + ' not on this site.' : '') + '</p>' +
       '<p class="shortlists-acts">' + act('keep-shared', {}, 'keep these') + SEP + act('drop-shared', {}, 'not now') + '</p></div>' +
       '<ol class="shortlists-rows">' + shared.recipes.map(function (r) {
         var known = site.known(r.slug);
         var n = known ? site.count(r.slug, r.portions) : 0;
-        return '<li data-slug="' + esc(r.slug) + '" class="shortlists-row' + (known ? ' is-cook' : ' is-missing') +
+        var sub = !known ? 'not on this site' : r.cook === true ? (n === 0.5 ? '½' : n) + ' ' + site.unitWord(r.slug, n) : '';
+        return '<li data-slug="' + esc(r.slug) + '" class="shortlists-row' + (!known ? ' is-missing' : r.cook === true ? ' is-cook' : '') +
           '"><div class="shortlists-row-main">' +
           (known ? '<a class="shortlists-row-title" href="' + esc(site.href(r.slug)) + '"><span>' + esc(site.title(r.slug)) + '</span></a>'
             : '<span class="shortlists-row-title"><span>' + esc(V.nameOf(r)) + '</span></span>') +
-          '<div class="shortlists-row-sub">' + fact(known ? (n === 0.5 ? '½' : n) + ' ' + site.unitWord(r.slug, n) : 'not on this site') +
-          '</div></div></li>';
+          (sub ? '<div class="shortlists-row-sub">' + fact(sub) + '</div>' : '') + '</div></li>';
       }).join('') + '</ol>' +
-      '<div class="shortlists-shopping">' + shoppingHtml(here, null) + '</div>';
+      (staged.length ? '<div class="shortlists-shopping">' + shoppingHtml(staged, null) + '</div>' : '');
   }
 
   // --- drawing ---------------------------------------------------------------
@@ -526,7 +547,16 @@
       if (shared) return;
       setOpen(d.list);
     },
-    rename: function () { ui.edit = 'list'; ui.confirm = false; ui.problem = ''; },
+    rename: function () { ui.edit = 'list'; ui.confirm = false; ui.problem = ''; ui.share = null; },
+    share: function () {
+      var list = openList();
+      if (ui.share || !list) { ui.share = null; return; }
+      var sent = ui.share = { said: '' };
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(HTF.listsShare.listLink(pageUrl, list)).then(
+        function () { sent.said = 'copied'; if (ui.share === sent) render(); },
+        function () { sent.said = 'refused'; if (ui.share === sent) render(); });
+    },
     'delete': function () { ui.confirm = true; ui.edit = ''; },
     'delete-no': function () { ui.confirm = false; },
     'delete-yes': function () {
@@ -592,6 +622,11 @@
     if (!actions[name]) return;
     actions[name](button.dataset);
     render();
+  });
+
+  // The link is copied by selecting it where the clipboard is refused.
+  root.addEventListener('focusin', function (ev) {
+    if (ev.target.hasAttribute && ev.target.hasAttribute('data-share-link')) ev.target.select();
   });
 
   root.addEventListener('change', function (ev) {

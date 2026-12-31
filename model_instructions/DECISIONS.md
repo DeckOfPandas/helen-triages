@@ -2058,6 +2058,11 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   words: *"Copy the data for these lists"* with a copy icon, *"Import this
   data to these lists without deleting anything"* and *"Replace these lists
   with this data"*. What each does is unchanged.
+- **2026-12-31, #1674 — a share mark sits to the right of the open list's
+  name.** Helen: *"add a standard share icon to the right of the shortlist
+  name ... Can we provide a single URL?"* A session's answer: it copies one
+  link that carries the list's name, recipes, ticks and counts, read by the
+  reader the older links already had, and kept only on "keep these".
 - **2026-12-31, #1673 — the line under the open list reads "8 recipes, 1
   staged for cooking (8 not on this site)", and an empty list says "Nothing
   on [list name] yet. browse recipes ->".** Both strings are Helen's. A

@@ -2123,11 +2123,15 @@ The card has no total. The shopping list keeps its own.
 reads no storage and saves nothing; a dish this site lacks is named from its
 slug and links nowhere.
 
-**A link from before this page**, `?shortlist=slug,slug` with or without the
-`&portions=`, `&cook=`, `&made=` and `&list=` an earlier version wrote, opens on the
-shortlists page as "a shared shortlist (n)" and is kept only on "keep
-these". `food/?shortlist=…` forwards there, and `?shortlist=1` opens the
-lists.
+**A list as a link.** The share mark beside the open list's name copies one
+link and shows it in a box to select: the shortlists page's address with
+`?shortlist=slug,slug`, `&list=<name>`, `&cook=1,0` and, where anything is
+counted, `&portions=` with `&made=` (`HTF.listsShare.listLink`). Crossed-out
+recipes stay behind, and an empty list has no mark. Opened, the link shows
+the list under its name, with what is ticked and the shopping for it, and is
+kept only on "keep these". A link with no `&cook=` is from when there was one
+list: it opens as "a shared shortlist (n)" with everything ticked.
+`food/?shortlist=…` forwards there, and `?shortlist=1` opens the lists.
 
 **"back up or bring in"**, at the foot of the page, is one text box. Open,
 it holds the lists as they are, and follows them until something else is
@@ -2141,8 +2145,8 @@ pasted over it. Its three buttons are sentences, one to a line:
   wrong with it.
 
 **On paper** the open list, the menu card and the shopping list print; the
-lists on the left, the handles, ✕, the small actions and the backup box do
-not. A cooked row prints its count without its steps.
+lists on the left, the handles, ✕, the share mark, the small actions and the
+backup box do not. A cooked row prints its count without its steps.
 
 Tests: `tests/js/shortlists-store.test.js`, `shortlists-view.test.js`,
 `shortlists-share.test.js`, `food-shopping-rows.test.js` and
