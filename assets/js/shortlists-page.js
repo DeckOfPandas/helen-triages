@@ -471,6 +471,7 @@
     markTitle();
     markCooked();
     if (HTF.tagShapes) HTF.tagShapes();
+    showData();
   }
 
   // The title's rule goes under its last line once last-line-rule.js, which
@@ -723,12 +724,23 @@
     msg.textContent = text;
   }
 
+  // While the section is open the box holds the lists as they are, until
+  // something else is pasted over it: `shown` is what the page last put there.
+  var shown = '';
+  function showData() {
+    if (!backup.open || (box.value.trim() !== '' && box.value !== shown)) return;
+    shown = lists.text();
+    box.value = shown;
+  }
+
+  backup.addEventListener('toggle', showData);
+
   function bring(replace) {
     confirmEl.hidden = true;
     var read = lists.read(box.value);
     if (read.error) { say(read.error); return; }
     if (!replace && box.value.trim() === lists.text()) {
-      say('The box holds the backup of what is here already. Paste a different backup to add it.');
+      say('The box holds the data for the lists here already. Paste other data over it to import.');
       return;
     }
     var lacking = 0;
@@ -739,17 +751,19 @@
     ui.confirm = false;
     ui.move = null;
     say(V.broughtText(read.state.lists.length, replace, lacking));
+    box.value = '';
     render();
   }
 
   backup.querySelector('[data-backup-copy]').addEventListener('click', function () {
-    box.value = lists.text();
+    box.value = '';
+    showData();
     confirmEl.hidden = true;
-    say('The backup is in the box.');
+    say('The data is in the box: select it and copy.');
     if (!navigator.clipboard || !navigator.clipboard.writeText) return;
     navigator.clipboard.writeText(box.value).then(
-      function () { say('Copied. The backup is in the box too.'); },
-      function () { say('Copying was refused here. The backup is in the box: select it and copy.'); });
+      function () { say('Copied.'); },
+      function () { say('Copying was refused here. The data is in the box: select it and copy.'); });
   });
 
   backup.querySelector('[data-backup-add]').addEventListener('click', function () { bring(false); });

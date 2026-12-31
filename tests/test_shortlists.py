@@ -109,6 +109,27 @@ def test_the_shortlists_page_exists_and_says_what_it_needs_without_javascript():
         "sees the no-JavaScript line and nothing half-built")
 
 
+def test_the_backup_box_holds_the_lists_and_its_buttons_say_what_they_do():
+    """#1675: the three buttons' words are Helen's, one to a line."""
+    text = PAGE.read_text(encoding="utf-8")
+    words = {"data-backup-copy": "Copy the data for these lists",
+             "data-backup-add": "Import this data to these lists without deleting anything",
+             "data-backup-replace": "Replace these lists with this data"}
+    for hook, said in words.items():
+        button = re.search(r"<li><button[^>]*\b%s>(.*?)</button></li>" % hook, text, re.S)
+        assert button, f"food/shortlists.html must hold the {hook} button in a list item of its own: one to a line"
+        assert re.sub(r"\{%.*?%\}", "", button.group(1)).strip() == said, (
+            f"the {hook} button must read {said!r}; it reads {button.group(1).strip()!r}")
+    assert "icons/copy.svg" in re.search(r"<button[^>]*data-backup-copy>(.*?)</button>", text, re.S).group(1), (
+        "the copy button wears the copy icon (_includes/icons/copy.svg)")
+    js = PAGE_JS.read_text(encoding="utf-8")
+    assert "backup.addEventListener('toggle', showData)" in js, (
+        "opening the section must put the lists' data in the box (showData on the details' toggle)")
+    shows = re.search(r"function showData\(\) \{(.*?)\n  \}", js, re.S)
+    assert shows and "box.value !== shown" in shows.group(1), (
+        "showData must leave the box alone once something else is pasted over what the page put there")
+
+
 def test_the_lists_the_open_list_the_menu_and_its_shopping_are_one_page():
     assert not (ROOT / "food/shortlists-shopping.html").exists(), (
         "the shopping list is a view of the shortlists page, opened from the menu "

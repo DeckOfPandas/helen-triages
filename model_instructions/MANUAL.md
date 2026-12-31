@@ -2123,12 +2123,14 @@ shortlists page as "a shared shortlist (n)" and is kept only on "keep
 these". `food/?shortlist=…` forwards there, and `?shortlist=1` opens the
 lists.
 
-**"back up or bring in"**, at the foot of the page, is one text box.
-- "copy backup" fills it with the store as it is.
-- "add to what's here" puts the incoming lists at the end; a name already in
-  use becomes "name (2)".
-- "replace what's here" asks first, with the count it removes, and takes the
-  menu's name and its toggle from the backup.
+**"back up or bring in"**, at the foot of the page, is one text box. Open,
+it holds the lists as they are, and follows them until something else is
+pasted over it. Its three buttons are sentences, one to a line:
+- "Copy the data for these lists" copies what the box would hold.
+- "Import this data to these lists without deleting anything" puts the
+  incoming lists at the end; a name already in use becomes "name (2)".
+- "Replace these lists with this data" asks first, with the count it
+  removes, and takes the menu's name and its toggle from the data.
 - Text that is not a backup changes nothing, and the page says what is
   wrong with it.
 

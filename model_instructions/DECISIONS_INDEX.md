@@ -305,6 +305,7 @@ argument and the rules each field is read by.
 - 2026-12-25 · §8.3 · #1603 · a row and a dish quote one portion, and the menu has no total.
 - 2026-12-24 · §8.3 · #1603 · a recipe this site lacks is kept, greyed and named.
 - 2026-12-24 · §8.3 · #1603 · one key whose stored shape is the backup's; nothing clears storage and no cocktails key is touched.
+- 2026-12-31 · §8.3 · #1675 · open, the backup box holds the data for the lists, and its three buttons are sentences, one to a line.
 - 2026-12-25 · §8.3 · #1603 · a typed list name already in use is refused; a list that arrives in a batch takes "(2)".
 - 2026-12-25 · §8.3 · #1603 · the old single shortlist arrives ticked to cook, and an old link is shown, not saved.
 - 2026-12-18 · §8.3 · #1521 · no list colours — Helen: "Remove per-list colours completely".

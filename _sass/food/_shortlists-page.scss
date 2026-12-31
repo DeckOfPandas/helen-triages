@@ -738,12 +738,36 @@ p.shortlists-menu-name { cursor: auto; }
 
 // --- back up or bring in -----------------------------------------------------
 // The export panel (shared/_shortlist-export.scss), with a box tall enough
-// for a backup and wide enough to read one.
+// for the lists' data and wide enough to read it.
 .shortlists-backup { margin-top: $spacing-section-gap; }
 
 .shortlists-backup-box { max-width: $index-search-max-width; }
 
 .shortlists-backup .shortlists-acts { margin-top: $space-sm; }
+
+// What to do with the box, one to a line: each is a sentence, so it wraps.
+.shortlists-backup-acts {
+  list-style: none;
+  max-width: $index-search-max-width;
+  margin: $space-sm 0 0;
+  padding: 0;
+
+  li { margin: $space-sm 0 0; }
+
+  .quiet-action {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.4;
+  }
+}
+
+// An icon before an action's words, at the words' height.
+.shortlists-icon {
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: $space-xs;
+  vertical-align: -0.25em;
+}
 
 .shortlists-backup-msg {
   max-width: 65ch;
