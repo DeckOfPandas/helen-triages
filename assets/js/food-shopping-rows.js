@@ -230,44 +230,6 @@
     function has(url) { return Object.prototype.hasOwnProperty.call(RECIPES, url); }
 
     // What a screen reader is told the box counts: it cannot move with the number.
-    function boxLabel(url) {
-      var made = RECIPES[url] && RECIPES[url].m;
-      var single = made && made.kind === 'count' && Number(made.base) === 1 && made.stem;
-      return single ? 'how many: ' : 'batches of ';
-    }
-
-    function yieldText(url) {
-      var r = recipe(url);
-      if (!r || !r.y) return '';
-      return (r.k || 'serves') + ' ' + r.y;
-    }
-
-    /* The number box for a row, or '' for a recipe that cannot be scaled.
-       `data` is extra attribute text, already escaped. The yield goes in the
-       box's title and label, never beside the name: "7 Moules serves 4"
-       reads as 7 × 4. */
-    function boxHtml(url, n, data) {
-      var name = title(url);
-      var extra = data ? ' ' + data : '';
-      if (isBatch(url)) {
-        var floor = halfOffered(url) ? '0.5' : '1';
-        var makes = RECIPES[url].y ? ', which makes ' + RECIPES[url].y : '';
-        return '<input type="number" class="shopping-list-portions" min="' + floor +
-          '" max="99" step="' + floor + '" inputmode="decimal" value="' + n + '" ' +
-          'data-url="' + esc(url) + '" data-batches' + extra + ' ' +
-          'title="' + esc(name + makes) + '" ' +
-          'aria-label="' + esc(boxLabel(url) + name + makes) + '">';
-      }
-      if (!hasPortions(url)) return '';
-      var yielded = yieldText(url);
-      var relative = yielded ? ', which ' + yielded : '';
-      return '<input type="number" class="shopping-list-portions" min="1" max="99" step="1" ' +
-        'inputmode="numeric" value="' + n + '" ' +
-        'data-url="' + esc(url) + '"' + extra + ' ' +
-        'title="' + esc(name + relative) + '" ' +
-        'aria-label="portions of ' + esc(name + relative) + '">';
-    }
-
     /* One recipe's lines as build() takes them; `recipe` and the four marks
        are #1297's, `rate` #1458's. */
     function entries(url, factor) {
@@ -276,10 +238,16 @@
           amount: ing.a, name: ing.n, aisle: ing.s, scale: factor,
           people: !isBatch(url) && hasPortions(url) ? RECIPES[url].p * factor : null,
           recipe: url, parts: ing.pt, fruit: ing.f, count: ing.c, pointer: ing.x,
-          liquid: ing.q, rate: ing.r, row: ing.j, each: ing.e
+          liquid: ing.q, rate: ing.r, row: ing.j, each: ing.e,
+          from: ing.l
         };
       });
     }
+
+    // A line that names another recipe is priced from it (rateFrom).
+    options.recipeOf = function (url) {
+      return recipe(url) ? { rows: entries(url, 1), made: RECIPES[url].m } : null;
+    };
 
     function build(list) {
       return foodShoppingList.build(list, options);
@@ -422,7 +390,7 @@
       hasPortions: hasPortions, isBatch: isBatch, halfOffered: halfOffered,
       defaultCount: defaultCount, count: count, scale: scale,
       batchCount: batchCount, portionCount: portionCount,
-      rowWords: rowWords, recipeLink: recipeLink, boxHtml: boxHtml,
+      rowWords: rowWords, recipeLink: recipeLink,
       entries: entries, build: build, aislesHtml: aislesHtml, amountText: amountText,
       cupboardMatcher: cupboardMatcher, cupboardLast: cupboardLast, total: total
     };

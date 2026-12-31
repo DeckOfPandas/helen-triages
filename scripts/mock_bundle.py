@@ -64,7 +64,7 @@ def bundle(page, css_file, title, extra_style="", body_transform=None, extra_scr
 
     first, rest = [], []
     for src in srcs:
-        rel = src.replace(BASE + "/", "")
+        rel = src.split("?")[0].replace(BASE + "/", "")
         if any(rel.endswith(d) for d in drop_scripts):
             continue
         js = _read(os.path.join(ROOT, rel))

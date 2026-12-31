@@ -642,79 +642,14 @@ layout: default
        `.cocktail-footer`'s (#955). {% endcomment %}
     <section class="cocktail-related-section">
     <h2 class="cocktail-section-heading cocktail-section-heading--related"><span>If you liked this, how about&hellip;</span></h2>
-    {% comment %} The index card, not a variant of it (#991):
-       cocktails/index.html's card, same classes in the same order. Two
-       differences, neither geometry: chips are links, and there are no `data-*`
-       search attributes. Four cards: `HOW_MANY` in scripts/related_drinks.py
-       must move with the `limit`. {% endcomment %}
+    {% comment %} The index card itself (#991), its chips and ship as links to the
+       index. Four cards: `HOW_MANY` in scripts/related_drinks.py must move with
+       the `limit`. {% endcomment %}
     <ul class="cocktail-related drink-cards">
       {% for entry in related_sorted limit: 4 %}
         {% assign parts = entry | split: "~" %}
         {% assign rel = site.cocktail_recipes | where: "url", parts[3] | first %}
-        {% comment %} The first glass with artwork, the same "" accumulator as the
-           head, drawn at the INDEX card's compression (0.5–1.0, `display_scale`).
-           An empty span when there is none, so the tape starts at the same x. {% endcomment %}
-        {% assign rel_icon = "" %}
-        {% for g in rel.glass %}
-          {% if rel_icon == "" %}
-            {% assign found = site.data.cocktails.glasses.icons[g] %}
-            {% if found %}{% assign rel_icon = found %}{% endif %}
-          {% endif %}
-        {% endfor %}
-        {% assign rel_ship = rel.meta.ship | default: "who knows" %}
-        <li class="drink-card{% if rel.tagline and rel.tagline != 'QQ' %} drink-card--tagline{% endif %}">
-          {% if rel_icon != "" %}
-            {% assign rel_mm = heights_mm[rel_icon] %}
-            {% assign rel_ratio = 1.0 %}
-            {% if rel_mm and tallest_mm > 0 %}
-              {% assign rel_ratio = rel_mm | times: 1.0 | divided_by: tallest_mm %}
-              {% assign rel_ratio = rel_ratio | times: 0.5 | plus: 0.5 %}
-            {% endif %}
-            {% assign rel_cheat = site.data.cocktails.glasses.display_scale[rel_icon] | default: 1.0 %}
-            {% capture rel_icon_file %}icons/glasses/{{ rel_icon }}.svg{% endcapture %}
-            <span class="drink-card-glass" style="--glass-ratio: {{ rel_ratio }}; --glass-cheat: {{ rel_cheat }};">{% include {{ rel_icon_file }} %}</span>
-          {% else %}
-            <span class="drink-card-glass"></span>
-          {% endif %}
-          {% comment %} `.drink-card-body` is what the card's fixed geometry anchors
-             top-left, and its `min-width: 0` lets a long name's tape shrink so the
-             ellipsis can fire. The name is the card's own four tape classes;
-             `forloop.index` need only be stable per page. {% endcomment %}
-          <div class="drink-card-body">
-            <p class="drink-card-name">
-              <span class="drink-card-tape">
-                <span class="drink-card-tape-bg" data-card-tape="{{ forloop.index }}"></span>
-                <span class="drink-card-tape-word"><a href="{{ rel.url | relative_url }}">{{ rel.title }}</a></span>
-              </span>
-            </p>
-            {% comment %} `card_ingredients` is the plugin's list, so this card
-               cannot differ from the drink's index card (MANUAL §9.10.1). No
-               whitespace inside the <p> (#917). {% endcomment %}
-            {% if rel.card_ingredients.size > 0 %}
-              <p class="drink-card-ingredients">{% for ing in rel.card_ingredients %}{% unless forloop.first %} <span class="drink-card-sep">&middot;</span> {% endunless %}{{ ing.label }}{% endfor %}</p>
-            {% endif %}
-            {% comment %} The tagline as a reveal, the index card's own (#1292). {% endcomment %}
-            {% include cocktails/card-tagline.html doc=rel part="line" %}
-          </div>
-          <div class="drink-card-foot">
-            {% comment %} The page's own chips: `sort_natural`, `mood_groups`,
-               links to the filtered index. The ship is the foot's second child,
-               pinned out of flow as on the index, and links to the index
-               filtered to that ship, as SHIP IT? above does (#1433). {% endcomment %}
-            <span class="drink-card-moods">{% assign rel_moods = rel.mood | sort_natural %}{% for m in rel_moods %}{% if mood_groups.hassle contains m %}{% assign chip = "hassle" %}{% else %}{% assign chip = "mood" %}{% endif %}<a class="drink-card-mood drink-card-mood--{{ chip }}" href="{{ index_home | relative_url }}?mood={{ m | url_encode }}#filter-{{ chip }}">{{ m }}</a>{% endfor %}</span>
-            <a class="drink-card-ship" href="{{ index_home | relative_url }}?ship={{ rel_ship | url_encode }}#results">{% include cocktails/ship.html ship=rel_ship %}</a>
-          </div>
-          {% comment %} The shortlist `+`: the index card's button exactly,
-             keyed on the related drink's own url, so it is the same entry the
-             index shortlists. Last in the markup, so last in the tab order. {% endcomment %}
-          <button type="button"
-                  class="btn-shortlist btn-shortlist--card"
-                  data-shortlist-key="{{ rel.url }}"
-                  aria-label="shortlist {{ rel.title }}"
-                  aria-pressed="false"
-                  hidden></button>
-          {% include cocktails/card-tagline.html doc=rel part="mark" %}
-        </li>
+        {% include cocktails/drink-card.html drink=rel links=index_home tallest_mm=tallest_mm tape=forloop.index %}
       {% endfor %}
     </ul>
     </section>

@@ -26,6 +26,7 @@ ingredient_groups:
   - name: "filling"
     items:
     - item: "[grandma's lemon curd](../grandmas-lemon-curd/)"
+      note: "quantity flexible"
   - name: "meringue"
     items:
     - amount: "4 large"

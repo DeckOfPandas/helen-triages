@@ -1618,8 +1618,11 @@ draws no price and has no "show costs". DECISIONS §8.2.
   so a row is written singular and a plural row exists only to price
   differently (`peppers` beside the free `pepper`). Each row gives
   any of `kg`, `l`, `each`, `pack` or a named unit (`head`, `cm`) as
-  a `[low, high]` GBP range. `free:` names cost nothing. `units:` says what
-  every folded unit is in grams, millilitres, pieces or packs, or `free`.
+  a `[low, high]` GBP range. `weighs: { handful: 30 }` says what one of a
+  unit weighs in grams, by eye, so a kilo's price gives a handful's and a
+  cucumber's price gives 100 g of it. `free:` names cost nothing. `units:`
+  says what every folded unit is in grams, millilitres, pieces or packs, or
+  `free`.
 - **Where a range comes from**: a unit written as a food's name
   (`kg: "goose"`) is researched. `_data/food/price_research.yml` lists that
   food's shop prices with the shop beside each, and the plugin takes the
@@ -1630,15 +1633,25 @@ draws no price and has no "show costs". DECISIONS §8.2.
   unit written as `[low, high]` is an estimate, unless its row says
   `confidence`. Stock is priced from cubes: its `l` prices are a cube at the
   packet's dilution, never ready-made liquid stock. Prices are retail, never
-  trade. To re-price, edit the research file's list and its
+  trade. A food that was hard to find keeps its shops' pages in `links`, and
+  the day they were read in `found`; a supermarket's food needs neither. To
+  re-price, edit the research file's list and its
   `checked`; `python3 scripts/food_price_table.py` writes the table, prices
   and bracket per food, to `tmp/food-price-research.md` for reading.
 - **Matching**: `_plugins/food_costs.rb`, after `food_shopping.rb`, adds a
   `rate` to each shopping row in GBP per g, ml, piece or pack. A fruit row is
-  priced by its fruit; a cross-recipe link (`link: true`) never is. The build
+  priced by its fruit. The build
   log's `Food costs:` line says how many names were priced and how long ago
   the prices were checked. `ruby scripts/food_costs.rb "<name>" ...` asks the
   matcher without a build.
+- **A line that names one of our recipes** is priced from that recipe: a
+  link by its slug, or a plain name that is exactly a recipe's title and has
+  no shop price. The plugin puts the recipe's url on the row (`from`, `l` in
+  the page's JSON) and `rateFrom` in `food-shopping-list.js` costs that
+  recipe's own rows: `1 lot` is all of it, and grams, millilitres, spoons or
+  pieces are a share of its stated yield, or of what went in where it states
+  none by weight or volume. A recipe page carries the recipes behind it in
+  `#recipe-cost-data`; the shortlists page already holds them all.
 - **Arithmetic**: `rowCost` in `food-shopping-list.js` multiplies each total
   by its unit's rate, or its family's, with a gram and a millilitre standing
   in for each other. A counted thing with no price each is priced by the
@@ -3613,7 +3626,8 @@ The rules for the awkward cases:
 
 ### 9.13 The cocktails visual language, and the index and drink page built from it
 
-Markup is `cocktails/index.html` and `_layouts/cocktail.html`; style is
+Markup is `cocktails/index.html` and `_layouts/cocktail.html`, with the card
+they share in `_includes/cocktails/drink-card.html`; style is
 `_sass/cocktails/`, one partial per part named below. Sizes live in the Sass.
 This section says what each part is and the invariants no test holds.
 
@@ -3855,7 +3869,7 @@ units, cost), and the related cards.
 - `.cocktail-head-words` is a grid of one `minmax(0, 1fr)` column, so the tape
   word's `nowrap` cannot set the head's minimum width and defeat the fit
   script. At 600px and under it is `display: contents` and its children sit on
-  `.cocktail-title-block`'s grid.
+  `.cocktail-title-block`'s grid, with closer gaps than on a wide screen.
 - **The name is alone on its line. No control goes in the head or the meta**,
   except SHIP IT?'s ship key (§9.5), which says what the word means.
 - The meta is a `<dl>` of three facts: GLASS, GARNISH, SHIP IT?. The mood chips
@@ -3961,11 +3975,10 @@ Four related cocktails after the footer.
   the production build and counts the name links only, since a card carries
   chip links too.
 
-**The four are index cards, not a variant.** They are plain `.drink-card`,
-the same classes in the same order, and every rule is `_cards.scss`'s. Two
-differences, neither geometry: the chips are links to the filtered index, and
-the index's `data-*` search attributes are absent, which is why the markup is
-written in the layout and only the stylesheet is shared. **Do not add a card
+**The four are index cards, not a variant**: the same include, and every rule
+is `_cards.scss`'s. Two differences, neither geometry: given `links`, the
+include writes the chips and the ship as links to the filtered index, and the
+index's `data-*` search attributes (`attrs`) are absent. **Do not add a card
 modifier for this page** (DECISIONS §9.13). Four is the count because the row
 wraps two and two.
 
@@ -3987,7 +4000,8 @@ although the powder's tagline links the tea. Nothing is stored:
 `_plugins/related_lists.rb` searches the recipes for `](../<slug>/)` at
 build time (`page.goes_with_entries`), so a promoted draft's links
 appear by themselves, and a pairing no recipe states needs another source
-when it comes. The rows are `_includes/food/recipe-row.html`, the related row's own markup;
+when it comes. The rows are `_includes/food/recipe-row.html`, the one recipe row, which
+the index draws too;
 `test_every_link_between_recipes_shows_on_the_page_it_points_at` holds every
 link to its row.
 
@@ -5589,8 +5603,9 @@ the two sites, which is why the footer links are the only way in.
   cooking: the way's word (`hot`, `low`), its out-at bar, and its figure as
   **"out-at → rests-to"**, the figure you act on first. A chart of one way
   leaves the word out (its h3 names it). One open **rests-to box** spans the
-  lines, because every way of cooking rests to the same figure. A dotted line
-  runs from a bar to the box where they do not touch.
+  lines, because every way of cooking rests to the same figure; below 600px,
+  where words sit between the bars, each bar has its own box instead. A dotted
+  line runs from a bar to the box where they do not touch.
 - **The bars are told apart without colour**: first way solid, second
   striped (`.tc-k1`, `.tc-k2`; `.tc-k3`, pale with an edge, is unused while no
   chart has three), and the word beside each says it too. Each chart has its
@@ -5606,7 +5621,10 @@ the two sites, which is why the footer links are the only way in.
   done: braise it instead".
 - Every mark measures from one plot column, inset by `--tc-l` (the words) and
   `--tc-r` (the figures) on `.tc`; below 600px both are zero, the word and
-  figure share a line and the bar runs full width beneath. Bars, box,
+  figure share a line and the bar runs full width beneath. A row cooked one
+  way has no word, so there `.tc-lines--beside` puts its figure on the
+  doneness name's line; the includes leave the class off a row whose figure is
+  too long for it. Bars, box,
   gridlines, the official line and the axis ticks all use it, and
   `test_every_mark_shares_the_plots_coordinate_space` holds them to it.
   Below 600px the heads, words and figures are painted in the chart's ground

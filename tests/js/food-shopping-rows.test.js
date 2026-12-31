@@ -210,50 +210,15 @@ test('"enough marinade for 4 portions of fish" follows the name, as written', ()
   'batch of Sticky Soy and Miso Dipping Sauce, enough marinade for 4 portions of fish');
 });
 
-test('NO PORTION FIGURE IS PRINTED FOR A `makes:` RECIPE, in its words, title or label', () => {
-  const r = rows();
-  const html = (r.boxHtml('/food/recipes/gelato/', 2) + said('/food/recipes/gelato/', 2))
-    .replace(/ class="[^"]*"/g, '');
+test('NO PORTION FIGURE IS PRINTED FOR A `makes:` RECIPE', () => {
+  const html = said('/food/recipes/gelato/', 2).replace(/ class="[^"]*"/g, '');
   assert.ok(!/portion/.test(html), html);
-  assert.ok(html.includes('which makes About 750 ml'), 'the yield, in its own words');
 });
 
 test('a title is escaped wherever it goes', () => {
-  const r = rows({ titles: { '/food/recipes/a/': 'Fish <& chips>' } });
-  const html = r.boxHtml('/food/recipes/a/', 4);
+  const html = rows({ titles: { '/food/recipes/a/': 'Fish <& chips>' } }).recipeLink('/food/recipes/a/');
   assert.ok(!html.includes('<&'), html);
-  assert.ok(html.includes('Fish &lt;&amp; chips&gt;'));
-});
-
-// --- the box ----------------------------------------------------------------------
-
-test('a portions box quotes the yield on hover and to a screen reader, never beside the name', () => {
-  const html = rows().boxHtml('/food/recipes/a/', 4);
-  assert.match(html, /min="1" max="99" step="1"/);
-  assert.match(html, /value="4" data-url="\/food\/recipes\/a\/"/);
-  assert.ok(html.includes('title="Aubergine thing, which serves 4"'), html);
-  assert.ok(html.includes('aria-label="portions of Aubergine thing, which serves 4"'), html);
-  assert.ok(!said('/food/recipes/a/', 4).includes('serves'), 'the yield is beside the name again');
-});
-
-test('a batch box steps in halves only where a half is offered, and says what it counts', () => {
-  const r = rows();
-  assert.match(r.boxHtml('/food/recipes/gelato/', 1), /min="0\.5" max="99" step="0\.5"/);
-  assert.match(r.boxHtml('/food/recipes/cookies/', 1), /min="1" max="99" step="1"/);
-  assert.match(r.boxHtml('/food/recipes/cookies/', 1), /data-batches/);
-  assert.ok(r.boxHtml('/food/recipes/cookies/', 1).includes(
-    'aria-label="batches of Peanut Butter Cookies, which makes 18 cookies"'));
-  assert.ok(r.boxHtml('/food/recipes/cake/', 1).includes(
-    'aria-label="how many: Beetroot Chocolate Cake, which makes one 8-inch cake"'),
-    'one whole thing is counted as itself; the label cannot move with the number');
-});
-
-test('a caller\'s attributes ride on the box', () => {
-  assert.match(rows().boxHtml('/food/recipes/a/', 4, 'data-list="l3"'), /data-url="\/food\/recipes\/a\/" data-list="l3"/);
-});
-
-test('a recipe with NO portion count gets no box', () => {
-  assert.strictEqual(rows().boxHtml('/food/recipes/qq/', 1), '', 'no control that cannot work');
+  assert.ok(html.includes('Fish &lt;&amp; chips&gt;'), html);
 });
 
 // --- the aisles ---------------------------------------------------------------------

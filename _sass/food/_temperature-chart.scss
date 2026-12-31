@@ -219,6 +219,25 @@ $tc-gridlines: ();
   }
 }
 
+// On a phone a doneness cooked one way has no word to put beside its figure, so
+// the figure goes up on to the name's line (#1637): the lift is the height of
+// .tc-head, which is taller where "this recipe" sits under the name. The class
+// is _includes/food/temp_node.html's, which leaves it off a row whose figure
+// is too long to share the line.
+$tc-head-lift: 0.78rem * 1.3 + $space-xxs;
+$tc-suggested-line: 0.62rem * 1.2;
+
+@media (max-width: $tc-narrow) {
+  .tc-lines--beside .tc-fig {
+    align-self: start;
+    margin-top: -$tc-head-lift;
+  }
+
+  .tc-head--suggested + .tc-lines--beside .tc-fig {
+    margin-top: -($tc-head-lift + $tc-suggested-line);
+  }
+}
+
 .tc-track {
   grid-column: 2;
   position: relative;
@@ -283,6 +302,20 @@ $tc-gridlines: ();
   }
 }
 
+// On a phone the next way's word and figure sit between two bars, where one
+// shared box would cross them, so there each bar has a box in its own track,
+// no taller than the track.
+.tc-rested--lane {
+  display: none;
+  top: 0;
+  bottom: 0;
+}
+
+@media (max-width: $tc-narrow) {
+  .tc-rested--lane { display: block; }
+  .tc-rested--shared { display: none; }
+}
+
 // The ALL chart's B form puts the box in the bar's own track, behind it.
 .tc-rested--inline {
   z-index: -1;
@@ -296,11 +329,11 @@ $tc-gridlines: ();
 // its bar level with the first line.
 .tc-lines--solo { row-gap: 0; align-items: start; }
 
-// A doneness with a rests-to figure and no way of cooking: one row, so the box
-// starts on it at every width.
+// A doneness with a rests-to figure and no way of cooking: on a phone the box
+// is on the empty track's row, under the figure's.
 .tc-lines--bare .tc-rested {
   @media (max-width: $tc-narrow) {
-    grid-row: 1 / span 1;
+    grid-row: 2 / span 1;
   }
 }
 

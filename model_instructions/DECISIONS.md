@@ -1580,10 +1580,17 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   bracket and confidence from the list, so re-pricing is editing one list.
   Where to look first, for every food: *"Use Ocado and Farm Direct where
   possible, then e.g. Tesco, Asda, etc as you did before."*
+- **2026-12-30, #1468 — a hard-to-find food's price keeps its links.** Helen:
+  *"please save the sources for harder to find ingredients. I'm sure those
+  will go out of date too, but we may as well save our future selves the
+  work."* Supermarket food keeps the shop's name and pack alone.
 - **2026-11-04, #1468 — stock is priced as made up from cubes, never as
   ready-made liquid stock.** Helen: *"Stock: use the stock cube price.
   Pre-made liquid stock is invariably horrible!"* A litre's price is the
   cube's at the packet's dilution.
+- **2026-12-30, #1468 — a line that names one of our recipes is priced from
+  that recipe.** Helen: *"please take Wagamama sauce cost from its own recipe
+  page. Same for any other ingredient line that names one of our recipes."*
 - **2026-11-04, #1468 — shop prices are what a household pays, not trade
   prices.** Of sorrel: *"Commercial buyers can get it for about £20/kg but
   that's not us."*
@@ -4415,7 +4422,12 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   separator."*, then of three gaps and three separators: *"more space still is
   working for me really nicely."* Taglines are *"the main avenue for personal
   voice for most uses of the site."* (Replaces the 1.05rem line of
-  2026-09-05.)
+  2026-09-05.) On a phone the gap above is 1.25rem (#1637, below).
+- **2026-12-31, #1637 — on a phone the drink head's gaps are closer, and its
+  layout is unchanged.** Helen picked "closer" on the page, over the gaps as
+  they were; it brings the first ingredient up by about 80px. Each fact on its
+  label's line was tried and dropped by the session: a long garnish made the
+  head taller.
 - **2026-10-06, #1292 — ruled out for taglines: on the index card at rest, a
   tagline of the day, a sign-off in `make it`, a page of taglines, a share
   image.** Helen: *"no taglines back on the index cards."* (#512 stands,
@@ -6091,10 +6103,13 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   *"Let's try all actions in capitals (shortlist button at top of index lists
   too) to help show they're actions????"* The question marks are hers: a try
   that has stood, not a ruling.
-- **2026-09-15, #1086 — below 600px the recipe's SERVES / PREP / COOK boxes
-  stack.** Helen: *"I'd like to try stacking the three metadata boxes on a
-  phone, avoiding the jar in length differences, but also allowing more space
-  for any 'cook' line."* Desktop and tablet keep three columns.
+- **2026-12-31, #1637 — below 600px the recipe's SERVES / PREP / COOK stack,
+  each value beside its label, with a hairline between.** Stacked since
+  2026-09-15 (#1086), Helen: *"I'd like to try stacking the three metadata
+  boxes on a phone, avoiding the jar in length differences, but also allowing
+  more space for any 'cook' line."* One line to a fact was her pick on the
+  page, over the value under its label and over no hairlines. Desktop and
+  tablet keep three columns.
 - **2026-09-15, #1086 — below 400px a recipe title is 1.9rem at 1.1
   line-height.** A session's fix for titles stacking a word per line; it stays
   above `.recipe-section-heading`'s 1.8rem so the h1 is the biggest heading at
@@ -6641,8 +6656,13 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   screens, which labels belong with the data bar."* and *"the data label e.g.
   RARE sits higher than the bar, then the numbers labelling it e.g. 48-50 sit
   higher again."* Option A of three put to her, for a bar that sat as far
-  below its own caption as above the next row's. B would also have moved the
-  figure beside the label; C was banding. Nothing new is drawn.
+  below its own caption as above the next row's. C was banding. Nothing new is
+  drawn.
+- **2026-12-31, #1637 — on a phone a doneness cooked one way has its figure on
+  the name's line.** Helen's pick on the page, over the figure on a line of its
+  own beneath. A session's exceptions, because the words are too long to
+  share the line: a single figure ("at least 75°C, best 79–82°C") and the
+  breast held at 65°C. The ALL chart is unchanged.
 - **2026-10-09 — cut-group names on the methods page wear the
   heading-tier lettering with the single violet rule.** Built on Helen's
   request for jollier headings. Her next note was *"I love most of this! It's
