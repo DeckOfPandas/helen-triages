@@ -936,6 +936,11 @@ ADJUDICATED_REWRITES = {
             "said yes and asked for help with the wording, then proofread the "
             "result. Asked, she granted this entry."
         ),
+        "2fa94ef6": (
+            "potato-dauphinoise.md, 2026-12-31. Helen's own rewrite for one "
+            "dish, with her flag, committed for her. Asked, she said she "
+            "flagged it true herself."
+        ),
     },
     "_food_recipes": {
         "2d97c96a": (
