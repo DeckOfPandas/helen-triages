@@ -176,7 +176,7 @@ def test_internal_links_have_trailing_slash(recipe):
 
 # "](../" followed by anything up to ")": every internal-link attempt,
 # well-formed or not. LINK and MISSING_TRAILING_SLASH only match a slug of
-# [a-z0-9-]+, so a stray file extension (`../garam-masala-powder.md`), an
+# [a-z0-9-]+, so a stray file extension (`../aromatic-garam-masala.md`), an
 # underscore or a typo is invisible to both.
 ANY_RELATIVE_LINK = re.compile(r"\]\(\.\./([^)]+)\)")
 _WELL_FORMED_TARGET = re.compile(r"^[a-z0-9-]+/?$")
@@ -898,7 +898,7 @@ def test_title_and_slug_dont_diverge(recipe):
 LINK_WITH_TEXT = re.compile(r"\[([^\]]+)\]\(\.\./([a-z0-9-]+)/\)")
 _LINK_TEXT_EXTRA_WORD_EXCEPTIONS = {
     ("chinese five-spice powder", "five-spice-powder"): {"chinese"},
-    ("garam masala powder", "garam-masala-powder"): {"powder"},
+    ("garam masala powder", "aromatic-garam-masala"): {"powder"},
     ("stella and henry's version", "stella-henrys-christmas-pudding"): {"version"},
 }
 
@@ -945,7 +945,7 @@ _CORIANDER_HERB_SIGNAL = re.compile(r"\b(fresh|handful|leaves|garnish|to serve)\
 # the order convention does not apply to them.
 _SPICE_BLEND_RECIPES = {
     "chai-spice-powder", "five-spice-powder", "mixed-spice-powder",
-    "garam-masala-powder", "shawarma-spice-mix",
+    "aromatic-garam-masala", "shawarma-spice-mix",
 }
 
 
