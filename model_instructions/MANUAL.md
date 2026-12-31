@@ -2011,7 +2011,8 @@ callers, and their tests, together.
 - It opens a picker: a tick per list, a "cook" tick beside each list the
   recipe is on, a box to name a new list (made with this recipe on it) and
   "all shortlists →".
-- With no lists, the first tap makes "Shortlist" holding the recipe.
+- With no lists, the picker is the name box alone, holding "Shortlist",
+  selected: type over it, or press add to take it.
 - A recipe added to a list starts unticked.
 - A recipe page behaves the same however it was reached.
 

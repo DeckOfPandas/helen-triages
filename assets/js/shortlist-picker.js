@@ -6,8 +6,8 @@
 // - A button reads "+ shortlist", or a tick and a list's name or "2 lists", and opens
 //   the picker: a tick per list, a "cook" tick beside each list the recipe
 //   is on, a box to name a new list (made with this recipe on it) and the
-//   way to the shortlists page. With no lists yet, the first tap makes
-//   "Shortlist" with the recipe on it.
+//   way to the shortlists page. With no lists yet, that box holds
+//   "Shortlist", selected, so it can be typed over or taken as it is.
 // - the tick and the count go in the header and "see shortlists (n)" beside a
 //   recipe page's button, both only while there is a list.
 // - Buttons ship `hidden` and are revealed here: a control that silently
@@ -116,7 +116,7 @@
   var template = document.getElementById('shortlist-picker-template');
   var picker = null;
   var openFor = null;
-  var form, input, problem;
+  var form, input, problem, seeAll;
 
   function sayProblem(text) {
     problem.textContent = text;
@@ -130,6 +130,7 @@
     form = picker.querySelector('.shortlist-picker-form');
     input = picker.querySelector('.shortlist-picker-name');
     problem = picker.querySelector('.shortlists-name-problem');
+    seeAll = picker.querySelector('.shortlist-picker-see');
     input.maxLength = lists.NAME_MAX;
 
     picker.querySelector('.shortlist-picker-lists').addEventListener('change', function (ev) {
@@ -189,6 +190,7 @@
     var focused = ul.contains(active)
       ? (active.hasAttribute('data-cook') ? 'cook|' : 'on|') + active.getAttribute('data-list') : '';
     ul.textContent = '';
+    ul.hidden = seeAll.hidden = !lists.all().length;
     lists.all().forEach(function (list) {
       var on = list.recipes.filter(function (r) { return r.slug === slug; })[0];
       var li = document.createElement('li');
@@ -233,12 +235,14 @@
     openFor = btn;
     btn.setAttribute('aria-expanded', 'true');
     picker.setAttribute('aria-label', 'shortlists for ' + titleOf(btn));
-    input.value = '';
+    var first = !lists.all().length;
+    input.value = first ? lists.FIRST_LIST : '';
     sayProblem('');
     fillPicker();
     picker.hidden = false;
     place();
     (picker.querySelector('input[type="checkbox"]') || input).focus({ preventScroll: true });
+    if (first) input.select();
   }
 
   function closePicker(refocus) {
@@ -255,12 +259,6 @@
   // --- a press -------------------------------------------------------------------
 
   function press(btn) {
-    if (!lists.all().length) {
-      var made = lists.create(lists.FIRST_LIST);
-      lists.add(made.name, recipeOf(btn));
-      announce('Added to a new list, ' + made.name + '.');
-      return;
-    }
     if (openFor === btn) closePicker(false);
     else openPicker(btn);
   }

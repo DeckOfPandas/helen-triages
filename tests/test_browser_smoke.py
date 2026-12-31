@@ -1038,6 +1038,31 @@ NARROWED = """() => {
 }"""
 
 
+LIST_NAMES = "() => HTF.lists.all().map(l => l.name + ':' + l.recipes.length)"
+
+
+@pytest.mark.parametrize("typed, name", [("christmas canapes", "christmas canapes"), (None, "Shortlist")])
+def test_the_first_shortlist_is_named_before_it_is_made(chromium, visit, prod_site, typed, name):
+    """With no lists, "+ shortlist" makes nothing until a name is given or
+    "Shortlist" is taken as it stands (#1656)."""
+    v = visit(_first_page(prod_site, "food"))
+    _settle(v.page)
+    v.page.click(".page-actions .btn-shortlist")
+    assert v.page.evaluate(LIST_NAMES) == [], "a list was made before it was named"
+    box = v.page.locator(".shortlist-picker-name")
+    assert box.input_value() == "Shortlist"
+    assert not v.page.locator(".shortlist-picker-see").is_visible(), (
+        "\"all shortlists\" leads to an empty page while there are none")
+    if typed:
+        v.page.keyboard.type(typed)
+    v.page.keyboard.press("Enter")
+    assert v.page.evaluate(LIST_NAMES) == [f"{name}:1"], (
+        "the name box must be focused with its text selected, so typing replaces it")
+    assert v.page.locator(".page-actions .btn-shortlist").inner_text().strip().lower() == name.lower()
+    assert v.page.locator(".shortlist-picker-see").is_visible()
+    assert not v.errors, "\n  ".join(v.errors)
+
+
 def test_a_cooked_row_wears_a_held_stroke_on_each_line_and_moves_nothing(chromium, visit, prod_site):
     """Ticking "cook" draws a highlighter behind the name (#1603): three slices
     a line, the same stroke after every draw, and the name's box unmoved. The
@@ -1045,6 +1070,7 @@ def test_a_cooked_row_wears_a_held_stroke_on_each_line_and_moves_nothing(chromiu
     v = visit(_first_page(prod_site, "food"))
     _settle(v.page)
     v.page.click(".page-actions .btn-shortlist")
+    v.page.click(".shortlist-picker-form button")
     v.page.goto(v.page.url.split("/food/")[0] + "/food/shortlists/", wait_until="load")
     _settle(v.page)
     opener = v.page.locator("[data-act=open]")
