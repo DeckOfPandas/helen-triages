@@ -61,7 +61,7 @@ ingredient_groups:
     - amount: "1 tsp"
       item: turmeric powder
     - amount: "½ tsp"
-      item: "[garam masala powder](../garam-masala-powder/)"
+      item: "[garam masala powder](../aromatic-garam-masala/)"
     - amount: "1 tsp"
       item: demerara sugar
     - amount: "½ tsp"
