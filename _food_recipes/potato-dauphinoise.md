@@ -1,5 +1,5 @@
 ---
-title: "Potato Dauphinoise"
+title: "Potato Dauphinoise (Gratin Dauphinois)"
 meta:
   made_before: true
   rewritten: true
