@@ -3869,7 +3869,7 @@ units, cost), and the related cards.
 - `.cocktail-head-words` is a grid of one `minmax(0, 1fr)` column, so the tape
   word's `nowrap` cannot set the head's minimum width and defeat the fit
   script. At 600px and under it is `display: contents` and its children sit on
-  `.cocktail-title-block`'s grid.
+  `.cocktail-title-block`'s grid, with closer gaps than on a wide screen.
 - **The name is alone on its line. No control goes in the head or the meta**,
   except SHIP IT?'s ship key (§9.5), which says what the word means.
 - The meta is a `<dl>` of three facts: GLASS, GARNISH, SHIP IT?. The mood chips
@@ -5620,7 +5620,10 @@ the two sites, which is why the footer links are the only way in.
   done: braise it instead".
 - Every mark measures from one plot column, inset by `--tc-l` (the words) and
   `--tc-r` (the figures) on `.tc`; below 600px both are zero, the word and
-  figure share a line and the bar runs full width beneath. Bars, box,
+  figure share a line and the bar runs full width beneath. A row cooked one
+  way has no word, so there `.tc-lines--beside` puts its figure on the
+  doneness name's line; the includes leave the class off a row whose figure is
+  too long for it. Bars, box,
   gridlines, the official line and the axis ticks all use it, and
   `test_every_mark_shares_the_plots_coordinate_space` holds them to it.
   Below 600px the heads, words and figures are painted in the chart's ground
