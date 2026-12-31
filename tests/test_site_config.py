@@ -2559,7 +2559,8 @@ def test_no_decoration_slot_is_orphaned():
     """Every empty aria-hidden slot in a template is filled by some script.
 
     A slot whose injector was deleted stays in the markup drawing nothing and
-    looking load-bearing. Slots come from the markup and injectors from the
+    looking load-bearing. A script finds a slot by its class or by a data
+    attribute on it (`[data-card-tape]`). Slots come from the markup and injectors from the
     scripts, so a new slot is covered. The reverse is not checked: scripts
     query classes they create themselves.
     """
@@ -2587,6 +2588,10 @@ def test_no_decoration_slot_is_orphaned():
     found_any = False
     for path in html_files:
         for match in slot_pattern.finditer(path.read_text(encoding="utf-8")):
+            hooks = re.findall(r'\s(data-[a-z-]+)=', match.group(0))
+            if any(f"'[{hook}]'" in js_blob for hook in hooks):
+                found_any = True
+                continue
             for cls in match.group(2).split():
                 if "{{" in cls or "{%" in cls:
                     continue   # a Liquid-built class name is not checkable here

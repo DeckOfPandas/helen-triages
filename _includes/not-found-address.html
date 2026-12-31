@@ -1,0 +1,22 @@
+{% comment %} GitHub Pages serves the one root 404.html, which is food's, for every
+   missing address (#1658). In the head of both 404s: food's sends an address
+   under /cocktails/ on to cocktails/404.html, carrying it as `?was=`, and
+   cocktails' puts it back in the address bar, so a typing slip can be
+   corrected there. Hidden while it leaves, or food's page would flash.
+   Without JavaScript a missing drink gets food's page. {% endcomment %}
+<script>
+  (function () {
+    var drinks = {{ '/cocktails/' | relative_url | jsonify }};
+    var page = {{ '/cocktails/404.html' | relative_url | jsonify }};
+    var here = location.pathname;
+    {% if page.site_key == "cocktails" %}
+    var was = new URLSearchParams(location.search).get('was') || '';
+    if (here === page && was.indexOf(drinks) === 0) history.replaceState(null, '', was);
+    {% else %}
+    if (here.indexOf(drinks) === 0) {
+      document.documentElement.style.visibility = 'hidden';
+      location.replace(page + '?was=' + encodeURIComponent(here + location.search + location.hash));
+    }
+    {% endif %}
+  })();
+</script>

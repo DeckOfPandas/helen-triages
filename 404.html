@@ -2,66 +2,16 @@
 layout: default
 title: "404"
 permalink: /404.html
-# GitHub Pages serves the file at the built site's root for any URL it cannot
-# find, on a project site included -- so the permalink is the bare filename,
-# not a directory, and the built file lands beside index.html.
-# tests/test_rendered_pages.py's EXPECTED_ROOT_FILES names it, deliberately.
-#
-# THE SAME THREE KEYS AS about.html, FOR THE SAME REASONS -- read that file's
-# front matter before changing any of them. A missing page belongs to neither
-# site, so the tape says so (wordmark_word), the tab says only the page's own
-# name (site_neutral), and site_key: food is what gives it a stylesheet at all
-# (MANUAL 2.4: a page with no site_key ships as raw unstyled HTML, silently).
-wordmark_word: "404"
-site_neutral: true
+# Food's 404, and the file GitHub Pages serves for any address it cannot find,
+# on a project site included: so the permalink is the bare filename, not a
+# directory. A missing address under /cocktails/ goes on to
+# cocktails/404.html (_includes/not-found-address.html).
+# A root page inherits no site_key, and without one it ships unstyled.
 site_key: food
+# The header without the door: the two doors are on the page.
+not_found: true
 # jekyll-sitemap must not list an error page.
 sitemap: false
 ---
 
-{% comment %} ── The 404 page (#1086, #1088) ──
-  The shared chrome, Helen's sentence and the two doors, in about.html's shape
-  (.recipe wrapper, .recipe-body-content.about-page). Each door is the site's
-  bracketed word on a tape (#1382, Helen's pick on a candidates page): a
-  `[data-card-tape]` slot that decorations.js's cardTapes() fills from the
-  wordmark's tape set, lettered as the wordmark is. The arrow is the drawn one
-  (#993), after the tape and pointing out.
-{% endcomment %}
-
-<article class="recipe">
-  <div class="recipe-title">
-    <h1 class="recipe-main-title"><span class="recipe-title-text">404</span></h1>
-  </div>
-
-  <div class="recipe-body-content about-page">
-    <p>You know the drill.</p>
-
-    {% comment %} Literal paths, not a loop over sites.yml: tests/test_page_links.py
-       resolves every href to a literal target and refuses a shape it cannot
-       trace (test_no_link_shape_is_silently_unresolved), which is what keeps a
-       renamed index from leaving a silent do-nothing link here. The words are
-       each site's `word` from _data/sites.yml, the key the tape, the header's
-       door and the footer's column head read, bracketed the same way:
-       "[ " + word + " ]". {% endcomment %}
-    <ul class="not-found-ways">
-      <li>
-        <a href="{{ '/food/' | relative_url }}" class="not-found-door">
-          <span class="not-found-tape">
-            <span class="not-found-tape-bg" data-card-tape="1" aria-hidden="true"></span>
-            <span class="not-found-word"><span class="not-found-bracket">[ </span>{{ site.data.sites.food.word }}<span class="not-found-bracket"> ]</span></span>
-          </span>
-          {% include icons/arrow-right.svg class="not-found-arrow" %}
-        </a>
-      </li>
-      <li>
-        <a href="{{ '/cocktails/' | relative_url }}" class="not-found-door">
-          <span class="not-found-tape">
-            <span class="not-found-tape-bg" data-card-tape="2" aria-hidden="true"></span>
-            <span class="not-found-word"><span class="not-found-bracket">[ </span>{{ site.data.sites.cocktails.word }}<span class="not-found-bracket"> ]</span></span>
-          </span>
-          {% include icons/arrow-right.svg class="not-found-arrow" %}
-        </a>
-      </li>
-    </ul>
-  </div>
-</article>
+{% include not-found.html %}
