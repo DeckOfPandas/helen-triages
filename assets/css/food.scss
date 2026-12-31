@@ -41,6 +41,8 @@
 // Its one rule that competes with a food rule (`.results-bar .btn-clear`) is
 // two classes deep, so load order does not decide it.
 @use "shared/results-bar";
+// The 404, one markup on each site's ground (#1658).
+@use "shared/not-found";
 // After shared/rule: it re-points one of that file's custom properties.
 @use "food/rule" as food-rule;
 @use "food/recipe-list";

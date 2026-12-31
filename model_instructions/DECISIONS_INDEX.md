@@ -909,7 +909,7 @@ argument and the rules each field is read by.
 - 2026-10-28 · §13 · #1288 · the search dropdown's page group is headed I KNOW WHAT I WANT, on both sites.
 - 2026-09-20 · §13 · #1088 · a filtered index with no matches says "Blank canvas." on both sites; "Nothing to see here yet." is cocktails' empty-collection line.
 - 2026-09-20 · §13 · #1088 · the recipe scaler's note reads (Not scaled: salt, black pepper, olive oil).
-- 2026-09-20 · §13 · #1088 · the 404 says "You know the drill." over two doors with the arrow AFTER the word, reusing the header's door.
+- 2026-12-31 · §13 · #1658 · each site has its own 404: a giant 404 on tape in the middle of the page, "You know the drill." and the two tape doors.
 - 2026-10-07 · §13 · #1088 · the LEAVE OUT line reads "hiding peas", on both indexes.
 - 2026-10-07 · §13 · #1088 · a capped list says "+3 more" and stops — Helen: '"+3 more" is fine, then that's it.' The "— keep typing" came off.
 - 2026-10-28 · §13 · #1288 · the dropdown's "+N more" can be pressed: under the names it goes to the index's name search, under words it shows the rest in place.

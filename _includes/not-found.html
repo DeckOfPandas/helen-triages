@@ -1,0 +1,34 @@
+{% comment %} The body of a site's 404 (#1658): the number on a tape, Helen's
+   sentence, and a tape door to each index. Included by 404.html (food) and
+   cocktails/404.html; styled in _sass/shared/_not-found.scss. A
+   `[data-card-tape]` slot is filled by decorations.js's cardTapes().
+   Literal paths, not a loop over sites.yml: tests/test_page_links.py resolves
+   every href and refuses a shape it cannot trace. The words are each site's
+   `word`, bracketed as the wordmark brackets them. {% endcomment %}
+<article class="not-found">
+  <h1 class="not-found-tape not-found-number">
+    <span class="not-found-tape-bg" data-card-tape="1" aria-hidden="true"></span>
+    <span class="not-found-word">404</span>
+  </h1>
+  <p class="not-found-line">You know the drill.</p>
+  <ul class="not-found-ways">
+    <li>
+      <a href="{{ '/food/' | relative_url }}" class="not-found-door">
+        <span class="not-found-tape">
+          <span class="not-found-tape-bg" data-card-tape="2" aria-hidden="true"></span>
+          <span class="not-found-word"><span class="not-found-bracket">[ </span>{{ site.data.sites.food.word }}<span class="not-found-bracket"> ]</span></span>
+        </span>
+        {% include icons/arrow-right.svg class="not-found-arrow" %}
+      </a>
+    </li>
+    <li>
+      <a href="{{ '/cocktails/' | relative_url }}" class="not-found-door">
+        <span class="not-found-tape">
+          <span class="not-found-tape-bg" data-card-tape="3" aria-hidden="true"></span>
+          <span class="not-found-word"><span class="not-found-bracket">[ </span>{{ site.data.sites.cocktails.word }}<span class="not-found-bracket"> ]</span></span>
+        </span>
+        {% include icons/arrow-right.svg class="not-found-arrow" %}
+      </a>
+    </li>
+  </ul>
+</article>

@@ -119,7 +119,18 @@ def chromium():
 
 class _BaseurlHandler(http.server.SimpleHTTPRequestHandler):
     """Serve the build at BASEURL, as serve.sh's symlink does, so every
-    relative_url on the page resolves. Anything outside BASEURL is a 404."""
+    relative_url on the page resolves. Anything outside BASEURL is a 404, and
+    a missing address inside it is answered with 404.html, as Pages does."""
+
+    def send_error(self, code, message=None, explain=None):
+        if code != 404 or not self.path.startswith(BASEURL + "/"):
+            return super().send_error(code, message, explain)
+        body = (pathlib.Path(self.directory) / "404.html").read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def translate_path(self, path):
         clean = urllib.parse.urlsplit(path).path
@@ -216,7 +227,7 @@ def _settle(page):
 
 # Pages with scripts of their own and nothing to wait for but the load: the
 # cook timer and the temperature chart, the methods page's cut and weight, the
-# rum and glasses references, about, the site's own 404 by its path, and the
+# rum and glasses references, about, each site's 404 by its path, and the
 # shortlists page and a menu's page as a browser with no lists finds them.
 FIXED_PAGES = {
     "shortlists": "/food/shortlists/",
@@ -226,7 +237,8 @@ FIXED_PAGES = {
     "rum categories": "/cocktails/reference/rum-categories/",
     "glasses": "/cocktails/reference/glasses/",
     "about": "/about/",
-    "404": "/404.html",
+    "food's 404": "/404.html",
+    "cocktails' 404": "/cocktails/404.html",
 }
 
 PAGES = ("food index", "cocktails index", "a recipe", "a drink", *FIXED_PAGES)
@@ -271,6 +283,23 @@ def test_the_page_runs_clean_and_fits(chromium, visit, prod_site, which, width):
         f"{url} is {wide['docW']}px wide in a {width}px viewport -- it scrolls "
         f"sideways. Widest elements:\n  " + "\n  ".join(wide["wide"])
     )
+
+
+@pytest.mark.parametrize("missing, word", [
+    ("/cocktails/recipes/no-such-drink/?a=1#b", "COCKTAILS"),
+    ("/food/recipes/no-such-dish/", "FOOD"),
+    ("/nowhere/", "FOOD"),
+])
+def test_a_missing_address_gets_its_own_sites_404_and_stays_in_the_bar(chromium, visit, missing, word):
+    """Pages serves the root 404.html for every missing address; a drink's
+    must end on cocktails' page with the typed address still showing (#1658)."""
+    v = visit(missing)
+    v.page.wait_for_function(
+        "w => document.querySelector('.site-logo-word').textContent.includes(w)", arg=word, timeout=5000)
+    assert v.page.url.endswith(missing), f"the address bar reads {v.page.url}, not the address typed"
+    assert _visible(v.page, ".not-found-number") == 1
+    assert _visible(v.page, ".page-search") == 1
+    assert _visible(v.page, ".site-nav-icons a") == 0, "a 404's doors are on the page, not in its header"
 
 
 def _visible(page, selector):

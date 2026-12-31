@@ -380,7 +380,7 @@ It keys into `_data/sites.yml` (`title`, `word`, `description`, `css`, `home`,
 `icon`, `social_image`, `reference_links`) and into `_data/<key>/` for the
 site's vocabulary. `social_image` is the site's link-preview card, a PNG of
 its own wordmark rendered by `scripts/render_social_images.py` from the built
-site. A site-neutral page (about, 404) carries `site_key: food`, so it takes
+site. A site-neutral page (about) carries `site_key: food`, so it takes
 food's card and food's description.
 
 The tab and home-screen icons are `assets/img/favicon/<site_key>-<size>.png`,
@@ -430,7 +430,7 @@ second belongs in `chrome.yml`, or nowhere. `RETIRED_SITE_KEYS` in
   that file's order, skipping `page.site_key`; each entry is its bracketed
   word and an arrow, `[ COCKTAILS ] →` on food. The site's `icon` key and
   artwork exist but are not in the row. A `site_neutral` page shows every
-  site. One template, no per-site key.
+  site, and a 404 none. One template, no per-site key.
 - **The arrow is drawn, not typed** (`_includes/icons/arrow-right.svg`, which
   takes a `class` parameter). Courier Prime ships as a subset with no arrow
   in it, so `&rarr;` would be whatever face the reader's machine substitutes,
@@ -5236,7 +5236,7 @@ on each other. A spanning grid item still contributes to an intrinsic
 track's size.
 
 **A page that belongs to no site says so twice:** `wordmark_word` (what the
-tape reads, `"??"` on about and `"404"` on the 404 page) and `site_neutral:
+tape reads, `"??"` on about) and `site_neutral:
 true`, while carrying `site_key: food` for a stylesheet. Belonging to no
 site for display and borrowing one site's CSS are different claims. Wherever
 the about page's title would appear it reads `??`.
@@ -5466,7 +5466,18 @@ the count.
 article, so food's prose-link rule is `article.recipe a:not(.badge, .shortlists-link,
 .btn-pdf, .tc-row-link)`. A new furniture link must join that exclusion or it takes the
 link colour. The same rule beats a chrome class borrowed into the article: a
-bare class loses to it silently, which is what `.not-found-ways` exists for.
+bare class loses to it silently.
+
+#### The 404s
+
+Each site has one: `404.html` is food's and `cocktails/404.html` cocktails',
+with one body (`_includes/not-found.html`) and one stylesheet
+(`_sass/shared/_not-found.scss`). `not_found: true` takes the door out of the
+header and puts `_includes/not-found-address.html` in the head. GitHub Pages
+serves only the root file, for every missing address, so that script sends one
+under `/cocktails/` on to cocktails' page, which puts the address the reader
+typed back in the address bar. Without JavaScript a missing drink gets food's
+page.
 
 #### The search box: `_includes/page-search.html`
 

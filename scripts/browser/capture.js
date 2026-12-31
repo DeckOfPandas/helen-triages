@@ -40,9 +40,10 @@ const PAGES = {
     rum: '/cocktails/reference/rum-categories/',
     glasses: '/cocktails/reference/glasses/',
   },
-  // The site's 404 by its own path: the local server's own error page for a
+  // The 404s by their own paths: the local server's own error page for a
   // missing URL is not the site's, and lays out at 980px.
-  neither: { about: '/about/', notFound: '/404.html' },
+  neither: { about: '/about/' },
+  notFound: { food: '/404.html', cocktails: '/cocktails/404.html' },
 };
 
 const rows = [];
@@ -139,7 +140,8 @@ async function staticPages(vp) {
     ['cocktails', 'ref-rum', PAGES.cocktails.rum, 'rum categories reference'],
     ['cocktails', 'ref-glasses', PAGES.cocktails.glasses, 'glasses reference'],
     ['neither', 'about', PAGES.neither.about, 'the about page'],
-    ['neither', '404', PAGES.neither.notFound, 'the 404'],
+    ['food', '404', PAGES.notFound.food, "food's 404"],
+    ['cocktails', '404', PAGES.notFound.cocktails, "cocktails' 404"],
   ];
   for (const [site, pg, url, what] of all) {
     await scenario(vp, async (page) => {

@@ -19,9 +19,9 @@
      Set once here, reused by every meta tag below.
   {% endcomment %}
   {% assign page_title = site_title %}
-  {% comment %} `site_neutral` (about.html, 404.html): the page belongs to no
+  {% comment %} `site_neutral` (about.html): the page belongs to no
      site for display, so its title is its own name with nothing appended
-     (#395). It cannot be inferred from site_key: those pages carry `site_key:
+     (#395). It cannot be inferred from site_key: that page carries `site_key:
      food` only because that is what gives them a stylesheet.
   {% endcomment %}
   {% if page.title %}
@@ -86,6 +86,7 @@
      every artwork URL from it. Empty means "draw nothing" there.
   {% endcomment %}
   <meta name="site-key" content="{{ page.site_key }}">
+  {% if page.not_found %}{% include not-found-address.html %}{% endif %}
 
   {% comment %} ── assets.js loads here, in the head ──
      It defines window.HTF, which other scripts call at parse time, and a page
@@ -130,8 +131,9 @@
      (#551), so the wordmark's track cannot grow into the nav's. The nav stays
      first in the markup because it is first in the tab order on purpose. {% endcomment %}
   {% comment %} The loop skips `page.site_key`; a `site_neutral` page shows every
-     site. The about link is not a site, so it sits outside the nav (#965). {% endcomment %}
+     site, a 404 none (#1658). The about link is not a site, so not in the nav. {% endcomment %}
   <div class="site-header-inner">
+    {% unless page.not_found %}
     <nav class="site-nav-icons">
       {% for entry in site.data.sites %}
       {% assign nav_site = entry[1] %}
@@ -148,6 +150,7 @@
       {% endif %}
       {% endfor %}
     </nav>
+    {%- endunless %}
     {%- comment %} Not emitted on a site_neutral page (#1086), where it would
        link to the page you are on. `unless`, not `hidden` or `display: none`:
        a hidden link can still be reached. It is a sibling of the nav, not a
@@ -162,7 +165,7 @@
     <div class="site-logo">
       <div class="site-logo-top">HELEN TRIAGES</div>
       {% comment %} The bracketed word is the site's, from _data/sites.yml. A
-         page may override it with `wordmark_word` (about.html, 404.html) to
+         page may override it with `wordmark_word` (about.html) to
          say it belongs to neither site (#395), since it still carries
          `site_key: food` to get a stylesheet. Brackets name a site slot and
          nothing else: MANUAL 13.4.1. {% endcomment %}

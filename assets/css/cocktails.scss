@@ -39,6 +39,8 @@
 // Its one rule that competes with a cocktails rule (`.results-bar .btn-clear`)
 // is two classes deep, so it can sit before the site partials.
 @use "shared/results-bar";
+// The 404, one markup on each site's ground (#1658).
+@use "shared/not-found";
 @use "cocktails/decoration";
 // The leopard on the page ground (#733). After shared/base, whose
 // `body { background }` shorthand would otherwise reset the image.

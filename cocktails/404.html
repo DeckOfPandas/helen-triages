@@ -1,0 +1,13 @@
+---
+layout: default
+title: "404"
+permalink: /cocktails/404.html
+# Cocktails' 404. GitHub Pages never serves it itself: the root 404.html sends
+# a missing address under /cocktails/ here (_includes/not-found-address.html).
+# The header without the door: the two doors are on the page.
+not_found: true
+# jekyll-sitemap must not list an error page.
+sitemap: false
+---
+
+{% include not-found.html %}

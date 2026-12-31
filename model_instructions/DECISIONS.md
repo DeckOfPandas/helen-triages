@@ -6042,12 +6042,14 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   black pepper, olive oil)`.** Parenthesised, no full stop, commas throughout
   (her example had a comma and a semicolon; asked, she chose commas).
   Knowingly given up: a name containing a comma would read as two.
-- **2026-09-20, #1088 — the 404 says "You know the drill." over two doors with
-  the arrow AFTER the word, reusing the header's door.** Helen wrote the page
-  out as `[ FOOD ] ->` and `[ COCKTAILS] ->`. An arrow after the word is the
-  header's "over there", two ways out; `.about-ways`' arrow on the left is
-  doors into one room. #991: *"we should just reuse what we've already made"*.
-  `[ COCKTAILS ]` keeps its inner spaces: bracketing is typography.
+- **2026-12-31, #1658 — each site has its own 404: a giant 404 on tape in the
+  middle of the page, "You know the drill." and the two tape doors.** Helen:
+  *"Different page for each site, in normal light or dark"*, *"Normal header
+  for each site"*, *"Giant 404 on tape centered on the page, no underlined
+  heading"*, *"Retain food and cocktails tapes, and "you know the drill""*,
+  *"No food and cocktails links on right-hand end of header"*, *"Add
+  omnisearch box"*. A session's reading: the header keeps `??` and loses the
+  door. The doors' arrow stays after the word (#1088): two ways out.
 - **2026-10-07, #1088 — the LEAVE OUT line reads "hiding peas", on both
   indexes.** Helen: *'"hiding peas" please.'* No count, no sentence for zero.
   Two or more read "hiding peas and ham"; the "and" is the agent's. Cocktails
