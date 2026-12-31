@@ -4429,13 +4429,13 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   `.cocktail-title-row` wrapper. The row is `_includes/page-actions.html`,
   the include a food recipe page uses (#1005; redrawn in #1210).
 - **2026-10-06, #1292 — the drink page's tagline is typewritten, upright,
-  1.1rem, with `$space-xxl` above it and no separator.** Two rounds on a real
+  `$head-xxs`, with `$space-xxl` above it and no separator.** Two rounds on a real
   page. Helen: *"I like the typewriter font version. I think this needs some
   more vertical space between title and tagline, otherwise some kind of
   separator."*, then of three gaps and three separators: *"more space still is
   working for me really nicely."* Taglines are *"the main avenue for personal
   voice for most uses of the site."* (Replaces the 1.05rem line of
-  2026-09-05.) On a phone the gap above is 1.25rem (#1637, below).
+  2026-09-05; ruled at 1.1rem, and on the scale since #1638.) On a phone the gap above is 1.25rem (#1637, below).
 - **2026-12-31, #1637 — on a phone the drink head's gaps are closer, and its
   layout is unchanged.** Helen picked "closer" on the page, over the gaps as
   they were; it brings the first ingredient up by about 80px. Each fact on its
@@ -5902,6 +5902,17 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 
 **§13.10 Typography.**
 
+- **2026-12-31, #1638 — every font size is a step of one scale, headings
+  included.** The steps are in `_sass/shared/_tokens.scss`: text at 0.7, 0.78,
+  0.85, 0.92 and 1rem, headings at 1.15, 1.3, 1.5, 1.9, 2.2 and 2.6rem. Asked
+  whether the scale should stop at text and leave each ruled heading its own
+  size, Helen: *"I think fitting headings too is best for overall tidiness.
+  Things will only continue to sprawl from here."* The steps themselves she
+  left to the session (*"Do what you think is best"*): they are the sizes
+  already most used, so folding the 38 sizes in moves the fewest. A size
+  ruled before this date gives way to its nearest step when its page type is
+  folded in, one page type at a time, each with her looking. Of the drink
+  page, the first: *"honestly identical to my limited human eye!"*
 - **2026-08-26, #373 — three self-hosted faces: Selawik, Courier Prime, IBM
   Plex Mono.** With no `@font-face` every reader saw a different typeface.
   Rejected: Open Sans (*"aggressively blah"*), Cousine, Myriad Pro.

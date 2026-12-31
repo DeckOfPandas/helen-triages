@@ -5277,6 +5277,15 @@ site's palette.
 
 Every stack keeps a system font as fallback.
 
+**Sizes come from one scale**, in `_sass/shared/_tokens.scss`: five text
+sizes, `$text-xxs` (0.7rem) to `$text-lg` (1rem), and six heading sizes,
+`$head-xxs` (1.15rem) to `$head-xl` (2.6rem). A `font-size` names a
+step and never writes a rem figure. `tests/test_type_scale.py` holds that as
+a ratchet: the stylesheets not yet folded in are counted in its `KNOWN`, and
+a count only falls. The drink page (`_sass/cocktails/_cocktail.scss`) is
+folded in, bar its title's two sizes. A size relative to its parent, an em
+or a percentage, is not a step.
+
 #### 13.10.1 `$font-label`: the rule
 
 **IBM Plex Mono is for numbers you act on:** ingredient amounts on food and

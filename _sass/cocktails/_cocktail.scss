@@ -241,7 +241,7 @@ $glass-top:          $title-half-leading + $title-cap-inset;
 // of the name. Space is the separator; no rule and no dash.
 .cocktail-tagline {
   font-family: $font-headings;
-  font-size: 1.1rem;
+  font-size: $head-xxs;
   line-height: 1.5;
   color: $color-text;
   margin: $space-xxl 0 $spacing-block-gap;
@@ -374,7 +374,7 @@ $glass-top:          $title-half-leading + $title-cap-inset;
 // background sized against the text's box, and an h2 is block-level. The
 // margins are the half-way spacing (#1006).
 .cocktail-section-heading {
-  font-size: 1.5rem;
+  font-size: $head-sm;
   font-weight: 400;
   letter-spacing: 0.08em;
   margin: 3rem 0 1.25rem;
@@ -1051,7 +1051,7 @@ $amount-gap: 1rem;
   // from the container would not override.
   .cocktail-meta {
     dt, dd {
-      font-size: 1.05rem;
+      font-size: $text-lg;
       font-weight: 600;
     }
   }
@@ -1062,7 +1062,7 @@ $amount-gap: 1rem;
   --amount-gap: #{$amount-gap * 1.37};
 
   .cocktail-amount,
-  .cocktail-use { font-size: 1.3rem; font-weight: 600; }
-  .cocktail-item { font-size: 1.15rem; }
-  .cocktail-method { font-size: 1.15rem; line-height: 1.85; }
+  .cocktail-use { font-size: $head-xs; font-weight: 600; }
+  .cocktail-item { font-size: $head-xxs; }
+  .cocktail-method { font-size: $head-xxs; line-height: 1.85; }
 }
