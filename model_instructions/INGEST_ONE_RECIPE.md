@@ -333,7 +333,10 @@ juice`, and the same for every citrus but yuzu, with no note. A line that says
 bottled, or carton, keeps its word. "1 lemon, juiced" is already fresh. Helen:
 *"almost always, freshly squeezed lemon juice is best, as well as correct. If a
 recipe requires bottled for reasons like acidity predictability then it'll say
-so."* The tidy pass converts a draft.
+so."* The tidy pass converts a draft. Where the source gives both a count and a
+measure ("1 lime, juiced to make 5 tbsp"), write the measure alone, in ml:
+`amount: "75 ml"`, `item: "freshly squeezed lime juice"`, with no note on how
+many to buy. A measured zest is its own line.
 
 **A second measure goes in the amount's bracket**, never the item, because
 the scaler reads only the amount. That covers a weight beside a count, amount

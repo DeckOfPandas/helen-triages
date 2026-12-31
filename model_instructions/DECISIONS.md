@@ -1177,6 +1177,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   say so."* Food only: a cocktail's `lemon juice` is a closed generic already
   shelved as freshly squeezed. Her grant covered the four published lines.
   `citrus_juice_house` in `tests/test_style.py`; the tidy pass applies it.
+- **2026-12-31 — a citrus juice the source measures is written in ml and
+  nothing else: no count of fruit, no note on how many to buy.** Helen: *"If a
+  lime juice line says ml then that's all I want."* A measured zest is a line
+  of its own.
 - **2026-11-21 — one name for one product: flaked sea salt, extra-virgin
   olive oil, natural yoghurt, whole milk, and the rest.** An audit of every
   ingredient name (`scripts/audit_ingredient_names.py`) found 56 groups

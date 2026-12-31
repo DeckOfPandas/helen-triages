@@ -184,6 +184,7 @@ argument and the rules each field is read by.
 - 2026-08-12 · §5 · #167 · milk names its type from the source, and "milk (any kind)" is a real answer for a recipe that does not care.
 - 2026-12-31 · §5 · #139 · dark-family chocolate carries its cacao percentage on the ingredient list and never in main_ingredients.
 - 2026-11-21 · §5 · a measured citrus juice is "freshly squeezed lemon juice", every citrus but yuzu, unless the line says bottled.
+- 2026-12-31 · §5 · a citrus juice the source measures is written in ml and nothing else: no count of fruit, no note on how many to buy.
 - 2026-11-21 · §5 · one name for one product: flaked sea salt, extra-virgin olive oil, natural yoghurt, whole milk, and the rest.
 - 2026-11-21 · §5 · #1548 · revised 2026-12-16 (#1548) — unsalted butter with no salt: a bake gets a pinch of salt; a savoury dish salts in its method or prose.
 - 2026-08-29 · §6 · main_ingredients has no cap; the old eight had been read as a budget.
