@@ -30,7 +30,7 @@
 %cocktail-number-input {
   @extend %cocktail-heading-face;
   width: 3.2rem;
-  font-size: 0.95rem;
+  font-size: $text-md;
   color: $color-text;
   background: $color-surface;
   border: 1px solid $color-border;
@@ -198,7 +198,7 @@ $glass-top:          $title-half-leading + $title-cap-inset;
   @include tap-area(44px);
   white-space: nowrap;
   @extend %cocktail-heading-face;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   letter-spacing: 0.08em;
   color: $color-clear-text;
   background: none;
@@ -241,7 +241,7 @@ $glass-top:          $title-half-leading + $title-cap-inset;
 // of the name. Space is the separator; no rule and no dash.
 .cocktail-tagline {
   font-family: $font-headings;
-  font-size: 1.1rem;
+  font-size: $head-xxs;
   line-height: 1.5;
   color: $color-text;
   margin: $space-xxl 0 $spacing-block-gap;
@@ -269,14 +269,14 @@ $glass-top:          $title-half-leading + $title-cap-inset;
   // No emboss on the labels: at this size it is too much.
   dt {
     @extend %cocktail-heading-face;
-    font-size: 0.72rem;
+    font-size: $text-xxs;
     letter-spacing: 0.1em;
     color: $color-clear-text;
   }
 
   dd {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: $text-md;
   }
 }
 
@@ -339,7 +339,7 @@ $glass-top:          $title-half-leading + $title-cap-inset;
   // that sits with the 0.95rem values beside it.
   .drink-card-ship-word {
     @extend %cocktail-heading-face;
-    font-size: 0.88rem;
+    font-size: $text-sm;
     letter-spacing: 0.06em;
   }
 }
@@ -361,7 +361,7 @@ $glass-top:          $title-half-leading + $title-cap-inset;
   margin: ($space-xl - $space-md) 0 0;
 
   .drink-card-mood {
-    font-size: 0.85rem;
+    font-size: $text-sm;
     line-height: 1.5;
   }
 }
@@ -374,7 +374,7 @@ $glass-top:          $title-half-leading + $title-cap-inset;
 // background sized against the text's box, and an h2 is block-level. The
 // margins are the half-way spacing (#1006).
 .cocktail-section-heading {
-  font-size: 1.5rem;
+  font-size: $head-sm;
   font-weight: 400;
   letter-spacing: 0.08em;
   margin: 3rem 0 1.25rem;
@@ -414,7 +414,7 @@ $glass-top:          $title-half-leading + $title-cap-inset;
   display: inline-flex;
   align-items: baseline;
   gap: $space-xs;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   letter-spacing: 0.08em;
   color: $color-clear-text;
 
@@ -434,7 +434,7 @@ $glass-top:          $title-half-leading + $title-cap-inset;
 // inherits on purpose, because the input beside it cancels tracking.
 .cocktail-scale-mark {
   color: $color-text;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   letter-spacing: 0.08em;
 }
 
@@ -461,7 +461,7 @@ $glass-top:          $title-half-leading + $title-cap-inset;
 // says so (#713).
 .cocktail-scale-batch {
   margin: $space-sm 0 0;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
 }
 
@@ -746,7 +746,7 @@ $amount-gap: 1rem;
   // cocktails/_palette.scss.
   font-family: $font-label;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: $text-md;
   color: $color-text;
   font-variant-numeric: tabular-nums;
   // The backstop for a single unbroken token wider than its column.
@@ -772,14 +772,14 @@ $amount-gap: 1rem;
 .cocktail-amount-star {
   font-family: $font-label;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: $text-md;
   color: $color-text;
 
   &[hidden] { display: none; }
 }
 
 .cocktail-item {
-  font-size: 1rem;
+  font-size: $text-lg;
 }
 
 // No underline on the name: an underlined run of lowercase sans reads as a
@@ -797,7 +797,7 @@ $amount-gap: 1rem;
 // field matches against.
 .cocktail-suggestion {
   color: $color-wicked-woowoo-deep;
-  font-size: 0.88rem;
+  font-size: $text-sm;
 }
 
 // Optional (#570, #1141): a parenthetical after the name. Italic grey and no
@@ -806,7 +806,7 @@ $amount-gap: 1rem;
 .cocktail-optional {
   font-style: italic;
   color: $color-clear-text;
-  font-size: 0.84rem;
+  font-size: $text-sm;
 }
 
 // `.cocktail-use`, how an ingredient goes in (`as:`; #1217, #1263), has no
@@ -820,7 +820,7 @@ $amount-gap: 1rem;
 .cocktail-type-line {
   grid-column: 2;
   color: $color-wicked-woowoo-deep;
-  font-size: 0.84rem;
+  font-size: $text-sm;
   margin: 0.3rem 0 0;
 }
 
@@ -850,7 +850,7 @@ $amount-gap: 1rem;
 .cocktail-character-label {
   font-family: $font-label;
   font-weight: 600;
-  font-size: 0.72rem;
+  font-size: $text-xxs;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: $color-clear-text;
@@ -861,7 +861,7 @@ $amount-gap: 1rem;
 // ingredient's note and a method step's, so it carries no placement.
 .cocktail-note {
   color: $color-clear-text;
-  font-size: 0.84rem;
+  font-size: $text-sm;
   font-style: italic;
   line-height: 1.55;
   margin: 0.25rem 0 0;
@@ -886,7 +886,7 @@ $amount-gap: 1rem;
 .cocktail-method {
   margin: 0;
   padding-left: 1.4rem;
-  font-size: 1rem;
+  font-size: $text-lg;
   line-height: 1.6;
   max-width: 34rem;
 
@@ -903,7 +903,7 @@ $amount-gap: 1rem;
 }
 
 .cocktail-to-serve {
-  font-size: 0.97rem;
+  font-size: $text-lg;
   line-height: $line-height-body;
   margin: 0;
 }
@@ -924,21 +924,21 @@ $amount-gap: 1rem;
   padding: 0.9rem 1rem 0.85rem;
   // Inherited by the markdownified <p> inside; the source can render more
   // than one.
-  font-size: 0.95rem;
+  font-size: $text-md;
   line-height: 1.55;
 }
 
 .cocktail .note-label {
   display: block;
   font-family: $font-headings;
-  font-size: 0.72rem;
+  font-size: $text-xxs;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: $color-luminous-lagoon-deep;
   margin-bottom: $space-xxs;
 }
 
-.cocktail-body-content { font-size: 0.97rem; line-height: $line-height-body; }
+.cocktail-body-content { font-size: $text-lg; line-height: $line-height-body; }
 
 // --- if you liked this: four related drinks (#927) ---
 // The cards are index cards (#991): every question a card asks is answered in
@@ -966,7 +966,7 @@ $amount-gap: 1rem;
 }
 
 .cocktail-source {
-  font-size: 0.82rem;
+  font-size: $text-sm;
   color: $color-clear-text;
   margin: 0;
 }
@@ -975,7 +975,7 @@ $amount-gap: 1rem;
 // _config_local.yml and nowhere else. An incidental, so it matches
 // `.cocktail-source`.
 .cocktail-cost {
-  font-size: 0.82rem;
+  font-size: $text-sm;
   color: $color-clear-text;
   margin: $space-xxs 0 0;
 
@@ -991,7 +991,7 @@ $amount-gap: 1rem;
 // #1099). The same quiet type as `.cocktail-source`. No tabular figures: it
 // is per serving and the scaler never touches it.
 .cocktail-units {
-  font-size: 0.82rem;
+  font-size: $text-sm;
   color: $color-clear-text;
   margin: $space-xxs 0 0;
 
@@ -1051,7 +1051,7 @@ $amount-gap: 1rem;
   // from the container would not override.
   .cocktail-meta {
     dt, dd {
-      font-size: 1.05rem;
+      font-size: $text-lg;
       font-weight: 600;
     }
   }
@@ -1062,7 +1062,7 @@ $amount-gap: 1rem;
   --amount-gap: #{$amount-gap * 1.37};
 
   .cocktail-amount,
-  .cocktail-use { font-size: 1.3rem; font-weight: 600; }
-  .cocktail-item { font-size: 1.15rem; }
-  .cocktail-method { font-size: 1.15rem; line-height: 1.85; }
+  .cocktail-use { font-size: $head-xs; font-weight: 600; }
+  .cocktail-item { font-size: $head-xxs; }
+  .cocktail-method { font-size: $head-xxs; line-height: 1.85; }
 }

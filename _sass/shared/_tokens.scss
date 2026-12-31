@@ -31,7 +31,24 @@ $spacing-section-top: 4.5rem;    // above a section heading. Was 3rem, when a
 $width-content: 900px;
 
 // --- Typography Scale --------------------------------------------------------
-$font-size-body-sm:  0.92rem;    // notes, method-short, body content prose
+// Every font size is one of these steps: the text sizes, from a label up to
+// body text, then the heading sizes. A new size is a new step, added
+// here, and tests/test_type_scale.py refuses a rem size written anywhere
+// else (DECISIONS §13.10).
+$text-xxs: 0.7rem;
+$text-xs:  0.78rem;
+$text-sm:  0.85rem;
+$text-md:  0.92rem;
+$text-lg:  1rem;
+
+$head-xxs: 1.15rem;
+$head-xs:  1.3rem;
+$head-sm:  1.5rem;
+$head-md:  1.9rem;
+$head-lg:  2.2rem;
+$head-xl:  2.6rem;
+
+$font-size-body-sm:  $text-md;   // notes, method-short, body content prose
 $line-height-body:   1.65;       // instructions, method-short, notes, body prose
 
 // --- Label Style (metadata, group headings) ----------------------------------

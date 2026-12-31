@@ -669,7 +669,7 @@ argument and the rules each field is read by.
 - 2026-09-11 · §9.13 · #979 · the drink page's meta ends where the title tape's column ends.
 - 2026-09-12 · §9.13 · #995 · on a phone the title tape starts on the column's left edge.
 - 2026-09-15 · §9.13 · #1086 · the drink page has one shortlist button, in the actions row under the head's rule.
-- 2026-10-06 · §9.13 · #1292 · the drink page's tagline is typewritten, upright, 1.1rem, with $space-xxl above it and no separator.
+- 2026-10-06 · §9.13 · #1292 · the drink page's tagline is typewritten, upright, $head-xxs, with $space-xxl above it and no separator.
 - 2026-12-31 · §9.13 · #1637 · on a phone the drink head's gaps are closer, and its layout is unchanged.
 - 2026-10-06 · §9.13 · #1292 · ruled out for taglines: on the index card at rest, a tagline of the day, a sign-off in make it, a page of taglines, a share image.
 - 2026-09-02 · §9.13 · the meta's labels are small Courier capitals in the quiet grey with no emboss, and its values are body text.
@@ -886,6 +886,7 @@ argument and the rules each field is read by.
 - 2026-09-11 · §13 · #644 · there are fifteen tapes, and a tape whose clearest cluster of lines lands on the left is not used.
 - 2026-09-11 · §13 · #644 · provenance of the fifteen (marks seed = seed unless given as corner/marks).
 - 2026-09-11 · §13 · #779 · every tape slot draws a random tape on each page load, the wordmark's and the cards'.
+- 2026-12-31 · §13 · #1638 · every font size is a step of one scale, headings included.
 - 2026-08-26 · §13 · #373 · three self-hosted faces: Selawik, Courier Prime, IBM Plex Mono.
 - undated · §13 · #185 · Undated, #185 — long-form prose is one size throughout: no lede, and a Tips label is the size of the prose under it.
 - undated · §13 · #185 · Undated, #185 — long-form lists take an em dash, Tips are labelled blocks, and troubleshooting items are not numbered.
