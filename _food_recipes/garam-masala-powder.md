@@ -1,5 +1,5 @@
 ---
-title: "Garam Masala"
+title: "Aromatic Garam Masala"
 tagline: "If you can't be bothered to make this from scratch, can you really be bothered to cook?"
 source: "Adapted from indianhealthyrecipes.com"
 source_type: website
