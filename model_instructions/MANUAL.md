@@ -5603,8 +5603,9 @@ the two sites, which is why the footer links are the only way in.
   cooking: the way's word (`hot`, `low`), its out-at bar, and its figure as
   **"out-at → rests-to"**, the figure you act on first. A chart of one way
   leaves the word out (its h3 names it). One open **rests-to box** spans the
-  lines, because every way of cooking rests to the same figure. A dotted line
-  runs from a bar to the box where they do not touch.
+  lines, because every way of cooking rests to the same figure; below 600px,
+  where words sit between the bars, each bar has its own box instead. A dotted
+  line runs from a bar to the box where they do not touch.
 - **The bars are told apart without colour**: first way solid, second
   striped (`.tc-k1`, `.tc-k2`; `.tc-k3`, pale with an edge, is unused while no
   chart has three), and the word beside each says it too. Each chart has its
