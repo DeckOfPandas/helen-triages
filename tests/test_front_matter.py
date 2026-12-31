@@ -438,7 +438,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 #   2. move it in a commit of its own, quoting her grant in the message;
 #   3. move it before the next agent edit, or it covers that too.
 # Grants made on parallel branches need the merge commit with both behind it.
-BASELINE_COMMIT = "5069384a"   # the potato dauphinoise Helen passed; every earlier grant behind it
+BASELINE_COMMIT = "a401aeb8"   # the potato dauphinoise retitle Helen granted; every earlier grant behind it
 AGENT_TRAILER = "co-authored-by: claude"
 
 
@@ -935,6 +935,11 @@ ADJUDICATED_REWRITES = {
             "recipes, pasted in; asked if they could be marked rewritten, she "
             "said yes and asked for help with the wording, then proofread the "
             "result. Asked, she granted this entry."
+        ),
+        "2fa94ef6": (
+            "potato-dauphinoise.md, 2026-12-31. Helen's own rewrite for one "
+            "dish, with her flag, committed for her. Asked, she said she "
+            "flagged it true herself."
         ),
     },
     "_food_recipes": {
