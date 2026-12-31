@@ -133,6 +133,11 @@
       step: function (slug, n, way) { return shop.stepCount(bySlug[slug], n, way); },
       title: function (slug) { return known(slug) ? titles[bySlug[slug]] : ''; },
       href: function (slug) { return known(slug) ? hrefs[bySlug[slug]] : ''; },
+      // Its main ingredients in the index row's order, staples last.
+      mains: function (slug) {
+        var recipe = known(slug) ? RECIPES[bySlug[slug]] : {};
+        return (recipe.g || []).map(function (name, i) { return { name: name, staple: i >= recipe.gl }; });
+      },
       // The build's key for a recipe, which a shopping row names it by.
       url: function (slug) { return bySlug[slug] || ''; },
       cupboard: shop.cupboardMatcher(readJson('food-cupboard', {}))

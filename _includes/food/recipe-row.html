@@ -5,23 +5,7 @@
             <div class="recipe-row-content">
               <a class="recipe-title-link" href="{{ _rel.url | relative_url }}">{{ _rel.title }}</a>
               {% if _rel.main_ingredients and _rel.main_ingredients.size > 0 %}
-                {% comment %} Order is a presentation concern: `main_ingredients` stays an
-                   unordered set. Pantry staples (_data/food/pantry.yml) sink to
-                   the end, so the eye meets the distinctive ones first. The
-                   written order is kept within each half. {% endcomment %}
-                {% assign _pantry = site.data.food.pantry %}
-                {% assign _lead = "" %}
-                {% assign _tail = "" %}
-                {% for _ing in _rel.main_ingredients %}
-                  {% assign _key = _ing | downcase %}
-                  {% if _pantry contains _key %}
-                    {% assign _tail = _tail | append: _ing | append: "|" %}
-                  {% else %}
-                    {% assign _lead = _lead | append: _ing | append: "|" %}
-                  {% endif %}
-                {% endfor %}
-                {% assign _lead_count = _lead | split: "|" | size %}
-                {% assign _ordered = _lead | append: _tail | split: "|" %}
+                {%- include food/main-ingredients.html recipe=_rel %}
                 <div class="ingredient-list">
                   {% for _ing in _ordered %}
                     {% if forloop.index0 < _lead_count %}<span class="ingredient-pill">{{ _ing }}</span>{% else %}<span class="ingredient-pill ingredient-pill--pantry">{{ _ing }}</span>{% endif %}{% unless forloop.last %}<span class="ingredient-sep">,</span>{% endunless %}

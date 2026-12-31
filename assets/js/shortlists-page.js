@@ -239,9 +239,17 @@
       (site.step(r.slug, n, 1) === n ? ' disabled' : '') + '>+</button></span>';
   }
 
+  // The index row's line of main ingredients (_includes/food/recipe-row.html).
+  function mainsHtml(slug) {
+    var mains = site.mains(slug);
+    return mains.length ? '<div class="ingredient-list">' + mains.map(function (ing) {
+      return '<span class="ingredient-pill' + (ing.staple ? ' ingredient-pill--pantry' : '') + '">' + esc(ing.name) + '</span>';
+    }).join('<span class="ingredient-sep">,</span> ') + '</div>' : '';
+  }
+
   /* One recipe's row. `have` is the menu's shopping lines, for what an
      unticked recipe would add; `plain` rows (the shopping view's) have no
-     grip and no crossing out. */
+     grip, no crossing out and no ingredients. */
   function rowHtml(list, r, have, plain) {
     var here = site.known(r.slug);
     var title = here ? site.title(r.slug) : V.nameOf(r);
@@ -269,7 +277,7 @@
       (plain ? '' : '<button type="button" class="reorder-grip" data-fk="grip|' + esc(list.name + '|' + r.slug) +
         '" aria-describedby="shortlists-move-help" aria-label="' +
         esc('move ' + title + ': drag to reorder, or onto another list; arrow keys reorder') + '"></button>') +
-      box + '<div class="shortlists-row-main">' + name + '<div class="shortlists-row-sub">' + sub + '</div></div>' +
+      box + '<div class="shortlists-row-main">' + name + (plain ? '' : mainsHtml(r.slug)) + '<div class="shortlists-row-sub">' + sub + '</div></div>' +
       (plain || off ? '' : '<button type="button" class="shortlists-cross" data-act="cross-out" data-list="' + esc(list.name) +
         '" data-slug="' + esc(r.slug) + '" data-fk="cross|' + esc(list.name + '|' + r.slug) +
         '" aria-label="' + esc('cross out ' + title) + '"></button>') + '</li>';

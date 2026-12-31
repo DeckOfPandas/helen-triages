@@ -2387,6 +2387,20 @@ def _shopping_blob(site, page="shortlists/index.html"):
     return json.loads(match.group(1))
 
 
+def test_a_shortlist_row_lists_the_main_ingredients_the_index_row_does(prod_site):
+    """The shortlists page draws its line from `g` and `gl` (#1657), the index
+    row from the template: the same names, order and staples."""
+    index = (prod_site / "food" / "index.html").read_text(encoding="utf-8")
+    pill = re.compile(r'<span class="ingredient-pill( ingredient-pill--pantry)?">(.*?)</span>')
+    rows = {row.split('"', 1)[0]: [(html_module.unescape(name), bool(staple)) for staple, name in pill.findall(row)]
+            for row in index.split('<li data-url="')[1:]}
+    blob = _shopping_blob(prod_site)
+    assert sum(map(bool, rows.values())) > 50, "found almost no ingredient pills on the index: the scan is reading the wrong thing"
+    wrong = {url: (rows.get(url), r["g"], r["gl"]) for url, r in blob.items()
+             if rows.get(url) != [(name, i >= r["gl"]) for i, name in enumerate(r["g"])]}
+    assert not wrong, f"{len(wrong)} recipe(s) differ between the index and the shortlists page: {dict(list(wrong.items())[:3])}"
+
+
 # --- a name is filed by the thing bought, not a word that describes it ---------
 # beetroot-cured salmon is fish, not beetroot; bread flour is cupboard, not bread.
 MODIFIER_AISLES = {

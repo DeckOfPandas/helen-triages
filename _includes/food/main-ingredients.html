@@ -1,0 +1,19 @@
+{%- comment %} Sets `_ordered`, `recipe`'s main ingredients in the order a row shows
+   them, and `_lead_count`, how many come before the pantry staples
+   (_data/food/pantry.yml), which sink to the end so the eye meets the
+   distinctive ones first. The written order is kept within each half:
+   `main_ingredients` itself stays an unordered set. A Liquid `assign` is
+   global, so both are in scope after the include. {% endcomment -%}
+{%- assign _pantry = site.data.food.pantry -%}
+{%- assign _lead = "" -%}
+{%- assign _tail = "" -%}
+{%- for _ing in include.recipe.main_ingredients -%}
+  {%- assign _key = _ing | downcase -%}
+  {%- if _pantry contains _key -%}
+    {%- assign _tail = _tail | append: _ing | append: "|" -%}
+  {%- else -%}
+    {%- assign _lead = _lead | append: _ing | append: "|" -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign _lead_count = _lead | split: "|" | size -%}
+{%- assign _ordered = _lead | append: _tail | split: "|" -%}

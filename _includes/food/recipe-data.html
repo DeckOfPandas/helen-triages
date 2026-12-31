@@ -2,8 +2,9 @@
    in `all_recipes` (_includes/food/published-recipes.html): the shortlists are
    in localStorage, which the build cannot see. The row gate is repeated,
    magic-bag exemption included, or a draft's ingredients ride into a
-   production build. `t` is the title and `u` the link; `y` the yield up to
-   Helen's own words, `k` which key it came from; `w`, `h` and `m` a `makes:`
+   production build. `t` is the title and `u` the link; `g` the main
+   ingredients in the index row's order, the first `gl` not staples; `y` the
+   yield up to Helen's own words, `k` which key it came from; `w`, `h` and `m` a `makes:`
    recipe's batch figures (#1297); `q` marks a liquid; `j` and `e` the
    row a name shares and what it counts (shopping_rows.yml); `r` a rate and `l`
    the recipe a line names, behind `site.show_costs` (#1458). All through `jsonify`. {% endcomment %}
@@ -14,8 +15,9 @@
 {%- assign _mb = false -%}
 {%- if recipe.collection == "food_magic_bag" %}{% assign _mb = true %}{% endif -%}
 {%- if recipe.meta.rewritten or site.show_source_wording or _mb -%}
+{%- include food/main-ingredients.html recipe=recipe -%}
 {%- unless _first_recipe %},{% endunless %}{%- assign _first_recipe = false %}
-{{ recipe.url | jsonify }}:{"t":{{ recipe.title | jsonify }},"u":{{ recipe.url | relative_url | jsonify }},"p":{% if recipe.portions %}{{ recipe.portions }}{% else %}null{% endif %},"y":{{ recipe.yield_lead | jsonify }},"k":{% if recipe.serves %}"serves"{% else %}"makes"{% endif %}{% if recipe.whole_recipes %},"w":true,"h":{% if recipe.half_recipe %}true{% else %}false{% endif %},"m":{% if recipe.made %}{{ recipe.made | jsonify }}{% else %}null{% endif %}{% endif %},"i":[
+{{ recipe.url | jsonify }}:{"t":{{ recipe.title | jsonify }},"u":{{ recipe.url | relative_url | jsonify }},"g":{{ _ordered | jsonify }},"gl":{{ _lead_count }},"p":{% if recipe.portions %}{{ recipe.portions }}{% else %}null{% endif %},"y":{{ recipe.yield_lead | jsonify }},"k":{% if recipe.serves %}"serves"{% else %}"makes"{% endif %}{% if recipe.whole_recipes %},"w":true,"h":{% if recipe.half_recipe %}true{% else %}false{% endif %},"m":{% if recipe.made %}{{ recipe.made | jsonify }}{% else %}null{% endif %}{% endif %},"i":[
 {%- for ing in recipe.shopping -%}
 {% unless forloop.first %},{% endunless %}{"a":{{ ing.amount | jsonify }},"n":{{ ing.name | jsonify }},"s":{{ ing.aisle | jsonify }}{% if ing.parts %},"pt":{{ ing.parts | jsonify }}{% endif %}{% if ing.fruit %},"f":{{ ing.fruit | jsonify }},"c":{{ ing.count | jsonify }}{% endif %}{% if ing.pointer %},"x":true{% endif %}{% if ing.row %},"j":{{ ing.row | jsonify }}{% if ing.each %},"e":{{ ing.each | jsonify }}{% endif %}{% endif %}{% if ing.liquid %},"q":true{% endif %}{% if site.show_costs and ing.rate %},"r":{{ ing.rate | jsonify }}{% endif %}{% if site.show_costs and ing.from %},"l":{{ ing.from | jsonify }}{% endif %}}
 {%- endfor -%}
