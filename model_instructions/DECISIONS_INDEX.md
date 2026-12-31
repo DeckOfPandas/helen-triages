@@ -666,6 +666,7 @@ argument and the rules each field is read by.
 - 2026-09-12 · §9.13 · #995 · on a phone the title tape starts on the column's left edge.
 - 2026-09-15 · §9.13 · #1086 · the drink page has one shortlist button, in the actions row under the head's rule.
 - 2026-10-06 · §9.13 · #1292 · the drink page's tagline is typewritten, upright, 1.1rem, with $space-xxl above it and no separator.
+- 2026-12-31 · §9.13 · #1637 · on a phone the drink head's gaps are closer, and its layout is unchanged.
 - 2026-10-06 · §9.13 · #1292 · ruled out for taglines: on the index card at rest, a tagline of the day, a sign-off in make it, a page of taglines, a share image.
 - 2026-09-02 · §9.13 · the meta's labels are small Courier capitals in the quiet grey with no emboss, and its values are body text.
 - 2026-09-03 · §9.13 · the drink page's glass is absinthe, drawn bolder, and never shorter than 14rem.
@@ -919,7 +920,7 @@ argument and the rules each field is read by.
 - 2026-09-14 · §13 · #1005 · food scales by portions, or by the thing made; drinks scale by whole recipes.
 - 2026-09-28 · §13 · #1090 · related recipes rank by the same star ingredient, then shared mood tags, then shared other tags plus main ingredients, then shared real ingredients, larder staples, and A–Z.
 - 2026-09-14 · §13 · every action is in Courier capitals, on both sites.
-- 2026-09-15 · §13 · #1086 · below 600px the recipe's SERVES / PREP / COOK boxes stack.
+- 2026-12-31 · §13 · #1637 · below 600px the recipe's SERVES / PREP / COOK stack, each value beside its label, with a hairline between.
 - 2026-09-15 · §13 · #1086 · below 400px a recipe title is 1.9rem at 1.1 line-height.
 - 2026-09-15 · §13 · #1093 · one blanket prefers-reduced-motion query covers both sites.
 - 2026-09-15 · §13 · #1099 · a drink page runs: ingredients, scaler, method, TO SERVE, notes, rule, source, units, cost, rule, "if you liked this".
@@ -1008,6 +1009,7 @@ argument and the rules each field is read by.
 - 2026-10-09 · §14 · on the methods page the four birds read "(whole)", and times are compact (4h50m – 5h30m).
 - 2026-10-09 · §14 · the slow-cooked cuts are one chart section of their own.
 - 2026-10-09 · §14 · a chart row's words belong to the bar directly under them: label and figure share a baseline, the bar sits tight below, and all the row's air is under the bar.
+- 2026-12-31 · §14 · #1637 · on a phone a doneness cooked one way has its figure on the name's line.
 - 2026-10-09 · §14 · cut-group names on the methods page wear the heading-tier lettering with the single violet rule.
 - 2026-10-10 · §14 · a method block reads outcome first, then the method's name in small grey Courier, then the oven stages in Plex Mono; the time stays alone on the right.
 - 2026-10-10 · §14 · the oven setting is a list of short stage lines in the data, and method rows have real air between them.

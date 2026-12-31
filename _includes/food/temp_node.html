@@ -62,13 +62,19 @@
     {% comment %} No way of cooking at all (tuna's out_at is empty on purpose): the box
        alone, on a bare track. {% endcomment %}
     {% if tn_cks.size == 0 %}
-    <div class="tc-lines tc-lines--bare" style="--n:1; --n2:1;">
+    <div class="tc-lines tc-lines--bare tc-lines--beside" style="--n:1; --n2:1;">
       <div class="tc-line"><span class="tc-word"></span><div class="tc-track"></div><span class="tc-fig">rests to {{ tn_rtfig }}</span></div>
       <div class="tc-rested" style="--a:{{ tn_rt[0] }}; --b:{{ tn_rtb }};"></div>
     </div>
     {% continue %}
     {% endif %}
-    <div class="tc-lines" style="--n:{{ tn_n }}; --n2:{{ tn_n | times: 2 | minus: 1 }};">
+    {% comment %} One way of cooking leaves the word cell empty, so a phone can put the
+       figure on the name's line, if the row has a name. A held route's figure
+       is too long to. {% endcomment %}
+    {% assign tn_beside = false %}
+    {% assign tn_named = tn_name | strip %}
+    {% if tn_named != "" and tn_cks.size == 1 and tn.held == nil and tn_cks[0] != include.this_cooking %}{% assign tn_beside = true %}{% endif %}
+    <div class="tc-lines{% if tn_beside %} tc-lines--beside{% endif %}" style="--n:{{ tn_n }}; --n2:{{ tn_n | times: 2 | minus: 1 }};">
       {% for tn_c in tn_cks %}
         {% if tn_key == "single" %}{% assign tn_o = tn.out_at[tn_c] %}{% else %}{% assign tn_o = tn.out_at[tn_c][tn_key] %}{% endif %}
         <div class="tc-line tc-k{{ forloop.index }}{% if tn_c == include.this_cooking %} tc-line--this{% endif %}">

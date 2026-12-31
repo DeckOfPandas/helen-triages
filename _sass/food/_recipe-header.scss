@@ -373,17 +373,25 @@ article.recipe a:not(.badge, .shortlists-link, .btn-pdf, .tc-row-link) {
     margin-top: $spacing-block-gap;
   }
 
-  // One column on a phone (#1086): side by side, COOK's longer text wraps
-  // many lines in a cell no wider than the other two and the three sit at
-  // different heights.
+  // One row to a fact on a phone (#1086, #1637): side by side, COOK's longer
+  // text wraps many lines in a cell no wider than the other two. The label's
+  // column is one width, so the three values share a left edge.
   .recipe-meta {
     grid-template-columns: 1fr;
+    padding: 0.35rem 0;
 
     li {
+      display: grid;
+      grid-template-columns: 4.6rem minmax(0, 1fr);
+      column-gap: $space-md;
+      align-items: baseline;
+      padding: $space-sm $space-lg;
       border-right: none;
       border-bottom: 1px solid $color-border;
 
       &:last-child { border-bottom: none; }
+
+      strong { margin-bottom: 0; }
     }
   }
 }
