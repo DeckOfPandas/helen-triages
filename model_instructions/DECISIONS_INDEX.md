@@ -61,6 +61,7 @@ argument and the rules each field is read by.
 - 2026-10-18 · §4 · a sidebar box ingested as a recipe has no body.
 - 2026-10-30 · §4 · a magazine page's citation: the book shape plus "via" for an extract, and a credit only from the page itself.
 - 2026-11-19 · §4 · a margin credit is no author; a feature built around a cook is; a book the page names is cited with its author.
+- 2026-12-31 · §4 · olive: the citation names the recipe's author wherever the page does.
 - 2026-10-30 · §4 · header and method times that disagree: cook_time takes the header's and a QQ note names the mismatch.
 - 2026-10-30 · §4 · the method may add a phase no ingredient group matches, and a step straddling two phases stays whole in the earlier one.
 - 2026-10-30 · §4 · a clear typo in the source's ingredient list is fixed in item: and kept in the QQ original.
@@ -93,6 +94,8 @@ argument and the rules each field is read by.
 - 2026-11-22 · §4 · an untried draft is not reminded of its times or its QQ tagline.
 - 2026-11-19 · §4 · cook_time leaves out cooling: "X mins, plus overnight cooling".
 - 2026-11-19 · §4 · caster sugar a source leaves unqualified is golden, except in a meringue or a pale icing or cream, where it is white.
+- 2026-12-31 · §4 · a product flavoured with vanilla is not vanilla, so it needs no form.
+- 2026-12-31 · §4 · brown mustard seeds is a house mustard — Helen: "Yes, add." _QUALIFIED_MUSTARD in tests/test_style.py.
 - 2026-11-21 · §4 · #1517 · vanilla bean paste is a house vanilla, and 1 tsp of it = 1 tsp vanilla extract = 1 pod, every way round, as a hint.
 - 2026-11-19 · §4 · a 2-lb loaf tin is written "2-lb (900 g) loaf tin, about 25 x 12.5 x 8 cm".
 - 2026-11-19 · §4 · a teaspoon is 5 ml and a tablespoon 15 ml, on both sites.
@@ -179,7 +182,7 @@ argument and the rules each field is read by.
 - 2026-11-11 · §5 · #136 · ginger says fresh, ground, paste, dried or stem, in the ingredient list as well as in main_ingredients.
 - undated · §5 · Undated — cardamom is always green or black, and always pods, powder or seeds.
 - 2026-08-12 · §5 · #167 · milk names its type from the source, and "milk (any kind)" is a real answer for a recipe that does not care.
-- undated · §5 · #139 · Undated, #139 — dark-family chocolate carries its cacao percentage on the ingredient list and never in main_ingredients.
+- 2026-12-31 · §5 · #139 · dark-family chocolate carries its cacao percentage on the ingredient list and never in main_ingredients.
 - 2026-11-21 · §5 · a measured citrus juice is "freshly squeezed lemon juice", every citrus but yuzu, unless the line says bottled.
 - 2026-11-21 · §5 · one name for one product: flaked sea salt, extra-virgin olive oil, natural yoghurt, whole milk, and the rest.
 - 2026-11-21 · §5 · #1548 · revised 2026-12-16 (#1548) — unsalted butter with no salt: a bake gets a pinch of salt; a savoury dish salts in its method or prose.

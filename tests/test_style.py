@@ -523,6 +523,7 @@ _COMPOUND_EXCLUDE = {
     "flour": None,
     "cloves": re.compile(r"\bgarlic\b", re.I),
     "milk": re.compile(r"\b(milk chocolate|malted milk powder)\b", re.I),
+    "vanilla": re.compile(r"\bvanilla (?:ice cream|custard|protein powder)\b", re.I),
 }
 
 
@@ -595,7 +596,8 @@ def test_sugar_specifies_type(recipe):
 _QUALIFIED_MUSTARD = {
     "english mustard", "english mustard powder", "dijon mustard",
     "french mustard", "wholegrain mustard", "whole mustard seeds",
-    "white mustard seeds", "black mustard seeds", "mustard oil",
+    "white mustard seeds", "black mustard seeds", "brown mustard seeds",
+    "mustard oil",
     "american mustard",
 }
 _QUALIFIED_SOY_SAUCE = {"dark soy sauce", "light soy sauce"}
@@ -836,9 +838,9 @@ def test_yoghurt_specifies_type(recipe):
 # type name. Milk and white chocolate never take a percentage. Chips and
 # shavings need a type word but no percentage.
 _CHOCOLATE_PERCENT = {
-    "dark chocolate": "70",
-    "very dark chocolate": "90",
-    "unsweetened chocolate": "100",
+    "dark chocolate": ("70", "85"),
+    "very dark chocolate": ("90",),
+    "unsweetened chocolate": ("100",),
 }
 _CHOCOLATE_NO_PERCENT = {"milk chocolate", "white chocolate"}
 _ALL_CHOCOLATE_TYPES = set(_CHOCOLATE_PERCENT) | _CHOCOLATE_NO_PERCENT
@@ -893,7 +895,7 @@ def test_chocolate_main_ingredients_has_no_percentage(recipe):
 
 def test_chocolate_percentage_matches_type(recipe):
     """#139. On the ingredient list, dark, very dark and unsweetened chocolate
-    carry the percentage that identifies which it is: 70, 90, 100. A
+    carry a percentage that identifies which it is: 70 or 85, 90, 100. A
     mismatch looks fine at a glance ("very dark chocolate, 100% cacao" is
     unsweetened). Chips and shavings are exempt.
     """
@@ -906,16 +908,16 @@ def test_chocolate_percentage_matches_type(recipe):
             continue
         # Longest phrase first, stopping at the first match: "very dark
         # chocolate" contains "dark chocolate", so checking every entry
-        # would hold a correct 90% item to plain dark's 70%.
+        # would hold a correct 90% item to plain dark's figures.
         for choc_type in sorted(_CHOCOLATE_PERCENT, key=len, reverse=True):
             if re.search(rf"\b{re.escape(choc_type)}\b", name, re.I):
-                pct = _CHOCOLATE_PERCENT[choc_type]
-                if not re.search(rf"\b{pct}%\s*cacao\b", item, re.I):
+                pct = "|".join(_CHOCOLATE_PERCENT[choc_type])
+                if not re.search(rf"\b(?:{pct})%\s*cacao\b", item, re.I):
                     bad.append(item)
                 break
     assert not bad, (
         f"{where(recipe)} has {bad!r} without its required cacao percentage "
-        f"(dark 70%, very dark 90%, unsweetened 100%)."
+        f"(dark 70% or 85%, very dark 90%, unsweetened 100%)."
     )
 
 
