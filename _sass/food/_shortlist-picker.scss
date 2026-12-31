@@ -84,4 +84,6 @@
 .shortlist-picker-see {
   display: inline-block;
   margin-top: $space-lg;
+
+  &[hidden] { display: none; }
 }

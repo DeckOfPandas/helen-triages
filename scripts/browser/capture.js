@@ -350,6 +350,8 @@ async function shortlist(vp) {
       for (const [i, p] of pages.entries()) {
         await go(page, p);
         await page.click('.page-actions .btn-shortlist');
+        // Food's first press asks what to call the list.
+        if (i === 0 && site === 'food') await page.press('.shortlist-picker-name', 'Enter');
         await page.waitForTimeout(300);
         if (i === 0) await shot(page, vp, `${site}-page-shortlisted`, actionsCrop, p, 'press + SHORTLIST', 'the page shortlisted, with SEE SHORTLIST (N)');
       }
