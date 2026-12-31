@@ -1401,6 +1401,7 @@ rule. `t` is the recipe's title and `u` its link.
 
 | key | meaning |
 |---|---|
+| `g`, `gl` | the main ingredients in the index row's order (`_includes/food/main-ingredients.html`), and how many come before the pantry staples |
 | `p` | portions, the number opening `serves:` |
 | `y`, `k` | the yield up to Helen's own words (`yield_lead`, cut where `FoodYield::THING_END` cuts: "6, depending on appetite" is `6`; her words stay on the recipe page), and which key it came from (`serves` or `makes`). Never print `y` behind a fixed word |
 | `w`, `h`, `m` | `makes:` recipes only: `whole_recipes`, `half_recipe`, `made` |
@@ -2047,7 +2048,8 @@ words are `HTF.listsView`'s (`shortlists-view.js`), the sums
   highlighter and it shows a stepper, the recipe scaler's, counting portions
   or batches. Unticked, it says "adds n new things" or "adds nothing new",
   counted against the menu's shopping list. A tick changes the row in place:
-  nothing moves.
+  nothing moves. Under the name is the index row's line of main ingredients;
+  the shopping view leaves it out.
 - **✕ crosses a recipe out in place**, with "put back" and "remove". A
   crossed-out recipe is off the menu. "remove n crossed out" sits under the
   list.
