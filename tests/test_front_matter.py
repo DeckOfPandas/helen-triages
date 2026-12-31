@@ -438,7 +438,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 #   2. move it in a commit of its own, quoting her grant in the message;
 #   3. move it before the next agent edit, or it covers that too.
 # Grants made on parallel branches need the merge commit with both behind it.
-BASELINE_COMMIT = "cf16c1a1"   # the truffles and the lemon meringue pie Helen read on #1653; every earlier grant behind it
+BASELINE_COMMIT = "89f8e2bd"   # the aromatic garam masala and the raan link Helen granted; every earlier grant behind it
 AGENT_TRAILER = "co-authored-by: claude"
 
 
