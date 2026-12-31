@@ -687,14 +687,7 @@ function renderResultsPool() {
       activeKeys2.push(String(k).replace(' (all)', '').trim());
     });
     document.querySelectorAll('.recipe-list .ingredient-pill').forEach(function(pill) {
-      pill.classList.remove('ingredient-pill--matched');
-      if (!activeKeys2.length) {
-        // Strip a shape left from a previous match: .ingredient-pill has no
-        // .tag-shape colour of its own, so an orphan would show faintly.
-        var stale = pill.querySelector('.tag-shape');
-        if (stale) stale.remove();
-        return;
-      }
+      var shape = pill.querySelector('.tag-shape');
       var pillText = pill.textContent.trim().toLowerCase();
       var pillWords = null;
       var matches = activeKeys2.some(function (activeKey2) {
@@ -708,14 +701,16 @@ function renderResultsPool() {
           return pillWords.some(function(pw) { return pw.indexOf(aw) !== -1; });
         });
       });
-      if (matches) {
-        pill.classList.add('ingredient-pill--matched');
-        if (!pill.querySelector('.tag-shape')) {
-          var shape = document.createElement('span');
-          shape.className = 'tag-shape';
-          shape.setAttribute('aria-hidden', 'true');
-          pill.insertBefore(shape, pill.firstChild);
-        }
+      pill.classList.toggle('ingredient-pill--matched', matches);
+      // The shape goes with the class: only a matched pill colours it and
+      // keeps it behind the word.
+      if (!matches) {
+        if (shape) shape.remove();
+      } else if (!shape) {
+        shape = document.createElement('span');
+        shape.className = 'tag-shape';
+        shape.setAttribute('aria-hidden', 'true');
+        pill.insertBefore(shape, pill.firstChild);
       }
     });
     if (activeKeys2.length && window.HTF && HTF.tagShapes) HTF.tagShapes();

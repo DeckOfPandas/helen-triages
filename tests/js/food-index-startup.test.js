@@ -118,6 +118,11 @@ function boot(options) {
     const link = el('a', 'recipe-title-link', { href: url });
     link.textContent = TITLES[url];
     li.appendChild(link);
+    (MAIN_INGREDIENTS[url] || '').split(',').filter(Boolean).forEach((name) => {
+      const pill = el('span', 'ingredient-pill');
+      pill.appendChild(doc.createTextNode(name));
+      li.appendChild(pill);
+    });
     li.appendChild(el('button', 'btn-shortlist', { 'data-shortlist-key': url }));
     list.appendChild(li);
   });
@@ -382,6 +387,20 @@ test('#1092: removing one chosen ingredient leaves the others in place', () => {
     ['/food/recipes/a/'],
     'olive oil alone still narrows to recipe a; removing aubergines must not ' +
     'have cleared the whole picker with it.');
+});
+
+test('#1654: removing one chosen ingredient takes the shape off its word on every row', () => {
+  const { doc, list } = boot();
+  const shaped = () => Array.from(list.querySelectorAll('.ingredient-pill'))
+    .filter((p) => p.querySelector('.tag-shape')).map((p) => p.textContent);
+  typeIngredient(doc, 'aubergines');
+  typeIngredient(doc, 'olive oil');
+  assert.deepStrictEqual(shaped(), ['aubergines', 'olive oil']);
+
+  Array.from(doc.getElementById('ingredient-results-pool').querySelectorAll('.btn-ingredient'))
+    .find((b) => b.dataset.ingredient === 'aubergines').dispatch('click');
+  assert.deepStrictEqual(shaped(), ['olive oil'],
+    'a shape left on an unmatched word has no colour of its own and covers it.');
 });
 
 // --- choosing from several -----------------------------------------------------
