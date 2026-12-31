@@ -273,10 +273,10 @@ milk will do.
 `green cardamom pod` · `green cardamom pods` · `green cardamom powder` ·
 `green cardamom seed` · `green cardamom seeds`
 
-**Mustard:** `american mustard` · `black mustard seeds` · `dijon mustard` ·
-`english mustard` · `english mustard powder` · `french mustard` ·
-`mustard oil` · `white mustard seeds` · `whole mustard seeds` ·
-`wholegrain mustard`
+**Mustard:** `american mustard` · `black mustard seeds` ·
+`brown mustard seeds` · `dijon mustard` · `english mustard` ·
+`english mustard powder` · `french mustard` · `mustard oil` ·
+`white mustard seeds` · `whole mustard seeds` · `wholegrain mustard`
 
 **Soy sauce:** `dark soy sauce` · `light soy sauce`
 
@@ -333,7 +333,10 @@ juice`, and the same for every citrus but yuzu, with no note. A line that says
 bottled, or carton, keeps its word. "1 lemon, juiced" is already fresh. Helen:
 *"almost always, freshly squeezed lemon juice is best, as well as correct. If a
 recipe requires bottled for reasons like acidity predictability then it'll say
-so."* The tidy pass converts a draft.
+so."* The tidy pass converts a draft. Where the source gives both a count and a
+measure ("1 lime, juiced to make 5 tbsp"), write the measure alone, in ml:
+`amount: "75 ml"`, `item: "freshly squeezed lime juice"`, with no note on how
+many to buy. A measured zest is its own line.
 
 **A second measure goes in the amount's bracket**, never the item, because
 the scaler reads only the amount. That covers a weight beside a count, amount
@@ -846,6 +849,9 @@ batch comes from one of them, the index may say so once.
 - Cite it as "Adapted from Good Food, <Month Year>", never "BBC Good Food". An issue whose footer says "Christmas" is the November issue. Helen: *""Christmas 2026" means "November 2026" -- this is always the case for Good Food, Nov not Dec."*
 - Add the recipe's author to the citation (", <Firstname Lastname>") where the magazine makes a fuss about them: a byline, a photo, a named feature. Helen: *"Add Good Food recipe authors where the magazine has made a fuss about them."*
 - A credit printed down the margin ("Recipe SARA BUENFELD") is not a fuss: the citation stays the magazine's. Helen: *"Margin credits: no."*
+
+**olive** — a `source:` containing "olive magazine":
+- Add the recipe's author to the citation (", <Firstname Lastname>") wherever the page names one. A photographer, stylist or shoot director is not the author. Helen: *"Great, include authors where the page has them please."*
 
 **Nigella Lawson** — a `source:` containing "Nigella Lawson":
 - nigella.com labels its fan figure (180°C/160°C Fan) where it gives one; where it prints a single figure with its gas mark (240°C/gas mark 9), that is conventional, so the fan figure is 20 lower: the rewrite says 220°C fan. Helen: *"Yes"*

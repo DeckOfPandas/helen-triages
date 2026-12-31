@@ -33,6 +33,13 @@
       helen: "Margin credits: no."
       date: 2026-11-19
 
+- name: "olive"
+  match: "olive magazine"
+  rulings:
+    - rule: "Add the recipe's author to the citation (\", <Firstname Lastname>\") wherever the page names one. A photographer, stylist or shoot director is not the author."
+      helen: "Great, include authors where the page has them please."
+      date: 2026-12-31
+
 - name: "Nigella Lawson"
   match: "Nigella Lawson"
   oven: conventional

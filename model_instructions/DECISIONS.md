@@ -360,6 +360,9 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   SARA BUENFELD" in a margin, Helen: *"Margin credits: no."* Asked about a
   feature on Richard Burr, and NOPI and *Plenty More* printed without their
   author: *"Those all sound like real credits, so please add them."*
+- **2026-12-31 — olive: the citation names the recipe's author wherever the
+  page does.** Helen: *"Great, include authors where the page has them
+  please."* The entry is in `_data/food/sources.yml`.
 - **2026-10-30 — header and method times that disagree: `cook_time` takes the
   header's and a `QQ` note names the mismatch.** Helen chose *"Header, and
   flag it"*.
@@ -537,6 +540,12 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   *"Golden for everything unspecified, other than meringue or light icing
   etc."* The line says what the source printed (`note: "the source gave
   \"caster sugar\""`), as milk, eggs and butter do (below).
+- **2026-12-31 — a product flavoured with vanilla is not vanilla, so it needs
+  no form.** `vanilla ice cream`, `vanilla custard` and `vanilla protein
+  powder` pass as they stand. Helen: *"Sounds like that check needs to
+  evolve?"* `_COMPOUND_EXCLUDE` in `tests/test_style.py`.
+- **2026-12-31 — `brown mustard seeds` is a house mustard.** Helen: *"Yes,
+  add."* `_QUALIFIED_MUSTARD` in `tests/test_style.py`.
 - **2026-11-21, #1517 — `vanilla bean paste` is a house vanilla, and 1 tsp of
   it = 1 tsp vanilla extract = 1 pod, every way round, as a hint.** Helen:
   *"Add vanilla bean paste (plus a conversion to and from pods -- 1 tsp = 1
@@ -1154,10 +1163,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `test_milk_specifies_type` is a checklist of what is still to confirm. "(any
   kind)" is recognised only as a trailing parenthetical on the ingredient
   line, and it then excuses a bare `milk` in `main_ingredients`.
-- **Undated, #139 — dark-family chocolate carries its cacao percentage on the
-  ingredient list and never in `main_ingredients`.** Helen's ruling; no words
-  of hers were recorded. Dark is 70%, very dark 90%, unsweetened 100%, so the
-  cook knows what to buy; `main_ingredients` names the type only, because it
+- **2026-12-31, #139 — dark-family chocolate carries its cacao percentage on
+  the ingredient list and never in `main_ingredients`.** Dark is 70% or 85%,
+  as the source has it (Helen: *"Allow 85."*), very dark 90%, unsweetened
+  100%, so the cook knows what to buy; `main_ingredients` names the type only, because it
   is the index's pill. Milk and white chocolate never take a percentage. Chips
   and shavings need a type word and no percentage. `_CHOCOLATE_PERCENT` and
   the three chocolate tests in `tests/test_style.py`.
@@ -1168,6 +1177,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   say so."* Food only: a cocktail's `lemon juice` is a closed generic already
   shelved as freshly squeezed. Her grant covered the four published lines.
   `citrus_juice_house` in `tests/test_style.py`; the tidy pass applies it.
+- **2026-12-31 — a citrus juice the source measures is written in ml and
+  nothing else: no count of fruit, no note on how many to buy.** Helen: *"If a
+  lime juice line says ml then that's all I want."* A measured zest is a line
+  of its own.
 - **2026-11-21 — one name for one product: flaked sea salt, extra-virgin
   olive oil, natural yoghurt, whole milk, and the rest.** An audit of every
   ingredient name (`scripts/audit_ingredient_names.py`) found 56 groups
