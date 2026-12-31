@@ -2058,11 +2058,21 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   words: *"Copy the data for these lists"* with a copy icon, *"Import this
   data to these lists without deleting anything"* and *"Replace these lists
   with this data"*. What each does is unchanged.
-- **2026-12-31, #1674 — a share mark sits to the right of the open list's
-  name.** Helen: *"add a standard share icon to the right of the shortlist
-  name ... Can we provide a single URL?"* A session's answer: it copies one
-  link that carries the list's name, recipes, ticks and counts, read by the
-  reader the older links already had, and kept only on "keep these".
+- **2026-12-31, #1674 — a share mark, three joined dots, sits to the right
+  of the open list's name.** Helen: *"add a standard share icon to the right
+  of the shortlist name ... Can we provide a single URL?"* A session's
+  answer: it copies one link that carries the list's name, recipes, ticks
+  and counts, read by the reader the older links already had, and kept only
+  on "keep these". The dots are her pick over a box with a rising arrow.
+- **2026-12-31, #1673 — the open list's name is pressed to rename it,
+  "delete this list" sits under its rows, and the rail has LIST and MENU
+  headings over rows parted by space.** Helen, choosing from three
+  candidates of each: *"My picks: C, B but with "LIST" to title the list
+  column to the left of MENU above the checkbox column, then B."* Of what
+  was there: the line of four links wanted *"something different"*, and the
+  list of lists *"feels cramped or fussy"*. "move recipes" and "show costs"
+  sit at the right of the count line; the word "menu" is no longer under
+  every box.
 - **2026-12-31, #1673 — the line under the open list reads "8 recipes, 1
   staged for cooking (8 not on this site)", and an empty list says "Nothing
   on [list name] yet. browse recipes ->".** Both strings are Helen's. A

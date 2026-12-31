@@ -2039,16 +2039,20 @@ every change, and focus returns to the control that had it (`data-fk`). The
 words are `HTF.listsView`'s (`shortlists-view.js`), the sums
 `HTF.listsShop`'s (`shortlists-shop.js`).
 
-- **Lists**: made, renamed, deleted after a confirmation in the page, and
-  reordered by dragging the handle or with the arrow keys on it
-  (`drag-reorder.js`). Each has a "menu" tick. A typed name already in use
+- **Lists**: the rail has two columns, headed "list" and "menu": each
+  list's name with its count, and its "menu" tick. Space parts the rows, not
+  rules. A list is made in the box under them and reordered by dragging the
+  handle or with the arrow keys on it (`drag-reorder.js`). The open list is
+  renamed by pressing its name, and deleted, after a confirmation in the
+  page, by "delete this list" under its rows. A typed name already in use
   is refused with a message, for a new list and a rename alike; a list that
   arrives in a batch (bring in, "keep these", the first load) takes "(2)".
 - **Under the open list's name** is one line: its recipes, how many are
   staged for cooking and, in brackets, how many this site lacks ("8 recipes,
   1 staged for cooking (3 not on this site)"). A recipe counts unless it is
-  crossed out. An empty list says "Nothing on ‹name› yet." and links to the
-  index.
+  crossed out. "move recipes" and, on a local build, "show costs" sit at the
+  right of that line. An empty list says "Nothing on ‹name› yet." and links
+  to the index.
 - **A row** has a handle, a "cook" tick and ✕. Ticked, its name wears a
   highlighter and it shows a stepper, the recipe scaler's, counting portions
   or batches. Unticked, it says "adds n new things" or "adds nothing new",

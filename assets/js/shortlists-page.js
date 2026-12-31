@@ -164,10 +164,13 @@
   }
 
   // The page's one title, in the recipe page's lettering. While a name is
-  // being typed over it stays for a screen reader only.
-  function titleHtml(text, more, unseen) {
+  // being typed over it stays for a screen reader only. `rename` makes the
+  // name the button that starts the typing.
+  function titleHtml(text, more, unseen, rename) {
+    var name = '<span class="recipe-title-text" data-last-line-rule="skip" data-title>' + esc(text) + '</span>';
     return '<div class="recipe-title shortlists-title' + (unseen ? ' visually-hidden' : '') + '"><h1 class="recipe-main-title"' +
-      (more || '') + '><span class="recipe-title-text" data-last-line-rule="skip" data-title>' + esc(text) + '</span></h1></div>';
+      (more || '') + '>' + (rename ? '<button type="button" class="shortlists-title-name" data-act="rename" data-fk="rename" ' +
+        'title="rename">' + name + '</button>' : name) + '</h1></div>';
   }
 
   function fact(text) {
@@ -191,10 +194,12 @@
         (open && open.name === name ? ' aria-current="true"' : '') + '>' +
         '<span class="shortlists-list-name">' + esc(name) + '</span>' +
         '<span class="shortlists-list-meta shortlists-fact">' + esc(V.railText(list, site.known)) + '</span></button>' +
-        tickBox('menu', { 'data-chg': 'on-menu', 'data-list': name, 'data-fk': 'menu|' + name }, list.on_menu,
+        tickBox('', { 'data-chg': 'on-menu', 'data-list': name, 'data-fk': 'menu|' + name }, list.on_menu,
           'put ' + name + ' on the menu') + '</li>';
     }).join('');
-    return '<ol class="shortlists-lists" data-sort="lists">' + rows + '</ol>' + newListForm('rail');
+    // The two columns' headings, said by each row's own labels.
+    return (rows ? '<p class="shortlists-rail-head shortlists-label" aria-hidden="true"><span>list</span><span>menu</span></p>' : '') +
+      '<ol class="shortlists-lists" data-sort="lists">' + rows + '</ol>' + newListForm('rail');
   }
 
   // --- the open list, in the middle ------------------------------------------
@@ -217,21 +222,28 @@
         '<form class="shortlists-new" data-form="rename"><label class="visually-hidden" for="shortlists-rename">list name</label>' +
         '<input type="text" id="shortlists-rename" class="shortlists-name-input" data-edit maxlength="' +
         lists.NAME_MAX + '" value="' + esc(list.name) + '" autocomplete="off"></form>'
-      : '<div class="shortlists-title-row">' + titleHtml(list.name) +
+      : '<div class="shortlists-title-row">' + titleHtml(list.name, '', false, true) +
         (sendable ? '<button type="button" class="shortlists-share" data-act="share" data-fk="share-list" aria-expanded="' + !!ui.share +
           '" aria-label="' + esc('copy a link to ' + list.name) + '">' + SHARE + '</button>' : '') + '</div>' +
         (sendable ? shareHtml(list) : '');
     var problem = ui.problem ? '<p class="shortlists-name-problem" role="status">' + esc(ui.problem) + '</p>' : '';
-    var confirm = ui.confirm
+    var moving = !!ui.move;
+    var costs = costsButton();
+    return '<div class="shortlists-head">' + name + problem +
+      '<div class="shortlists-count-row"><p class="shortlists-count shortlists-fact">' + esc(V.countText(list, site.known)) + '</p>' +
+      '<p class="shortlists-acts">' + act('move', {}, moving ? 'done moving' : 'move recipes', ' aria-pressed="' + moving + '"') +
+      (costs ? SEP + costs : '') + '</p></div>' + (moving ? moveBarHtml(list) : '') + '</div>';
+  }
+
+  // Under the list: clearing what is crossed out, and deleting the list,
+  // which asks first.
+  function footHtml(list) {
+    var outs = V.crossed(list).length;
+    return (ui.confirm
       ? '<div class="shortlists-confirm" role="alertdialog" aria-label="delete list"><span>' + esc(V.deleteQuestion(list)) +
         '</span><span class="shortlists-acts">' + act('delete-yes', {}, 'delete') + SEP + act('delete-no', {}, 'keep') + '</span></div>'
-      : '';
-    var moving = !!ui.move;
-    return '<div class="shortlists-head">' + name + problem +
-      '<p class="shortlists-acts shortlists-acts--spread">' + act('rename', {}, 'rename') + act('delete', {}, 'delete') +
-      act('move', {}, moving ? 'done moving' : 'move recipes', ' aria-pressed="' + moving + '"') + costsButton() + '</p>' +
-      confirm + '<p class="shortlists-count shortlists-fact">' + esc(V.countText(list, site.known)) + '</p>' +
-      (moving ? moveBarHtml(list) : '') + '</div>';
+      : '') + '<p class="shortlists-acts shortlists-foot">' + (outs ? act('clear-out', {}, esc(V.crossedText(outs))) : '') +
+      act('delete', {}, 'delete this list') + '</p>';
   }
 
   function moveBarHtml(list) {
@@ -306,10 +318,8 @@
     if (!list.recipes.length) {
       return '<p class="shortlists-empty">' + esc(V.emptyText(list)) + ' ' + browseLink() + '</p>';
     }
-    var outs = V.crossed(list).length;
     return '<ol class="shortlists-rows" data-sort="recipes">' +
-      list.recipes.map(function (r) { return rowHtml(list, r, have); }).join('') + '</ol>' +
-      (outs ? '<p class="shortlists-acts">' + act('clear-out', {}, esc(V.crossedText(outs))) + '</p>' : '');
+      list.recipes.map(function (r) { return rowHtml(list, r, have); }).join('') + '</ol>';
   }
 
   function listHtml(all) {
@@ -319,7 +329,7 @@
         '<p class="shortlists-empty">No shortlists yet. + SHORTLIST on any recipe starts one. ' + browseLink() + '</p>';
     }
     var have = site.flat(shop.build(site.entries(menuItems(all)))).map(function (row) { return row.key; });
-    return headHtml(list) + rowsHtml(list, have);
+    return headHtml(list) + rowsHtml(list, have) + footHtml(list);
   }
 
   // --- the menu card, on the right -------------------------------------------

@@ -306,7 +306,8 @@ argument and the rules each field is read by.
 - 2026-12-24 · §8.3 · #1603 · a recipe this site lacks is kept, greyed and named.
 - 2026-12-24 · §8.3 · #1603 · one key whose stored shape is the backup's; nothing clears storage and no cocktails key is touched.
 - 2026-12-31 · §8.3 · #1675 · open, the backup box holds the data for the lists, and its three buttons are sentences, one to a line.
-- 2026-12-31 · §8.3 · #1674 · a share mark sits to the right of the open list's name.
+- 2026-12-31 · §8.3 · #1674 · a share mark, three joined dots, sits to the right of the open list's name.
+- 2026-12-31 · §8.3 · #1673 · the open list's name is pressed to rename it, "delete this list" sits under its rows, and the rail has LIST and MENU headings over rows parted by space.
 - 2026-12-31 · §8.3 · #1673 · the line under the open list reads "8 recipes, 1 staged for cooking (8 not on this site)", and an empty list says "Nothing on [list name] yet. browse recipes ->".
 - 2026-12-25 · §8.3 · #1603 · a typed list name already in use is refused; a list that arrives in a batch takes "(2)".
 - 2026-12-25 · §8.3 · #1603 · the old single shortlist arrives ticked to cook, and an old link is shown, not saved.

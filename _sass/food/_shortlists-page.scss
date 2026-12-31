@@ -121,6 +121,27 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
   .recipe-main-title:focus { outline: none; }
 }
 
+// The open list's name is pressed to type over it: a button that wears all
+// of the title's lettering and none of its own.
+.shortlists-title-name {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-shadow: inherit;
+  text-align: inherit;
+  color: inherit;
+  cursor: text;
+
+  &:focus-visible {
+    outline: 2px solid $color-recipe-link;
+    outline-offset: $space-xxs;
+  }
+}
+
 // The open list's name with, at its right, the button that sends the list.
 .shortlists-title-row {
   display: flex;
@@ -188,8 +209,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 }
 
 // --- the small actions -------------------------------------------------------
-// A row of `.quiet-action`, a dot apart as print and pdf are. The row under
-// the title has no dots: it is spread across its column instead.
+// A row of `.quiet-action`, a dot apart as print and pdf are.
 .shortlists-acts {
   display: flex;
   flex-wrap: wrap;
@@ -198,9 +218,12 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
   margin: 0;
 }
 
-.shortlists-acts--spread {
+// Under the open list: what clears it at the left, deleting it at the right.
+.shortlists-foot {
   justify-content: space-between;
-  column-gap: $space-lg;
+  margin-top: $space-md;
+
+  [data-act="delete"] { margin-left: auto; }
 }
 
 // A link inside a sentence, with the arrow of somewhere to go.
@@ -265,19 +288,33 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 }
 
 // --- the lists, on the left --------------------------------------------------
+// Two columns under their headings: a list's name, in from its grip, and its
+// "menu" box. Space parts the rows, not rules.
+$shortlists-grip-width: 24px;
+
+.shortlists-rail-head {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 $space-xxs;
+  padding: 0 $space-xs 0 calc(#{$shortlists-grip-width} + #{$space-xs});
+}
 
 .shortlists-lists {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid $color-border;
 
   > li {
     display: flex;
     align-items: center;
     gap: $space-xs;
-    border-bottom: 1px solid $color-border;
+    padding: $space-xs 0;
     background: $color-bg;
+  }
+
+  .shortlists-tick {
+    justify-content: center;
+    padding-top: 0;
   }
 
   > li.is-open { box-shadow: inset 3px 0 0 $color-dazzling-dragonfruit; }
@@ -302,7 +339,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
   display: flex;
   flex-direction: column;
   gap: $space-xxs;
-  padding: $space-sm 0;
+  padding: $space-xs 0;
   border: 0;
   background: none;
   text-align: left;
@@ -335,6 +372,17 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 }
 
 // --- the open list -----------------------------------------------------------
+
+// The open list's count with, at its right, what is done to its recipes.
+.shortlists-count-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 $space-lg;
+
+  .shortlists-count { margin: 0; }
+}
 
 .shortlists-count { margin: $space-xs 0 0; }
 
