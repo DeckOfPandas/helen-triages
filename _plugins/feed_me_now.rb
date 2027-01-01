@@ -52,22 +52,19 @@ module FeedMeNow
     times = [minutes(data["prep_time"]), minutes(data["cook_time"])]
     times.none?(&:nil?) && times.sum <= LIMIT
   end
+end
 
-  if defined?(Jekyll)
-    class Generator < Jekyll::Generator
-      safe true
-      priority :high
+# Low priority, so the tag arrives after related_lists.rb has made its picks
+# in the same hook: the button never changes what a recipe recommends.
+if defined?(Jekyll)
+  Jekyll::Hooks.register :site, :pre_render, priority: :low do |site|
+    buttons = site.data.dig("food", "taxonomy", "tags", "practicalities")
+    next unless buttons
 
-      def generate(site)
-        buttons = site.data.dig("food", "taxonomy", "tags", "practicalities")
-        return unless buttons
-
-        buttons.replace((buttons | [TAG]).sort)
-        docs = %w[food_recipes food_drafts].flat_map { |key| site.collections[key]&.docs.to_a }
-        quick = docs.select { |doc| FeedMeNow.quick?(doc.data, doc.basename_without_ext) }
-        quick.each { |doc| doc.data["tags"] |= [TAG] }
-        Jekyll.logger.info "Feed me now:", "#{quick.size} mains"
-      end
-    end
+    buttons.replace((buttons | [FeedMeNow::TAG]).sort)
+    docs = %w[food_recipes food_drafts].flat_map { |key| site.collections[key]&.docs.to_a }
+    quick = docs.select { |doc| FeedMeNow.quick?(doc.data, doc.basename_without_ext) }
+    quick.each { |doc| doc.data["tags"] |= [FeedMeNow::TAG] }
+    Jekyll.logger.info "Feed me now:", "#{quick.size} mains"
   end
 end
