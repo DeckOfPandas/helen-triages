@@ -200,6 +200,7 @@ argument and the rules each field is read by.
 - 2026-08-09 · §7 · something unusual is retired — Culturally relative, not a real craving, and barely used.
 - 2026-10-30 · §7 · cocoa powder alone earns chocolate where the dish tastes of chocolate.
 - 2026-10-21 · §7 · legumes and mushrooms are star ingredients, and greens means leaves and brassicas.
+- 2027-01-01 · §7 · the star list stays short: no new star for the vegetables that have none.
 - 2026-10-29 · §7 · beans eaten whole in the pod are greens, and the legumes filter finds them too; potatoes are root veg.
 - 2026-11-19 · §7 · goose is poultry — Helen: "Goose is poultry, I was wrong earlier.
 - 2026-10-21 · §7 · knife and fork and herbivore-ish are moods.

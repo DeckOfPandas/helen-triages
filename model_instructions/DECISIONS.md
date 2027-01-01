@@ -1288,6 +1288,12 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   three mushroom dishes and the leek dishes had nowhere to go; `greens` held
   tomatoes, peppers, courgettes and beans. Helen: *"Yes"* to each. Tomatoes,
   courgettes, peppers and alliums stay blank: scattered, and rarely the point.
+- **2027-01-01 — the star list stays short: no new star for the vegetables
+  that have none.** Offered one star for asparagus, courgettes, leeks and the
+  like, Helen: *"No, leave this with me, I want to be conservative with stars
+  and would actually prefer to reduce the number not add to it. Otherwise the
+  filter becomes pointless next to the searches."* Do not propose another;
+  cutting the list is hers to start.
 - **2026-10-29 — beans eaten whole in the pod are `greens`, and the `legumes`
   filter finds them too; potatoes are `root veg`.** Helen: *"beans are
   legumes, right, but while I know that I might still expect them to appear
@@ -1327,7 +1333,8 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   please."*). What the data can see is what the title already says (`salad`,
   `bakes`, a few stars); most tags scored at or below chance. So
   `scripts/check_food_tags.py` reads `tag_hints` and lists recipes whose tag
-  disagrees with the title; it writes nothing, fails nothing and is not in
+  or star disagrees with the title, or whose star disagrees with the main
+  ingredients (Helen, 2027-01-01: *"Yes please"*); it writes nothing, fails nothing and is not in
   `verify.py`. Helen: *"Great idea, yes, please build the checker first."*
 - **2026-10-10 — food tags are proposed by a session reading the draft
   against each tag's written meaning, for Helen's yes or no.** She had skipped
