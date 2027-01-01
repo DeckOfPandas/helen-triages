@@ -5,9 +5,10 @@
 // A menu's link is the menu page's address with `?menu=<its name>`,
 // `&names=1` or `0` for whether list names show, and one `&course=<list
 // name>:slug,slug` per group, in order. It carries no portions: it is a
-// menu, not a shopping list. A shortlist link is `?shortlist=slug,slug`,
-// with the `&portions=`, `&cook=`, `&made=` and `&list=` the named lists of
-// December 2026 added; `?shortlist=1` names no recipes.
+// menu, not a shopping list. A list's link is the shortlists page's address
+// with `?shortlist=slug,slug`, `&list=<its name>`, `&cook=1,0` for what is
+// ticked and, where anything is counted, `&portions=` with `&made=`. An
+// older link may carry `shortlist` alone; `?shortlist=1` names no recipes.
 
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) {
@@ -80,9 +81,22 @@
     return courses.length ? { name: name, show_list_names: names, courses: courses } : null;
   }
 
-  /* A shortlist link as { name, items: [{ slug, portions, cooking }] }, or
-     null when it carries no `shortlist`. `portions` is null where the link
-     gives none, and an item the link marks has `made`. */
+  // `base` is the shortlists page's address. A crossed-out recipe stays
+  // behind; a count goes as it is stored, marked `made`.
+  function listLink(base, list) {
+    var recipes = list.recipes.filter(function (r) { return r.crossed_out !== true; });
+    var counted = recipes.some(function (r) { return r.portions > 0; });
+    return base + '?shortlist=' + recipes.map(function (r) { return r.slug; }).join(',') +
+      '&list=' + encodeURIComponent(clean(list.name)) +
+      '&cook=' + recipes.map(function (r) { return r.cook === true ? 1 : 0; }).join(',') +
+      (counted ? '&portions=' + recipes.map(function (r) { return r.portions > 0 ? r.portions : ''; }).join(',') +
+        '&made=' + recipes.map(function (r) { return r.portions > 0 ? 1 : 0; }).join(',') : '');
+  }
+
+  /* A shortlist link as { name, ticks, items: [{ slug, portions, cooking }] },
+     or null when it carries no `shortlist`. `ticks` is whether the link says
+     what is ticked to cook. `portions` is null where the link gives none,
+     and an item the link marks has `made`. */
   function read(query) {
     var p = params(query);
     if (!Object.prototype.hasOwnProperty.call(p, 'shortlist')) return null;
@@ -101,8 +115,9 @@
         items.push(item);
       });
     }
-    return { name: clean(p.list), items: items };
+    var ticks = Object.prototype.hasOwnProperty.call(p, 'cook') || Object.prototype.hasOwnProperty.call(p, 'cooking');
+    return { name: clean(p.list), ticks: ticks, items: items };
   }
 
-  return { menuLink: menuLink, readMenu: readMenu, read: read };
+  return { menuLink: menuLink, readMenu: readMenu, listLink: listLink, read: read };
 });

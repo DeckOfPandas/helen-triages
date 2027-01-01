@@ -31,17 +31,32 @@ test('what is cooked is ticked, not crossed out, and on this site', () => {
     'a recipe the site lacks is left off the menu and the shopping list');
 });
 
-test('the line under a list on the left counts recipes, or how many are ticked', () => {
-  assert.strictEqual(V.railText(MAINS, known), '1 of 2 ticked to cook');
+test('a list counts as its recipes all it holds that is not crossed out, on this site or not', () => {
+  assert.deepStrictEqual(V.kept(MAINS).map((x) => x.slug), ['wellington', 'duck']);
+  assert.deepStrictEqual(V.kept(STARTERS).map((x) => x.slug), ['soup', 'draft-terrine', 'cakes']);
+});
+
+test('the line under a list on the left counts recipes, and how many are staged', () => {
+  assert.strictEqual(V.railText(MAINS, known), '2 recipes, 1 staged');
+  assert.strictEqual(V.railText(STARTERS, known), '3 recipes, 1 staged', 'a recipe the site lacks is still on the list');
   assert.strictEqual(V.railText(list('x', [r('a'), r('b'), r('c')]), known), '3 recipes');
   assert.strictEqual(V.railText(list('x', [r('a')]), known), '1 recipe');
   assert.strictEqual(V.railText(EMPTY, known), '0 recipes');
 });
 
-test('the line under the open list counts under the list\'s name what the site lacks', () => {
-  assert.strictEqual(V.countText(STARTERS, known), '2 recipes · 1 ticked to cook · 1 not on this site');
-  assert.strictEqual(V.countText(MAINS, known), '2 recipes · 1 ticked to cook');
-  assert.strictEqual(V.countText(IDEAS, known), '2 recipes · 1 ticked to cook · this list is not on the menu');
+test('the line under the open list counts its recipes, what is staged, and in brackets what the site lacks', () => {
+  assert.strictEqual(V.countText(STARTERS, known), '3 recipes, 1 staged for cooking (1 not on this site)');
+  assert.strictEqual(V.countText(MAINS, known), '2 recipes, 1 staged for cooking');
+  assert.strictEqual(V.countText(IDEAS, known), '2 recipes, 1 staged for cooking · this list is not on the menu');
+  assert.strictEqual(V.countText(list('x', [r('draft-a', { crossed_out: true }), r('b')]), known), '1 recipe, 0 staged for cooking',
+    'a crossed-out recipe should count nowhere, on this site or not');
+});
+
+test('a row off the menu says why, and an empty list says so by name', () => {
+  assert.strictEqual(V.offText(r('draft-a'), false), 'not on this site');
+  assert.strictEqual(V.offText(r('a', { crossed_out: true }), true), 'crossed out');
+  assert.strictEqual(V.offText(r('draft-a', { crossed_out: true }), false), 'crossed out · not on this site');
+  assert.strictEqual(V.emptyText(EMPTY), 'Nothing on puddings yet.');
 });
 
 test('the menu is what is ticked to cook on the lists ticked "menu", grouped by list in list order', () => {
@@ -53,7 +68,7 @@ test('the menu is what is ticked to cook on the lists ticked "menu", grouped by 
 
 test('an empty menu says why', () => {
   assert.strictEqual(V.menuEmptyText([IDEAS], known), 'No list is on the menu. Tick “menu” beside a list.');
-  assert.strictEqual(V.menuEmptyText([EMPTY, list('x', [r('a')])], known), 'Nothing ticked to cook yet.');
+  assert.strictEqual(V.menuEmptyText([EMPTY, list('x', [r('a')])], known), 'Nothing staged for cooking yet.');
   assert.strictEqual(V.menuEmptyText([MAINS], known), '', 'a menu with a dish on it needs no note');
 });
 
@@ -102,8 +117,8 @@ test('the move bar says what to do, then how many are going', () => {
 });
 
 test('the shopping view counts what it shops for', () => {
-  assert.strictEqual(V.shopCountText(5, 3), '5 recipes ticked to cook, from 3 lists on the menu');
-  assert.strictEqual(V.shopCountText(1, 1), '1 recipe ticked to cook, from 1 list on the menu');
+  assert.strictEqual(V.shopCountText(5, 3), '5 recipes staged for cooking, from 3 lists on the menu');
+  assert.strictEqual(V.shopCountText(1, 1), '1 recipe staged for cooking, from 1 list on the menu');
 });
 
 test('a recipe the site lacks is named by its stored title, or failing that its slug in words', () => {

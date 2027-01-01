@@ -9,7 +9,7 @@ permalink: /food/shortlists/
    every recipe is made of: assets/js/shortlists-page.js draws the lists on
    the left, the open list in the middle and the menu card on the right, and
    the page ships `hidden` behind a no-JavaScript line. The backup box is
-   markup, so what is typed in it outlives a redraw. {% endcomment %}
+   markup, so what is pasted in it outlives a redraw. {% endcomment %}
 {% include food/published-recipes.html %}
 
 <article class="shortlists-page shortlists-page--desk">
@@ -29,20 +29,19 @@ permalink: /food/shortlists/
     </div>
 
     <p class="visually-hidden" id="shortlists-move-help">Up and down arrow keys move it.</p>
+    <template data-icon="share">{% include icons/share.svg class="shortlists-share-mark" %}</template>
 
     <details class="shortlist-export shortlists-backup" data-shortlists-backup>
       <summary>back up or bring in</summary>
-      <p class="shortlist-export-hint">Shortlists live in this browser only. A backup is text: keep it somewhere safe, or paste it into another browser to carry the lists across.</p>
-      <label class="visually-hidden" for="shortlists-backup-box">backup text</label>
+      <p class="shortlist-export-hint">Shortlists live in this browser only. The box holds these lists as data: keep a copy somewhere safe, or paste it into the box in another browser to carry the lists across.</p>
+      <label class="visually-hidden" for="shortlists-backup-box">the data for these lists</label>
       <textarea id="shortlists-backup-box" class="shortlist-share-link shortlists-backup-box" rows="10" spellcheck="false"
-                placeholder="press “copy backup”, or paste a backup here" data-backup-box></textarea>
-      <p class="shortlists-acts">
-        <button type="button" class="quiet-action quiet-action--pink" data-backup-copy>copy backup</button>
-        <span class="page-print-sep" aria-hidden="true">&middot;</span>
-        <button type="button" class="quiet-action quiet-action--pink" data-backup-add>add to what’s here</button>
-        <span class="page-print-sep" aria-hidden="true">&middot;</span>
-        <button type="button" class="quiet-action quiet-action--pink" data-backup-replace>replace what’s here</button>
-      </p>
+                placeholder="paste the data for some lists here" data-backup-box></textarea>
+      <ul class="shortlists-backup-acts">
+        <li><button type="button" class="quiet-action quiet-action--pink" data-backup-copy>{% include icons/copy.svg class="shortlists-icon" %}Copy the data for these lists</button></li>
+        <li><button type="button" class="quiet-action quiet-action--pink" data-backup-add>Import this data to these lists without deleting anything</button></li>
+        <li><button type="button" class="quiet-action quiet-action--pink" data-backup-replace>Replace these lists with this data</button></li>
+      </ul>
       <div class="shortlists-confirm" role="alertdialog" aria-label="replace lists" data-backup-confirm hidden>
         <span data-backup-question></span>
         <span class="shortlists-acts">

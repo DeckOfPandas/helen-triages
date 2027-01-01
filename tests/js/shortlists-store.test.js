@@ -274,7 +274,7 @@ test('a backup survives a round trip, a recipe the site lacks included', () => {
     'everything should come back as it went out: the store never knows which recipes a site has, so it cannot drop one');
 });
 
-test('"add to what\'s here" puts incoming lists at the end, numbers a clashing name and keeps the menu here', () => {
+test('importing puts incoming lists at the end, numbers a clashing name and keeps the menu here', () => {
   const { core } = boot();
   let here = seeded(core, ['starters', 'mains'], ['a']);
   here = core.setMenuName(here, 'mine');
@@ -288,7 +288,7 @@ test('"add to what\'s here" puts incoming lists at the end, numbers a clashing n
   same(slugsOf(out.state, 'mains'), ['a'], 'and never merge into the list of the same name');
 });
 
-test('"replace what\'s here" leaves only the backup, and takes the menu name and switch from it', () => {
+test('replacing leaves only the backup, and takes the menu name and switch from it', () => {
   const { core } = boot();
   const here = core.setMenuName(seeded(core, ['starters', 'mains'], ['a']), 'mine');
   let incoming = seeded(core, ['puddings'], ['b']);

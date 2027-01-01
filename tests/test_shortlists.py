@@ -109,6 +109,65 @@ def test_the_shortlists_page_exists_and_says_what_it_needs_without_javascript():
         "sees the no-JavaScript line and nothing half-built")
 
 
+def test_the_backup_box_holds_the_lists_and_its_buttons_say_what_they_do():
+    """#1675: the three buttons' words are Helen's, one to a line."""
+    text = PAGE.read_text(encoding="utf-8")
+    words = {"data-backup-copy": "Copy the data for these lists",
+             "data-backup-add": "Import this data to these lists without deleting anything",
+             "data-backup-replace": "Replace these lists with this data"}
+    for hook, said in words.items():
+        button = re.search(r"<li><button[^>]*\b%s>(.*?)</button></li>" % hook, text, re.S)
+        assert button, f"food/shortlists.html must hold the {hook} button in a list item of its own: one to a line"
+        assert re.sub(r"\{%.*?%\}", "", button.group(1)).strip() == said, (
+            f"the {hook} button must read {said!r}; it reads {button.group(1).strip()!r}")
+    assert "icons/copy.svg" in re.search(r"<button[^>]*data-backup-copy>(.*?)</button>", text, re.S).group(1), (
+        "the copy button wears the copy icon (_includes/icons/copy.svg)")
+    js = PAGE_JS.read_text(encoding="utf-8")
+    assert "backup.addEventListener('toggle', showData)" in js, (
+        "opening the section must put the lists' data in the box (showData on the details' toggle)")
+    shows = re.search(r"function showData\(\) \{(.*?)\n  \}", js, re.S)
+    assert shows and "box.value !== shown" in shows.group(1), (
+        "showData must leave the box alone once something else is pasted over what the page put there")
+
+
+def test_the_open_list_goes_as_one_link_from_beside_its_name():
+    """#1674. The link's shape is tests/js/shortlists-share.test.js's."""
+    js = PAGE_JS.read_text(encoding="utf-8")
+    head = re.search(r"function headHtml\(list\) \{(.*?)\n  \}", js, re.S)
+    assert head and 'class="shortlists-share" data-act="share"' in head.group(1) and "aria-label" in head.group(1), (
+        "the open list's head must draw the share button beside its name, named for a screen reader")
+    assert js.count("HTF.listsShare.listLink(pageUrl, list)") == 2, (
+        "the link copied and the link shown in the box are both listLink() of the open list")
+    assert 'template data-icon="share"' in PAGE.read_text(encoding="utf-8"), (
+        "food/shortlists.html must carry the share icon in a <template> for the script to draw")
+
+
+def test_the_open_lists_name_renames_it_and_deleting_sits_under_its_rows():
+    """#1673, Helen's pick of the candidates. DECISIONS §8.3."""
+    js = PAGE_JS.read_text(encoding="utf-8")
+    title = re.search(r"function titleHtml\(.*?\n  \}", js, re.S).group(0)
+    assert 'class="shortlists-title-name" data-act="rename"' in title, (
+        "the open list's name is the button that renames it (titleHtml's `rename`)")
+    head = re.search(r"function headHtml\(list\) \{(.*?)\n  \}", js, re.S).group(1)
+    assert "act('rename'" not in head and "act('delete'" not in head, (
+        "the head holds no rename or delete link: the name renames, and deleting is under the rows")
+    assert "shortlists-count-row" in head and head.index("V.countText") < head.index("act('move'"), (
+        "\"move recipes\" sits at the right of the count line, in one row with it")
+    foot = re.search(r"function footHtml\(list\) \{(.*?)\n  \}", js, re.S)
+    assert foot and "act('delete', {}, 'delete this list')" in foot.group(1) and "V.deleteQuestion" in foot.group(1), (
+        "\"delete this list\" and the question it asks sit under the open list's rows (footHtml)")
+
+
+def test_the_lists_on_the_left_have_two_headings_and_boxes_with_no_word():
+    """#1673: LIST over the names, MENU over the boxes."""
+    js = PAGE_JS.read_text(encoding="utf-8")
+    rail = re.search(r"function railHtml\(\) \{(.*?)\n  \}", js, re.S).group(1)
+    assert "<span>list</span><span>menu</span>" in rail, (
+        "the rail is headed \"list\" over the names and \"menu\" over the boxes")
+    assert "tickBox(''," in rail and "'put ' + name + ' on the menu'" in rail, (
+        "a list's menu box has no word under it, the heading says it once, and it keeps its spoken label")
+
+
 def test_the_lists_the_open_list_the_menu_and_its_shopping_are_one_page():
     assert not (ROOT / "food/shortlists-shopping.html").exists(), (
         "the shopping list is a view of the shortlists page, opened from the menu "
@@ -352,7 +411,7 @@ def test_nothing_on_the_shortlists_page_is_underlined(path):
 
 def test_every_button_the_page_draws_is_a_known_control():
     known = {"quiet-action", "recipe-scale-step", "btn-tag", "reorder-grip", "shortlists-cross",
-             "shortlists-list-link", "shortlists-menu-name", "shortlists-group-name", "shopping-list-untick"}
+             "shortlists-share", "shortlists-title-name", "shortlists-list-link", "shortlists-menu-name", "shortlists-group-name", "shopping-list-untick"}
     sources = {p.name: p.read_text(encoding="utf-8") for p in (PAGE_JS, PAGE, MENU, PICKER)}
     found, offenders = 0, []
     for name, text in sources.items():

@@ -2039,20 +2039,29 @@ every change, and focus returns to the control that had it (`data-fk`). The
 words are `HTF.listsView`'s (`shortlists-view.js`), the sums
 `HTF.listsShop`'s (`shortlists-shop.js`).
 
-- **Lists**: made, renamed, deleted after a confirmation in the page, and
-  reordered by dragging the handle or with the arrow keys on it
-  (`drag-reorder.js`). Each has a "menu" tick. A typed name already in use
+- **Lists**: the rail has two columns, headed "list" and "menu": each
+  list's name with its count, and its "menu" tick. Space parts the rows, not
+  rules. A list is made in the box under them and reordered by dragging the
+  handle or with the arrow keys on it (`drag-reorder.js`). The open list is
+  renamed by pressing its name, and deleted, after a confirmation in the
+  page, by "delete this list" under its rows. A typed name already in use
   is refused with a message, for a new list and a rename alike; a list that
   arrives in a batch (bring in, "keep these", the first load) takes "(2)".
+- **Under the open list's name** is one line: its recipes, how many are
+  staged for cooking and, in brackets, how many this site lacks ("8 recipes,
+  1 staged for cooking (3 not on this site)"). A recipe counts unless it is
+  crossed out. "move recipes" and, on a local build, "show costs" sit at the
+  right of that line. An empty list says "Nothing on ‹name› yet." and links
+  to the index.
 - **A row** has a handle, a "cook" tick and ✕. Ticked, its name wears a
   highlighter and it shows a stepper, the recipe scaler's, counting portions
   or batches. Unticked, it says "adds n new things" or "adds nothing new",
   counted against the menu's shopping list. A tick changes the row in place:
   nothing moves. Under the name is the index row's line of main ingredients;
   the shopping view leaves it out.
-- **✕ crosses a recipe out in place**, with "put back" and "remove". A
-  crossed-out recipe is off the menu. "remove n crossed out" sits under the
-  list.
+- **✕ crosses a recipe out in place**, on every row, with "put back" and
+  "remove". A crossed-out recipe is off the menu. "remove n crossed out"
+  sits under the list.
 - **"move recipes"** turns the cook boxes into move boxes: tick some, then
   pick a list or name a new one, and the mode stays on. One recipe can also
   be dragged by its handle onto a list on the left. A move carries the tick,
@@ -2060,7 +2069,8 @@ words are `HTF.listsView`'s (`shortlists-view.js`), the sums
   recipe, the target's copy stays.
 - **A recipe this site lacks** is kept, greyed and marked "not on this
   site". It is off the menu and the shopping list, is counted under the
-  list's name, and survives a backup and a bring-in.
+  list's name, is crossed out and removed like any other, and survives a
+  backup and a bring-in.
 - Drafts can be listed on a local build.
 
 There are no list colours. **No string builds a possessive from a list
@@ -2117,24 +2127,30 @@ The card has no total. The shopping list keeps its own.
 reads no storage and saves nothing; a dish this site lacks is named from its
 slug and links nowhere.
 
-**A link from before this page**, `?shortlist=slug,slug` with or without the
-`&portions=`, `&cook=`, `&made=` and `&list=` an earlier version wrote, opens on the
-shortlists page as "a shared shortlist (n)" and is kept only on "keep
-these". `food/?shortlist=…` forwards there, and `?shortlist=1` opens the
-lists.
+**A list as a link.** The share mark beside the open list's name copies one
+link and shows it in a box to select: the shortlists page's address with
+`?shortlist=slug,slug`, `&list=<name>`, `&cook=1,0` and, where anything is
+counted, `&portions=` with `&made=` (`HTF.listsShare.listLink`). Crossed-out
+recipes stay behind, and an empty list has no mark. Opened, the link shows
+the list under its name, with what is ticked and the shopping for it, and is
+kept only on "keep these". A link with no `&cook=` is from when there was one
+list: it opens as "a shared shortlist (n)" with everything ticked.
+`food/?shortlist=…` forwards there, and `?shortlist=1` opens the lists.
 
-**"back up or bring in"**, at the foot of the page, is one text box.
-- "copy backup" fills it with the store as it is.
-- "add to what's here" puts the incoming lists at the end; a name already in
-  use becomes "name (2)".
-- "replace what's here" asks first, with the count it removes, and takes the
-  menu's name and its toggle from the backup.
+**"back up or bring in"**, at the foot of the page, is one text box. Open,
+it holds the lists as they are, and follows them until something else is
+pasted over it. Its three buttons are sentences, one to a line:
+- "Copy the data for these lists" copies what the box would hold.
+- "Import this data to these lists without deleting anything" puts the
+  incoming lists at the end; a name already in use becomes "name (2)".
+- "Replace these lists with this data" asks first, with the count it
+  removes, and takes the menu's name and its toggle from the data.
 - Text that is not a backup changes nothing, and the page says what is
   wrong with it.
 
 **On paper** the open list, the menu card and the shopping list print; the
-lists on the left, the handles, ✕, the small actions and the backup box do
-not. A cooked row prints its count without its steps.
+lists on the left, the handles, ✕, the share mark, the small actions and the
+backup box do not. A cooked row prints its count without its steps.
 
 Tests: `tests/js/shortlists-store.test.js`, `shortlists-view.test.js`,
 `shortlists-share.test.js`, `food-shopping-rows.test.js` and
