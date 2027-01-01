@@ -930,7 +930,10 @@ selector never renders (§12's equal-specificity trap).
 ### 4.3 The magic bag — dishes with no recipe
 
 `_food_magic_bag/` holds dishes Helen cooks from memory and will never write
-up. The directory does not exist until the first dish is written.
+up, and basics such as a roux. **Her notes go in the body, as she wrote
+them**, amounts and method included, with only the typography house style asks
+for. The front matter is what makes them findable, and the page prints its
+`ingredients` only where the body is empty.
 
 ```yaml
 title: "Fridge-end fried rice"
@@ -938,7 +941,7 @@ tagline: "The thing that happens to yesterday's rice."   # key required, value m
 main_ingredients: ["rice", "eggs", "spring onions"]      # what makes it findable
 tags: ["fakeaway"]                                        # optional here
 ingredients:                                              # flat, incomplete
-  - "cold cooked rice"
+  - "cold cooked rice"                                    # what a shopping list needs
   - item: "dark soy sauce"
     note: "Light soy makes it taste thin."
 notes:                                                    # optional, {label, text}
@@ -957,8 +960,8 @@ nearly free. `meta:` is `awaiting_fix` then `proofread` — `rewritten` has no
 meaning without a source, and `proofread` is required because the gate reads
 it (§4.0). An ingredient is a bare string or `{item, note}`, never with an
 `amount`. The page carries no standing caveat about incompleteness.
-`test_no_recipe_only_keys` catches a dish being written up in place:
-promotion means moving it to `_food_drafts/` and taking the recipe schema.
+`test_no_recipe_only_keys` catches a dish being written up in place, in
+recipe keys; notes in the body are not that. Promotion means moving it to `_food_drafts/` and taking the recipe schema.
 
 **What `food/index.html` does for it**, most of which fails silently if
 undone:

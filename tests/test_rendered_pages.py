@@ -815,7 +815,33 @@ MAGIC_BAG_MARK_FILES = {
     for slug, (awaiting_fix, proofread) in
     {MAGIC_BAG_LIVE: ("false", "true"), **MAGIC_BAG_HELD_BACK}.items()}
 
+MAGIC_BAG_WITH_NOTES = "zzz-magic-bag-notes"
+MAGIC_BAG_NOTES = "Salt the zzz overnight."
+MAGIC_BAG_NOTES_FILES = {
+    f"_food_magic_bag/{MAGIC_BAG_WITH_NOTES}.md": MAGIC_BAG_MARK_FIXTURE.format(
+        t=MAGIC_BAG_WITH_NOTES, awaiting_fix="false", proofread="true")
+    + f"\n{MAGIC_BAG_NOTES}\n"}
+
 _in_the_fixture_build(MAGIC_BAG_MARK_FILES)
+_in_the_fixture_build(MAGIC_BAG_NOTES_FILES)
+
+
+def test_a_magic_bag_page_prints_its_notes_or_its_ingredients(fixture_site):
+    """Notes name the ingredients already, so a page with notes prints no
+    list, and a page without any still prints one (MANUAL §4.3). The index
+    row searches the list either way."""
+    def page(slug):
+        return (fixture_site / "food" / "magic-bag" / slug / "index.html").read_text(
+            encoding="utf-8")
+
+    heading = 'class="recipe-section-ingredients"'
+    assert heading in page(MAGIC_BAG_LIVE)
+    with_notes = page(MAGIC_BAG_WITH_NOTES)
+    assert MAGIC_BAG_NOTES in with_notes
+    assert heading not in with_notes
+    index = (fixture_site / "food" / "index.html").read_text(encoding="utf-8")
+    row = index[index.index(f'<li data-url="/food/magic-bag/{MAGIC_BAG_WITH_NOTES}/"'):]
+    assert 'data-all-ingredients="|salt|"' in row[:row.index(">")]
 
 
 @pytest.fixture(scope="module")

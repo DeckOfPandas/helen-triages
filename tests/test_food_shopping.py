@@ -46,18 +46,11 @@ def recipe_paths(dirs=ALL_DIRS):
         yield from sorted((ROOT / folder).glob("*.md"))
 
 
-def published_paths(folder):
-    """One published collection's files, never an empty pass.
-
-    The magic bag may legitimately hold nothing, and git keeps no empty
-    directory, so an empty magic bag skips; an empty `_food_recipes/` is a
-    broken glob and fails.
-    """
-    paths = list(recipe_paths([folder]))
+def published_paths():
+    """The published recipes' files, never an empty pass."""
+    paths = list(recipe_paths(["_food_recipes"]))
     if not paths:
-        if folder == "_food_magic_bag":
-            pytest.skip("_food_magic_bag/ has no entries yet; this runs on the first one.")
-        pytest.fail(f"{folder}/ yielded no recipe files, so this would check nothing.")
+        pytest.fail("_food_recipes/ yielded no recipe files, so this would check nothing.")
     return paths
 
 
@@ -115,15 +108,15 @@ def unscalable(paths, allow_qq=False) -> list[str]:
 
 # --- how many people ----------------------------------------------------------
 
-@pytest.mark.parametrize("folder", PUBLISHED_DIRS)
-def test_every_published_recipe_states_how_many_it_feeds(folder):
-    """Every recipe gives a scaler something to count (#815, #1286).
+def test_every_published_recipe_states_how_many_it_feeds():
+    """Every recipe gives a scaler something to count (#815, #1286). Not the
+    magic bag: tests/test_magic_bag.py refuses a yield there.
 
     `serves:` opens with a number, or `makes:` opens with a count of something
     named ("16 slices", "1 batch", "about 300 ml"). `makes:` is never read as
     people however numeric it looks: 950 ml is not 950 portions.
     """
-    missing = unscalable(published_paths(folder))
+    missing = unscalable(published_paths())
     assert not missing, (
         "these recipes give neither scaler a number. Open `serves:` with a "
         "number, or `makes:` with a count of a named thing (\"16 slices\", "

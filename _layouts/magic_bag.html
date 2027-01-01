@@ -3,7 +3,7 @@ layout: default
 ---
 
 {% comment %} The magic bag: a dish Helen makes without a recipe. Deliberately not
-   _layouts/recipe.html with bits switched off: no method, times, source,
+   _layouts/recipe.html with bits switched off: no method list, times, source,
    serves or print/PDF actions (scripts/generate_pdfs.py renders recipes only).
    It reuses the recipe page's classes so it sits in the same visual family.
    `.recipe--magic-bag` exists for one spacing consequence (the badges have no
@@ -32,13 +32,14 @@ layout: default
   </div>
 
   {% comment %} No standing caveat on the page that the list is incomplete, by Helen's
-     ruling: do not reinstate one so the pages "explain themselves". The promise
-     is in the schema: there is nowhere to put a method, and
-     tests/test_magic_bag.py rejects one. {% endcomment %}
+     ruling: do not reinstate one so the pages "explain themselves". {% endcomment %}
 
   {% comment %} `.size > 0` rather than a bare truthiness test: an empty array is truthy in
-     Liquid, so `ingredients: []` would render the heading with nothing under it. {% endcomment %}
-  {% if page.ingredients.size > 0 %}
+     Liquid, so `ingredients: []` would render the heading with nothing under it.
+     Printed only where there are no notes: they name the same things, and the
+     list still feeds the search and the shopping list. {% endcomment %}
+  {% assign _notes = content | strip %}
+  {% if page.ingredients.size > 0 and _notes == '' %}
     <div class="recipe-section-ingredients">
       <h2 class="recipe-section-heading">
         <span class="section-heading-text">Ingredients</span>
@@ -81,9 +82,9 @@ layout: default
     </div>
   {% endif %}
 
-  {% comment %} Body content, same as a recipe's (MANUAL 4.1). If an entry grows a method,
-     it has stopped being a magic-bag entry and tests/test_magic_bag.py says so. {% endcomment %}
-  {% if content != '' %}
+  {% comment %} Helen's notes, as she wrote them (MANUAL 4.3). A `method:` key is what
+     makes an entry a recipe, and tests/test_magic_bag.py refuses one. {% endcomment %}
+  {% if _notes != '' %}
     <div class="recipe-body-content">
       {{ content }}
     </div>
