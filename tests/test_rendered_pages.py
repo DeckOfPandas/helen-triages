@@ -815,7 +815,33 @@ MAGIC_BAG_MARK_FILES = {
     for slug, (awaiting_fix, proofread) in
     {MAGIC_BAG_LIVE: ("false", "true"), **MAGIC_BAG_HELD_BACK}.items()}
 
+MAGIC_BAG_WITH_NOTES = "zzz-magic-bag-notes"
+MAGIC_BAG_NOTES = "Salt the zzz overnight."
+MAGIC_BAG_NOTES_FILES = {
+    f"_food_magic_bag/{MAGIC_BAG_WITH_NOTES}.md": MAGIC_BAG_MARK_FIXTURE.format(
+        t=MAGIC_BAG_WITH_NOTES, awaiting_fix="false", proofread="true")
+    + f"\n{MAGIC_BAG_NOTES}\n"}
+
 _in_the_fixture_build(MAGIC_BAG_MARK_FILES)
+_in_the_fixture_build(MAGIC_BAG_NOTES_FILES)
+
+
+def test_a_magic_bag_page_prints_its_notes_or_its_ingredients(fixture_site):
+    """Notes name the ingredients already, so a page with notes prints no
+    list, and a page without any still prints one (MANUAL §4.3). The index
+    row searches the list either way."""
+    def page(slug):
+        return (fixture_site / "food" / "magic-bag" / slug / "index.html").read_text(
+            encoding="utf-8")
+
+    heading = 'class="recipe-section-ingredients"'
+    assert heading in page(MAGIC_BAG_LIVE)
+    with_notes = page(MAGIC_BAG_WITH_NOTES)
+    assert MAGIC_BAG_NOTES in with_notes
+    assert heading not in with_notes
+    index = (fixture_site / "food" / "index.html").read_text(encoding="utf-8")
+    row = index[index.index(f'<li data-url="/food/magic-bag/{MAGIC_BAG_WITH_NOTES}/"'):]
+    assert 'data-all-ingredients="|salt|"' in row[:row.index(">")]
 
 
 @pytest.fixture(scope="module")
@@ -2535,8 +2561,9 @@ def test_every_recipe_reaches_the_page_with_a_portion_count(site):
     proves each recipe resolves to one from the data files; this proves it
     reached the page, which fails if the plugin stops running or returns early.
     Drafts are let off only where the yield is still Helen's `QQ`, which has no
-    scaler until she answers it (DECISIONS §4). `k` keeps a `makes:` from
-    printing behind the word "serves".
+    scaler until she answers it (DECISIONS §4), and a magic-bag dish always:
+    its schema refuses a yield, and the list takes it as it stands. `k` keeps
+    a `makes:` from printing behind the word "serves".
     """
     blob = _shopping_blob(site)
     assert len(blob) > 80, (
@@ -2546,6 +2573,7 @@ def test_every_recipe_reaches_the_page_with_a_portion_count(site):
 
     unscalable = sorted(u for u, r in blob.items()
                         if not r.get("p") and not (r.get("w") and r.get("m"))
+                        and not u.startswith("/food/magic-bag/")
                         and not ("/drafts/" in u and str(r.get("y")).strip() == "QQ"))
     assert not unscalable, (
         "these recipes reached the page with nothing to count, so the shopping "
@@ -3751,8 +3779,10 @@ def test_every_makes_recipe_reaches_the_shopping_list_as_a_batch_row(prod_site):
     The blob says so with `w`, and carries `h` (half offered) and `m` (what
     one batch makes) beside it: the figures the recipe page's scaler reads,
     so the two controls step alike. A `serves:` recipe has no `w` and no `m`.
+    A magic-bag dish has no yield to count (MANUAL §4.3).
     """
-    blob = _shopping_blob(prod_site)
+    blob = {u: r for u, r in _shopping_blob(prod_site).items()
+            if not u.startswith("/food/magic-bag/")}
     makes = {u: r for u, r in blob.items() if r["k"] == "makes"}
     serves = {u: r for u, r in blob.items() if r["k"] == "serves"}
     assert len(makes) >= 30, f"only {len(makes)} `makes:` recipes in the blob."

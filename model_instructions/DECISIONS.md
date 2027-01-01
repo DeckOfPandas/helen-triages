@@ -891,6 +891,14 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   not hold. A caveat rendered on every page for about an hour and she had it
   removed on sight: *"I am the user, and I know exactly what is going on."*
   The separate test file keeps the recipe guards unconditional.
+- **2027-01-01 — a magic-bag entry is Helen's own notes, kept as she wrote
+  them, with just enough front matter to be searched.** Helen: *"I often don't
+  want a 'real' recipe, just a reminder, and I'll make up the amounts on the
+  spot"*, and *"we don't want much/any format -- they're just "get-started"
+  notes for me, but need to come up in ingredient searches"*. The notes are the
+  body of the file, method and amounts included. Nobody rewrites them, groups
+  them or asks about a gap in them. Various meats will arrive this way, and
+  basics such as a roux.
 - **2026-10-04, #1201, #507 — the magic bag is filled, not retired, and it
   gets a quiet mark, not a filter.** Helen: *"I don't need to filter by this.
   Let's just give it a quiet mark, where "draft" is on the live site, and next

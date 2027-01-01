@@ -143,6 +143,7 @@ argument and the rules each field is read by.
 - 2026-09-09 · §4.0 · #624 · a recipe Helen proofread in the private repo is promoted already proofread: true, as an unchanged copy, and the promotion needs a baseline move.
 - 2026-09-10 · §4.0 · Helen may grant proofread: true ahead of her own read, and only she may; a red main is what has made her do it.
 - 2026-08-26 · §4.3 · the magic bag is its own collection with its own schema and test file, and its pages carry no standing caveat.
+- 2027-01-01 · §4.3 · a magic-bag entry is Helen's own notes, kept as she wrote them, with just enough front matter to be searched.
 - 2026-10-04 · §4.3 · #1201 #507 · the magic bag is filled, not retired, and it gets a quiet mark, not a filter.
 - 2026-10-04 · §4.3 · #1201 · a magic-bag dish can be a draft, and magic bag always sits on the right.
 - 2026-10-04 · §4.3 · #1201 · the magic-bag schema is tested through a committed fixture entry, not by asserting the collection is non-empty.
