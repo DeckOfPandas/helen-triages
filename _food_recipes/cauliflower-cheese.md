@@ -8,7 +8,7 @@ prep_time: "15 mins"
 cook_time: "20–25 mins"
 main_ingredients: ["cauliflower", "cheddar", "lancashire cheese", "cheshire cheese", "breadcrumbs", "whole milk", "salted butter", "plain flour", "English mustard", "fresh thyme"]
 star_ingredients: ["greens"]
-tags: ["cheese-tastic", "one-handed food", "make-ahead", "side"]
+tags: ["cheese-tastic", "one-handed food", "make-ahead", "side", "eat my feelings"]
 ingredient_groups:
   - items:
     - amount: "1 (about 600 g)"

@@ -13,7 +13,7 @@ prep_time: "5 mins with a slicer, 30 mins by hand"
 cook_time: "2 hrs"
 main_ingredients: ["potatoes", "double cream", "whole milk", "garlic cloves", "fine sea salt", "whole nutmeg", "thyme", "salted butter"]
 star_ingredients: ["roots and squash"]
-tags: ["side", "carbs party", "make-ahead"]
+tags: ["side", "carbs party", "make-ahead", "eat my feelings"]
 ingredient_groups:
   - name: ""
     items:

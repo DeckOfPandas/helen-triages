@@ -8,7 +8,7 @@ prep_time: "20 mins"
 cook_time: "3 hrs 30 mins – 5 hrs"
 main_ingredients: ["beef short ribs", "red wine", "beef stock", "garlic cloves", "tomato purée"]
 star_ingredients: ["beef"]
-tags: ["make-ahead", "one-handed food", "main"]
+tags: ["make-ahead", "one-handed food", "main", "eat my feelings"]
 ingredient_groups:
   - items:
     - amount: "6"

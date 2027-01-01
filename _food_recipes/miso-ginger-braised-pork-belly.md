@@ -8,7 +8,7 @@ prep_time: "20 mins"
 cook_time: "2 hrs 45 mins"
 main_ingredients: ["pork belly", "barley miso", "fresh ginger", "mirin", "spring onions"]
 star_ingredients: ["pork"]
-tags: ["make-ahead", "one-handed food", "fakeaway", "main"]
+tags: ["make-ahead", "one-handed food", "fakeaway", "main", "eat my feelings"]
 ingredient_groups:
   - name: "pork"
     items:
