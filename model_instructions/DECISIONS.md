@@ -1288,6 +1288,14 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   alone does not count. `chocolatissimo` is judged at ingest, recipe by recipe:
   titles settle it on the live recipes and mislead on the drafts, where a chip
   cookie says chocolate and a Sacher-torte does not.
+- **2027-01-01 — `eat my feelings` is comfort that can be cooked on a terrible
+  day.** Helen: it *"covers only 'throw it in a pan/oven' style cooking"*, and
+  *"Anything that wants a sear is out. Basically anything where I need to have
+  temperature control."* Browning before a braise is fine. Lasagne is in:
+  *"tedious to make but it's also very very very easy, and robust to
+  inattention."* It never sits with `virtuous`, `showstopper` or `fiddly and
+  fun`. Offered and declined: the three coqs, the duck leg and barley
+  casserole, and the pancetta and white bean stew.
 - **2027-01-01 — ingredients are sorted once, and a recipe has every star it
   belongs to.** Helen fills a farm shop basket and wants everything she could
   cook from it, so a dish with two leads answers both buttons. They stay

@@ -13,7 +13,7 @@ prep_time: "10 mins"
 cook_time: "60–75 mins"
 main_ingredients: ["black treacle", "fresh ginger", "ground ginger", "cinnamon stick", "whole cloves", "whole nutmeg", "black peppercorns", "whole milk", "dark brown muscovado sugar", "unsalted butter", "plain flour", "eggs", "bicarbonate of soda"]
 star_ingredients: []
-tags: ["bakes"]
+tags: ["bakes", "eat my feelings"]
 ingredient_groups:
   - name: "cake"
     items:

@@ -8,7 +8,7 @@ prep_time: "10 mins"
 cook_time: "25–30 mins"
 main_ingredients: ["dark chocolate", "unsalted butter", "eggs", "golden granulated sugar", "plain flour"]
 star_ingredients: []
-tags: ["bakes", "sweet treat", "chocolatissimo"]
+tags: ["bakes", "sweet treat", "chocolatissimo", "eat my feelings"]
 ingredient_groups:
   - items:
     - amount: "300 g"
