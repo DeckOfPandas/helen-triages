@@ -3779,8 +3779,10 @@ def test_every_makes_recipe_reaches_the_shopping_list_as_a_batch_row(prod_site):
     The blob says so with `w`, and carries `h` (half offered) and `m` (what
     one batch makes) beside it: the figures the recipe page's scaler reads,
     so the two controls step alike. A `serves:` recipe has no `w` and no `m`.
+    A magic-bag dish has no yield to count (MANUAL §4.3).
     """
-    blob = _shopping_blob(prod_site)
+    blob = {u: r for u, r in _shopping_blob(prod_site).items()
+            if not u.startswith("/food/magic-bag/")}
     makes = {u: r for u, r in blob.items() if r["k"] == "makes"}
     serves = {u: r for u, r in blob.items() if r["k"] == "serves"}
     assert len(makes) >= 30, f"only {len(makes)} `makes:` recipes in the blob."
