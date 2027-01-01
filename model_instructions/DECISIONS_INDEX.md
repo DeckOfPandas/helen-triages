@@ -239,6 +239,7 @@ argument and the rules each field is read by.
 - 2026-10-11 · §7 · a quiche, a tarte tatin, a soufflé and a salad that is the meal are a main; a plain cauliflower cheese and a sprout salad are extras.
 - 2026-11-05 · §7 · #1462 · A9 — the course labels are filters, and MOOD's drinks and desserts stay as they are.
 - 2026-11-19 · §7 · a non-alcoholic drink is a food recipe tagged drinks; an alcoholic one is a cocktail.
+- 2027-01-01 · §7 · ON TRIAL — feed me now is a button for mains on the table in 45 minutes, worked out at build and written in no recipe.
 - 2026-08-01 · §8 · the ingredient picker stays, and so does title search.
 - 2026-08-16 · §8 · #281 · a bad candidate in the exclude (LEAVE OUT) picker is fixed for what ships, not for the drafts.
 - 2026-09-15 · §8 · #1092 · food's HAS TO HAVE picks several ingredients, ANDed.
