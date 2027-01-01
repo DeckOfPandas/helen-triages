@@ -1141,10 +1141,17 @@ regardless.
 
 - `one-handed food` — eat it curled on the sofa. Anything that rolls, spills
   or needs chasing is out, and no soup takes it, however thick.
-- `make-ahead` — a substantial part is genuinely finished ahead. A bake that
-  merely keeps is not; an overnight marinade is not. `freezable` and
+- `make-ahead` — the hard part can be over before anyone arrives, and what is
+  left is trivial or plain cooking. Pickles, chutneys and mincemeat count. A
+  bake that merely keeps does not, nor a base recipe, nor an overnight
+  marinade alone. Having to start early is `start`, not this. `freezable` and
   `make-ahead` are separate axes. A Good Food page that says freezable, by
   its snowflake or in words, sets the tag at ingest; elsewhere it is Helen's.
+  It covers a whole dish, or the big part of one that needs only a fresh
+  finishing touch: a sponge to ice later counts, a lesser component does not.
+  A twice-baked soufflé is `make-ahead`; a single-baked one has neither tag,
+  and the method group that makes its base is titled `Make the base (can be
+  frozen)`.
 - `drinks` is anything drinkable that is not a cocktail.
 - `side` is a dish served beside a main (mash, a gratin, roast veg, a slaw);
   `extras` is what is not a dish at all (sauces, stocks, pickles, doughs).
