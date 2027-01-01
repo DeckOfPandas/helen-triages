@@ -169,13 +169,14 @@ co_tags:
   herbivore-ish:
     - main
 
-# What scripts/check_food_tags.py reads: a report, never a rule. Nothing here
-# writes a tag and no test fails a recipe on one; a hint that fires says "worth
-# an eye", and the recipe may well be right. Only tags the title or text can
-# show have a hint; the judgement tags have none because there is none to find.
+# What scripts/check_food_tags.py reads: a report, never a rule, and a hint
+# that fires may still be wrong. Judgement tags have no hint.
 #   title            any of these as a whole word in the title, plural or not
 #   ingredients_all  every one of these as a whole word in the ingredient items
 #   text_any         any of these phrases in the tagline, method or notes
+#   main             a star's extra words, looked for in main_ingredients
+#                    along with its `title` words
+#   main_not         phrases taken out of main_ingredients first (duck fat)
 tag_hints:
   # Tags that never sit together (#1526): a recipe carrying both is reported.
   clashes:
@@ -203,21 +204,44 @@ tag_hints:
         - can be frozen
         - freeze in portions
   star_ingredient:
-    chocolate:  { title: [chocolate] }
-    poultry:    { title: [chicken, turkey] }
-    duck:       { title: [duck] }
-    lamb:       { title: [lamb] }
+    chocolate:  { title: [chocolate], main: [cocoa powder, cacao powder] }
+    poultry:
+      title: [chicken, turkey]
+      main: [goose, cockerel]
+      main_not: [chicken stock, chicken stock cube, chicken bouillon powder, goose fat]
+    duck:       { title: [duck], main_not: [duck fat, duck egg] }
+    lamb:       { title: [lamb], main: [mutton], main_not: ["lamb's lettuce"] }
     # Not `steak`: it fires on cauliflower steaks and venison steaks. A cut is
     # not an animal.
-    beef:       { title: [beef] }
-    pork:       { title: [pork] }
-    oily fish:  { title: [salmon, mackerel] }
-    white fish: { title: [cod, haddock] }
-    shellfish:  { title: [prawn] }
+    beef:
+      title: [beef]
+      main: [oxtail, ox cheek, sirloin, sirloin steak, braising steak, fillet steak, rib-eye steak, ribeye steak]
+      main_not: [beef stock, beef broth]
+    pork:
+      title: [pork]
+      main: ["pig's cheeks", gammon, ham, sausage, sausagemeat, bacon, pancetta, chorizo, salami]
+    game:       { main: [venison, rabbit, pheasant, wild boar] }
+    oily fish:
+      title: [salmon, mackerel]
+      main: [trout, sardine, tuna, herring, kipper, anchovies, sprat]
+    white fish: { title: [cod, haddock], main: [white fish, sole, halibut, sea bass, monkfish] }
+    shellfish:
+      title: [prawn]
+      main: [crab, crab meat, crabmeat, mussel, scallop, lobster, shrimp, cockle]
     # Not `bean`: it fires on pork chops with butter beans, where the pork is
     # the point.
-    legumes:    { title: [lentil, chickpea] }
-    mushrooms:  { title: [mushroom] }
+    legumes:
+      title: [lentil, chickpea]
+      main: [butter beans, broad beans, white beans, cannellini beans, borlotti beans, mixed beans, edamame]
+    mushrooms:  { title: [mushroom], main: [ceps, morels] }
+    eggs:       { main: [egg, duck egg], main_not: [egg white, egg yolk, egg noodle] }
+    root veg:
+      main: [potato, potatoes, carrot, parsnip, beetroot, celeriac, squash, swede, pumpkin, salsify, mooli, jerusalem artichoke]
+    greens:
+      main: [kale, cavolo nero, cabbage, Brussels sprouts, broccoli, cauliflower, chard, spinach, radicchio, watercress, nettle, lettuce, green beans, fine beans, runner beans]
+    fruit:
+      main: [apple, pear, peach, peaches, apricot, cherries, berries, blackberries, raspberries, strawberries, blueberries, cranberries, gooseberries, blackcurrant, redcurrant, plum, damson, rhubarb, fig, banana, mango, orange, lemon, clementine, grapefruit, grape, watermelon, pineapple, nectarine, passion fruit, pomegranate, citrus fruit, currant, raisin, sultana, date, persimmon, mincemeat]
+      main_not: [plum tomatoes, orange marmalade, lemon juice, lemon curd, orange zest]
 
 # Words that may open an ingredient tip or note with a capital (#71); every
 # other first word must be lower case. Whether a word is a proper noun is

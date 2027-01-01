@@ -111,7 +111,8 @@ merging anything that touches a slug-keyed entry.
 
 `python3 scripts/check_food_tags.py` is a report and is deliberately not in
 `verify.py`. It lists food recipes whose tags or star disagree with their
-title, from `tag_hints` in `_data/food/taxonomy.yml`. It writes nothing and
+title, and whose star disagrees with `main_ingredients` (the first entry, or
+no entry at all), from `tag_hints` in `_data/food/taxonomy.yml`. It writes nothing and
 fails nothing; `--drafts` is the list to have open while proofreading, and
 the ingest finishing pass (`.claude/commands/ingest.md`) folds its hints for a
 new batch into the questions for Helen.

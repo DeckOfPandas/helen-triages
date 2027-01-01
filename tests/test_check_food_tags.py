@@ -39,7 +39,10 @@ def test_every_hint_has_a_shape_the_checker_reads(taxonomy):
     for kind in ("tags", "star_ingredient"):
         for name, hint in (hints.get(kind) or {}).items():
             keys = set(hint or {})
-            if not keys or keys - {"title", "ingredients_all", "text_any"}:
+            reads = {"title", "ingredients_all", "text_any"}
+            if kind == "star_ingredient":
+                reads |= {"main", "main_not"}
+            if not keys or keys - reads:
                 bad.append(f"{kind}.{name}: {sorted(keys)}")
     assert not bad, (
         f"These hints carry a key check_food_tags.py does not read, or none at "
@@ -96,3 +99,32 @@ def test_a_recipe_that_agrees_is_silent():
     fm = {"title": "Chicken and Pork Salad", "tags": ["salad"],
           "star_ingredient": "pork", "ingredient_groups": []}
     assert checker.check(fm, hints) == ([], [])
+
+
+def test_every_declared_star_has_a_hint(taxonomy):
+    stars = set(taxonomy.get("star_ingredients") or [])
+    hints = set((taxonomy.get("tag_hints") or {}).get("star_ingredient") or {})
+    assert stars and stars == hints, (
+        f"No hint for {sorted(stars - hints)}: the report would stay silent "
+        f"about that star, which reads as agreement."
+    )
+
+
+@pytest.mark.parametrize("star, mains, expected", [
+    ("", ["watercress", "butter"], ("blank", "greens", "watercress")),
+    ("greens", ["cucumber", "dill"], ("absent", "", "cucumber")),
+    ("eggs", ["whole milk", "egg yolks"], ("absent", "", "whole milk")),
+    ("root veg", ["cocoa powder", "sweet potatoes"], ("differs", "chocolate", "cocoa powder")),
+    ("fruit", ["double cream", "clementines"], None),
+    ("duck", ["duck legs", "duck fat"], None),
+    ("", ["duck fat", "salt"], None),
+    ("", ["plum tomatoes", "tarragon"], None),
+])
+def test_a_star_is_held_against_the_main_ingredients(taxonomy, star, mains, expected):
+    fm = {"star_ingredient": star, "main_ingredients": mains, "tags": ["main"]}
+    assert checker.check_lead(fm, taxonomy["tag_hints"]) == expected
+
+
+def test_an_unstarred_extra_is_not_reported(taxonomy):
+    fm = {"main_ingredients": ["beef bones"], "tags": ["extras"]}
+    assert checker.check_lead(fm, taxonomy["tag_hints"]) is None

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report food recipes whose tags or star disagree with what the title says.
+"""Report food recipes whose tags or star disagree with the title or the ingredients.
 
     python3 scripts/check_food_tags.py              # drafts and published
     python3 scripts/check_food_tags.py --drafts     # drafts only
@@ -9,7 +9,8 @@ A report: it writes nothing and it is not a test. Food tags cannot be derived
 the way cocktail moods are, because the only tags the data can see are the
 ones the title already states, so there is no food deriver. What the reliable
 rules are good for is a list to have open while proofreading: "salad" in the
-title and no `salad` tag.
+title and no `salad` tag. A star is also held against `main_ingredients`: its
+first entry, which is nearly always the star, and whether the star is there.
 
 The hints are data: `tag_hints` in _data/food/taxonomy.yml. It reads that, and
 the recipes in `_food_recipes/` and `_food_drafts/`.
@@ -112,6 +113,39 @@ def check(fm, hints):
     return missing, star_notes
 
 
+def names_star(hint, ingredient):
+    """Does this one main ingredient belong to the star the hint describes?"""
+    text = str(ingredient).lower()
+    for phrase in sorted(hint.get("main_not") or [], key=len, reverse=True):
+        text = re.sub(rf"(?<![a-z]){re.escape(phrase.lower())}s?(?![a-z])", " ", text)
+    return any(has_word(text, w) for w in (hint.get("title") or []) + (hint.get("main") or []))
+
+
+def check_lead(fm, hints):
+    """(kind, star the list suggests, first main ingredient), or None.
+
+    `blank`: no star, and the first main ingredient has one. An `extras` recipe
+    is left out, because a stock or a sauce is rightly blank. `differs`: the
+    first main ingredient belongs to another star. `absent`: no main ingredient
+    belongs to the star at all. A star further down the list is silent, because
+    the order is only roughly by importance.
+    """
+    stars = hints.get("star_ingredient") or {}
+    mains = [str(m) for m in fm.get("main_ingredients") or []]
+    star = str(fm.get("star_ingredient") or "")
+    if not mains or (star and star not in stars):
+        return None
+    lead = [s for s, h in stars.items() if names_star(h or {}, mains[0])]
+    if not star:
+        extras = "extras" in (fm.get("tags") or [])
+        return ("blank", lead[0], mains[0]) if lead and not extras else None
+    if star in lead:
+        return None
+    if not any(names_star(stars[star] or {}, m) for m in mains):
+        return ("absent", lead[0] if lead else "", mains[0])
+    return ("differs", lead[0], mains[0]) if lead else None
+
+
 def clashes(fm, hints):
     """(tag, other) for each pair of tags taxonomy.yml says never sit together."""
     tags = {str(t) for t in fm.get("tags") or []}
@@ -150,10 +184,14 @@ def main(argv=None):
             print(f"\n{name}: {folder.name}/ is absent (a separate private repo; clone it first).")
             continue
         tag_rows, blank_rows, differ_rows, clash_rows, scanned = [], [], [], [], 0
+        lead_rows = {"blank": [], "differs": [], "absent": []}
         for path, fm in load(folder):
             scanned += 1
             clash_rows += [(a, b, path.stem) for a, b in clashes(fm, hints)]
             missing, star_notes = check(fm, hints)
+            lead = check_lead(fm, hints)
+            if lead:
+                lead_rows[lead[0]].append((lead[1], path.stem, str(fm.get("star_ingredient") or ""), lead[2]))
             for tag, why in missing:
                 tag_rows.append((tag, path.stem, why))
             for suggested, star, why in star_notes:
@@ -171,6 +209,15 @@ def main(argv=None):
         print(f"\n  A star, and the title names a different one ({len(differ_rows)})")
         for suggested, slug, star, why in sorted(differ_rows):
             print(f"    {suggested:10s} {slug}  (star is {star}; {why})")
+        print(f"\n  No star, and the first main ingredient has one ({len(lead_rows['blank'])})")
+        for suggested, slug, _star, first in sorted(lead_rows["blank"]):
+            print(f"    {suggested:10s} {slug}  (first is {first})")
+        print(f"\n  A star that no main ingredient belongs to ({len(lead_rows['absent'])})")
+        for _suggested, slug, star, first in sorted(lead_rows["absent"]):
+            print(f"    {star:10s} {slug}  (first is {first})")
+        print(f"\n  A star, and the first main ingredient belongs to another ({len(lead_rows['differs'])})")
+        for suggested, slug, star, first in sorted(lead_rows["differs"]):
+            print(f"    {suggested:10s} {slug}  (star is {star}; first is {first})")
     print("\nNothing was written. Every line is worth an eye, not a verdict.")
     return 0
 
