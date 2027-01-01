@@ -10,7 +10,7 @@ ingredients:
   - "milk"
 meta:
   awaiting_fix: false
-  proofread: false
+  proofread: true
 ---
 
 Equal parts butter and flour by weight

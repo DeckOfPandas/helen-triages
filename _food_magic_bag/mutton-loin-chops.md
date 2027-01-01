@@ -19,7 +19,7 @@ ingredients:
   - "capers"
 meta:
   awaiting_fix: false
-  proofread: false
+  proofread: true
 ---
 
 Salt at about 1% of their weight, add rosemary, thyme and garlic, and leave uncovered overnight.
