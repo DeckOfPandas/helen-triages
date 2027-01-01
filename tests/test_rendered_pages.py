@@ -2561,8 +2561,9 @@ def test_every_recipe_reaches_the_page_with_a_portion_count(site):
     proves each recipe resolves to one from the data files; this proves it
     reached the page, which fails if the plugin stops running or returns early.
     Drafts are let off only where the yield is still Helen's `QQ`, which has no
-    scaler until she answers it (DECISIONS §4). `k` keeps a `makes:` from
-    printing behind the word "serves".
+    scaler until she answers it (DECISIONS §4), and a magic-bag dish always:
+    its schema refuses a yield, and the list takes it as it stands. `k` keeps
+    a `makes:` from printing behind the word "serves".
     """
     blob = _shopping_blob(site)
     assert len(blob) > 80, (
@@ -2572,6 +2573,7 @@ def test_every_recipe_reaches_the_page_with_a_portion_count(site):
 
     unscalable = sorted(u for u, r in blob.items()
                         if not r.get("p") and not (r.get("w") and r.get("m"))
+                        and not u.startswith("/food/magic-bag/")
                         and not ("/drafts/" in u and str(r.get("y")).strip() == "QQ"))
     assert not unscalable, (
         "these recipes reached the page with nothing to count, so the shopping "
