@@ -15,17 +15,6 @@ main_ingredients: ["blackberries", "pears", "double cream", "marsala", "dessert 
 star_ingredients: ["fruit"]
 tags: ["dessert", "make-ahead"]
 ingredient_groups:
-  - name: "syllabub"
-    items:
-    - amount: "850 ml"
-      item: "double cream"
-    - amount: "140 ml"
-      item: "dessert wine"
-      note: "Sauternes goes beautifully with the pears"
-    - amount: "100 g"
-      item: "golden caster sugar"
-    - amount: "1"
-      item: "lemon, zest and juice"
   - name: "pear compote"
     items:
     - amount: "8"
@@ -51,6 +40,17 @@ ingredient_groups:
       item: "lemon, juiced"
     - amount: "2 tbsp"
       item: "crème de mûre or cassis"
+  - name: "syllabub"
+    items:
+    - amount: "850 ml"
+      item: "double cream"
+    - amount: "140 ml"
+      item: "dessert wine"
+      note: "Sauternes goes beautifully with the pears"
+    - amount: "100 g"
+      item: "golden caster sugar"
+    - amount: "1"
+      item: "lemon, zest and juice"
   - name: "to serve"
     items:
     - item: "a few whole blackberries"

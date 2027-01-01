@@ -700,15 +700,13 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `tests/test_source_attribution.py` refuses one on recipes and drafts alike.
   A bracket that is part of the real title is the one way through, and the
   failure message says how to declare it.
-- **Undated, #69, #68 — ingredient groups are ordered by title relevance: the
-  group named for the dish leads; within a group, ingredients follow call
-  order.** Helen's ruling; no words of hers were recorded. A dressing,
-  marinade or glaze the title does not call out never sits above the group
-  the dish is named for. `test_ingredient_group_order_matches_title` holds the
-  group order, conservatively: it compares only a non-matching group listed
-  before a matching one. Call order within a group (#68) is the rule too, but
-  it is not reliably automatable and has no test, so a green suite says
-  nothing about it.
+- **2027-01-01, #69, #68 — ingredient groups are listed in the order the
+  method mentions them, and so are the ingredients within a group.** Helen:
+  *"Let's keep method mention order, here and everywhere."* So a dressing made
+  before the salad is listed above it, whatever the title names.
+  `test_ingredient_groups_follow_the_method` compares the groups that share a
+  name with a method group; the other groups, and the order within a group,
+  are read at ingest and have no test.
 - **2026-12-16, #1548 — a seasoning line stays in an ingredients list only if
   it tells the cook something the method can't.** Helen: *"I mostly don't
   actually want seasoning in the ingredients list. Sometimes salt is

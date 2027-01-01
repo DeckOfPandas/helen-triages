@@ -14,6 +14,18 @@ temp_this_recipe: hot_oven
 cooking_methods: turkey
 tags: ["festive", "showstopper", "main", "knife and fork"]
 ingredient_groups:
+  - name: "lemon, parsley and garlic butter"
+    items:
+    - amount: "375 g"
+      item: "salted butter, at room temperature"
+    - amount: "1 tbsp"
+      item: olive oil
+    - amount: "2 small"
+      item: "lemons, finely grated zest and juice"
+    - amount: "3"
+      item: "garlic cloves, crushed"
+    - amount: "1 small bunch"
+      item: "flat-leaf parsley, leaves only, chopped"
   - name: "turkey"
     items:
     - amount: "1 (about 5–5.5 kg)"
@@ -29,18 +41,6 @@ ingredient_groups:
     - item: "olive oil, to drizzle"
     - amount: "8"
       item: rashers of streaky bacon
-  - name: "lemon, parsley and garlic butter"
-    items:
-    - amount: "375 g"
-      item: "salted butter, at room temperature"
-    - amount: "1 tbsp"
-      item: olive oil
-    - amount: "2 small"
-      item: "lemons, finely grated zest and juice"
-    - amount: "3"
-      item: "garlic cloves, crushed"
-    - amount: "1 small bunch"
-      item: "flat-leaf parsley, leaves only, chopped"
 method_groups:
   - name: "Herb butter"
     steps:

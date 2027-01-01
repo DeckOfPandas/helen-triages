@@ -25,6 +25,16 @@ ingredient_groups:
       item: "red cabbage, quartered, cored and finely shredded"
     - amount: "1 large (about 600 g)"
       item: "Bramley apple, peeled, cored and 1-cm diced"
+  - name: "spices"
+    items:
+    - amount: "about 8 (2 g)"
+      item: "juniper berries, lightly crushed"
+    - amount: "about 3 (0.3 g)"
+      item: "whole cloves, ground"
+    - amount: "½"
+      item: "cinnamon stick"
+    - amount: "1"
+      item: "fresh bay leaf, from the tree, torn or creased"
   - name: "braise"
     items:
     - amount: "50 g"
@@ -38,16 +48,6 @@ ingredient_groups:
       note: "or 50 ml red wine and 25 ml port for a richer version"
     - amount: "1"
       item: "orange, zested and juiced"
-  - name: "spices"
-    items:
-    - amount: "about 8 (2 g)"
-      item: "juniper berries, lightly crushed"
-    - amount: "about 3 (0.3 g)"
-      item: "whole cloves, ground"
-    - amount: "½"
-      item: "cinnamon stick"
-    - amount: "1"
-      item: "fresh bay leaf, from the tree, torn or creased"
   - name: "to finish"
     items:
     - amount: "a knob"

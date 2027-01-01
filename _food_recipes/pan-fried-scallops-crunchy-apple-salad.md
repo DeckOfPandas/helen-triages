@@ -15,14 +15,6 @@ main_ingredients: ["scallops", "apple", "lamb's lettuce", "lemon"]
 star_ingredients: ["shellfish"]
 tags: ["salad", "starter", "main"]
 ingredient_groups:
-  - name: "scallops"
-    items:
-    - amount: "6 large"
-      item: "scallops, cleaned"
-    - item: "olive oil, for frying"
-      incidental: true
-    - amount: "½"
-      item: "lemon, juiced"
   - name: "apple salad"
     items:
     - amount: "1"
@@ -32,6 +24,14 @@ ingredient_groups:
     - amount: "½"
       item: "lemon, zested and juiced"
     - item: "olive oil"
+  - name: "scallops"
+    items:
+    - amount: "6 large"
+      item: "scallops, cleaned"
+    - item: "olive oil, for frying"
+      incidental: true
+    - amount: "½"
+      item: "lemon, juiced"
 method_groups:
   - name: "apple salad"
     steps:

@@ -15,21 +15,6 @@ main_ingredients: ["peaches", "cherries", "burrata", "cherry tomatoes", "basil",
 star_ingredients: ["fruit"]
 tags: ["salad", "cheese-tastic", "main", "starter"]
 ingredient_groups:
-  - name: "salad"
-    items:
-    - amount: "2 (about 150 g each)"
-      item: "burrata"
-    - amount: "150 g"
-      item: "fresh cherries, pitted and halved"
-    - amount: "a large handful (about 15 g)"
-      item: "basil"
-    - amount: "3–4 sprigs"
-      item: "oregano, leaves picked"
-    - amount: "30 g"
-      item: "pumpkin seeds, toasted"
-    - amount: "2 tbsp"
-      item: "balsamic vinegar"
-    - item: "flaked sea salt, to finish"
   - name: "peaches"
     items:
     - amount: "4"
@@ -52,6 +37,21 @@ ingredient_groups:
       item: "salt"
     - amount: "1 tbsp"
       item: "olive oil"
+  - name: "salad"
+    items:
+    - amount: "2 (about 150 g each)"
+      item: "burrata"
+    - amount: "150 g"
+      item: "fresh cherries, pitted and halved"
+    - amount: "a large handful (about 15 g)"
+      item: "basil"
+    - amount: "3–4 sprigs"
+      item: "oregano, leaves picked"
+    - amount: "30 g"
+      item: "pumpkin seeds, toasted"
+    - amount: "2 tbsp"
+      item: "balsamic vinegar"
+    - item: "flaked sea salt, to finish"
 method:
   - "Roast the quartered peaches at 200°C fan for 20–25 mins with olive oil, honey, salt and thyme until jammy and caramelised at the edges. Cool completely."
   - "Salt the chopped tomatoes and drain, at least 15 mins, retaining the liquid, then toss the flesh in olive oil."

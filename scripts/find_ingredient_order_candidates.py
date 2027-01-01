@@ -13,7 +13,7 @@ Matching free-form ingredient names against free-form method prose is fuzzy:
 "chicken breast" and "chicken stock" both match on "chicken", and "onion"
 inside "onion powder" collides with an unrelated onion earlier in the list.
 That is why the suite tests only group-level order
-(`test_ingredient_group_order_matches_title` in tests/test_taxonomy.py) and
+(`test_ingredient_groups_follow_the_method` in tests/test_taxonomy.py) and
 there is no item-level test or auto-fix.
 
 So read the ranked output, open each candidate and read its method before

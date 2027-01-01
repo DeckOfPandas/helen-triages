@@ -10,16 +10,6 @@ main_ingredients: ["egg whites", "white caster sugar", "icing sugar", "whole mil
 star_ingredients: []
 tags: ["dessert", "showstopper", "make-ahead", "fiddly and fun"]
 ingredient_groups:
-  - name: "meringue"
-    items:
-    - amount: "150 g"
-      item: egg whites
-    - amount: "150 g"
-      item: "white caster sugar"
-    - amount: "½ tsp"
-      item: "freshly squeezed lemon juice"
-    - amount: "1 tsp"
-      item: cornflour
   - name: "diplomat cream"
     items:
     - amount: "250 ml"
@@ -39,6 +29,16 @@ ingredient_groups:
     - amount: "200 ml"
       item: "double cream, cold"
     - item: "a healthy grab of salt"
+  - name: "meringue"
+    items:
+    - amount: "150 g"
+      item: egg whites
+    - amount: "150 g"
+      item: "white caster sugar"
+    - amount: "½ tsp"
+      item: "freshly squeezed lemon juice"
+    - amount: "1 tsp"
+      item: cornflour
   - name: "finishing"
     items:
     - amount: "20 g"
