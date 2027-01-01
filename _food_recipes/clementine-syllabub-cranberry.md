@@ -16,6 +16,17 @@ main_ingredients: ["double cream", "sweet white wine", "clementine curd", "cleme
 star_ingredients: ["fruit"]
 tags: ["dessert", "make-ahead", "festive"]
 ingredient_groups:
+  - name: "cranberry and clementine compote"
+    items:
+    - amount: "300 g"
+      item: "cranberries, fresh or frozen"
+    - amount: "75–90 g"
+      item: "golden caster sugar"
+    - amount: "2 (about 80 ml juice)"
+      item: "clementines, zest and juice"
+    - amount: "2"
+      item: "whole cloves"
+      note: "or 2 g cinnamon stick"
   - name: "syllabub base"
     items:
     - amount: "125 ml"
@@ -38,17 +49,6 @@ ingredient_groups:
     - amount: "5–6"
       item: "more clementines"
       note: "plus the zested ones from the base"
-  - name: "cranberry and clementine compote"
-    items:
-    - amount: "300 g"
-      item: "cranberries, fresh or frozen"
-    - amount: "75–90 g"
-      item: "golden caster sugar"
-    - amount: "2 (about 80 ml juice)"
-      item: "clementines, zest and juice"
-    - amount: "2"
-      item: "whole cloves"
-      note: "or 2 g cinnamon stick"
   - name: "to serve"
     items:
     - amount: "about 100 g"

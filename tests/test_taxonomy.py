@@ -776,7 +776,9 @@ def _title_head_clause(title: str) -> str:
 
 
 def _group_key(name) -> str:
-    return _fold(str(name or "")).strip()
+    """A group's name without a trailing aside: "Compote (2 days ahead)" is the
+    ingredient group "compote"."""
+    return _fold(re.sub(r"\s*\([^)]*\)\s*$", "", str(name or ""))).strip()
 
 
 def _step_text(step) -> str:
@@ -831,6 +833,9 @@ def groups_out_of_method_order(fm) -> list[tuple[str, str]]:
     (["ramen", "marinade"],
      [("marinade", "Rub the brisket."), ("ramen", "Sear it.")], []),
     (["salad", "dressing"], [("Make it", "Whisk."), ("Serve", "Toss.")], []),
+    (["syllabub", "compote"],
+     [("Compote (2 days ahead)", "Simmer."), ("Syllabub (on the day)", "Whisk.")],
+     [("syllabub", "compote")]),
 ])
 def test_groups_out_of_method_order_on_fixtures(listed, sections, want):
     items = {"ramen": [{"item": "beef brisket, trimmed"}]}
@@ -839,24 +844,11 @@ def test_groups_out_of_method_order_on_fixtures(listed, sections, want):
     assert groups_out_of_method_order(fm) == want
 
 
-# Published in the old order: moving their groups edits a live recipe, which
-# is Helen's to agree. Delete an entry with the change that fixes it.
-_GROUP_ORDER_AWAITS_HELEN = {
-    "henrys-blackberry-gelato-sicilian-style",
-    "pan-fried-scallops-crunchy-apple-salad",
-}
-
-
 def test_ingredient_groups_follow_the_method(recipe):
     """Ingredient groups are listed in the order the method reaches them,
     whatever the title names (DECISIONS §4). Order within a group is not
     tested."""
     wrong = groups_out_of_method_order(recipe.fm)
-    if recipe.slug in _GROUP_ORDER_AWAITS_HELEN:
-        assert wrong, (
-            f"{where(recipe)} is in method order now: delete it from "
-            f"_GROUP_ORDER_AWAITS_HELEN.")
-        return
     assert not wrong, (
         f"{where(recipe)} lists ingredient groups out of method order:\n  "
         + "\n  ".join(f"{a!r} is listed before {b!r}, which the method makes first"

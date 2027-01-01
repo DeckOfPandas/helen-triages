@@ -15,6 +15,22 @@ main_ingredients: ["black treacle", "fresh ginger", "ground ginger", "cinnamon s
 star_ingredients: []
 tags: ["bakes"]
 ingredient_groups:
+  - name: "spice blend"
+    items:
+    - amount: "2 tbsp"
+      item: "whole dried ginger pieces"
+      note: "or 1½ tbsp ground ginger if using pre-packaged"
+    - amount: "1 tsp"
+      item: "whole black peppercorns"
+    - amount: "1½ tsp"
+      item: "whole cloves"
+    - amount: "¼ tsp"
+      item: "whole nutmeg, freshly grated"
+    - amount: "1 medium"
+      item: "cinnamon stick, crushed before grinding"
+    - amount: "3 tbsp"
+      item: "fresh ginger, finely grated"
+      note: "keep the fibrous juices too"
   - name: "cake"
     items:
     - amount: "200 g"
@@ -33,22 +49,6 @@ ingredient_groups:
       item: "bicarbonate of soda"
     - amount: "a good pinch"
       item: "sea salt, to taste"
-  - name: "spice blend"
-    items:
-    - amount: "2 tbsp"
-      item: "whole dried ginger pieces"
-      note: "or 1½ tbsp ground ginger if using pre-packaged"
-    - amount: "1 tsp"
-      item: "whole black peppercorns"
-    - amount: "1½ tsp"
-      item: "whole cloves"
-    - amount: "¼ tsp"
-      item: "whole nutmeg, freshly grated"
-    - amount: "1 medium"
-      item: "cinnamon stick, crushed before grinding"
-    - amount: "3 tbsp"
-      item: "fresh ginger, finely grated"
-      note: "keep the fibrous juices too"
   - name: "treacle topping"
     items:
     - amount: "100 g"
