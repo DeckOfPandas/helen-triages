@@ -204,7 +204,10 @@ without its flag, so run it dry first if you want to see what it will do.
    file's `meta:` under `title:`, and does the quoting, dashes, accents, units,
    size words and citrus wording. On food it formats a `QQ` line's dashes,
    unit spaces and accents and changes no other word; on a drink it never
-   touches one.
+   touches one. On food it also writes the `star_ingredients:` line from the
+   title and the first main ingredient, by `_data/food/stars.yml`: never typed
+   by hand. Where the rule is wrong about a dish, ask Helen, then set the list
+   and add `star_by_hand: true`.
 6. **`pytest`**, once. Everything mechanical shows up here -- quoting, dashes,
    accents, an undeclared tag, a missing glass.
 7. **Work whatever is left against the three tiers.** What steps 2 to 6 left
@@ -576,12 +579,12 @@ else has already done (MANUAL §9.1).
 
 ## TIER 2 -- fill in, and say plainly they are proposals
 
-`main_ingredients`, `tags`, `star_ingredient`. Cheap for her to correct and
+`main_ingredients` and `tags`. Cheap for her to correct and
 expensive to originate. **Not a cocktail's `mood`**: the derived moods come from
 `derive_cocktail_moods.py --write` and a hand edit to one is reverted on the
 next run, and the hand-assigned ones (`moods_by_hand` in
 `_data/cocktails/taxonomy.yml`) are Helen's alone, so a new cocktail lacks those
-until she is asked. Nothing can be invented -- an undeclared tag or star fails
+until she is asked. Nothing can be invented -- an undeclared tag fails
 the suite. **Be generous with `main_ingredients`**: the cap of eight is a guide
 that has been read as a budget, and her own recipes run to fourteen.
 

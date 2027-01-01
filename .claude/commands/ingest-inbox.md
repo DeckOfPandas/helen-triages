@@ -134,8 +134,7 @@ a dictionary settles (step 4); everything else here binds the session too.
 - **Commit, push, or close an issue.** The session commits and pushes; the
   `Fixes #N` trailer closes. Nobody closes one by API, and nobody commits on a
   `main`.
-- **Fill in a `generic`, a `suggestion`, a `tagline`, a glass or a
-  `star_ingredient`**, rewrite the prose, re-derive `main_ingredients`, or
+- **Fill in a `generic`, a `suggestion`, a `tagline` or a glass**, rewrite the prose, re-derive `main_ingredients`, or
   "improve" a `QQ Claude` line. The script writes the envelope's values as they
   came. Afterwards `resolve_pours.py` types only the generics and suggestions
   an exact match settles, and the session types none by hand: a rewrite pass

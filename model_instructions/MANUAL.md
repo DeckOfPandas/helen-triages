@@ -110,7 +110,7 @@ Clone the drafts repo (`CLAUDE.md` has the command) and run it again before
 merging anything that touches a slug-keyed entry.
 
 `python3 scripts/check_food_tags.py` is a report and is deliberately not in
-`verify.py`. It lists food recipes whose tags or star disagree with their
+`verify.py`. It lists food recipes whose tags disagree with their
 title, from `tag_hints` in `_data/food/taxonomy.yml`. It writes nothing and
 fails nothing; `--drafts` is the list to have open while proofreading, and
 the ingest finishing pass (`.claude/commands/ingest.md`) folds its hints for a
@@ -527,9 +527,10 @@ reads custom properties; SVGs use `currentColor`). What guards that today:
 `tests/test_site_config.py` scans `assets/js/` only; `_sass/` is held to it
 by hand, and a forked partial that restates the other site's colour, a
 `#fff` or an `rgba(...)` literal is a breach the suite does not see.
-`_data/food/taxonomy.yml`
-is the only place food's tags and stars are declared. `assets/js/assets.js`
-is the only place a base URL or site key is derived, or a file fetched.
+`_data/food/taxonomy.yml` is the only place food's tags are declared, and
+`_data/food/stars.yml` the only place its star ingredients are.
+`assets/js/assets.js` is the only place a base URL or site key is derived, or a
+file fetched.
 Helen's principle: *the data model must not assume anything about or impose
 anything on the data.*
 
@@ -588,7 +589,7 @@ serves: "4"                      # xor makes: -- never both. Quoted. Opens
 prep_time: "20 mins"
 cook_time: "1 hr 30 mins"
 main_ingredients: ["cavolo nero", "butter beans", "lemon"]
-star_ingredient: "greens"        # optional
+star_ingredients: ["greens", "pulses"]     # written by derive_stars.py; §7
 internal_temp_ref: beef.tender_roast   # optional; §14
 doneness: medium_rare                  # optional, only with internal_temp_ref
 tags: ["soup"]
@@ -1094,19 +1095,28 @@ names one that is missing. Both run across recipes, drafts and the magic bag.
 
 ## 7. Taxonomy (food)
 
-`_data/food/taxonomy.yml` declares the star ingredients and the tags, and its
-own comments carry each tag's meaning, Helen's test for it and the reasoning
-behind every retirement. Adding a term there is all that is needed. Read the
-file before tagging; what follows is what it does not say, or what a session
-gets wrong.
+`_data/food/taxonomy.yml` declares the tags, and its own comments carry each
+tag's meaning and Helen's test for it. Adding a term there is all that is
+needed. Read the file before tagging; what follows is what it does not say, or
+what a session gets wrong.
 
-**Star ingredient** (optional) is the one thing the recipe is about; a good
-share of the collection correctly leaves it blank. Egg as a binder or
-leavening is not `eggs`; a dish literally about the egg is. Squash is
-`root veg`. `greens` is leaves and brassicas only; a tomato, courgette,
-pepper or leek dish whose vegetable is the point has no star, and a bean,
-lentil or chickpea one is `legumes`. `retired_star_ingredients` makes a retired value fail with its
-reason rather than blend into "not declared".
+**The star ingredients** answer "what can I cook with what the shop had?", so a
+recipe is in as many as it belongs to. `_data/food/stars.yml` sorts each
+fresh ingredient into one group, and `scripts/derive_stars.py` puts a recipe
+in every group that its title names, or that its first `main_ingredients`
+entry belongs to. A title word counts only where the recipe buys it, so
+carrots with fennel seeds are not greens. Fruit and cured pork give way to any
+other group that has a button; eggs and dried fruit count only from a title;
+stocks, sauces, fats, alliums and the `no_group` list put a recipe nowhere.
+
+The groups are **written into each recipe** as `star_ingredients: [...]`, by
+`tidy_drafts.py` at ingest (`--only stars`), and `tests/test_stars.py` holds
+the line to the rule: change a word in the vocabulary and it names every
+recipe to rewrite. `derive_stars.py --write` does the drafts, and
+`--published` adds the live recipes, which costs Helen's proofread unless she
+has agreed the rows (§4.0). Where the rule is wrong about a dish, set the list
+by hand and add `star_by_hand: true`. `--unclaimed` lists main ingredients
+nobody has sorted. `summer veg` has `button: false`: sorted, never offered.
 
 **Tags are two groups, different in kind.** Mood is what you feel like
 eating, a craving. Practicalities are what the occasion demands of you
@@ -1138,8 +1148,6 @@ regardless.
 - `drinks` is anything drinkable that is not a cocktail.
 - `side` is a dish served beside a main (mash, a gratin, roast veg, a slaw);
   `extras` is what is not a dish at all (sauces, stocks, pickles, doughs).
-- A star is blank where a dish has two leads (chicken and prawns). `fruit`
-  goes on a cake only where the fruit is the point, not a citrus sponge.
 - `fiddly and fun` and `showstopper` are a pair: the first is about the
   process (you make it because you want to potter), the second about the
   result (it makes people gasp at the table). Either, both or neither. Slow
@@ -1169,7 +1177,7 @@ rollup or a genuine affordance; unsound when it is definitional.
 **Standing per-recipe calls, not to be "fixed" for consistency**: the lemony
 cavolo nero soup is not tagged `soup` (its own tagline calls it a stew);
 `pancetta-white-bean-stew` is not `freezable` though its two sibling stews
-are; the griddle cakes are `root veg`. DECISIONS §7 has each.
+are; the griddle cakes are `roots and squash`. DECISIONS §7 has each.
 
 **"Declared" and "filterable" are the same thing.**
 `_includes/recipe_badges.html` builds a recipe page's badges from
@@ -4004,8 +4012,9 @@ wraps two and two.
 The section is hidden in `make it` and in print. The heading text is final.
 Food's row of the same name is its own markup in `_layouts/recipe.html` and
 its own scoring in `_plugins/related_lists.rb` (`page.related_entries`), with
-`scripts/related_recipes.py` as its mirror: three
-recipes, ranked by the same star ingredient, then more shared mood tags, then
+`scripts/related_recipes.py` as its mirror: three recipes, ranked by the same
+lead star (the last in its `star_ingredients`, shop order putting fish and
+meat after the veg), then any shared star, then more shared mood tags, then
 more shared other tags plus main ingredients, then shared non-larder
 ingredients, larder staples, and title.
 
@@ -4640,7 +4649,7 @@ not exist, ask which file would implement it. If the answer is DOM wiring,
 §10.2's harness or a screenshot is the check, not a module call.
 
 **The data is cleaner than you think.** If a scan finds "lots of problems",
-suspect your findings first: a blank `star_ingredient` is correct for a plain
+suspect your findings first: an empty `star_ingredients` is correct for a plain
 sponge. And Helen adds drafts while you work, so a failure that appears
 between two runs is more likely a new draft. Check mtimes (§10.1).
 
@@ -5032,9 +5041,10 @@ Five sections in page order: STAR INGREDIENT, MOOD, PRACTICALITIES, then HAS
 TO HAVE and LEAVE OUT side by side (`.search-pair`), then I KNOW WHAT I WANT,
 the escape hatch, last on purpose. The labels are in
 `_data/food/filter_sections.yml`. STAR INGREDIENT renders a chip for every
-star `taxonomy.yml` declares, counted or not, so a star with no published
-recipe is a chip that leads to an empty list; the cocktails index counts a
-mood's members and renders no chip for an empty one (§9.13).
+group in `_data/food/stars.yml`, in its shop order, that has a button and a
+recipe on this build; the cocktails index renders no chip for an empty mood
+either (§9.13). A food mood or practicality gets its chip used or not, so
+declare one in the commit that tags its first recipe.
 
 - There are no work-state or `draft` filters. The `draft` and `magic bag`
   badges on a row stay: they say what you are about to click.
@@ -5522,7 +5532,7 @@ gates it. The include loads `assets/js/page-search.js` beside the form.
 `$page-search-top` (1.5rem) under the header's border on the column's right
 edge: one rule at every width on both sites, with no width variant. It is out
 of the flow inside `<main>`'s top padding, so the page under it does not move;
-food's STAR heading never does. The one thing at the very top right that
+food's first heading never does. The one thing at the very top right that
 would touch it, cocktails' universe line, starts `$page-search-room` lower
 (`shared/_tokens.scss` derives it). It stays positioned because it anchors
 the dropdown.
