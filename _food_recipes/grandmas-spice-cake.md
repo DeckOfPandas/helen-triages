@@ -8,7 +8,7 @@ prep_time: "10 mins"
 cook_time: "35 mins"
 main_ingredients: ["salted butter", "demerara sugar", "golden syrup", "self-raising flour", "ground ginger", "mixed spice powder", "egg"]
 star_ingredients: []
-tags: ["bakes"]
+tags: ["bakes", "eat my feelings"]
 ingredient_groups:
   - items:
     - amount: "4 oz"

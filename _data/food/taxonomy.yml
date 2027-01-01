@@ -32,6 +32,14 @@ tags:
     # Anything made to drink that is not a cocktail: a frappé, a cordial, a
     # hot chocolate. Cocktails belong to the sibling site.
     - drinks
+    # What to eat after a terrible day, and possible to cook during one. Warm,
+    # soft or rich, and comfort is the point. Long or tedious is fine; tricky is
+    # not. The oven or a low simmer controls the temperature, never the cook: no
+    # searing to a finish, no deep-frying, no caramel, nothing timed to the
+    # minute and nothing stirred throughout. Browning meat before a braise is
+    # fine. The test: could this be cooked while crying on the phone? Lasagne,
+    # yes; steak, noodle bowls and croquembouche, no.
+    - eat my feelings
     # A home version of something you would order in.
     - fakeaway
     # The process is the point: several components or stages, hands-on work,
@@ -129,6 +137,7 @@ tag_hints:
     nibbles: [sweet treat, dessert, main, salad, soup, knife and fork]
     savoury snack: [sweet treat, dessert]
     sweet treat: [main, side]
+    eat my feelings: [virtuous, showstopper, fiddly and fun]
   tags:
     salad:     { title: [salad] }
     soup:      { title: [soup] }

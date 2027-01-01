@@ -8,7 +8,7 @@ prep_time: "30 mins"
 cook_time: "3 hrs 30 mins"
 main_ingredients: ["beef short rib", "orzo", "passata", "red wine", "halloumi", "beef stock", "fresh thyme"]
 star_ingredients: ["beef"]
-tags: ["one-handed food", "carbs party", "main"]
+tags: ["one-handed food", "carbs party", "main", "eat my feelings"]
 ingredient_groups:
   - items:
     - amount: "2 kg"
