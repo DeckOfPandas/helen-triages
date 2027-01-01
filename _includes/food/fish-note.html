@@ -1,0 +1,9 @@
+{% comment %} Under the ingredients list, when a line names a fish in
+   _data/food/fish_ratings.yml: this recipe's own swap, then each fish's rating.
+   Takes `fishes`, the keys the lines matched, each between commas. {% endcomment %}
+{% assign _rhubarb = site.data.food.filter_sections.season.food_url %}
+<div class="fish-note" id="fish-note">
+  {% include icons/fish.svg %}
+  {% if page.fish_swap %}<p>{{ page.fish_swap }}</p>{% endif %}
+  <p>{% for fish in site.data.food.fish_ratings %}{% assign _key = fish[0] | prepend: "," | append: "," %}{% if include.fishes contains _key %}<a href="{{ _rhubarb }}{{ fish[1].page }}/" target="_blank" rel="noopener">{{ fish[1].name }}</a> is rated {{ fish[1].rated }} ({{ fish[1].by }}, {{ fish[1].as_of }}). {% endif %}{% endfor %}<a href="{{ _rhubarb }}sustainability-and-carbon/" target="_blank" rel="noopener">More on fish sustainability</a>.</p>
+</div>

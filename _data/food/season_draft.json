@@ -1,0 +1,7963 @@
+{
+ "about": "DRAFT, for the prototype only. Made 1 January 2027 from Is It Rhubarb Yet?'s data/research-integration branch. months: one letter a month, January first: F two or more good weeks, S good but only from storage, . neither. best: the strongest verdict that month. weeks: Rhubarb's verdict and date line for each of its 52 weeks. ingredients: a main_ingredients entry, in lower case, to a food. leads: the foods that decide whether a recipe is in season. counts: what the filter should show over the published recipes at main d4e7490.",
+ "foods": {
+  "apples": {
+   "name": "apples",
+   "colour": "#c81800",
+   "months": "SSSSSSSFFFFS",
+   "best": [
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES-ISH"
+   ],
+   "weeks": [
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August. Fresh two or three weeks away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August. Fresh a week or two away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August. Fresh a few days away."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Until late November, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then available from storage until late August."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then available from storage until late August."
+    ],
+    [
+     "JUST",
+     "A week or two left, then available from storage until late August."
+    ],
+    [
+     "JUST",
+     "A few days left, then available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late August."
+    ]
+   ]
+  },
+  "asparagus": {
+   "name": "asparagus",
+   "colour": "#607100",
+   "months": "....FF......",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "First ones from early March, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones from early March, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones from early March, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones from early March, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in two or three weeks, in earnest in April."
+    ],
+    [
+     "NEARLY",
+     "First ones in two or three weeks, in earnest in April."
+    ],
+    [
+     "NEARLY",
+     "First ones in a week or two, in earnest in April."
+    ],
+    [
+     "NEARLY",
+     "First ones in a few days, in earnest from late April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in two or three weeks."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in two or three weeks."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a week or two."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late June."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off for another two or three weeks."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off for another two or three weeks."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off for another week or two."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in April."
+    ],
+    [
+     "NO",
+     "First ones from late February, in earnest in April."
+    ]
+   ]
+  },
+  "beetroot": {
+   "name": "beetroot",
+   "colour": "#bd0588",
+   "months": "SSSSSSFFFFSS",
+   "best": [
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES-ISH",
+    "YES-ISH"
+   ],
+   "weeks": [
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage, two or three weeks left."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage, two or three weeks left. Fresh two or three weeks away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage, a week or two left. Fresh a week or two away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage, a few days left. Fresh a few days away."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then available from storage until mid-June."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then available from storage until mid-June."
+    ],
+    [
+     "JUST",
+     "A week or two left, then available from storage until mid-June."
+    ],
+    [
+     "JUST",
+     "A few days left, then available from storage until mid-June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until mid-June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until mid-June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until mid-June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until mid-June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until mid-June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until mid-June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until mid-June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until mid-June."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until mid-June."
+    ]
+   ]
+  },
+  "blackberries": {
+   "name": "blackberries",
+   "colour": "#7c45c7",
+   "months": ".......FFFF.",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "JUST",
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "First ones in April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones from early April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones from early April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones from early April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones from early April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones from early April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in two or three weeks, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "First ones in two or three weeks, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "First ones in a week or two, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "First ones in a few days, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from late July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from late July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from late July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from late July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from late July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until early October."
+    ],
+    [
+     "YES",
+     "Until early October."
+    ],
+    [
+     "YES",
+     "Until early October."
+    ],
+    [
+     "YES",
+     "Until early October."
+    ],
+    [
+     "YES",
+     "Until early October."
+    ],
+    [
+     "YES",
+     "Until early October."
+    ],
+    [
+     "YES",
+     "Until early October."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late November."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late November."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late November."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in July."
+    ]
+   ]
+  },
+  "blueberries": {
+   "name": "blueberries",
+   "colour": "#4862dc",
+   "months": ".....FFFFF..",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "JUST",
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late October."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late October."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late October."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late October."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ]
+   ]
+  },
+  "broccoli": {
+   "name": "broccoli",
+   "colour": "#007638",
+   "months": ".FFFFFFFFFF.",
+   "best": [
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    null
+   ],
+   "weeks": [
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Until late November."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A week or two left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A few days left, then a few about the rest of the year."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early February."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early February."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early February."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early February."
+    ]
+   ]
+  },
+  "brown-crab": {
+   "name": "brown crab",
+   "colour": "#9d4f00",
+   "months": "FFFFFF...FFF",
+   "best": [
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A week or two left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A few days left, then a few about the rest of the year."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ],
+    [
+     "YES",
+     "Until late June."
+    ]
+   ]
+  },
+  "brussels-sprouts": {
+   "name": "Brussels sprouts",
+   "colour": "#587800",
+   "months": "FFFF....FFFF",
+   "best": [
+    "YES",
+    "YES",
+    "YES",
+    "JUST",
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until mid-April."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until mid-April."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off for another two or three weeks."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off for another two or three weeks."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "First ones in August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones in August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones in August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones in August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones in August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones in August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones from early August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones from early August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones from early August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones from early August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones from early August, in earnest in September."
+    ],
+    [
+     "NO",
+     "First ones in two or three weeks, in earnest from early September."
+    ],
+    [
+     "NEARLY",
+     "First ones in two or three weeks, in earnest from early September."
+    ],
+    [
+     "NEARLY",
+     "First ones in a week or two, in earnest from early September."
+    ],
+    [
+     "NEARLY",
+     "First ones in a few days, in earnest from early September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ]
+   ]
+  },
+  "cabbage": {
+   "name": "cabbage",
+   "colour": "#527748",
+   "months": "FFSSFFFFFFFF",
+   "best": [
+    "YES",
+    "YES",
+    "YES-ISH",
+    "YES-ISH",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A week or two left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A few days left, then a few about the rest of the year."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until early July. Fresh a few days away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until early July. Fresh a few days away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until early July. Fresh a few days away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until early July. Fresh a few days away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until early July. Fresh a few days away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until early July. Fresh a few days away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until early July. Fresh a few days away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until early July. Fresh a few days away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until early July. Fresh a few days away."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ]
+   ]
+  },
+  "cavolo-nero": {
+   "name": "cavolo nero",
+   "colour": "#556b72",
+   "months": "FFF..FFFFFFF",
+   "best": [
+    "YES",
+    "YES",
+    "JUST",
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late March."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late March."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late March."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late March."
+    ],
+    [
+     "JUST",
+     "Tailing off until late March."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ]
+   ]
+  },
+  "ceps": {
+   "name": "ceps",
+   "colour": "#8a5a00",
+   "months": "......FFFFF.",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "JUST",
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late November."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late November."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late November."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ]
+   ]
+  },
+  "cherries": {
+   "name": "cherries",
+   "colour": "#c50a53",
+   "months": "......FFF...",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "JUST",
+    null,
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest from early July."
+    ],
+    [
+     "NO",
+     "First ones in two or three weeks, in earnest from early July."
+    ],
+    [
+     "NEARLY",
+     "First ones in two or three weeks, in earnest from early July."
+    ],
+    [
+     "NEARLY",
+     "First ones in a week or two, in earnest from early July."
+    ],
+    [
+     "NEARLY",
+     "First ones in a few days, in earnest from early July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late August."
+    ],
+    [
+     "YES",
+     "Until late August."
+    ],
+    [
+     "YES",
+     "Until late August."
+    ],
+    [
+     "YES",
+     "Until late August."
+    ],
+    [
+     "YES",
+     "Until late August."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late September."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late September."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late September."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late September."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ],
+    [
+     "NO",
+     "First ones in June, in earnest in July."
+    ]
+   ]
+  },
+  "chicory-radicchio": {
+   "name": "chicory & radicchio",
+   "colour": "#b91f7b",
+   "months": "FF......FFFF",
+   "best": [
+    "YES",
+    "YES",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A week or two left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A few days left, then a few about the rest of the year."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early September."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ]
+   ]
+  },
+  "courgettes": {
+   "name": "courgettes",
+   "colour": "#007f3a",
+   "months": "......FFFF..",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "JUST",
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest in June."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest in June."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest from late June."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest from late June."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest from late June."
+    ],
+    [
+     "NO",
+     "First ones in two or three weeks, in earnest from late June."
+    ],
+    [
+     "NEARLY",
+     "First ones in two or three weeks, in earnest from late June."
+    ],
+    [
+     "NEARLY",
+     "First ones in a week or two, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "First ones in a few days, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late October."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late October."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late October."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late October."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in mid-June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in mid-June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in mid-June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in mid-June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in mid-June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in mid-June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in mid-June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in mid-June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in mid-June."
+    ]
+   ]
+  },
+  "fennel": {
+   "name": "fennel",
+   "colour": "#806c2b",
+   "months": "......FFFFF.",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "JUST",
+    "JUST",
+    "JUST",
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late August."
+    ],
+    [
+     "YES",
+     "Until late August."
+    ],
+    [
+     "YES",
+     "Until late August."
+    ],
+    [
+     "YES",
+     "Until late August."
+    ],
+    [
+     "YES",
+     "Until late August."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late November."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late November."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late November."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off until late November."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ]
+   ]
+  },
+  "goose": {
+   "name": "goose",
+   "colour": "#5c7442",
+   "months": "........FFFF",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "Back in September."
+    ],
+    [
+     "NO",
+     "From mid-September."
+    ],
+    [
+     "NO",
+     "From mid-September."
+    ],
+    [
+     "NO",
+     "From mid-September."
+    ],
+    [
+     "NO",
+     "From mid-September."
+    ],
+    [
+     "NO",
+     "From mid-September."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Two or three weeks left."
+    ],
+    [
+     "YES",
+     "Two or three weeks left."
+    ],
+    [
+     "JUST",
+     "A week or two left."
+    ],
+    [
+     "JUST",
+     "A few days left."
+    ]
+   ]
+  },
+  "leeks": {
+   "name": "leeks",
+   "colour": "#347c2b",
+   "months": "FFFFF.FFFFFF",
+   "best": [
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "JUST",
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late May."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late May."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late May."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late May."
+    ],
+    [
+     "JUST",
+     "Tailing off until late May."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ]
+   ]
+  },
+  "lemon-sole": {
+   "name": "lemon sole",
+   "colour": "#766f00",
+   "months": "FF...FFFFFFF",
+   "best": [
+    "YES",
+    "YES",
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A week or two left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A few days left, then a few about the rest of the year."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in June."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in June."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in June."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in June."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in June."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early June."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early June."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early June."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early June."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early June."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ],
+    [
+     "YES",
+     "Until late February."
+    ]
+   ]
+  },
+  "mussels": {
+   "name": "mussels",
+   "colour": "#5457c7",
+   "months": "FFF......FFF",
+   "best": [
+    "YES",
+    "YES",
+    "YES",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A week or two left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A few days left, then a few about the rest of the year."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early October."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ],
+    [
+     "YES",
+     "Until late March."
+    ]
+   ]
+  },
+  "pak-choi": {
+   "name": "pak choi",
+   "colour": "#007c6c",
+   "months": ".....FFFF...",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "JUST",
+    null,
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in two or three weeks."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in two or three weeks."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a week or two."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES",
+     "Until late August, then under glass."
+    ],
+    [
+     "YES",
+     "Until late August, then under glass."
+    ],
+    [
+     "YES",
+     "Until late August, then under glass."
+    ],
+    [
+     "YES",
+     "Until late August, then under glass."
+    ],
+    [
+     "YES",
+     "Until late August, then under glass."
+    ],
+    [
+     "YES",
+     "Until late August, then under glass."
+    ],
+    [
+     "YES",
+     "Until late August, then under glass."
+    ],
+    [
+     "YES",
+     "Until late August, then under glass."
+    ],
+    [
+     "YES",
+     "Until late August, then under glass."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late September, then under glass."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late September, then under glass."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late September, then under glass."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late September, then under glass."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left, then under glass."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left, then under glass."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left, then under glass."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left, then under glass."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early May."
+    ]
+   ]
+  },
+  "parsnips": {
+   "name": "parsnips",
+   "colour": "#926430",
+   "months": "FFFF..FFFFFF",
+   "best": [
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A week or two left, then a few about the rest of the year."
+    ],
+    [
+     "YES",
+     "A few days left, then a few about the rest of the year."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest from early July."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ],
+    [
+     "YES",
+     "Until late April."
+    ]
+   ]
+  },
+  "pears": {
+   "name": "pears",
+   "colour": "#727100",
+   "months": "SSSSS..FFFSS",
+   "best": [
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES-ISH",
+    "YES-ISH"
+   ],
+   "weeks": [
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage, two or three weeks left."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage, two or three weeks left."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage, a week or two left."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage, a few days left."
+    ],
+    [
+     "NO",
+     "Back in August."
+    ],
+    [
+     "NO",
+     "From mid-August."
+    ],
+    [
+     "NO",
+     "From mid-August."
+    ],
+    [
+     "NO",
+     "From mid-August."
+    ],
+    [
+     "NO",
+     "From mid-August."
+    ],
+    [
+     "NO",
+     "From mid-August."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then available from storage until late May."
+    ],
+    [
+     "JUST",
+     "A week or two left, then available from storage until late May."
+    ],
+    [
+     "JUST",
+     "A few days left, then available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ]
+   ]
+  },
+  "peas": {
+   "name": "peas",
+   "colour": "#007f2e",
+   "months": "......FFF...",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "JUST",
+    null,
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest in June."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest in June."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest in June."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest from late June."
+    ],
+    [
+     "NO",
+     "First ones from early June, in earnest from late June."
+    ],
+    [
+     "NO",
+     "First ones in two or three weeks, in earnest from late June."
+    ],
+    [
+     "NEARLY",
+     "First ones in two or three weeks, in earnest from late June."
+    ],
+    [
+     "NEARLY",
+     "First ones in a week or two, in earnest from late June."
+    ],
+    [
+     "NEARLY",
+     "First ones in a few days, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until mid-August."
+    ],
+    [
+     "YES",
+     "Until mid-August."
+    ],
+    [
+     "YES",
+     "Until mid-August."
+    ],
+    [
+     "YES",
+     "Until mid-August."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late September."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late September."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late September."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late September."
+    ],
+    [
+     "JUST",
+     "Tailing off until late September."
+    ],
+    [
+     "JUST",
+     "Tailing off until late September."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ],
+    [
+     "NO",
+     "First ones in early June, in earnest in late June."
+    ]
+   ]
+  },
+  "plums": {
+   "name": "plums",
+   "colour": "#9a2fc4",
+   "months": "......FFF...",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    null,
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "From mid-July."
+    ],
+    [
+     "NO",
+     "From mid-July."
+    ],
+    [
+     "NO",
+     "From mid-July."
+    ],
+    [
+     "NO",
+     "From mid-July."
+    ],
+    [
+     "NO",
+     "From mid-July."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Until late September."
+    ],
+    [
+     "YES",
+     "Two or three weeks left."
+    ],
+    [
+     "YES",
+     "Two or three weeks left."
+    ],
+    [
+     "JUST",
+     "A week or two left."
+    ],
+    [
+     "JUST",
+     "A few days left."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ]
+   ]
+  },
+  "potatoes": {
+   "name": "potatoes",
+   "colour": "#a55944",
+   "months": "SSSSFFFFFFSS",
+   "best": [
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES-ISH",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES-ISH",
+    "YES-ISH"
+   ],
+   "weeks": [
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May. Fresh two or three weeks away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May. Fresh a week or two away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May. Fresh a few days away."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May. Fresh a few days away."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until mid-August, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late October, then available from storage until late May."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Until late October, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then available from storage until late May."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then available from storage until late May."
+    ],
+    [
+     "JUST",
+     "A week or two left, then available from storage until late May."
+    ],
+    [
+     "JUST",
+     "A few days left, then available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ],
+    [
+     "YES-ISH",
+     "Available from storage until late May."
+    ]
+   ]
+  },
+  "raspberries": {
+   "name": "raspberries",
+   "colour": "#cf0095",
+   "months": ".....FFFFFF.",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "JUST",
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until early November."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until early November."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off for another two or three weeks."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off for another two or three weeks."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ]
+   ]
+  },
+  "runner-french-beans": {
+   "name": "runner & French beans",
+   "colour": "#007c4b",
+   "months": "......FFFF..",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "From early July."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Two or three weeks left."
+    ],
+    [
+     "YES",
+     "Two or three weeks left."
+    ],
+    [
+     "JUST",
+     "A week or two left."
+    ],
+    [
+     "JUST",
+     "A few days left."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ]
+   ]
+  },
+  "sorrel": {
+   "name": "sorrel",
+   "colour": "#627600",
+   "months": "...FFFFFFF..",
+   "best": [
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in two or three weeks."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in two or three weeks."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a week or two."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then under glass."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then under glass."
+    ],
+    [
+     "JUST",
+     "A week or two left, then under glass."
+    ],
+    [
+     "JUST",
+     "A few days left, then under glass."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early April."
+    ]
+   ]
+  },
+  "spinach": {
+   "name": "spinach",
+   "colour": "#326f52",
+   "months": "....FFFFFF..",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones from early April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones from early April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones from early April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones from early April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones from early April, in earnest from early May."
+    ],
+    [
+     "NO",
+     "First ones in two or three weeks, in earnest from early May."
+    ],
+    [
+     "NEARLY",
+     "First ones in two or three weeks, in earnest from early May."
+    ],
+    [
+     "NEARLY",
+     "First ones in a week or two, in earnest from early May."
+    ],
+    [
+     "NEARLY",
+     "First ones in a few days, in earnest from early May."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in two or three weeks."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a week or two."
+    ],
+    [
+     "NEARLY",
+     "A few about now, in earnest in a few days."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Until late October."
+    ],
+    [
+     "YES",
+     "Two or three weeks left."
+    ],
+    [
+     "YES",
+     "Two or three weeks left."
+    ],
+    [
+     "JUST",
+     "A week or two left."
+    ],
+    [
+     "JUST",
+     "A few days left."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ],
+    [
+     "NO",
+     "First ones in April, in earnest in May."
+    ]
+   ]
+  },
+  "squash": {
+   "name": "squash",
+   "colour": "#a25d00",
+   "months": "FF...FFFFFFF",
+   "best": [
+    "JUST",
+    "JUST",
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES"
+   ],
+   "weeks": [
+    [
+     "JUST",
+     "Tailing off until late February."
+    ],
+    [
+     "JUST",
+     "Tailing off until late February."
+    ],
+    [
+     "JUST",
+     "Tailing off until late February."
+    ],
+    [
+     "JUST",
+     "Tailing off until late February."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, two or three weeks left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a week or two left."
+    ],
+    [
+     "JUST",
+     "Tailing off, a few days left."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "Back in June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "From early June."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Until late December."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late February."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then tailing off until late February."
+    ],
+    [
+     "YES",
+     "A week or two left, then tailing off until late February."
+    ],
+    [
+     "YES",
+     "A few days left, then tailing off until late February."
+    ]
+   ]
+  },
+  "sweetcorn": {
+   "name": "sweetcorn",
+   "colour": "#976300",
+   "months": "......FFFF..",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "JUST",
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "From mid-July."
+    ],
+    [
+     "NO",
+     "From mid-July."
+    ],
+    [
+     "NO",
+     "From mid-July."
+    ],
+    [
+     "NO",
+     "From mid-July."
+    ],
+    [
+     "NO",
+     "From mid-July."
+    ],
+    [
+     "NO",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "Two or three weeks away."
+    ],
+    [
+     "NEARLY",
+     "A week or two away."
+    ],
+    [
+     "NEARLY",
+     "A few days away."
+    ],
+    [
+     "YES",
+     "Until mid-October."
+    ],
+    [
+     "YES",
+     "Until mid-October."
+    ],
+    [
+     "YES",
+     "Until mid-October."
+    ],
+    [
+     "YES",
+     "Until mid-October."
+    ],
+    [
+     "YES",
+     "Until mid-October."
+    ],
+    [
+     "YES",
+     "Until mid-October."
+    ],
+    [
+     "YES",
+     "Until mid-October."
+    ],
+    [
+     "YES",
+     "Until mid-October."
+    ],
+    [
+     "YES",
+     "Until mid-October."
+    ],
+    [
+     "YES",
+     "Two or three weeks left."
+    ],
+    [
+     "YES",
+     "Two or three weeks left."
+    ],
+    [
+     "JUST",
+     "A week or two left."
+    ],
+    [
+     "JUST",
+     "A few days left."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ],
+    [
+     "NO",
+     "Back in July."
+    ]
+   ]
+  },
+  "tomatoes": {
+   "name": "tomatoes",
+   "colour": "#ce3300",
+   "months": ".......FFF..",
+   "best": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    null,
+    null
+   ],
+   "weeks": [
+    [
+     "NO",
+     "First ones from early March, in earnest in August."
+    ],
+    [
+     "NO",
+     "First ones from early March, in earnest in August."
+    ],
+    [
+     "NO",
+     "First ones from early March, in earnest in August."
+    ],
+    [
+     "NO",
+     "First ones from early March, in earnest in August."
+    ],
+    [
+     "NO",
+     "First ones in two or three weeks, in earnest in August."
+    ],
+    [
+     "NEARLY",
+     "First ones in two or three weeks, in earnest in August."
+    ],
+    [
+     "NEARLY",
+     "First ones in a week or two, in earnest in August."
+    ],
+    [
+     "NEARLY",
+     "First ones in a few days, in earnest in August."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass until late November."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass until late November."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass until late November."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass until late November."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass until late November."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass until late November."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass until late November."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass until late November."
+    ],
+    [
+     "YES",
+     "Until late October, then under glass until late November."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then under glass until late November."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then under glass until late November."
+    ],
+    [
+     "JUST",
+     "A week or two left, then under glass until late November."
+    ],
+    [
+     "JUST",
+     "A few days left, then under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass until late November."
+    ],
+    [
+     "YES-ISH",
+     "Under glass, two or three weeks left."
+    ],
+    [
+     "YES-ISH",
+     "Under glass, two or three weeks left."
+    ],
+    [
+     "YES-ISH",
+     "Under glass, a week or two left."
+    ],
+    [
+     "YES-ISH",
+     "Under glass, a few days left."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in August."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in August."
+    ],
+    [
+     "NO",
+     "First ones in February, in earnest in August."
+    ],
+    [
+     "NO",
+     "First ones from late February, in earnest in August."
+    ]
+   ]
+  },
+  "watercress": {
+   "name": "watercress",
+   "colour": "#157b73",
+   "months": "..FFFFFFFFF.",
+   "best": [
+    null,
+    null,
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    "YES",
+    null
+   ],
+   "weeks": [
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early March."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early March."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early March."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from early March."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in two or three weeks."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in two or three weeks."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a week or two."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor in a few days."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Until late November, then under glass."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then under glass."
+    ],
+    [
+     "YES",
+     "Two or three weeks left, then under glass."
+    ],
+    [
+     "JUST",
+     "A week or two left, then under glass."
+    ],
+    [
+     "JUST",
+     "A few days left, then under glass."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from late February."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from late February."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from late February."
+    ],
+    [
+     "YES-ISH",
+     "Under glass for now. Outdoor from late February."
+    ]
+   ]
+  }
+ },
+ "allYear": [
+  "beef",
+  "carrots",
+  "cauliflower",
+  "chicken",
+  "cod",
+  "duck",
+  "horseradish",
+  "lamb",
+  "lettuce",
+  "mushrooms-cultivated",
+  "pork",
+  "salmon-farmed",
+  "scallops",
+  "turkey",
+  "turnips",
+  "venison"
+ ],
+ "alwaysAvoid": [
+  "mackerel"
+ ],
+ "ingredients": {
+  "apple": "apples",
+  "asparagus": "asparagus",
+  "baby potatoes": "potatoes",
+  "baby spinach": "spinach",
+  "beef fillet": "beef",
+  "beef fillets": "beef",
+  "beef short rib": "beef",
+  "beef short ribs": "beef",
+  "beetroot": "beetroot",
+  "blackberries": "blackberries",
+  "bramley apple": "apples",
+  "broccoli": "broccoli",
+  "brussels sprouts": "brussels-sprouts",
+  "butternut squash": "squash",
+  "cabbage": "cabbage",
+  "carrot": "carrots",
+  "carrots": "carrots",
+  "cauliflower": "cauliflower",
+  "cavolo nero": "cavolo-nero",
+  "cherries": "cherries",
+  "cherry tomatoes": "tomatoes",
+  "chicken": "chicken",
+  "chicken breast": "chicken",
+  "chicken breasts": "chicken",
+  "chicken leg": "chicken",
+  "chicken legs": "chicken",
+  "chicken livers": "chicken",
+  "chicken thighs": "chicken",
+  "chicken thighs and drumsticks": "chicken",
+  "cockerel crown": "chicken",
+  "cockerel giblets": "chicken",
+  "cocktail sausages": "pork",
+  "cod": "cod",
+  "cooking apples": "apples",
+  "courgette": "courgettes",
+  "courgettes": "courgettes",
+  "duck legs": "duck",
+  "fennel": "fennel",
+  "floury potatoes": "potatoes",
+  "french beans": "runner-french-beans",
+  "fresh blueberries": "blueberries",
+  "fresh horseradish": "horseradish",
+  "gammon": "pork",
+  "green beans": "runner-french-beans",
+  "gressingham duck legs": "duck",
+  "lamb shoulder": "lamb",
+  "lamb's lettuce": "lettuce",
+  "leek": "leeks",
+  "leeks": "leeks",
+  "mackerel": "mackerel",
+  "maris piper potatoes": "potatoes",
+  "mushrooms": "mushrooms-cultivated",
+  "mussels": "mussels",
+  "mutton leg": "lamb",
+  "mutton loin chops": "lamb",
+  "new potatoes": "potatoes",
+  "oxtail": "beef",
+  "pak choi": "pak-choi",
+  "pancetta": "pork",
+  "parsnips": "parsnips",
+  "pears": "pears",
+  "peas": "peas",
+  "plum tomatoes": "tomatoes",
+  "plums": "plums",
+  "pork belly": "pork",
+  "portobello mushrooms": "mushrooms-cultivated",
+  "potatoes": "potatoes",
+  "radicchio": "chicory-radicchio",
+  "raspberries": "raspberries",
+  "red cabbage": "cabbage",
+  "rib of beef": "beef",
+  "roast cockerel carcass": "chicken",
+  "romaine lettuce": "lettuce",
+  "runner beans": "runner-french-beans",
+  "salmon": "salmon-farmed",
+  "salmon or trout": "salmon-farmed",
+  "sausages": "pork",
+  "scallops": "scallops",
+  "smoked mackerel fillets": "mackerel",
+  "sole": "lemon-sole",
+  "sorrel": "sorrel",
+  "streaky bacon": "pork",
+  "sweetcorn": "sweetcorn",
+  "tenderstem broccoli": "broccoli",
+  "tomatoes": "tomatoes",
+  "turkey": "turkey",
+  "turnips": "turnips",
+  "venison haunch": "venison",
+  "venison loin": "venison",
+  "watercress": "watercress",
+  "white crab meat": "brown-crab",
+  "white fish": "cod",
+  "whole chicken": "chicken",
+  "whole duck": "duck",
+  "whole goose": "goose",
+  "wild mushrooms": "ceps"
+ },
+ "leads": {
+  "apple-coleslaw": [
+   "apples"
+  ],
+  "asparagus-gruyere-quiche": [
+   "asparagus"
+  ],
+  "beetroot-chocolate-cake": [
+   "beetroot"
+  ],
+  "blackberry-syllabub-marsala-pear-compote": [
+   "blackberries",
+   "pears"
+  ],
+  "braised-spiced-red-cabbage-apples": [
+   "cabbage",
+   "apples"
+  ],
+  "burnt-shredded-sprouts-lemon-butter": [
+   "brussels-sprouts"
+  ],
+  "cauliflower-cheese": [
+   "cauliflower"
+  ],
+  "cherry-glaze": [
+   "cherries"
+  ],
+  "chicken-a-la-king": [
+   "chicken"
+  ],
+  "chicken-cider-stew": [
+   "chicken"
+  ],
+  "chicken-sorrel-potato-stew": [
+   "chicken",
+   "potatoes",
+   "sorrel",
+   "runner-french-beans"
+  ],
+  "christmas-chutney-dates-cranberries-clementines": [
+   "apples"
+  ],
+  "christmas-roast-turkey-lemon-parsley-garlic": [
+   "turkey"
+  ],
+  "citrus-soy-salmon-sticky-rice": [
+   "salmon-farmed"
+  ],
+  "cockerel-stock": [
+   "chicken"
+  ],
+  "coq-au-riesling": [
+   "chicken"
+  ],
+  "coq-au-sauternes": [
+   "chicken"
+  ],
+  "coq-au-vin-jaune-aux-morilles": [
+   "chicken"
+  ],
+  "courgette-orange-cake-cream-cheese-frosting": [
+   "courgettes"
+  ],
+  "courgette-orange-cake-pistachios": [
+   "courgettes"
+  ],
+  "crab-apple-dill-filo-cups-trout-roe": [
+   "brown-crab",
+   "apples"
+  ],
+  "cranberry-soy-glazed-cocktail-sausages": [
+   "pork"
+  ],
+  "cumin-mint-lamb-skewers": [
+   "lamb"
+  ],
+  "dry-brined-roast-cockerel-crown": [
+   "chicken"
+  ],
+  "duck-a-lorange-sanguine": [
+   "duck"
+  ],
+  "duck-leg-barley-casserole": [
+   "duck"
+  ],
+  "five-spice-crispy-duck-legs": [
+   "duck"
+  ],
+  "goats-cheese-squash-rosemary-griddle-cakes": [
+   "squash"
+  ],
+  "gordon-ramsays-two-half-wellingtons": [
+   "beef"
+  ],
+  "gordons-christmas-five-spice-roast-goose": [
+   "goose"
+  ],
+  "grilled-courgette-mozzarella-peas-mint-salad": [
+   "courgettes",
+   "peas"
+  ],
+  "grilled-fish-sesame-ginger-cold-noodle-salad": [
+   "cod"
+  ],
+  "hazelnut-cumin-citrus-sprout-salad": [
+   "brussels-sprouts"
+  ],
+  "henrys-blackberry-gelato-sicilian-style": [
+   "blackberries"
+  ],
+  "indian-mutton-raan-roast": [
+   "lamb"
+  ],
+  "indonesian-chicken-curry-gulai-ayam": [
+   "chicken"
+  ],
+  "lemony-cavolo-nero-butter-bean-soup": [
+   "cavolo-nero"
+  ],
+  "mini-chicken-pot-pies": [
+   "chicken"
+  ],
+  "miso-blackened-cod": [
+   "cod"
+  ],
+  "miso-cod-ramen": [
+   "cod"
+  ],
+  "miso-ginger-braised-pork-belly": [
+   "pork"
+  ],
+  "miso-salmon-veg-traybake": [
+   "salmon-farmed"
+  ],
+  "moules-mariniere": [
+   "mussels"
+  ],
+  "nigellas-spiced-orange-roast-turkey": [
+   "turkey"
+  ],
+  "pan-fried-mackerel-fillets-beetroot-fennel": [
+   "beetroot",
+   "fennel"
+  ],
+  "pan-fried-scallops-crunchy-apple-salad": [
+   "scallops",
+   "apples"
+  ],
+  "pan-seared-venison-blueberries-shallots-red-wine": [
+   "venison",
+   "blueberries"
+  ],
+  "pancetta-white-bean-stew": [
+   "pork"
+  ],
+  "parsnip-cranberry-chestnut-loaf": [
+   "parsnips"
+  ],
+  "peach-burrata-cherry-salad": [
+   "cherries"
+  ],
+  "pear-shrub": [
+   "pears"
+  ],
+  "perfect-roast-potatoes": [
+   "potatoes"
+  ],
+  "pineapple-ginger-spatchcock-chicken": [
+   "chicken"
+  ],
+  "potato-dauphinoise": [
+   "potatoes"
+  ],
+  "radicchio-pear-stichelton-salad": [
+   "chicory-radicchio",
+   "pears"
+  ],
+  "raspberry-baked-cheesecake": [
+   "raspberries"
+  ],
+  "roast-beef-fillet": [
+   "beef"
+  ],
+  "roast-carrots-honey-fennel": [
+   "carrots"
+  ],
+  "savoury-plum-sauce": [
+   "plums"
+  ],
+  "slow-cooked-beef-short-ribs-red-wine": [
+   "beef"
+  ],
+  "slow-cooked-duck-legs-confit": [
+   "duck"
+  ],
+  "sole-meuniere": [
+   "lemon-sole"
+  ],
+  "spiced-pickled-pears": [
+   "pears"
+  ],
+  "sticky-bone-in-marmalade-ham": [
+   "pork"
+  ],
+  "sticky-oxtail-stew": [
+   "beef"
+  ],
+  "stuffed-rib-of-beef": [
+   "beef"
+  ],
+  "summer-runner-bean-stew": [
+   "runner-french-beans"
+  ],
+  "teriyaki-salmon": [
+   "salmon-farmed"
+  ],
+  "thai-green-chicken-curry": [
+   "chicken"
+  ],
+  "toad-in-the-hole": [
+   "pork"
+  ],
+  "tomato-tarragon-salad": [
+   "tomatoes"
+  ],
+  "traditional-apple-mincemeat": [
+   "apples"
+  ],
+  "treacle-glazed-roast-gammon": [
+   "pork"
+  ],
+  "venison-chicken-liver-armagnac-terrine-pistachios": [
+   "venison",
+   "chicken"
+  ],
+  "vietnamese-spiced-braised-venison-haunch": [
+   "venison"
+  ],
+  "watercress-soup": [
+   "watercress"
+  ],
+  "youvetsi": [
+   "beef"
+  ],
+  "zesty-christmas-sprout-salad": [
+   "brussels-sprouts"
+  ]
+ },
+ "avoidLed": [
+  "pan-fried-mackerel-fillets-beetroot-fennel",
+  "smoked-mackerel-pate"
+ ],
+ "counts": {
+  "seasonalOnly": [
+   22,
+   22,
+   21,
+   19,
+   16,
+   17,
+   24,
+   30,
+   34,
+   32,
+   26,
+   23
+  ],
+  "withAllYear": [
+   64,
+   64,
+   63,
+   61,
+   58,
+   58,
+   65,
+   71,
+   75,
+   73,
+   68,
+   65
+  ]
+ }
+}

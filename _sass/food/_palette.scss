@@ -50,23 +50,25 @@ $font-body:     "Selawik", -apple-system, "Segoe UI", Roboto, sans-serif;
 $color-star-root:           $color-dazzling-dragonfruit; // 1. STAR INGREDIENT
 $color-mood-root:           $color-wild-wasabi;          // 2. MOOD
 $color-practicalities-root: $color-sparkling-spirulina;  // 3. PRACTICALITIES
-$color-ingredient-root:     $color-torrid-tangerine;     // 4. SEARCH INGREDIENTS
-$color-name-search-root:    $color-blazing-banana;       // 5. I KNOW WHAT I WANT
+$color-season-root:         $color-marauding-mint;       // 4. IN SEASON
+$color-ingredient-root:     $color-torrid-tangerine;     // 5. SEARCH INGREDIENTS
+$color-name-search-root:    $color-blazing-banana;       // 6. I KNOW WHAT I WANT
 
 // The -active tones: each root darkened until it can be read as a word on
 // $color-bg (4.5:1; these are small labels). A bar only has to be seen; a
 // word has to be read.
 //
 // How far to darken is a property of the hue, not of the section. Lime and
-// yellow need deeper steps than the shared one, so if the roots are ever
-// reassigned, $darken-active-lime moves with lime and $darken-active-extra
-// with yellow. Re-measure with scripts/palette_measure.py rather than guess.
+// yellow need deeper steps than the shared one, and mint does too, so if the
+// roots are ever reassigned, each step moves with its hue. Re-measure with scripts/palette_measure.py rather than guess.
 $darken-active:       20%;
 $darken-active-extra: 30%;
 $darken-active-lime:  22%;
+$darken-active-mint:  26%;
 $color-star-active:           lightness.shift($color-star-root,           -$darken-active);
 $color-mood-active:           lightness.shift($color-mood-root,           -$darken-active-lime);
 $color-practicalities-active: lightness.shift($color-practicalities-root, -$darken-active);
+$color-season-active:         lightness.shift($color-season-root,         -$darken-active-mint);
 $color-ingredient-active:     lightness.shift($color-ingredient-root,     -$darken-active);
 $color-name-search-active:    lightness.shift($color-name-search-root,    -$darken-active-extra);
 
@@ -146,6 +148,17 @@ $color-exclude-hover:  $color-text;
 // Body text colour, not a hue: face, size, weight and stroke already set them
 // apart from the prose.
 $color-step-number: $color-text;
+
+// --- A slice of Is It Rhubarb Yet? ------------------------------------------
+// The season pop-up (_season.scss) is that site's card, in its own paper, ink
+// and faces. Nothing else here may use these. A food's own colour comes from
+// the season data.
+$color-rhubarb-paper: #fbf3d9;
+$color-rhubarb-ink:   #1c1714;
+$color-rhubarb-muted: #5e544b;
+$color-rhubarb-off:   color.mix($color-rhubarb-ink, $color-rhubarb-paper, 11%);
+$font-rhubarb-display: "Anton", Impact, "Arial Narrow", sans-serif;
+$font-rhubarb-text:    "Atkinson Hyperlegible Next", system-ui, sans-serif;
 
 // --- Highlighter wiring ------------------------------------------------------
 // One element carries a highlighter slot: the amount at the start of an

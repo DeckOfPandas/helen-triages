@@ -1,0 +1,10 @@
+---
+permalink: /food/season.json
+sitemap: false
+---
+{%- comment -%}
+  Each food's verdict and line for the 52 weeks of the year, for the pop-up a
+  heart opens. Too large for the index's own HTML, so season-hearts.js fetches
+  it when a month is pressed. _plugins/in_season.rb makes it.
+{%- endcomment -%}
+{{ site.data.food.in_season_weeks | jsonify }}

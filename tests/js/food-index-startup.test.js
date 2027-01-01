@@ -31,6 +31,9 @@ const SCRIPTS = [
   'ingredient-search.js',
   'list-view.js',
   'filter-state.js',
+  'season.js',
+  // Returns at once: this page has no #season-foods.
+  'season-hearts.js',
   'filters.js',
   // Wires itself on DOMContentLoaded, after filters.js's handler, and returns
   // at once here: this sandbox has no IntersectionObserver, which is the path

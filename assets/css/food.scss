@@ -54,6 +54,8 @@
 @use "food/category-labels";
 @use "food/search";
 @use "food/active-filter-states";
+// IN SEASON: its hearts restyle a row's ingredients, so after recipe-list.
+@use "food/season";
 // recipe-header must stay first of the recipe partials: %heading-base and the
 // box-tint variables are defined there and used by the files after it.
 @use "food/recipe-header";
@@ -63,6 +65,7 @@
 @use "food/ingredient-ticks";
 @use "food/recipe-notes-body";
 @use "food/recipe-annotations";
+@use "food/fish-note";
 @use "food/ingredient-hints";
 // The shortlist (#546). After recipe-list: it reads that file's
 // $recipe-title-size and $recipe-title-line-height.

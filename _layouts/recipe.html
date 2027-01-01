@@ -112,6 +112,7 @@ layout: default
     {% assign multiple_ingredient_groups = false %}
   {% endif %}
 
+  {% assign _fishes = "," %}
   {% for group in page.ingredient_groups %}
     {% if multiple_ingredient_groups %}
       {% comment %} A group named `variation: …` renders without "For the" (#329): a variation
@@ -149,6 +150,13 @@ layout: default
                   <span class="highlighter-slot" aria-hidden="true"></span>{{ amount_number }}{% if amount_unit != "" %} {{ amount_unit }}{% endif %}</span></span>
             {% endif %}
             {{ item.item | markdownify | remove: '<p>' | remove: '</p>' | strip }}
+            {%- assign _line = item.item | downcase -%}
+            {%- for fish in site.data.food.fish_ratings -%}
+              {%- if _line contains fish[0] -%}
+                {%- assign _fishes = _fishes | append: fish[0] | append: "," -%}
+                <a class="fish-mark" href="#fish-note" aria-label="{{ fish[1].name }}: see the note below">{% include icons/fish.svg %}</a>
+              {%- endif -%}
+            {%- endfor -%}
             {%- if item.note %}<span class="ingredient-annotation"><span class="annotation-mark" aria-hidden="true"></span>{{ item.note | markdownify | remove: '<p>' | remove: '</p>' }}</span>{% endif %}
           </li>
         {% else %}
@@ -157,6 +165,8 @@ layout: default
       {% endfor %}
     </ul>
   {% endfor %}
+
+  {% if _fishes != "," %}{% include food/fish-note.html fishes=_fishes %}{% endif %}
 
   {% comment %} The scaler (#1005, MANUAL 8.2): two branches, the same classes, so the
      script, the stylesheet and the tests find one control. With `page.made`

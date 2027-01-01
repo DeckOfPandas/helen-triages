@@ -1,0 +1,23 @@
+{% comment %} IN SEASON, below PRACTICALITIES (MANUAL §7.1). Wired by filters.js like the
+   other sections; the hearts are season-hearts.js. The "Tap a" sentence and
+   the switch show only while a month is pressed, by `visibility`: their space
+   is always kept, so the months never move. {% endcomment %}
+{% assign season_data = site.data.food.filter_sections.season %}
+{% assign month_ids = "jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec" | split: "," %}
+{% include icons/season-heart.svg %}
+<div class="category {{ season_data.class }}" id="filter-season">
+  <div class="category-label-row">
+    <h2 class="category-label">
+      <span class="category-label-text">{{ season_data.label }}</span>
+    </h2>
+    <button type="button" class="btn-clear-inline" style="display:none;">&times; clear</button>
+  </div>
+  <p class="season-note">UK seasons, from <a href="{{ season_data.source_url }}" target="_blank" rel="noopener">{{ season_data.source_name }} {% include icons/arrow-out.svg %}</a> <span class="season-note-tap" data-season-shown style="visibility: hidden;">Tap a <span class="season-note-heart" role="img" aria-label="heart">{% include icons/season-heart-mark.svg %}</span> for a cute infographic.</span></p>
+  <div class="category-buttons">
+    {% for id in month_ids %}
+      <button type="button" class="btn-month" aria-pressed="false" data-month="{{ id }}"><span class="tag-shape" aria-hidden="true"></span>{% include icons/season-heart-mark.svg %}{{ id }}</button>
+    {% endfor %}
+  </div>
+  {% comment %} The recipe page's word-track-word switch; filters.js adds the track. {% endcomment %}
+  <button type="button" class="ingredient-switch season-switch" id="season-all-year" role="switch" aria-checked="false" aria-label="all-year foods too" data-season-shown style="visibility: hidden;"><span class="ingredient-switch-off">seasonal only</span><span class="ingredient-switch-on">all-year foods too</span></button>
+</div>

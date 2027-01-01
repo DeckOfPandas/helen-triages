@@ -4,7 +4,7 @@ meta:
   made_before: true
   rewritten: true
   awaiting_fix: false
-  proofread: true
+  proofread: false
 tagline: "Quick, tasty and virtuous."
 source: "Adapted from Good Food, December 2017"
 source_type: publication
@@ -14,6 +14,7 @@ cook_time: "3 mins"
 main_ingredients: ["mackerel", "beetroot", "fennel", "apple", "cucumber", "yoghurt", "dill", "lemon"]
 star_ingredients: ["greens", "roots and squash", "oily fish"]
 tags: ["salad", "starter", "virtuous", "main"]
+fish_swap: "Or swap for North Sea herring, or Cornish sardines."
 ingredient_groups:
   - items:
     - amount: "2 (about 300 g)"
