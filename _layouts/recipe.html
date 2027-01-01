@@ -61,6 +61,8 @@ layout: default
         <span>{{ page.cook_time | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if _temp_node %}, but check the <a href="#doneness">internal temperatures chart</a>{% endif %}</span>
       </li>
     {% endif %}
+    {% comment %} Only a recipe that must be started at least the day before has one. {% endcomment %}
+    {% if page.start %}<li><strong>Start</strong><span>{{ page.start }}</span></li>{% endif %}
     {% comment %} No internal-temp cell in this grid: it is read once, while deciding whether
        to cook, and a temperature is read with a probe in hand. The figure lives
        below Notes, and the method step that needs it links to it. {% endcomment %}

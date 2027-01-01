@@ -121,6 +121,7 @@ argument and the rules each field is read by.
 - 2026-08-20 · §4 · #406 · a citation names its source and never its publisher.
 - undated · §4 · #69 #68 · Undated, #69, #68 — ingredient groups are ordered by title relevance: the group named for the dish leads; within a group, ingredients follow call order.
 - 2026-12-16 · §4 · #1548 · a seasoning line stays in an ingredients list only if it tells the cook something the method can't.
+- 2027-01-01 · §4 · ON TRIAL — a recipe that must be begun the day before or earlier says so in start, and the test is whether there is a same-day version.
 - 2026-08-18 · §4.0 · the gate flag is awaiting_fix, with an underscore, and the gate fails CLOSED.
 - 2026-08-18 · §4.0 · a held-back page is REMOVED from its collection, not hidden from the index.
 - 2026-08-18 · §4.0 · #331 #367 · every agent edit to a recipe sets proofread: false in the same commit, whatever its size.

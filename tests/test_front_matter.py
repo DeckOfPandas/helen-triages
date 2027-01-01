@@ -357,18 +357,83 @@ def test_ingredient_groups_named_when_there_is_more_than_one(recipe):
     )
 
 
+# `start` says the latest day a recipe can be begun. Only a dish with no
+# same-day version has one; a same-day wait stays in `prep_time`.
+START = re.compile(r"the day before|([2-9]|[1-9]\d+) (days|weeks) before")
+
+
+def test_start_is_one_of_its_three_shapes(recipe):
+    """`start` is "the day before", "N days before" or "N weeks before"."""
+    if "start" not in recipe.fm:
+        return
+    start = recipe.fm["start"]
+    assert isinstance(start, str) and START.fullmatch(start), (
+        f"{where(recipe)} has `start: {start!r}`.\n"
+        f'It is "the day before", "N days before" or "N weeks before", from 2 '
+        f"up, and gives the minimum. A recipe with a same-day version has no "
+        f"`start:` at all. MANUAL §4."
+    )
+
+
+@pytest.mark.parametrize("value, allowed", [
+    ("the day before", True), ("2 days before", True), ("10 weeks before", True),
+    ("1 days before", False), ("The day before", False), ("overnight", False),
+    ("2 hours before", False), ("2–3 days before", False), ("2 days before, ideally 3", False),
+])
+def test_the_start_pattern_reads_both_ways(value, allowed):
+    assert bool(START.fullmatch(value)) is allowed
+
+
+# A heading's closing bracket that names a day, a night or an hour.
+TIMED_BRACKET = re.compile(
+    r"\(([^()]*\b(?:days?|nights?|overnight|hours?|hrs?|weeks?)\b[^()]*)\)$", re.I)
+
+
+def untidy_timed_heading(name):
+    """True if a method heading's bracket says when in neither house wording."""
+    bracket = TIMED_BRACKET.search(name)
+    return bool(bracket) and not bracket.group(1).startswith(("up to ", "on the day"))
+
+
+def test_a_method_heading_says_can_and_must_one_way(recipe):
+    """What CAN be done early is bracketed at the end, "(up to 2 days ahead)";
+    what MUST be goes first with a colon, "Two days before: joint and brine".
+    """
+    bad = [g["name"] for g in recipe.fm.get("method_groups") or []
+           if isinstance(g, dict) and untidy_timed_heading(str(g.get("name") or ""))]
+    assert not bad, (
+        f"{where(recipe)} has method heading(s) whose bracket reads neither "
+        f'"(up to … ahead)" nor "(on the day)": {bad}.\nIf there is a same-day '
+        f'version, say "(up to a day ahead)". If there is none, open with it: '
+        f'"The day before: …". MANUAL §4.'
+    )
+
+
+@pytest.mark.parametrize("name, untidy", [
+    ("Make the pear compote (up to 2 days ahead)", False),
+    ("Roast (on the day)", False), ("The day before: first marinade", False),
+    ("Make the sauce (optional)", False),
+    ("Parboil and fluff (day before)", True), ("Marinate (overnight)", True),
+])
+def test_the_timed_heading_rule_reads_both_ways(name, untidy):
+    assert untidy_timed_heading(name) is untidy
+
+
 def test_group_names_omit_leading_article(recipe):
     """Group names are bare nouns: `buttercream`, not `for the buttercream`.
 
     The recipe template renders ingredient group headings as "For the {name}:",
     so a name that already carries the article comes out as "For the for the
     dressing:" or "For the the icing:". Method groups render the name bare, so
-    a leading article reads oddly there too.
+    a leading article reads oddly there too. "The day before: …" is the one
+    exception, and only on a method group: it is how a heading says "must".
     """
     offenders = []
     for key in ("ingredient_groups", "method_groups"):
         for group in recipe.fm.get(key) or []:
             name = group.get("name") if isinstance(group, dict) else None
+            if key == "method_groups" and name and name.startswith("The day before: "):
+                continue
             if name and re.match(r"^(for the |for |the )", name, re.I):
                 offenders.append(f"{key}: {name!r}")
     assert not offenders, (
@@ -383,7 +448,7 @@ def test_group_names_omit_leading_article(recipe):
 # quoting `proofread: true` makes it the string "true", which the publish gate
 # and every `is True` check read as not set.
 SCALAR_STRING_FIELDS = ["title", "tagline", "source", "source_url", "prep_time",
-                         "cook_time", "makes", "serves"]
+                         "cook_time", "start", "makes", "serves"]
 
 
 def test_scalar_fields_are_quoted(recipe):

@@ -719,6 +719,16 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   Gone: plain "salt and pepper", "to taste" and "to season". In baking, salt
   is `1 pinch`-or-more of `salt, to taste`: *"we trust the cook to add
   enough."* `test_no_bare_seasoning_line` holds it, with a short kept list.
+- **2027-01-01, ON TRIAL — a recipe that must be begun the day before or
+  earlier says so in `start`, and the test is whether there is a same-day
+  version.** Yes: it *can* be made ahead. No: it *must* be started ahead.
+  Helen: *"I still struggle with CAN be made the day before and MUST be made
+  the day before."* On the test: *"Let's try it. I'll know soon, because if I
+  still can't remember then we haven't got it right."* Perfect Roast Potatoes
+  has none, because its note gives a same-day version; nor has the sticky
+  ginger loaf, *"gorgeous on day 1, becoming increasingly heavenly up to day
+  3. Strictly the waiting is optional."* Method headings follow: can goes in
+  brackets at the end, must goes first with a colon.
 
 ### §4.0 The gate flags
 
