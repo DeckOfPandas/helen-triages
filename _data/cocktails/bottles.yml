@@ -323,6 +323,12 @@ bottles:
   "Absolut Citron":
     generic: "lemon vodka"
     aliases: ["Absolut Citron Vodka"]
+  "Ketel One Citroen":
+    generic: "lemon vodka"
+    aliases: ["Ketel One Citroen Vodka"]
+  "Ketel One Oranje":
+    generic: "orange vodka"
+    aliases: ["Ketel One Oranje Vodka"]
 
   # --- whisky ---
   "Elijah Craig 12":
@@ -556,6 +562,10 @@ bottles:
   # --- Gabriel Boudier: declared by product, whether or not a drink names it ---
   "Gabriel Boudier Crème de Banane":
     generic: "crème de banane"
+  # Named a brandy, and a sweetened liqueur at 24%.
+  "Gabriel Boudier Apricot Brandy":
+    generic: "apricot liqueur"
+    aliases: ["Gabriel Boudier Apricot Brandy liqueur"]
   "Gabriel Boudier Curaçao Orange":
     generic: "orange Curaçao"
   "Gabriel Boudier Triple Sec":

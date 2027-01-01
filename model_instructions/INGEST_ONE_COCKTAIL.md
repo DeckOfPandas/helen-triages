@@ -434,7 +434,7 @@ does not give one you cannot pick: that is a `QQ`.
 
 **Gin styles:** `London dry gin` · `Old Tom gin` · `Plymouth gin` ·
 `New Western dry gin` · `genever` · `navy strength gin` · `speciality` ·
-`gin liqueur` · `sloe gin`
+`gin liqueur` · `sloe gin` · `herb-infused gin`
 
 **Whisky styles:** `rye` · `bonded rye` · `bourbon` · `blended scotch whisky` ·
 `single malt scotch whisky` · `Irish whiskey` · `Japanese whisky`
@@ -450,7 +450,8 @@ does not give one you cannot pick: that is a `QQ`.
 `coconut-flower arrack`
 
 **Other base spirits:** `vodka` · `vanilla vodka` · `pineapple vodka` ·
-`lemon vodka` · `bison grass vodka` · `absinthe` · `aquavit`
+`lemon vodka` · `orange vodka` · `bison grass vodka` · `clementine peel vodka` ·
+`absinthe` · `aquavit`
 
 **Liqueurs:** `triple sec` · `orange Curaçao` · `dry orange Curaçao` ·
 `Grand Marnier` · `blue Curaçao` · `Créole Shrubb` · `maraschino liqueur` ·
@@ -488,8 +489,8 @@ does not give one you cannot pick: that is a `QQ`.
 `demerara sugar syrup 2:1` · `turbinado sugar syrup 2:1` · `grenadine` ·
 `ginger syrup` · `passion fruit syrup` · `cinnamon syrup` · `pineapple syrup` ·
 `hazelnut syrup` · `agave syrup` · `vanilla syrup` · `raspberry syrup` ·
-`lemongrass syrup` · `pear, apricot and rosemary syrup` · `orgeat` ·
-`falernum` · `lime cordial` · `ginger and lemongrass cordial`
+`lemongrass syrup` · `courgette syrup` · `pear, apricot and rosemary syrup` ·
+`orgeat` · `falernum` · `lime cordial` · `ginger and lemongrass cordial`
 
 **Honeys:** `honey` · `honey water` · `honey water 1:1` · `honey water 2:1` ·
 `honey water 3:1`
@@ -499,15 +500,15 @@ does not give one you cannot pick: that is a `QQ`.
 `palm sugar` · `sugar cube` · `powdered sugar`
 
 **Juices:** `lime juice` · `lemon juice` · `orange juice` ·
-`blood orange juice` · `pineapple juice` · `grapefruit juice` ·
-`ruby grapefruit juice` · `pink grapefruit juice` · `cranberry juice` ·
-`cranberry juice drink` · `apple juice`
+`blood orange juice` · `clementine juice` · `pineapple juice` ·
+`grapefruit juice` · `ruby grapefruit juice` · `pink grapefruit juice` ·
+`cranberry juice` · `cranberry juice drink` · `apple juice`
 
 **Fruit and herbs:** `lime` · `pineapple` · `passion fruit` · `raspberries` ·
 `blackberries` · `pear` · `dried apricots` · `lemon zest` · `grapefruit zest` ·
-`lime zest with flesh` · `mint` · `basil` · `rosemary` · `fruit purée` ·
-`maraschino cherry` · `orange slice` · `orange wheel` · `cucumber` ·
-`kaffir lime leaves` · `clementine` · `bay leaves` · `fresh ginger`
+`clementine zest` · `lime zest with flesh` · `mint` · `basil` · `rosemary` ·
+`fruit purée` · `maraschino cherry` · `orange slice` · `orange wheel` ·
+`cucumber` · `kaffir lime leaves` · `clementine` · `bay leaves` · `fresh ginger`
 
 **Other:** `soda water` · `ginger beer` · `coconut water` · `birch water` ·
 `natural yoghurt` · `water` · `black tea` · `espresso` · `cola` ·
@@ -568,8 +569,8 @@ orange peel over the rim (cut to look like a beak)
 
 **Citrus cut:** lime wedge · lime wedge on rim · orange wedge · lime wheel ·
 lime wheel or wedge · lemon wheel · lemon slice · orange slice · orange wheel ·
-grapefruit crescents · citrus wheel · dehydrated lime slice wheel ·
-half an empty lime shell · grapefruit wedge ·
+clementine wheel · clementine slice · grapefruit crescents · citrus wheel ·
+dehydrated lime slice wheel · half an empty lime shell · grapefruit wedge ·
 dehydrated blood orange slice wheel ·
 lemon wheel and skewered maraschino cherry (like a sail)
 

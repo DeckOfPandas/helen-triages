@@ -302,6 +302,7 @@ mood_ingredients:
     - ruby grapefruit juice
     - pink grapefruit juice
     - orange juice
+    - clementine juice
 
   # Non-citrus fruit, plus orange juice: nobody builds a sour on orange juice,
   # so it counts as fruit. Grapefruit stays out (a Brown Derby is a sour). The
@@ -440,6 +441,7 @@ mood_ingredients:
     - pineapple juice
     - orange juice
     - blood orange juice
+    - clementine juice
     - grapefruit juice
     - ruby grapefruit juice
     - pink grapefruit juice
@@ -478,6 +480,18 @@ mood_ingredients:
 # deleted. A mood in `moods_by_hand` needs no entry in either map: Helen adds
 # and removes it in the drink file.
 mood_include:
+  clementine-peel-martini:
+    moods: [I want to faff]
+    why: >-
+      she calls it a faff; it steeps its own vodka for a day, which the rule does not count.
+  clement-weather:
+    moods: [I want to faff]
+    why: >-
+      she calls it a faff; it steeps its own gin overnight, which the rule does not count.
+  courgette-sour:
+    moods: [sharp, I want to faff]
+    why: >-
+      she calls it both; the lemon and the sugar are inside a syrup it makes itself, where the rules cannot see them.
   queens-park-swizzle:
     moods: [sharp]
     why: >-
@@ -652,6 +666,10 @@ mood_include:
       derivation already gives Rosita that one on its own.
 
 mood_exclude:
+  courgette-sour:
+    moods: [no juicing]
+    why: >-
+      its courgette syrup is made with lemon juice, which the rule cannot see.
   brandy-alexander:
     moods: [strong brown drink]
     why: >-

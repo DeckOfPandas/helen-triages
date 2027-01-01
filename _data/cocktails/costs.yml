@@ -401,6 +401,15 @@ bottles:
     size_ml: 700
     gbp: 25
     confidence: high
+  # Helen's figures for these two.
+  "Ketel One Citroen":
+    size_ml: 700
+    gbp: 26
+    confidence: high
+  "Ketel One Oranje":
+    size_ml: 700
+    gbp: 28
+    confidence: high
   # A vermouth, so 75cl. An estimate for the category, not Helen's figure.
   "Dolin Rouge":
     size_ml: 750
@@ -457,6 +466,10 @@ bottles:
     size_ml: 700
     gbp: 18
     confidence: medium
+  "Gabriel Boudier Apricot Brandy":
+    size_ml: 500
+    gbp: 20.5
+    confidence: high
   "Briottet Crème de Cacao Blanc":
     size_ml: 700
     gbp: 17
@@ -739,6 +752,7 @@ fruit_prices:
   orange slice:      { gbp_min: 0.04, gbp_max: 0.07, basis: "per slice: GBP 0.35-0.55 an orange, about 8 slices", confidence: low }
   maraschino cherry: { gbp_min: 0.05, gbp_max: 0.25, basis: "per cherry: GBP 2 / jar of about 40 to GBP 10-12 / 400 g Luxardo jar of about 50", confidence: low }
   clementine:     { gbp_min: 0.15, gbp_max: 0.35, basis: "placeholder, not shop-checked: a net of clementines", confidence: low }
+  clementine zest: { gbp_min: 0.15, gbp_max: 0.35, basis: "per whole clementine zested: the `clementine` row", confidence: low }
   bay leaves:     { gbp_min: 0.05, gbp_max: 0.15, basis: "per leaf; placeholder, not shop-checked", confidence: low }
 
 # --- weighed solids, priced per kilogram ---
@@ -827,6 +841,9 @@ default_bottles:
   # bottle does not open a mode question.
   cherry liqueur: ["Briottet Crème de Cerise"]
   cherry brandy: ["Cherry Heering"]
+  # Gabriel Boudier's is stronger and dearer per litre; a drink that wants it
+  # names it.
+  apricot liqueur: ["Briottet Crème d'Abricot"]
 
   coconut-flower arrack: ["Ceylon Arrack"]
 
@@ -942,6 +959,11 @@ generics:
   # Not priced off `coconut cream`: Coco Lopez is sweetened cream of coconut,
   # a different tin.
   "Coco mix": { gbp_per_litre_min: 5.90, gbp_per_litre_max: 8.05, basis: "(3 x Coco Lopez @ GBP 7.05-9.40/L + 1 x coconut milk @ GBP 2.50-4.00/L) / 4, tin prices guessed", confidence: low }
+  # Each from the recipe in its drink's note. The spirit is the price row of
+  # the bottle named, the sugar is free, and no infusion is charged for loss.
+  clementine peel vodka: { gbp_per_litre_min: 35.49, gbp_per_litre_max: 37.09, basis: "Ketel One @ GBP 24 / 70cl + the peel of 2 clementines @ GBP 0.15-0.35 per 250 ml", confidence: low }
+  herb-infused gin:   { gbp_per_litre_min: 36.43, gbp_per_litre_max: 39.83, basis: "Tanqueray @ GBP 22 / 70cl + GBP 1.25-2.10 of thyme, lemon thyme and basil per 250 ml, herb prices guessed", confidence: low }
+  courgette syrup:    { gbp_per_litre_min: 9.56, gbp_per_litre_max: 19.67, basis: "1 courgette @ GBP 0.35-0.60, a guess, + 75 ml lemon juice -> 75 ml, the 3 drinks the recipe promises", confidence: low }
   agave syrup:        { gbp_per_litre_min: 8.00,  gbp_per_litre_max: 14.00, basis: "GBP 3.50 / 350g", confidence: medium }
   vanilla syrup:      { gbp_per_litre_min: 8.00,  gbp_per_litre_max: 14.00, basis: "Monin GBP 8 / 70cl, or made", confidence: medium }
   grenadine:          { gbp_per_litre_min: 8.00,  gbp_per_litre_max: 14.00, basis: "Monin GBP 8 / 70cl, or made", confidence: medium }
@@ -1004,6 +1026,7 @@ generics:
   lemon juice:        { from_fruit: lemon juice }
   orange juice:       { from_fruit: orange juice }
   blood orange juice: { from_fruit: blood orange juice }
+  clementine juice:   { from_fruit: clementine juice }
   grapefruit juice:   { from_fruit: grapefruit juice }
   # Priced off the same fruit as plain grapefruit; the generic is separate for
   # flavour, not cost.
