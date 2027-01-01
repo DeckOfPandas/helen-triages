@@ -18,7 +18,8 @@ one names no drink, 2 when it checked nothing: with no drafts clone (MANUAL
 
 Past the two declared registries it discovers: any mapping whose keys name
 real drinks is treated as slug-keyed, checked, and reported so that it can be
-added to DECLARED.
+added to DECLARED. A key that is also a declared generic (`americano` is a
+drink and an aromatised wine) is no evidence of one.
 """
 from __future__ import annotations
 
@@ -90,13 +91,17 @@ def main() -> int:
     for path in sorted(DATA.glob("*.yml")):
         documents[path.name] = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
+    # Every declared generic has a shelf, so `shelf_of` is the list of them.
+    generics = set((documents.get("ingredients.yml") or {}).get("shelf_of") or {})
+    evidence = known - generics
+
     registries = {}          # (filename, dotted key path) -> the mapping
     for filename, document in documents.items():
         if filename in NOT_SLUG_KEYED:
             continue
         for dotted, mapping in mappings(document):
             keys = [k for k in mapping if isinstance(k, str)]
-            if keys and any(k in known for k in keys):
+            if keys and any(k in evidence for k in keys):
                 registries[(filename, dotted)] = mapping
 
     for filename, key in DECLARED:
