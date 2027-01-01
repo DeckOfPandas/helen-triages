@@ -1475,6 +1475,14 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   should live on the food site. I don't know what the rule is here.
   Non-alcoholic vs alcoholic isn't quite right, but probably near enough."*
   A rough line, to be revisited when a drink sits badly on it.
+- **2027-01-01, ON TRIAL — `feed me now` is a button for mains on the table in
+  45 minutes, worked out at build and written in no recipe.** Helen: *"I'm
+  open to it, but if I don't use it in the next fortnight I'll drop it
+  again."* Cooling does not count: *"Food that takes 45 mins EXCEPT for
+  cooling time counts as feed me now."* Nor is 45 a wall: *"If there's
+  something that comes in at 50 mins, but which feels feed me now in spirit,
+  then include it."* The citrus and soy salmon and the toad in the hole are in
+  on that; the roast beef fillet is not.
 
 ## §8 Ingredient search
 
