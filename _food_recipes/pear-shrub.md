@@ -11,9 +11,10 @@ source_type: person
 makes: "About 400 ml"
 prep_time: "15 mins, plus 24–48 hrs macerating and ideally a week resting"
 cook_time: "None"
+start: "the day before"
 main_ingredients: ["pears", "golden caster sugar", "apple cider vinegar", "green or black cardamom pods", "black peppercorns", "fresh ginger", "star anise", "bay leaves"]
 star_ingredients: ["fruit"]
-tags: ["drinks", "no-cook"]
+tags: ["drinks", "no-cook", "make-ahead"]
 ingredient_groups:
   - name: "shrub"
     items:

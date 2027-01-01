@@ -59,7 +59,7 @@ method_groups:
     steps:
     - "Warm the juice, sugar and spices until the sugar dissolves. Add the cranberries and simmer for 5–8 mins, until about half have burst."
     - "Stir in the zest, take out the spices and chill. If it's still loose once cold, reduce it for a few more mins."
-  - name: "Syllabub base and segments (the day before, or at least an hour ahead)"
+  - name: "Syllabub base and segments (up to a day ahead)"
     steps:
     - "Stir the clementine zest into the wine, liqueur and lemon juice, and add sugar to taste. Chill for at least an hour, ideally 24."
     - "Peel and segment the zested clementines and the 5–6 extra ones. Keep in an airtight box in the fridge."

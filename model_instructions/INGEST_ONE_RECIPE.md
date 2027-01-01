@@ -149,6 +149,7 @@ name you give is a courtesy rather than a contract.
 | `serves` **xor** `makes` | Never both. `makes` for things you produce (bakes, sauces, a spice blend); `serves` for what you portion out. Free text is fine — `"6–8 as a side"`, `"Depends on appetite"`. **Anything made as a batch is `makes`, even where the source prints "Serves 12"** over a tin of brownies. **So is a dish that is one whole bird or joint**: `"1 turkey"`, `"1 leg of lamb"`, with its weight in the ingredient's bracket and not here (DECISIONS §4). **A `makes` that opens with a number NAMES THE THING, straight after it: `"12 muffins"`, `"16 large brownies or 32 bite-sized"`, `"one 8-inch cake"`, never a bare `"12"`.** The scaler and the shopping list print that word. |
 | the yield's number | **`serves:` opens with a number of people; `makes:` opens with a count of a named thing**: "one 20-cm cake (about 10 slices)", "2 loaf cakes", "950 ml", "1 batch" for a sauce or spice blend. The source's other words follow the figure: "4, depending on appetite". **One figure, not an alternative:** "9 large or 16 small biscuits" reads as nine of something called "large", so write the one the source leads with ("9 biscuits"). **`makes` is never read as people** however numeric it looks. **A dessert, cake or bake makes the thing, sized from its tin, with the source's slices in brackets**: `"one 20-cm cake (about 10 slices)"`, `"one 900-g loaf (8–10 slices)"`; with no slices given, `"one 23-cm cake"`. A pudding or trifle is sized from its basin or bowl: `"one 1.1-litre pudding (serves 4–6)"`, `"one 20-cm trifle (serves 8–10)"`. Never portions as the count. Helen: *"one 20-cm cake (about 10 slices). Let's always use that. If we don't know slices, then leave them out."* **The figure is a whole number**: `"About 2500 ml"`, never `"About 2.5 litres"` or `"2½ litres"`, which leave the scaler nothing to count. **Where the source prints no figure, write `"QQ"`** and put a suggested one in your list (for a bake, the thing its tin makes: "one 20-cm cake"); never a guessed number in the file. There is no `serves_estimate` field: it is retired, and the suite refuses it. |
 | `prep_time` / `cook_time` | `"20 mins"`, `"1 hr 30 mins"`, `"2 hrs"`. **Not in the source? Estimate it, as `"Estimated 20 mins"`, and say so in your list** — Helen: *"I would like "Estimated 10 mins" to be written, then our tidying scripts block promotion for recipes with estimated times."* Her repository refuses to promote a recipe whose time still says `Estimated`, so a guess never publishes. Write `"QQ"` only where you cannot estimate at all. `cook_time: "None"` for a genuinely uncooked dish. **Cooling is never part of `cook_time`**: it follows the figure, `"20 mins, plus overnight cooling"`, or `"None, plus overnight cooling"` where the oven is off before cooking starts. |
+| `start` | **Only where the dish MUST be begun at least the day before: there is no same-day version.** `"the day before"`, `"2 days before"`, `"2 weeks before"`, and nothing else; it goes straight after `cook_time` and gives the minimum. An overnight marinade with no shorter option has one. "At least 2 hours, preferably overnight" has none, and neither does a wait that fits in the day: leave the key out. |
 | `main_ingredients` | Section 4. Lowercase, a flat list. |
 | `tags` | Section 4. Only from the declared list. |
 | `ingredient_groups` | Below. |
@@ -547,6 +548,10 @@ does not have a one-phase method. **The method may add a phase no ingredient
 group matches**, one that only uses what is already made: `Assemble`, `To
 decorate`. A method group prints its name bare.
 
+**A heading that says when says it one way.** What CAN be done early is
+bracketed at the end, `"Make the compote (up to 2 days ahead)"`; what MUST be
+goes first, `"The day before: salt the duck"`. `"(on the day)"` goes at the end.
+
 **One phase means flat `method:`.** Do not invent a second group to use the
 field, and do not split a recipe the source ran as one sequence — that is
 restructuring somebody else's recipe, which §3's rules forbid everywhere else.
@@ -658,7 +663,8 @@ Meanings you would not guess:
   the snowflake badge or in words, for the whole dish or the big part of
   it: a sponge to ice later counts, "confit chicken only" does not. Say in a
   note what to hold back. From any other source, propose it.
-- **A twice-baked soufflé is `make-ahead`.** A single-baked one takes neither
+- **A twice-baked soufflé is always `make-ahead` and `freezable`**, whatever
+  the source says. A single-baked one takes neither
   tag: title the method group that makes its base `Make the base (can be
   frozen)`.
 - **`drinks`** is anything drinkable that is not a cocktail — a cordial, a hot

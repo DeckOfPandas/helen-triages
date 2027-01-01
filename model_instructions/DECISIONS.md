@@ -717,6 +717,16 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   Gone: plain "salt and pepper", "to taste" and "to season". In baking, salt
   is `1 pinch`-or-more of `salt, to taste`: *"we trust the cook to add
   enough."* `test_no_bare_seasoning_line` holds it, with a short kept list.
+- **2027-01-01, ON TRIAL — a recipe that must be begun the day before or
+  earlier says so in `start`, and the test is whether there is a same-day
+  version.** Yes: it *can* be made ahead. No: it *must* be started ahead.
+  Helen: *"I still struggle with CAN be made the day before and MUST be made
+  the day before."* On the test: *"Let's try it. I'll know soon, because if I
+  still can't remember then we haven't got it right."* Perfect Roast Potatoes
+  has none, because its note gives a same-day version; nor has the sticky
+  ginger loaf, *"gorgeous on day 1, becoming increasingly heavenly up to day
+  3. Strictly the waiting is optional."* Method headings follow: can goes in
+  brackets at the end, must goes first with a colon.
 
 ### §4.0 The gate flags
 
@@ -1360,9 +1370,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   a snowflake printed "sponge only" sets it; a lesser component, "confit
   chicken only", does not. Nor is a thing frozen by definition `freezable`, so
   the sweet cream bases lose the tag. What to hold back goes in a note.
-- **2027-01-01 — a twice-baked soufflé is `make-ahead`; a single-baked one
-  says in its method group's title that the base can be frozen.** Helen:
-  *"twice-baked souffles get make ahead please"*, and a single-baked one *"can
+- **2027-01-01 — a twice-baked soufflé is always `make-ahead` and
+  `freezable`; a single-baked one says in its method group's title that the
+  base can be frozen.** Helen: *"Twice-baked souffles are freezable, always,
+  they're in fact the most freezable souffle!"* A single-baked one *"can
   get a note that the base can be frozen, such as words in the method group
   title -- none of my current recipes are suitable for entire freezing before
   cooking."* So a single-baked one takes neither tag, and the title reads

@@ -121,6 +121,7 @@ argument and the rules each field is read by.
 - 2026-08-20 · §4 · #406 · a citation names its source and never its publisher.
 - 2027-01-01 · §4 · #69 #68 · ingredient groups are listed in the order the method mentions them, and so are the ingredients within a group.
 - 2026-12-16 · §4 · #1548 · a seasoning line stays in an ingredients list only if it tells the cook something the method can't.
+- 2027-01-01 · §4 · ON TRIAL — a recipe that must be begun the day before or earlier says so in start, and the test is whether there is a same-day version.
 - 2026-08-18 · §4.0 · the gate flag is awaiting_fix, with an underscore, and the gate fails CLOSED.
 - 2026-08-18 · §4.0 · a held-back page is REMOVED from its collection, not hidden from the index.
 - 2026-08-18 · §4.0 · #331 #367 · every agent edit to a recipe sets proofread: false in the same commit, whatever its size.
@@ -215,7 +216,7 @@ argument and the rules each field is read by.
 - 2026-08-09 · §7 · #72 · per-recipe tag calls stand and are not "fixed" for consistency.
 - 2026-12-30 · §7 · freezable is taken from Good Food without asking.
 - 2027-01-01 · §7 · freezable is for a dish that freezes whole, or the big part of one that needs only a fresh finishing touch.
-- 2027-01-01 · §7 · a twice-baked soufflé is make-ahead; a single-baked one says in its method group's title that the base can be frozen.
+- 2027-01-01 · §7 · a twice-baked soufflé is always make-ahead and freezable; a single-baked one says in its method group's title that the base can be frozen.
 - 2026-08-12 · §7 · #187 · a dish is eggs only where it is about the egg
 - 2026-10-08 · §7 · food gets no tag deriver; it gets a report.
 - 2026-10-10 · §7 · food tags are proposed by a session reading the draft against each tag's written meaning, for Helen's yes or no.

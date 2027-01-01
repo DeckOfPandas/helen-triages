@@ -53,6 +53,7 @@ RECIPE_ONLY = {
     "source_type": "as `source`",
     "prep_time": "a dish you make from memory is not timed",
     "cook_time": "as `prep_time`",
+    "start": "as `prep_time`",
     "serves": "not portioned -- it is however much you make",
     "makes": "as `serves`",
     "internal_temp_ref": "the temperature layer is recipe-only (MANUAL 14)",

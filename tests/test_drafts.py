@@ -315,6 +315,14 @@ def test_scalar_fields_are_quoted(draft):
     _fm.test_scalar_fields_are_quoted(draft)
 
 
+def test_start_is_one_of_its_three_shapes(draft):
+    _fm.test_start_is_one_of_its_three_shapes(draft)
+
+
+def test_a_method_heading_says_can_and_must_one_way(draft):
+    _fm.test_a_method_heading_says_can_and_must_one_way(draft)
+
+
 def test_group_names_are_quoted(draft):
     _fm.test_group_names_are_quoted(draft)
 

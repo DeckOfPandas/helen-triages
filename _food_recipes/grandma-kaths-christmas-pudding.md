@@ -11,6 +11,7 @@ source_type: person
 makes: "One 1-litre pudding"
 prep_time: "Minimum 60 mins, more if you drink [Ginger Cognac Sour](../../../cocktails/recipes/ginger-cognac-sour/)s or [Cherry Bakewell](../../../cocktails/recipes/cherry-bakewell/)s"
 cook_time: "8+ hrs, then 2–3 hrs on the day"
+start: "2 days before"
 main_ingredients: ["breadcrumbs", "suet", "apple", "sultanas", "raisins", "currants", "mixed peel", "dark brown soft sugar", "lemon", "orange", "fresh ginger", "allspice", "almonds", "egg", "brandy", "old ale"]
 star_ingredients: []
 tags: ["dessert", "festive", "make-ahead"]

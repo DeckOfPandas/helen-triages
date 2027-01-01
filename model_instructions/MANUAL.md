@@ -588,6 +588,7 @@ serves: "4"                      # xor makes: -- never both. Quoted. Opens
                                  # with a number; makes: with a count
 prep_time: "20 mins"
 cook_time: "1 hr 30 mins"
+start: "the day before"          # optional; only if it MUST be begun early
 main_ingredients: ["cavolo nero", "butter beans", "lemon"]
 star_ingredients: ["greens", "pulses"]     # written by derive_stars.py; §7
 internal_temp_ref: beef.tender_roast   # optional; §14
@@ -730,6 +731,18 @@ takes `proofread` down with it.
   is printed bare — no prefix, no colon, no capital added — so
   `Make the sauce` is fine there. The CSS uppercases both.
   `test_a_group_named_to_something_is_its_own_heading` pins the table.
+- **`start` is the latest day the recipe can be begun**, printed as the last
+  row of the box under the title. The question is whether there is a same-day
+  version. If there is, the recipe *can* be made ahead (`make-ahead`, §7) and
+  has no `start`; if there is none, it *must* be started ahead. It gives the
+  minimum, as `the day before`, `N days before` or `N weeks before`
+  (`test_start_is_one_of_its_three_shapes`); "preferably overnight" is a can.
+  A same-day wait, such as two hours' chilling, stays in `prep_time`. It is a
+  fact, not a tag, and has no filter. A recipe can have both.
+- **A method heading says can and must one way each.** Can is bracketed at the
+  end: `Make the pear compote (up to 2 days ahead)`. Must goes first, with a
+  colon: `Two days before: joint and brine`. `(on the day)` ends a heading too
+  (`test_a_method_heading_says_can_and_must_one_way`).
 - **Cross-recipe links are markdown and relative**: `[text](../slug/)`. Front
   matter is never run through Liquid, so a root-relative link cannot pick up
   the baseurl. The tagline, `prep_time` and `cook_time` are rendered as
@@ -1152,7 +1165,7 @@ regardless.
   its snowflake or in words, sets the tag at ingest; elsewhere it is Helen's.
   It covers a whole dish, or the big part of one that needs only a fresh
   finishing touch: a sponge to ice later counts, a lesser component does not.
-  A twice-baked soufflé is `make-ahead`; a single-baked one has neither tag,
+  A twice-baked soufflé is always both; a single-baked one has neither tag,
   and the method group that makes its base is titled `Make the base (can be
   frozen)`.
 - `drinks` is anything drinkable that is not a cocktail.

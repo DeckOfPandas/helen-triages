@@ -318,6 +318,9 @@ else has already done (MANUAL §9.1).
   `test_no_estimated_time_reaches_promotion` fails on one in `4-promote/`.
   Cooling is never in `cook_time`: `"20 mins, plus overnight cooling"`, or
   `"None, plus overnight cooling"` where the oven is off before it cooks.
+- **`start:` only where there is no same-day version**: `"the day before"`,
+  `"2 days before"`, `"2 weeks before"`, straight after `cook_time`. "At least
+  2 hours, preferably overnight" has none. MANUAL §4.
 - **What is never transcribed**: a nutrition box and its badges (*"Drop them
   and add clear instructions for ingestion to ignore these"*); a "you will
   need" equipment list (*"the rule is "trust the cook""*); anything on the page
