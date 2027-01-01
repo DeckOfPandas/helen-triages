@@ -7,7 +7,7 @@ serves: "12"
 prep_time: "30 mins"
 cook_time: "8 hrs"
 main_ingredients: ["Gressingham duck legs", "pearl barley", "red wine", "pancetta", "mushrooms", "carrots", "baby potatoes"]
-star_ingredient: "duck"
+star_ingredients: ["duck"]
 tags: ["freezable", "make-ahead", "one-handed food", "main"]
 ingredient_groups:
   - items:

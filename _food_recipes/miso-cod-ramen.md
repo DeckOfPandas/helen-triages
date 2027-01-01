@@ -12,7 +12,7 @@ serves: "2"
 prep_time: "10 mins, plus 30 mins marinating"
 cook_time: "15 mins"
 main_ingredients: ["cod", "white miso paste", "soba noodles", "pak choi", "vegetable stock", "light soy sauce", "oyster sauce", "fish sauce", "mirin", "fresh ginger", "sesame oil", "spring onions", "menma"]
-star_ingredient: "white fish"
+star_ingredients: ["white fish"]
 tags: ["fakeaway", "soup", "main"]
 ingredient_groups:
   - name: "ramen"

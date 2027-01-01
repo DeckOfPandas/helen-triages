@@ -7,7 +7,7 @@ serves: "4"
 prep_time: "15 mins"
 cook_time: "40 mins"
 main_ingredients: ["pancetta", "white beans", "cavolo nero", "carrot", "celery", "onion", "chicken stock", "parmesan rind", "sherry vinegar", "chives"]
-star_ingredient: "pork"
+star_ingredients: ["pulses"]
 tags: ["make-ahead", "one-handed food", "main"]
 ingredient_groups:
   - items:

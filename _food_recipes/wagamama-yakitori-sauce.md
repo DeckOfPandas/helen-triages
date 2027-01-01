@@ -7,7 +7,7 @@ makes: "125 ml"
 prep_time: "2 mins"
 cook_time: "5 mins"
 main_ingredients: ["sake", "mirin", "light soy sauce", "dark brown soft sugar"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras"]
 ingredient_groups:
   - items:

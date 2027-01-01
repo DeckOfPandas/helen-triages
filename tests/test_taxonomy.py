@@ -1,10 +1,10 @@
 """Food taxonomy, recipe-to-recipe links and ingredient-list conventions.
 Run: pytest tests/test_taxonomy.py
 
-Stars and tags are declared in `_data/food/taxonomy.yml`, not derived from
-front matter: a typo in a recipe would otherwise mint a new star ingredient
-with one recipe under it, silently. The `taxonomy` fixture skips if that file
-is absent.
+Tags are declared in `_data/food/taxonomy.yml`, not derived from front matter:
+a typo in a recipe would otherwise mint a new tag with one recipe under it,
+silently. The star ingredients are tests/test_stars.py's. The `taxonomy`
+fixture skips if that file is absent.
 """
 from __future__ import annotations
 
@@ -16,46 +16,6 @@ import yaml
 from conftest import ALL_RECIPES, ROOT, STAGED_DRAFTS, checkable_raw, is_qq, where
 
 pytestmark = pytest.mark.food
-
-def test_star_ingredient_is_declared(recipe, taxonomy):
-    star = recipe.fm.get("star_ingredient")
-    if star in (None, ""):
-        return
-    retired = taxonomy.get("retired_star_ingredients") or {}
-    if star in retired:
-        assert False, (
-            f"{where(recipe)} has `star_ingredient: {star!r}`, which was "
-            f"retired: {retired[star]}\n"
-            f"Blank the field rather than leaving the retired value in place."
-        )
-    declared = taxonomy.get("star_ingredients") or []
-    assert star in declared, (
-        f"{where(recipe)} has `star_ingredient: {star!r}`, which is not declared "
-        f"in _data/food/taxonomy.yml.\n"
-        f"Declared stars are: {', '.join(declared)}.\n"
-        f"Either this is a typo, or the star is real and needs adding to the "
-        f"taxonomy — it will not get a filter button until it is."
-    )
-
-
-def test_star_also_names_declared_stars_and_real_ingredients(taxonomy):
-    """`star_also` lets a row answer a second star filter (DECISIONS §7).
-
-    Both stars must be declared, or the rule points at a button that does not
-    exist; each ingredient must be lowercase, because food/index.html matches it
-    against a downcased main_ingredient and a capital would never match.
-    """
-    declared = set(taxonomy.get("star_ingredients") or [])
-    for rule in taxonomy.get("star_also") or []:
-        assert rule.get("star") in declared and rule.get("from") in declared, (
-            f"star_also rule {rule!r} names a star not in star_ingredients"
-        )
-        assert rule.get("star") != rule.get("from"), f"star_also rule {rule!r} points at itself"
-        words = rule.get("main_ingredients") or []
-        assert words, f"star_also rule {rule!r} lists no main_ingredients"
-        upper = [w for w in words if w != w.lower()]
-        assert not upper, f"star_also rule {rule!r} has non-lowercase entries {upper}"
-
 
 def test_tags_are_declared(recipe, taxonomy):
     declared = set()

@@ -12,7 +12,7 @@ makes: "About 750 ml"
 prep_time: "20 mins plus cooling and chilling"
 cook_time: "6–8 mins"
 main_ingredients: ["blackberries", "whole milk", "whipping cream", "golden granulated sugar", "cornflour", "lemon"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["dessert", "ice cream", "make-ahead"]
 ingredient_groups:
   - name: "gelato"

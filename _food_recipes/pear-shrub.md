@@ -12,7 +12,7 @@ makes: "About 400 ml"
 prep_time: "15 mins, plus 24–48 hrs macerating and ideally a week resting"
 cook_time: "None"
 main_ingredients: ["pears", "golden caster sugar", "apple cider vinegar", "green or black cardamom pods", "black peppercorns", "fresh ginger", "star anise", "bay leaves"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["drinks", "no-cook"]
 ingredient_groups:
   - name: "shrub"

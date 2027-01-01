@@ -7,7 +7,7 @@ makes: "one 7-inch round cake"
 prep_time: "10 mins"
 cook_time: "35 mins"
 main_ingredients: ["salted butter", "demerara sugar", "golden syrup", "self-raising flour", "ground ginger", "mixed spice powder", "egg"]
-star_ingredient:
+star_ingredients: []
 tags: ["bakes"]
 ingredient_groups:
   - items:

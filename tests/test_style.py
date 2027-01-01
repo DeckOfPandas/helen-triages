@@ -1207,7 +1207,7 @@ def test_unsalted_butter_has_salt_or_a_note(recipe):
 
 def _accent_check_fields(recipe) -> list[tuple[str, str]]:
     """Every field an accent might need to appear in: recipe.prose plus the
-    title, main_ingredients, star_ingredient, ingredient item names and body
+    title, main_ingredients, ingredient item names and body
     content (#46, #48, #82).
 
     .prose covers front-matter running text only, not names or body content.
@@ -1219,8 +1219,6 @@ def _accent_check_fields(recipe) -> list[tuple[str, str]]:
         out.append(("title", recipe.fm["title"]))
     for i, ing in enumerate(recipe.fm.get("main_ingredients") or [], 1):
         out.append((f"main_ingredients {i}", str(ing)))
-    if recipe.fm.get("star_ingredient"):
-        out.append(("star_ingredient", str(recipe.fm["star_ingredient"])))
     if recipe.body:
         out.append(("body content", recipe.body))
     for i, item in enumerate(recipe.ingredient_items, 1):

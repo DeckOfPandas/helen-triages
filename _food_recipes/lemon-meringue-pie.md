@@ -7,7 +7,7 @@ makes: "one pie"
 prep_time: "30 mins in stages"
 cook_time: "55 mins plus cooling"
 main_ingredients: ["plain flour", "unsalted butter", "egg yolk", "lemon curd", "egg whites", "white caster sugar"]
-star_ingredient:
+star_ingredients: []
 tags: ["bakes", "dessert", "showstopper", "fiddly and fun"]
 ingredient_groups:
   - name: "pastry base"

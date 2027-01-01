@@ -7,7 +7,7 @@ makes: "1 batch — I mean, who cares, make double anyway"
 prep_time: "5 mins"
 cook_time: "10 mins"
 main_ingredients: ["light brown soft sugar", "salted butter", "double cream", "condensed milk"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras"]
 ingredient_groups:
   - name: "caramel"

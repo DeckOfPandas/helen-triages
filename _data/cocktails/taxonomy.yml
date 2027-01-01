@@ -866,5 +866,5 @@ ship_key:
   "IOU": "Liked, rating to follow."
   "who knows": "Never made."
 
-# Deliberately absent: `star_ingredients` (there is no star axis) and `co_tags`
+# Deliberately absent: star ingredients (a food idea) and `co_tags`
 # (no cocktail mood has met food's test for one).

@@ -664,7 +664,7 @@ def test_the_awaiting_fix_gate_fires_in_the_production_build(prod_site):
 # plugin did with the key under test (#667).
 FAIL_CLOSED_FIXTURE = (
     '---\ntitle: "{t}"\ntagline: "Temporary fixture, deleted by the test."\n'
-    'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredient: "salt"\n'
+    'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredients: []\n'
     'tags: []\ningredient_groups:\n  - items:\n    - item: salt\n'
     'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
     '  proofread: true\n{flag}'
@@ -707,7 +707,7 @@ def test_the_gate_fails_closed_on_a_missing_or_misspelled_flag(fixture_site):
 
 FOOD_GATE_FIXTURE = (
     '---\ntitle: "{t}"\ntagline: "Temporary fixture, deleted by the test."\n'
-    'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredient: "salt"\n'
+    'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredients: []\n'
     'tags: []\ningredient_groups:\n  - items:\n    - item: salt\n'
     'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
     '  awaiting_fix: false\n  proofread: {proofread}\n'
@@ -1002,7 +1002,7 @@ def test_the_magic_bag_mark_is_the_draft_marks_look_and_is_written_last(fixture_
 GROUP_HEADING_FIXTURE = (
     '---\ntitle: "zzz-814-group-headings"\n'
     'tagline: "Temporary fixture, deleted by the test."\n'
-    'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredient: "salt"\n'
+    'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredients: []\n'
     'tags: []\ningredient_groups:\n'
     '  - name: dressing\n    items:\n    - item: salt\n'
     '  - name: to finish\n    items:\n    - item: salt\n'
@@ -1388,7 +1388,7 @@ GATE_DRINK_ANY = (
 
 GATE_FOOD_UNREWRITTEN = (
     '---\ntitle: "{t}"\ntagline: "Temporary fixture, deleted by the test."\n'
-    'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredient: "salt"\n'
+    'source: "test"\nmain_ingredients: ["salt"]\nstar_ingredients: []\n'
     'tags: []\ningredient_groups:\n  - items:\n    - item: salt\n'
     'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n'
     '  made_before: true\n  rewritten: false\n  awaiting_fix: false\n  proofread: true\n---\n'
@@ -2467,22 +2467,22 @@ def test_a_liquid_is_marked_on_the_built_shortlists_page_and_a_solid_is_not(fixt
         "mark reaches a build with costs off")
 
 
-# --- star_also: a pod-bean greens dish answers the legumes filter too ---------
-# Two fixtures, so a build that stamps every greens row, or none, fails.
-STAR_ALSO_FIXTURE = (
+# --- star ingredients: every button answered, every badge, summer veg hidden -----
+STARS_FIXTURE = (
     '---\ntitle: "{t}"\ntagline: "Temporary fixture, deleted by the test."\n'
     'source: "test"\nsource_type: unknown\nserves: "2"\n'
-    'main_ingredients: [{ing}]\nstar_ingredient: "greens"\ntags: []\n'
+    'main_ingredients: ["salt"]\nstar_ingredients: [{groups}]\ntags: []\n'
     'ingredient_groups:\n  - items:\n    - item: "salt"\n'
     'method:\n  - "Nothing."\nmethod_short:\n  - ""\nmeta:\n  made_before: true\n  rewritten: true\n'
     '  awaiting_fix: false\n  proofread: true\n---\n')
-STAR_ALSO_CASES = {
-    "zzz-star-also-beans": ('"Green Beans", "hazelnuts"', "legumes"),
-    "zzz-star-also-kale": ('"kale"', None),
+STARS_CASES = {
+    "zzz-stars-two": ["summer veg", "shellfish", "poultry"],
+    "zzz-stars-none": [],
 }
 _in_the_fixture_build({
-    f"_food_recipes/{slug}.md": STAR_ALSO_FIXTURE.format(t=slug, ing=ing)
-    for slug, (ing, _) in STAR_ALSO_CASES.items()})
+    f"_food_recipes/{slug}.md": STARS_FIXTURE.format(
+        t=slug, groups=", ".join(f'"{g}"' for g in groups))
+    for slug, groups in STARS_CASES.items()})
 
 
 YIELD_ALSO_FIXTURE = (
@@ -2509,22 +2509,22 @@ def test_a_measure_after_the_count_is_printed_with_it(fixture_site):
     )
 
 
-def test_a_pod_bean_greens_row_also_answers_legumes(fixture_site):
-    """`star_also` in _data/food/taxonomy.yml reaches the built index row as
-    `data-star-also`, matched case-blind on main_ingredients (DECISIONS §7).
-
-    filter-state.js reads the attribute; tests/js/filter-state.test.js holds
-    the matching. This holds the Liquid that writes it.
-    """
-    html = (fixture_site / "food" / "index.html").read_text(encoding="utf-8")
-    for slug, (_, wanted) in STAR_ALSO_CASES.items():
-        row = re.search(rf'<li data-url="[^"]*/{slug}/"[^>]*>', html)
+def test_a_row_answers_and_shows_every_star_it_has(fixture_site):
+    """`star_ingredients:` reaches the built index as the row's `data-star` list,
+    and as one badge a star on the row and on the recipe page. `summer veg`
+    is sorted and has no badge and no button (DECISIONS §7)."""
+    index = (fixture_site / "food" / "index.html").read_text(encoding="utf-8")
+    for slug, groups in STARS_CASES.items():
+        row = re.search(rf'<li data-url="[^"]*/{slug}/"[^>]*>.*?</li>', index, re.S)
         assert row, f"the fixture {slug} has no row on the built food index"
-        got = re.search(r'data-star-also="([^"]*)"', row.group(0))
-        assert (got.group(1) if got else None) == wanted, (
-            f"{slug}: data-star-also is {got.group(1) if got else None!r}, "
-            f"wanted {wanted!r}. Row: {row.group(0)[:200]}"
-        )
+        assert f'data-star="{",".join(groups)}" data-ingredients' in row.group(0)
+        page = (fixture_site / "food" / "recipes" / slug / "index.html").read_text(encoding="utf-8")
+        page = page.split("recipe-related-section")[0]   # other recipes' rows
+        for where_, html in (("row", row.group(0)), ("page", page)):
+            badges = re.findall(r'class="badge badge-star" data-star="([^"]*)"', html)
+            assert badges == [g for g in groups if g != "summer veg"], f"{slug}, {where_}"
+    buttons = re.findall(r'class="btn-star"[^>]*data-star="([^"]*)"', index)
+    assert "shellfish" in buttons and "summer veg" not in buttons, buttons
 
 
 def test_every_recipe_reaches_the_page_with_a_portion_count(site):

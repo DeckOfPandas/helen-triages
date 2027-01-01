@@ -7,7 +7,7 @@ serves: "4"
 prep_time: "10 mins"
 cook_time: "15 mins"
 main_ingredients: ["venison loin", "fresh blueberries", "shallots", "garlic cloves", "red wine", "fresh thyme", "juniper berries"]
-star_ingredient: "game"
+star_ingredients: ["game"]
 internal_temp_ref: venison.joint.loin
 cooking_methods: venison
 tags: ["showstopper", "virtuous", "main", "knife and fork"]

@@ -10,7 +10,7 @@ cook_time: "4 hrs 20 mins – 6 hrs 30 mins"
 internal_temp_ref: ham.gammon.steamed_or_simmered
 cooking_methods: ham
 main_ingredients: ["gammon", "orange marmalade", "light brown muscovado sugar", "whole cloves"]
-star_ingredient: "pork"
+star_ingredients: ["pork"]
 tags: ["festive", "make-ahead", "showstopper", "main", "knife and fork"]
 ingredient_groups:
   - items:

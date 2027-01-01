@@ -13,7 +13,7 @@ old_portions: 6
 prep_time: "20 mins, plus min 3 hrs dry brining"
 cook_time: "1½ hrs, plus 30 mins resting"
 main_ingredients: ["cockerel crown", "fine salt", "salted butter", "lemon", "thyme", "onions", "carrots", "dry white wine", "chicken stock"]
-star_ingredient: "poultry"
+star_ingredients: ["poultry"]
 internal_temp_ref: poultry.crown
 temp_this_recipe: held_65
 cooking_methods: cockerel_crown

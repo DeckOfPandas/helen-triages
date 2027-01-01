@@ -7,7 +7,7 @@ serves: "2 — plenty for two"
 prep_time: "20 mins"
 cook_time: "25 mins"
 main_ingredients: ["butternut squash", "goat's cheese", "self-raising flour", "fresh rosemary", "egg", "whole milk"]
-star_ingredient: "root veg"
+star_ingredients: ["roots and squash"]
 tags: ["breakfast", "starter", "virtuous", "main", "herbivore-ish"]
 ingredient_groups:
   - items:

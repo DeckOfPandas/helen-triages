@@ -28,10 +28,10 @@ test('+ decodes to a space -- Jekyll url_encode spells a space that way', () => 
 });
 
 test('every space-bearing taxonomy value survives the + round trip', () => {
-  const encoded = 'tag=carbs+party,savoury+snack,ice+cream,one-handed+food&star=root+veg';
+  const encoded = 'tag=carbs+party,savoury+snack,ice+cream,one-handed+food&star=oily+fish';
   const parsed = FS.parseQuery(encoded);
   assert.deepStrictEqual(parsed.tag, ['carbs party', 'savoury snack', 'ice cream', 'one-handed food']);
-  assert.deepStrictEqual(parsed.star, ['root veg']);
+  assert.deepStrictEqual(parsed.star, ['oily fish']);
 });
 
 test('%20 works too -- a hand-written or browser-normalised URL is not a special case', () => {
@@ -627,7 +627,7 @@ test('a half-typed cocktail search is clearable but does not narrow', () => {
 
 const ROW = (over) => Object.assign({
   tags: ['soup', 'make-ahead'],
-  star: 'lamb',
+  stars: ['lamb'],
   titleFolded: '',
   isDraft: false,
   ingredients: ['lamb', 'barley', 'carrots']
@@ -656,31 +656,29 @@ test('chosen tags are AND, not OR -- two tags means a row carrying both', () => 
   );
 });
 
-test('the star is a single value, and a row with none is not a match for one', () => {
+test('a row answers every star ingredient it has, and no other', () => {
   const state = EMPTY();
-  state.star = 'lamb';
-  assert.strictEqual(FS.rowMatchesFilters(ROW(), state, EXACT), true);
-  assert.strictEqual(FS.rowMatchesFilters(ROW({ star: 'beef' }), state, EXACT), false);
-  assert.strictEqual(FS.rowMatchesFilters(ROW({ star: '' }), state, EXACT), false);
+  const both = ROW({ stars: ['shellfish', 'poultry'] });
+  for (const [group, answers] of [['shellfish', true], ['poultry', true], ['lamb', false]]) {
+    state.star = group;
+    assert.strictEqual(FS.rowMatchesFilters(both, state, EXACT), answers, group);
+    assert.strictEqual(FS.rowMatchesFilters(ROW({ stars: [] }), state, EXACT), false,
+      'a row with no star answered ' + group);
+  }
 });
 
-test('a row answers a star it carries in starAlso, and only that one', () => {
-  // taxonomy.yml `star_also`: a greens dish of pod beans is also legumes.
-  const state = EMPTY();
-  const beans = ROW({ star: 'greens', starAlso: ['legumes'] });
-  state.star = 'legumes';
-  assert.strictEqual(FS.rowMatchesFilters(beans, state, EXACT), true);
-  state.star = 'greens';
-  assert.strictEqual(FS.rowMatchesFilters(beans, state, EXACT), true);
-  state.star = 'lamb';
-  assert.strictEqual(FS.rowMatchesFilters(beans, state, EXACT), false);
-  state.star = 'legumes';
-  assert.strictEqual(FS.rowMatchesFilters(ROW({ star: 'greens' }), state, EXACT), false,
-    'a greens row with no starAlso answered the legumes filter');
+test('a row with no star is fine while nothing is selected', () => {
+  assert.strictEqual(FS.rowMatchesFilters(ROW({ stars: [] }), EMPTY(), EXACT), true);
 });
 
-test('a blank star on a row is fine while nothing is selected -- ~a quarter are', () => {
-  assert.strictEqual(FS.rowMatchesFilters(ROW({ star: '' }), EMPTY(), EXACT), true);
+test('a saved link on a star that moved still finds it', () => {
+  assert.deepStrictEqual(FS.parseQuery('?star=root+veg').star, ['roots and squash']);
+  assert.deepStrictEqual(FS.parseQuery('?star=legumes').star, ['pulses']);
+  assert.deepStrictEqual(FS.parseQuery('?star=lamb').star, ['lamb']);
+  assert.deepStrictEqual(FS.parseQuery('?tag=legumes').tag, ['legumes']);
+  const chocolate = FS.parseQuery('?star=chocolate&tag=bakes');
+  assert.deepStrictEqual(chocolate.star, []);
+  assert.deepStrictEqual(chocolate.tag.sort(), ['bakes', 'chocolatissimo']);
 });
 
 test('the name query is a substring of the FOLDED title, both sides folded', () => {

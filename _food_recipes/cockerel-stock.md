@@ -12,7 +12,7 @@ makes: "About 2500 ml"
 prep_time: "10 mins"
 cook_time: "3–4 hrs, plus cooling"
 main_ingredients: ["roast cockerel carcass", "cockerel giblets", "onion", "carrots", "celery", "leek", "bay leaves", "thyme", "parsley stalks", "black peppercorns"]
-star_ingredient: ""
+star_ingredients: []
 tags: ["extras"]
 ingredient_groups:
   - name: "bones"

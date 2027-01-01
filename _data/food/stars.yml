@@ -1,0 +1,161 @@
+# The star ingredients: which group each fresh ingredient belongs to, in shop
+# order. scripts/derive_stars.py reads this file, sorts a recipe into groups
+# by its title and its first main ingredient, and writes them as the recipe's
+# `star_ingredients:` line; food/index.html builds the button row from `groups`.
+# DECISIONS §7.
+#
+# A word matches whole, in either number, accents and capitals ignored; the
+# longest match wins, so `sweet potato` is never `potato`. Each word is in one
+# group only (tests/test_stars.py).
+#   words        names the group in a title or as the first main ingredient
+#   title_only   names it in a title, never as the first main ingredient
+#   gives_way    names it only when no other group with a button leads
+#   button       false sorts a recipe without offering a button or a badge
+
+groups:
+  # Wilts within days.
+  - name: greens
+    words:
+      # Leaves
+      [spinach, kale, cavolo nero, chard, spring greens, mustard greens, greens,
+       salad leaves, lettuce, romaine, cos, baby gem, little gem, "lamb's lettuce",
+       rocket, watercress, radicchio, chicory, endive, sorrel, nettle, pea shoot,
+       pak choi, bok choy, choi sum, chinese leaf, samphire, wild garlic,
+       # Brassicas
+       cabbage, hispi, savoy, sauerkraut, brussels sprout, sprout, kalette,
+       broccoli, cauliflower, romanesco,
+       # Stems, peas, and beans eaten green or in the pod
+       asparagus, leek, fennel, pea, petits pois, edamame, broad bean,
+       green bean, french bean, fine bean, runner bean, mangetout, mange tout,
+       sugar snap, sugar snap pea]
+
+  # No button until the site knows what is in season.
+  - name: summer veg
+    button: false
+    words: [tomato, cherry tomato, plum tomato, courgette, zucchini, cucumber,
+            sweetcorn, corn, baby corn, corn on the cob]
+
+  # Keeps for weeks.
+  - name: roots and squash
+    words: [carrot, parsnip, beetroot, celeriac, potato, sweet potato, swede,
+            turnip, jerusalem artichoke, salsify, radish, mooli, daikon,
+            squash, butternut, pumpkin]
+
+  # Dried or tinned.
+  - name: pulses
+    words: [lentil, dal, daal, dahl, chana, chickpea, split pea, butter bean,
+            cannellini, cannellini bean, white bean, black bean, kidney bean,
+            borlotti, borlotti bean, haricot, haricot bean, flageolet,
+            pinto bean, mung bean, mixed bean, baked bean, black-eyed bean,
+            black-eyed pea]
+
+  - name: mushrooms
+    words: [mushroom, oyster mushroom, king oyster mushroom, shiitake, porcini,
+            cep, chanterelle, morel, girolle, enoki]
+
+  # Not citrus, clementines excepted. Dried fruit leads only where the title
+  # says so: a sticky toffee pudding is not fruit.
+  - name: fruit
+    gives_way: [apple, pear, quince, peach, nectarine, plum, apricot, cherry,
+                strawberry, raspberry, blackberry, blueberry, mulberry,
+                gooseberry, cranberry, berry, blackcurrant, redcurrant, damson,
+                sloe, rhubarb, mango, pineapple, banana, fig, grape, melon,
+                watermelon, pomegranate, passion fruit, kiwi, papaya, lychee,
+                persimmon, clementine, fruit]
+    title_only: [date, prune]
+
+  - name: shellfish
+    words: [prawn, shrimp, crab, crabmeat, lobster, crayfish, langoustine,
+            scallop, mussel, clam, cockle, oyster, squid, calamari, octopus,
+            cuttlefish, seafood, shellfish]
+
+  - name: white fish
+    words: [white fish, cod, haddock, hake, halibut, sole, plaice, sea bass,
+            sea bream, bream, monkfish, pollock, coley, turbot, brill, skate,
+            john dory, tilapia, snapper, whiting]
+
+  - name: oily fish
+    words: [salmon, trout, mackerel, sardine, pilchard, herring, kipper, tuna,
+            anchovy, sprat, whitebait, eel, gravadlax, gravlax]
+
+  - name: game
+    words: [venison, pheasant, partridge, rabbit, hare, wild boar, pigeon,
+            grouse, quail]
+
+  - name: beef
+    words: [beef, steak, oxtail, short rib, ox cheek, brisket, sirloin, ribeye,
+            rib-eye, rump, bavette, wagyu]
+
+  - name: lamb
+    words: [lamb, mutton, hogget, merguez]
+
+  # Cured pork flavours a dish more often than it leads one: sprouts with
+  # pancetta are greens.
+  - name: pork
+    words: [pork, sausage, sausagemeat, chipolata, gammon, pig, "pig's cheek"]
+    gives_way: [bacon, ham, ham hock, pancetta, prosciutto, parma ham, chorizo,
+                salami, lardon, guanciale, serrano, "'nduja", speck]
+
+  - name: poultry
+    words: [chicken, turkey, goose, cockerel, poussin, guinea fowl]
+
+  - name: duck
+    words: [duck]
+
+  # Only where the title says so: an egg that binds or sets leads nothing.
+  - name: eggs
+    title_only: [egg, duck egg, quail egg, frittata, omelette]
+
+# In a title, whichever of these kinds the recipe buys.
+either:
+  bean: [greens, pulses]
+  fish: [white fish, oily fish]
+  fishcake: [white fish, oily fish]
+
+# A cut that follows another group's word is that group's: venison steaks are
+# game, cabbage steaks are greens.
+cuts: [steak, rump, brisket, short rib]
+
+# Phrases that hold a group's word and not its food. `*` is any one word.
+never:
+  - "* stock"
+  - "* stock cube"
+  - "* fat"
+  - "* bone"
+  - "* carcass"
+  - "* giblet"
+  - "* trimming"
+  - "* jam"
+  - "* roe"
+  - beef dripping
+  - fish sauce
+  - oyster sauce
+  - mushroom ketchup
+  - tomato purée
+  - tomato paste
+  - tomato ketchup
+  - fennel seed
+  - fennel pollen
+  - bean sprout
+  - scalloped
+  - pumpkin seed
+  - pumpkin spice
+  - potato starch
+  - potato flour
+  - corn starch
+  - corn syrup
+  - corn tortilla
+  - egg noodle
+  - egg white
+  - egg yolk
+  - easter egg
+  - crème egg
+  - vanilla bean
+  - coffee bean
+  - grape seed
+
+# Ruled to be in no group, so `derive_stars.py --unclaimed` does not list
+# them. They take part in the longest match: a banana shallot is no banana.
+no_group: [onion, shallot, banana shallot, spring onion, garlic, pepper, aubergine, celery,
+           avocado, artichoke, globe artichoke, orange, blood orange, lemon,
+           lime, grapefruit, citrus fruit]

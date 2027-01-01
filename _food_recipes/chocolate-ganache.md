@@ -7,8 +7,8 @@ makes: "1 batch — N/A, bring a spoon"
 prep_time: "5 mins"
 cook_time: "15 mins"
 main_ingredients: ["dark chocolate", "double cream", "unsalted butter"]
-star_ingredient: "chocolate"
-tags: ["extras", "fiddly and fun"]
+star_ingredients: []
+tags: ["extras", "fiddly and fun", "chocolatissimo"]
 ingredient_groups:
   - items:
     - amount: "150 g"

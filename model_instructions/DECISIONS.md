@@ -1275,26 +1275,45 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   structure, not a craving; `freezable` is the one genuinely unguessable tag.
   `virtuous` was added, narrow. Co-tags: `ice cream → dessert, make-ahead`
   (and, from 2026-10-21, `herbivore-ish → main`).
-- **2026-08-09 — `something unusual` is retired.** Culturally relative, not a
-  real craving, and barely used. `retired_star_ingredients` makes a retired
-  value fail with its reason.
-- **2026-10-30 — cocoa powder alone earns `chocolate` where the dish tastes of
-  chocolate.** Helen chose *"Yes, if it tastes of chocolate"*; cocoa as a
-  colour or a background note does not.
-- **2026-10-21 — `legumes` and `mushrooms` are star ingredients, and `greens`
-  means leaves and brassicas.** From a tag audit once the veg-forward books
-  arrived: `legumes` had been declined in August with two candidates, and now
-  had about ten drafts where the pulse is the point and the star was blank;
-  three mushroom dishes and the leek dishes had nowhere to go; `greens` held
-  tomatoes, peppers, courgettes and beans. Helen: *"Yes"* to each. Tomatoes,
-  courgettes, peppers and alliums stay blank: scattered, and rarely the point.
-- **2026-10-29 — beans eaten whole in the pod are `greens`, and the `legumes`
-  filter finds them too; potatoes are `root veg`.** Helen: *"beans are
-  legumes, right, but while I know that I might still expect them to appear
-  under greens"*, then *"Can we show pod beans eaten whole under both greens
-  and legumes categories"*, choosing an automatic word list and the one
-  `greens` badge. `star_also` in `_data/food/taxonomy.yml` holds the list;
-  shelled beans stay `legumes`. And: *"Potatoes are root veg."*
+- **2027-01-01 — chocolate is a mood, not a star ingredient.** Helen: it *"should
+  be a mood, and should go beyond 'contains chocolate'"*. White chocolate
+  alone does not count. `chocolatissimo` is judged at ingest, recipe by recipe:
+  titles settle it on the live recipes and mislead on the drafts, where a chip
+  cookie says chocolate and a Sacher-torte does not.
+- **2027-01-01 — ingredients are sorted once, and a recipe has every star it
+  belongs to.** Helen fills a farm shop basket and wants everything she could
+  cook from it, so a dish with two leads answers both buttons. They stay
+  called star ingredients, everywhere: *"I want to keep "STAR INGREDIENT"."*
+  The stars are `greens`, `summer veg`,
+  `roots and squash`, `pulses`, `mushrooms`, `fruit`, `shellfish`, `white
+  fish`, `oily fish`, `game`, `beef`, `lamb`, `pork`, `poultry`, `duck` and
+  `eggs`, and the buttons run in that shop order.
+- **2027-01-01 — a recipe's groups are written into its file at ingest and held
+  by a test, never worked out at site build.** Helen: *"For other rules like
+  ingredients in order of mention, we tidy at ingest then enforce using
+  tests."*
+- **2027-01-01 — `greens` is whatever wilts within days**, asparagus, leeks,
+  fennel, peas, and beans eaten green or in the pod included. Helen: *"I would
+  click greens with asparagus in mind, and leeks, fennel, more."* A pod bean
+  is not also a pulse.
+- **2027-01-01 — `summer veg` is sorted and has no button and no badge.**
+  Helen: *"I think I'd rather fix that kind of category using my seasonality
+  integration when I've built it -- and I don't want to accidentally promote
+  tomato recipes in January simply because there's a button for it."*
+- **2027-01-01 — fruit, and bacon and its kin, count only when no other group
+  with a button leads.** Helen: *"brussel sprouts with pancetta is greens not
+  pork"*. `summer veg` does not push them out.
+- **2027-01-01 — anchovies are `oily fish`.** Helen: *"More will come, this is
+  a pet category for us"*.
+- **2027-01-01 — `duck` keeps its own group.** Helen: *"Missing it out feels
+  weird if we're listing the other big UK names, so if it's the only one we'd
+  miss then let's keep it."*
+- **2027-01-01 — salsify, radishes and mooli are `roots and squash`; peppers,
+  aubergine, celery, avocado and globe artichokes are in no group.** Helen's
+  list, and final: peppers and aubergine stay out of `summer veg` too. They
+  are `no_group` in `_data/food/stars.yml`, so the unclaimed report does not
+  raise them again.
+- **2027-01-01 — a stock is in no group**, whatever bones it is made from.
 - **2026-11-19 — goose is `poultry`.** Helen: *"Goose is poultry, I was wrong
   earlier. Please fix here and everywhere."* (Replaces the same day's
   "goose is game".)
@@ -1313,15 +1332,14 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `freezable`, `pancetta-white-bean-stew` is not: case by case, never added to
   match the other two. The lemony cavolo nero soup is not tagged `soup` (its
   own tagline calls it a stew). The goats-cheese squash griddle cakes are
-  `root veg`: squash counts.
+  `roots and squash`.
 - **2026-12-30 — `freezable` is taken from Good Food without asking.** Helen:
   *"please always take from Good Food going forward."* The page says it with a
   snowflake or in words. Any other source is still a question for her.
-- **2026-08-12, #187 — `eggs` is a star ingredient only where the dish is
-  about the egg.** Helen's explicit call, reinstating the value three days
-  after it was retired. Kept for the ajitsuke tamago, green baked eggs, pink
-  eggs and the frittata; blank where egg is technique or structure: crème
-  brûlée, a soufflé (whites are leavening), fritters (binder), the udon.
+- **2026-08-12, #187 — a dish is `eggs` only where it is about the egg**, which
+  is where its title says so: ajitsuke tamago, baked eggs, a frittata. Egg as
+  technique or structure is not: crème brûlée, a custard, a soufflé, a
+  fritter's binder.
 - **2026-10-08 — food gets no tag deriver; it gets a report.** Helen asked for
   the cocktail-mood measurement to be run on food (*"Let's do this now
   please."*). What the data can see is what the title already says (`salad`,
@@ -1384,12 +1402,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   discuss this, there are lots of these"*, then yes to splitting it out.
   `side` is a dish served beside a main; `extras` keeps what is not a dish at
   all: sauces, stocks, pickles, doughs, spice mixes.
-- **2026-10-21 — a dish with two leads has no star.** Helen, on a chicken and
-  prawn pad thai: *"recipes with multiple leads have no star"*. Kale with
-  chana loses `greens` on the same ground (*"legumes vs greens"*).
-- **2026-10-21 — `fruit` is a cake's star only where the fruit is the
-  point.** Helen chose it over "never for a cake" and "any fruit cake". The
-  old-fashioned cherry cake keeps it; a lemon drizzle does not take it.
+- **2026-10-21 — a cake is `fruit` only where the fruit is the point.** Helen
+  chose it over "never for a cake" and "any fruit cake". The old-fashioned
+  cherry cake is; a lemon drizzle is not, and nor is a sticky toffee pudding
+  for its dates (2027-01-01).
 - **2026-10-11 — no soup is `one-handed food`.** Helen: *"soup is never called
   one-handed food"*. Thick spoonable soups carried it until then.
 - **2026-10-11 — melting chocolate is prep, so a fridge cake is `no-cook`.**
@@ -5562,12 +5578,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **2026-09-06 — the food index has no META FILTERS block.** Helen: *"I don't
   want this block on the index page any more. It was useful when I was still
   ingesting recipes I know, but it's not now I've done most of that."*
-- **2026-11-03, #1462 D1 — a declared STAR INGREDIENT no published recipe
+- **2026-11-03, #1462 D1 — a declared star ingredient no published recipe
   answers is not offered on the index.** Asked whether to keep the empty
-  button as a promise or hide it, Helen: *"Hide until used."* The star stays
-  declared in `taxonomy.yml` (§7); the chip comes back when a recipe
-  publishes, through `star_ingredient` or a `star_also` rule. Cocktails
-  already skipped an empty mood.
+  button as a promise or hide it, Helen: *"Hide until used."* The group
+  stays declared in `stars.yml` (§7) and the chip comes back when a recipe
+  publishes. Cocktails already skipped an empty mood.
 - **2026-11-03, #1462 E5 — an index page's `<title>` is the site's name
   alone.** Asked about "Home | Helen Triages Food", Helen: *"Great, not
   'home'"*. Neither index sets `title:`, so the layout's fallback names it.
@@ -6152,10 +6167,10 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   surely, then let's add a note to bitters and handfuls"*. A `makes:` recipe
   counts what it makes (§8.2, #1286), one whole bird or joint included (§4,
   #1561).
-- **2026-09-28, #1090 — related recipes rank by the same star ingredient,
-  then shared mood tags, then shared other tags plus main ingredients, then
-  shared real ingredients, larder staples, and A–Z.** Helen: *"That's a great
-  ordering. Let's go."* The poultry showstopper should suggest the duck before
+- **2026-09-28, #1090 — related recipes rank by the same lead star, then any
+  shared star, then shared mood tags, then shared other tags plus main
+  ingredients, then shared real ingredients, larder staples, and A–Z.** Helen:
+  *"That's a great ordering. Let's go."* The poultry showstopper should suggest the duck before
   the chai. Other tags stay counted with the ingredients: weighting
   ingredients above all tags was declined on measurement in #1005 (cauliflower
   cheese got both chocolate ice creams on "whole milk"). Same key in

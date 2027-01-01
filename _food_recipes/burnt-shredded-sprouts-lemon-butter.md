@@ -12,7 +12,7 @@ serves: "6 with seconds"
 prep_time: "10 mins"
 cook_time: "15 mins"
 main_ingredients: ["Brussels sprouts", "salted butter", "lemon", "garlic clove", "hazelnuts"]
-star_ingredient: "greens"
+star_ingredients: ["greens"]
 tags: ["side", "festive"]
 ingredient_groups:
   - name: ""

@@ -12,7 +12,7 @@ serves: "2 as lunch, 4 as a starter"
 prep_time: "25 mins, including soaking the radicchio"
 cook_time: "10–12 mins"
 main_ingredients: ["radicchio", "pears", "blue cheese", "hazelnuts", "flat-leaf parsley", "sherry vinegar", "Dijon mustard", "walnut oil", "olive oil"]
-star_ingredient: "greens"
+star_ingredients: ["greens"]
 tags: ["salad", "starter"]
 ingredient_groups:
   - name: "salad"

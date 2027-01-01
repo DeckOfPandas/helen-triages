@@ -7,7 +7,7 @@ makes: "about 8 pancakes"
 prep_time: "10 mins"
 cook_time: "3–4 mins per pancake"
 main_ingredients: ["plain flour", "eggs", "whole milk", "salted butter"]
-star_ingredient:
+star_ingredients: []
 tags: ["carbs party", "festive"]
 ingredient_groups:
   - items:

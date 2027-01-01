@@ -12,7 +12,7 @@ makes: "1 dozen mince pies"
 prep_time: "30 mins, plus 60 mins chilling time"
 cook_time: "20 mins"
 main_ingredients: ["mincemeat", "ground almonds", "unsalted butter", "plain flour", "egg yolk", "golden caster sugar"]
-star_ingredient:
+star_ingredients: []
 tags: ["bakes", "festive", "fiddly and fun", "sweet treat"]
 ingredient_groups:
   - items:

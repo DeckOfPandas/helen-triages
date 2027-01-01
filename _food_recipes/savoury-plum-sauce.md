@@ -7,7 +7,7 @@ serves: "2"
 prep_time: "5 mins"
 cook_time: "15 mins"
 main_ingredients: ["plums", "red wine", "beef stock", "plum jam"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["extras", "freezable"]
 ingredient_groups:
   - items:

@@ -18,7 +18,7 @@ pytestmark = pytest.mark.food
 # is a magazine or a book; tests/test_source_attribution.py reads the type
 # rather than guessing (#406).
 REQUIRED = ["title", "tagline", "source", "source_type", "main_ingredients",
-            "tags", "ingredient_groups", "method_short", "meta"]
+            "star_ingredients", "tags", "ingredient_groups", "method_short", "meta"]
 
 RETIRED = {
     "published": "removed from the schema",
@@ -26,7 +26,9 @@ RETIRED = {
     "difficulty": "removed from the schema",
     "nutrition": "removed from the schema",
     "filling_note": "folded into notes:",
-    "headline_ingredient": "renamed to star_ingredient",
+    "headline_ingredient": "replaced by `star_ingredients`",
+    "star_ingredient": "replaced by `star_ingredients`, which scripts/derive_stars.py "
+                       "writes",
     "short_name": "removed from the schema, GitHub issue #169 -- confirmed "
                   "zero references in any template/JS/SCSS before removal, "
                   "2026-08-12; a leftover value is dead weight, not data",
@@ -381,7 +383,7 @@ def test_group_names_omit_leading_article(recipe):
 # quoting `proofread: true` makes it the string "true", which the publish gate
 # and every `is True` check read as not set.
 SCALAR_STRING_FIELDS = ["title", "tagline", "source", "source_url", "prep_time",
-                         "cook_time", "star_ingredient", "makes", "serves"]
+                         "cook_time", "makes", "serves"]
 
 
 def test_scalar_fields_are_quoted(recipe):
@@ -438,7 +440,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 #   2. move it in a commit of its own, quoting her grant in the message;
 #   3. move it before the next agent edit, or it covers that too.
 # Grants made on parallel branches need the merge commit with both behind it.
-BASELINE_COMMIT = "a401aeb8"   # the potato dauphinoise retitle Helen granted; every earlier grant behind it
+BASELINE_COMMIT = "ff254a1d"   # the star lists and chocolatissimo tags Helen granted; every earlier grant behind it
 AGENT_TRAILER = "co-authored-by: claude"
 
 

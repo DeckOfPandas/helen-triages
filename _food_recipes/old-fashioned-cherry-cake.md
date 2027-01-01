@@ -7,7 +7,7 @@ makes: "one 8-inch round cake"
 prep_time: "10 mins"
 cook_time: "1 hr"
 main_ingredients: ["glacé cherries", "ground almonds", "salted butter", "eggs", "plain flour", "golden caster sugar", "demerara sugar"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["bakes"]
 ingredient_groups:
   - items:

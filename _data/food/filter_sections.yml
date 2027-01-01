@@ -4,7 +4,8 @@
 # Colour is in _sass. A label is plain text: no square brackets, which are the
 # wordmark's device and belong to a template.
 
-star: 
+# The star ingredients: _data/food/stars.yml, in its order.
+star:
   label: "STAR INGREDIENT"
   class: category--star
 

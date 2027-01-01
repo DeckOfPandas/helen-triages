@@ -12,7 +12,7 @@ makes: "16 pear halves"
 prep_time: "20 mins"
 cook_time: "30 mins, plus up to a month maturing"
 main_ingredients: ["pears", "golden caster sugar", "apple cider vinegar", "fresh ginger", "allspice berries", "coriander seeds", "green cardamom pods", "black peppercorns", "whole cloves", "cinnamon stick", "star anise", "lemon", "bay leaves"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["extras", "make-ahead"]
 ingredient_groups:
   - name: ""

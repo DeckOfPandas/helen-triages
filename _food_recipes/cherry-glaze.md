@@ -7,7 +7,7 @@ makes: "1 batch"
 prep_time: "5 mins"
 cook_time: "20 mins"
 main_ingredients: ["honey", "dark soy sauce", "red wine vinegar", "chicken stock", "cherries"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["extras"]
 ingredient_groups:
   - name: "glaze"

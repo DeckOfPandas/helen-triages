@@ -120,12 +120,13 @@ def test_the_valid_fixture_is_its_documents_worked_example(name, doc):
 
 
 def test_the_food_fixture_obeys_the_food_schema():
-    """The same constants `test_front_matter.py` holds recipes to, imported."""
+    """The same constants `test_front_matter.py` holds recipes to, imported. The
+    star list is the one field an envelope lacks: the tidy step writes it."""
     from test_front_matter import META_ORDER, REQUIRED, SCALAR_STRING_FIELDS
 
     env = inbox.parse_envelope(envelope_text("valid_food"), "food")
     missing = [f for f in REQUIRED if f not in env.fm]
-    assert not missing, f"the food fixture is missing required field(s): {missing}"
+    assert missing == ["star_ingredients"], f"the food fixture is missing: {missing}"
     assert list(env.fm["meta"]) == META_ORDER
     assert all(v is False for v in env.fm["meta"].values())
 

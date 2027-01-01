@@ -7,7 +7,7 @@ makes: "12 fairy cakes"
 prep_time: "10 mins"
 cook_time: "Until done"
 main_ingredients: ["salted butter", "golden caster sugar", "eggs", "self-raising flour", "sultanas"]
-star_ingredient:
+star_ingredients: []
 tags: ["bakes", "sweet treat"]
 ingredient_groups:
   - items:

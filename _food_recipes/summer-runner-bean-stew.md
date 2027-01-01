@@ -12,7 +12,7 @@ serves: "2–4"
 prep_time: "10 mins"
 cook_time: "30 mins"
 main_ingredients: ["runner beans", "cannellini beans", "tomatoes", "anchovies", "fresh basil", "fresh oregano"]
-star_ingredient: "legumes"
+star_ingredients: ["greens"]
 tags: ["make-ahead", "one-handed food", "main", "herbivore-ish"]
 ingredient_groups:
   - items:

@@ -7,8 +7,8 @@ makes: "one 8-inch cake"
 prep_time: "15 mins"
 cook_time: "40 mins"
 main_ingredients: ["beetroot", "dark chocolate", "cocoa powder", "salted butter", "plain flour", "golden caster sugar", "eggs"]
-star_ingredient: "chocolate"
-tags: ["bakes"]
+star_ingredients: ["roots and squash"]
+tags: ["bakes", "chocolatissimo"]
 ingredient_groups:
   - items:
     - amount: "200 g"

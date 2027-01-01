@@ -12,7 +12,7 @@ serves: "4 as a starter, 2 as a main"
 prep_time: "15 mins"
 cook_time: "25 mins, plus cooling"
 main_ingredients: ["peaches", "cherries", "burrata", "cherry tomatoes", "basil", "balsamic vinegar", "honey", "thyme", "oregano", "pumpkin seeds"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["salad", "cheese-tastic", "main", "starter"]
 ingredient_groups:
   - name: "salad"

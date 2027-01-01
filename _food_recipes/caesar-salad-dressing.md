@@ -7,7 +7,7 @@ makes: "about 300 ml"
 prep_time: "5 mins"
 cook_time: "None"
 main_ingredients: ["mayonnaise", "parmesan", "lemon juice", "Worcestershire sauce", "anchovy paste", "garlic cloves"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras", "no-cook"]
 ingredient_groups:
   - items:

@@ -7,7 +7,7 @@ serves: "4–6"
 prep_time: "20 mins"
 cook_time: "None"
 main_ingredients: ["Brussels sprouts", "pomegranate seeds", "walnuts", "apple", "red onion", "tahini", "honey", "fresh mint", "lemon", "natural yoghurt"]
-star_ingredient: "greens"
+star_ingredients: ["greens"]
 tags: ["salad", "no-cook", "virtuous", "festive", "side"]
 ingredient_groups:
   - name: "salad"

@@ -12,6 +12,7 @@ makes: "one 1-kg terrine (serves 6–8)"
 prep_time: "1 hr 30 mins, plus pressing and chilling overnight"
 cook_time: "1 hr 15 mins–1 hr 30 mins"
 main_ingredients: ["venison haunch", "chicken livers", "Armagnac", "streaky bacon", "chicken breasts", "double cream", "pistachios", "dried cranberries", "tarragon"]
+star_ingredients: ["game", "poultry"]
 tags: ["starter", "make-ahead", "fiddly and fun"]
 ingredient_groups:
   - name: "terrine"

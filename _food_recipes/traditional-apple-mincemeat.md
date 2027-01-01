@@ -12,7 +12,7 @@ makes: "3–4 × 350-ml jars, enough for about 45 mince pies"
 prep_time: "20 mins, plus an overnight rest"
 cook_time: "3 hrs, plus at least 2 weeks maturing"
 main_ingredients: ["Bramley apple", "raisins", "sultanas", "currants", "candied peel", "shredded suet", "dark brown muscovado sugar", "orange", "lemon", "blanched almonds", "cinnamon sticks", "whole nutmeg", "coriander seeds", "allspice berries", "whole cloves", "ground ginger", "brandy"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["extras", "festive", "make-ahead"]
 ingredient_groups:
   - name: "fruit"

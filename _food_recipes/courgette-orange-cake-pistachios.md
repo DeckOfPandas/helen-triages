@@ -12,7 +12,7 @@ makes: "One 9x13 inch traybake"
 prep_time: "15 mins, plus an hour or so soaking the raisins"
 cook_time: "30–40 mins"
 main_ingredients: ["courgette", "orange", "golden raisins", "wholemeal flour", "yoghurt", "cream cheese", "pistachios", "vegetable oil", "plain flour", "golden caster sugar", "eggs", "icing sugar", "rum"]
-star_ingredient:
+star_ingredients: ["summer veg"]
 tags: ["bakes"]
 ingredient_groups:
   - name: "cake"

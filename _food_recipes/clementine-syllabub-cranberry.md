@@ -13,7 +13,7 @@ half_steps: true
 prep_time: "40 mins, plus at least 1 hr infusing"
 cook_time: "15 mins"
 main_ingredients: ["double cream", "sweet white wine", "clementine curd", "clementines", "lemon", "cranberries", "golden caster sugar"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["dessert", "make-ahead", "festive"]
 ingredient_groups:
   - name: "syllabub base"

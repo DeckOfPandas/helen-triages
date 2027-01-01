@@ -12,7 +12,7 @@ serves: "2"
 prep_time: "10 mins"
 cook_time: "About 4 mins"
 main_ingredients: ["scallops", "apple", "lamb's lettuce", "lemon"]
-star_ingredient: "shellfish"
+star_ingredients: ["shellfish"]
 tags: ["salad", "starter", "main"]
 ingredient_groups:
   - name: "scallops"

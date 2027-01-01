@@ -7,7 +7,7 @@ makes: "4 eggs"
 prep_time: "10 mins"
 cook_time: "6–7 mins"
 main_ingredients: ["eggs", "mirin", "light soy sauce", "dark soy sauce", "fresh garlic cloves", "fresh ginger", "star anise"]
-star_ingredient: "eggs"
+star_ingredients: ["eggs"]
 tags: ["extras"]
 ingredient_groups:
   - name: "eggs"

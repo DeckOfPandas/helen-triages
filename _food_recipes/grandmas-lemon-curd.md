@@ -7,7 +7,7 @@ makes: "1 batch — enough for one normal lemon meringue pie"
 prep_time: "10 mins"
 cook_time: "20 mins"
 main_ingredients: ["lemons", "salted butter", "golden caster sugar", "eggs", "cornflour"]
-star_ingredient: "fruit"
+star_ingredients: []
 tags: ["extras"]
 ingredient_groups:
   - items:

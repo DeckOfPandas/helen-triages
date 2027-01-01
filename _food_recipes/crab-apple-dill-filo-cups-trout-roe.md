@@ -12,7 +12,7 @@ makes: "24 filo cups"
 prep_time: "30 mins"
 cook_time: "10 mins"
 main_ingredients: ["white crab meat", "crème fraîche", "apple", "spring onions", "capers", "lemon", "dill", "trout roe", "filo pastry", "salted butter"]
-star_ingredient: "shellfish"
+star_ingredients: ["shellfish"]
 tags: ["nibbles", "make-ahead"]
 ingredient_groups:
   - name: "filo cups"

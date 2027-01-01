@@ -13,7 +13,7 @@ old_portions: 8
 prep_time: "45 mins, plus brining and drying"
 cook_time: "2½–3¼ hrs for a 6-kg bird, the legs going in 30–45 mins before the crown"
 main_ingredients: ["turkey", "orange", "fresh ginger", "star anise", "allspice berries", "caraway seeds", "white mustard seeds", "goose fat"]
-star_ingredient: "poultry"
+star_ingredients: ["poultry"]
 internal_temp_ref: poultry.whole
 temp_this_recipe: hot_oven
 cooking_methods: turkey

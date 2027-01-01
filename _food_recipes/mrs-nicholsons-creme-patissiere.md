@@ -7,7 +7,7 @@ makes: "about 600 ml"
 prep_time: "20 mins"
 cook_time: "15 mins"
 main_ingredients: ["whole milk", "egg yolks", "golden caster sugar", "plain flour", "vanilla pod"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras"]
 ingredient_groups:
   - items:

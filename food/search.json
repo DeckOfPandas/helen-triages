@@ -20,7 +20,7 @@ sitemap: false
 {%- comment -%}
   SHAPE. `home` is where a chosen word is sent (as `?<param>=<word>`); `items`
   are the pages, one letter per key: t title, u url (relative_url'd), star
-  star_ingredient, tags the recipe's tags, ing main_ingredients. `groups` are
+  the recipe's star ingredients, tags the recipe's tags, ing main_ingredients. `groups` are
   the kinds of word offered, in the index's own order, each naming the query
   parameter the index reads for it (KINDS in assets/js/filter-state.js), the
   item key it counts and, where the vocabulary is declared, the declared list,
@@ -46,6 +46,7 @@ sitemap: false
 {%- assign this_site = site.data.sites[page.site_key] -%}
 {%- assign sections = site.data.food.filter_sections -%}
 {%- assign taxonomy = site.data.food.taxonomy -%}
+{%- assign button_groups = site.data.food.stars.groups | where_exp: "g", "g.button != false" | map: "name" -%}
 {%- assign all_recipes = site.food_recipes -%}
 {%- assign all_recipes = all_recipes | concat: site.food_magic_bag -%}
 {%- assign _drafts_collection = site.collections | where: "label", "food_drafts" | first -%}
@@ -59,7 +60,7 @@ sitemap: false
   "home": {{ this_site.home | relative_url | jsonify }},
   "items_label": {{ sections.name_search.label | jsonify }},
   "groups": [
-    {"kind": "star", "label": {{ sections.star.label | jsonify }}, "param": "star", "field": "star", "values": {{ taxonomy.star_ingredients | jsonify }}},
+    {"kind": "star", "label": {{ sections.star.label | jsonify }}, "param": "star", "field": "star", "values": {{ button_groups | jsonify }}},
     {%- for group in sections.tag_groups %}
     {"kind": {{ group.name | jsonify }}, "label": {{ group.label | jsonify }}, "param": "tag", "field": "tags", "values": {{ taxonomy.tags[group.name] | jsonify }}},
     {%- endfor %}
@@ -67,7 +68,7 @@ sitemap: false
   ],
   "items": [
     {%- for r in _rendered_recipes %}
-    {% unless forloop.first %},{% endunless %}{"t": {{ r.title | jsonify }}, "u": {{ r.url | relative_url | jsonify }}, "star": {{ r.star_ingredient | jsonify }}, "tags": {{ r.tags | jsonify }}, "ing": {{ r.main_ingredients | jsonify }}}
+    {% unless forloop.first %},{% endunless %}{"t": {{ r.title | jsonify }}, "u": {{ r.url | relative_url | jsonify }}, "star": {{ r.star_ingredients | jsonify }}, "tags": {{ r.tags | jsonify }}, "ing": {{ r.main_ingredients | jsonify }}}
     {%- endfor %}
   ]
 }

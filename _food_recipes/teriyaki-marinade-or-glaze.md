@@ -12,7 +12,7 @@ makes: "About 100 ml"
 prep_time: "5 mins"
 cook_time: "None"
 main_ingredients: ["fresh ginger", "dark soy sauce", "sesame oil", "garlic cloves", "dark brown muscovado sugar", "olive oil"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras", "no-cook"]
 ingredient_groups:
   - items:
