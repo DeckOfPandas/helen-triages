@@ -442,6 +442,7 @@ argument and the rules each field is read by.
 - 2026-10-19 · §9.3.1 · a list of source wordings, approved as a list.
 - 2026-10-19 · §9.3.1 · four new generics: raspberry syrup, orange flower water, vanilla extract, powdered sugar.
 - 2026-12-30 · §9.3.1 · three new generics: fresh ginger, light brown soft sugar, hazelnut liqueur.
+- 2027-01-01 · §9.3.1 · six drinks generics, and a homemade one that costs money is priced from its recipe.
 - 2026-10-23 · §9.3.1 · a batch syrup a drink makes is a note; the ingredient list is one glass.
 - 2026-08-30 · §9.3.2 · every bottle a drink names is declared in bottles.yml and classified; never derive a bottle's category from the ingredient beside it.
 - 2026-08-30 · §9.3.2 · #534 · a suggested bottle may sit outside the generic's category, and then the ingredient must carry a note; QQ counts.

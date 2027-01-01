@@ -148,6 +148,9 @@ bottles:
   "Ciroc Pineapple Flavoured Vodka":  { abv: 37.5, confidence: high }
   # Helen's figure.
   "Absolut Citron":                   { abv: 40,   confidence: high }
+  # Helen's figures for the two flavoured Ketel Ones.
+  "Ketel One Citroen":                { abv: 40,   confidence: high }
+  "Ketel One Oranje":                 { abv: 40,   confidence: high }
 
   # --- absinthe ----------------------------------------------------------
   "Vieux Pontarlier":                 { abv: 65,   confidence: high }
@@ -207,6 +210,7 @@ bottles:
   # 18 from its Briottet siblings, not from a label.
   "Briottet Crème de Cerise":         { abv: 18,   confidence: medium }
   "Briottet Crème d'Abricot":         { abv: 18,   confidence: medium }
+  "Gabriel Boudier Apricot Brandy":   { abv: 24,   confidence: high }
   "Briottet Crème de Cacao Blanc":    { abv: 25,   confidence: medium }
   "Briottet Crème de Menthe Blanche": { abv: 21,   confidence: medium }
   "Gabriel Boudier Crème de Menthe":  { abv: 21,   confidence: high }
@@ -278,6 +282,9 @@ generics:
   Plymouth gin:           { abv: 41.2, confidence: high }
   navy strength gin:      { abv: 57,   confidence: high }
   sloe gin:               { abv: 26,   confidence: medium }
+  # Steeped at home: the strength of the spirit that goes in.
+  herb-infused gin:       { abv: 40,   confidence: medium }
+  clementine peel vodka:  { abv: 40,   confidence: medium }
   pisco:                  { abv: 40,   confidence: medium }
   aquavit:                { abv: 40,   confidence: medium }
   # Helen's figure (#1012): the pomace style, not the Colombian anise one.
@@ -350,6 +357,7 @@ non_alcoholic:
   - pineapple syrup
   - hazelnut syrup
   - lemongrass syrup
+  - courgette syrup
   - "pear, apricot and rosemary syrup"
   - lime cordial
   - raw sugar
@@ -361,6 +369,7 @@ non_alcoholic:
   - birch water
   - natural yoghurt
   - blood orange juice
+  - clementine juice
   - water
   - cola
   - black tea

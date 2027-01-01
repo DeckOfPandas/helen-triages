@@ -3052,6 +3052,10 @@ the units line, and a price in the shortlist. Data in
 - **Two layers, and a pour takes whichever answers**: a bottle's own price
   where the pour names one, a per-generic figure where it does not — the most
   poured things are juices and syrups and none will ever be a bottle.
+- **Something made at home is priced from the recipe in its drink's note**, by
+  hand: a per-litre row under "made, not bought" with the sum in its `basis`.
+  Nothing reads the note, so a changed recipe means a changed row. An infusion
+  takes its spirit's strength in `abv.yml`; a syrup is `non_alcoholic`.
 - **`default_bottles` is a pricing fact and never a suggestion**: which bottle
   a bare generic means on her shelf.
 - **A volume counts, and so does a counted fruit or a weighed solid that has a

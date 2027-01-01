@@ -121,6 +121,10 @@ juice_yields:
     fruit: grapefruit
     ml_min: 180
     ml_max: 240
+  clementine juice:
+    fruit: clementine
+    ml_min: 25
+    ml_max: 40
   # Same fruit and the same yield -- only the variety differs.
   ruby grapefruit juice:
     fruit: grapefruit
@@ -207,6 +211,7 @@ not_on_cards:
   - honey
   - lemon zest
   - grapefruit zest
+  - clementine zest
 
 # --- how an ingredient is used, not what it is (#754) ------------------------
 # A closed vocabulary, held by test_ingredient_as_is_declared; adding a member
@@ -564,6 +569,8 @@ gin_styles:
   # Its own generic, not a `gin liqueur` with a character: a standard named
   # category, and a character never reaches the card.
   - "sloe gin"
+  # London dry steeped with herbs at home; the drink's note holds the recipe.
+  - "herb-infused gin"
 
 # Scotch and Japanese take `whisky`; Irish and American take `whiskey`. `rye`
 # and `bourbon` stay bare: the test is the name you would say out loud.
@@ -631,7 +638,10 @@ other_base_spirits:
   - "vanilla vodka"
   - "pineapple vodka"
   - "lemon vodka"
+  - "orange vodka"
   - "bison grass vodka"
+  # Vodka steeped with the peel at home; the drink's note holds the recipe.
+  - "clementine peel vodka"
   - "absinthe"
   - "aquavit"
 
@@ -801,6 +811,7 @@ syrups:
   - "vanilla syrup"
   - "raspberry syrup"
   - "lemongrass syrup"
+  - "courgette syrup"
   - "pear, apricot and rosemary syrup"
   - "orgeat"
   - "falernum"
@@ -842,6 +853,7 @@ juices:
   - "orange juice"
   # A variety earns a name when it changes what you are making.
   - "blood orange juice"
+  - "clementine juice"
   - "pineapple juice"
   - "grapefruit juice"
   # Sweeter and much less bitter than white, so a second generic. The cost is
@@ -882,6 +894,7 @@ fruit_and_herbs:
   - "dried apricots"
   - "lemon zest"
   - "grapefruit zest"
+  - "clementine zest"
   # The flesh is in the name because it is what makes this not a twist.
   - "lime zest with flesh"
   - "mint"
@@ -984,6 +997,7 @@ family_of:
   # Neither of these is a gin, and both roll up to it anyway -- the family is
   # for search and EXCLUSION, and "no gin tonight" plainly means the sloe too.
   "sloe gin": gin
+  "herb-infused gin": gin
   "navy strength gin": gin
   "rye": whisky
   "bonded rye": whisky
@@ -1011,6 +1025,8 @@ family_of:
   "vanilla vodka": vodka
   "pineapple vodka": vodka
   "lemon vodka": vodka
+  "orange vodka": vodka
+  "clementine peel vodka": vodka
   "bison grass vodka": vodka
   "Campari": amaro
   "Aperol": amaro
@@ -1108,6 +1124,8 @@ shelf_of:
   pineapple-infused rum: spirits
   pineapple vodka: spirits
   lemon vodka: spirits
+  orange vodka: spirits
+  clementine peel vodka: spirits
   bison grass vodka: spirits
   pisco: spirits
   reposado tequila: spirits
@@ -1116,6 +1134,7 @@ shelf_of:
   rye: spirits
   single malt scotch whisky: spirits
   sloe gin: spirits
+  herb-infused gin: spirits
   speciality: spirits
   vanilla vodka: spirits
   vodka: spirits
@@ -1192,6 +1211,7 @@ shelf_of:
   lime juice: freshly squeezed fruit juice
   orange juice: freshly squeezed fruit juice
   blood orange juice: freshly squeezed fruit juice
+  clementine juice: freshly squeezed fruit juice
   ruby grapefruit juice: freshly squeezed fruit juice
   pink grapefruit juice: freshly squeezed fruit juice
   # bottled fruit juice
@@ -1219,6 +1239,7 @@ shelf_of:
   kaffir lime leaves: fresh produce
   lemon zest: fresh produce
   grapefruit zest: fresh produce
+  clementine zest: fresh produce
   lime zest with flesh: fresh produce
   lime: fresh produce
   lime cordial: larder
@@ -1265,6 +1286,7 @@ shelf_of:
   "honey water 3:1": sugar syrup
   hazelnut syrup: sugar syrup
   lemongrass syrup: sugar syrup
+  courgette syrup: sugar syrup
   "pear, apricot and rosemary syrup": sugar syrup
   pineapple syrup: sugar syrup
   molasses sugar: sugar syrup
