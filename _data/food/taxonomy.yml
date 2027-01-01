@@ -89,20 +89,23 @@ tags:
     # Christmas or another named feast, and the dish has to be the feast's
     # own: using up the Seder horseradish does not make a chicken festive.
     - festive
-    # You can make this and stash it for later: all of it, or almost all, not
-    # one component. A separate axis from `make-ahead`, never a co-tag of it.
-    # A soufflé whose base freezes says so in that method group's title.
+    # The freezer does most of the work: a whole dish to portion and freeze, or
+    # the big part of one that needs only a fresh finishing touch, such as a
+    # sponge to ice later. What to hold back goes in a note. Not what is frozen
+    # by definition, as an ice cream base is. A single-baked soufflé says in its
+    # method group's title that the base freezes. Never a co-tag of `make-ahead`.
+    # A recipe without the tag is unknown, not unfreezable.
     - freezable
     # This could be dinner. Never with dessert, sweet treat, ice cream, drinks
     # or nibbles; asked about with bakes, extras, side, starter, breakfast or
     # savoury snack. Savoury pancakes are breakfast or a snack, never a main; a
     # frittata, baked eggs, a vegetable fritter or a griddle cake may be one.
     - main
-    # A substantial part of the dish, or all of it, is prepared well before
-    # serving without losing quality, and what is left for the day is trivial
-    # or plain cooking (#216). Not a bake that merely keeps, not an overnight marinade whose
-    # dish is still cooked at serving time, not a base recipe or condiment.
-    # A twice-baked soufflé counts.
+    # The hard part CAN be over before anyone arrives, and the dish is as good
+    # for it. What is left for the day is trivial or plain cooking. Pickles,
+    # chutneys and mincemeat count, and a twice-baked soufflé. Not a bake that
+    # merely keeps, and not a base recipe. It says nothing about having to
+    # start early: that is the `start` field.
     - make-ahead
     # `cook_time: "None"`, which test_no_cook_tag_implies_no_cook_time holds
     # to the tag. Melting chocolate is prep, not cooking.
