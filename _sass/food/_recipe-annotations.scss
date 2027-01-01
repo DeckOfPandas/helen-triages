@@ -1,4 +1,5 @@
 @use "food/palette" as *;
+@use "shared/tokens" as *;
 
 // =============================================================================
 // HELEN TRIAGES FOOD - RECIPE PAGE: INGREDIENT AMOUNTS AND ANNOTATIONS
@@ -46,7 +47,7 @@
   position: relative;
   margin-top: 0.25rem;
   padding-left: 4rem;
-  font-size: 0.82rem;
+  font-size: $text-sm;
   font-style: italic;
   line-height: 1.45;
   color: $color-clear-text;
@@ -71,7 +72,7 @@ $annotation-arrow-gap: 0.9em;
 .ingredient-annotation {
   display: inline;
   margin-left: $annotation-arrow-gap;
-  font-size: 0.82rem;
+  font-size: $text-sm;
   font-style: italic;
   line-height: 1.45;
   color: $color-clear-text;

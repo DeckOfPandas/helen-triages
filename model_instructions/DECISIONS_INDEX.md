@@ -836,7 +836,7 @@ argument and the rules each field is read by.
 - 2026-10-11 · §13 · #1219 · both indexes wear one filter chip: cocktails' type on food's torn tape.
 - 2026-10-11 · §13 · #1219 · a chip under the pointer or chosen takes its section's hue on the tape; the hovered word is a dark of that hue, the chosen word is black.
 - 2026-10-11 · §13 · #1219 · nothing chosen changes case, on either index.
-- 2026-10-11 · §13 · #1219 · food's index section headings are 1.4rem, cocktails' size.
+- 2026-10-11 · §13 · #1219 · food's index section headings are cocktails' size, $head-xs.
 - 2026-10-11 · §13 · #1219 · cocktails' HAS TO HAVE and LEAVE OUT pools take ALL their styling from food's, from the same code.
 - 2026-10-11 · §13 · #1219 · a LEAVE OUT hit is the base grey, heavier, on both sites.
 - 2026-10-11 · §13 · #1219 · food's chosen LEAVE OUT pills sit above the candidates, as cocktails' do.
@@ -859,7 +859,7 @@ argument and the rules each field is read by.
 - undated · §13 · Undated — tag-shape-2 is stretched 10% on long tags only.
 - 2026-08-03 · §13 · a search row's heading never wraps; the input absorbs the squeeze.
 - undated · §13 · #589 · Undated, #589 — an empty search-results pool reserves no space.
-- 2026-09-04 · §13 · a food row's title is 1.2rem / 700 ($recipe-title-size).
+- 2026-09-04 · §13 · a food row's title is $head-xxs / 700 ($recipe-title-size).
 - undated · §13 · Undated — a row reads title, ingredient line, then pills, in that order.
 - 2026-08-26 · §13 · the index's two empty-state lines are typed as recipe row titles.
 - 2026-09-06 · §13 · #552 · a food index row shows one line of main ingredients, two on a phone, with no fade.
@@ -968,7 +968,7 @@ argument and the rules each field is read by.
 - 2026-09-21 · §13 · #1161 · the drink page's glass has side inset and the glass / garnish / ship block a wider left margin.
 - 2026-09-21 · §13 · #1162 · an unpublished cocktail wears a DRAFT mark on the local site, in the card's quiet text colour.
 - 2026-09-21 · §13 · #1165 · between 400 and 720px the card glass is 7.5rem.
-- 2026-10-10 · §13 · #1357 · a drink title is 1.6rem on a phone ($title-size-phone).
+- 2026-10-10 · §13 · #1357 · a drink title is $head-sm on a phone ($title-size-phone).
 - 2026-10-10 · §13 · #1324 · a long name in the universe line stays beside its glass.
 - 2026-10-10 · §13 · #1358 · both indexes have a hide drafts / show drafts pill under SHORTLISTED, local builds only.
 - 2026-09-05 · §13 · the shortlist mark and its word are centred on each other, and the word does not move when + becomes a tick.

@@ -96,7 +96,7 @@ $method-step-number-column-phone: 1.5rem + $space-sm;
       font-family: $font-body;
       font-weight: 700;
       color: $color-step-number;
-      font-size: 1rem;
+      font-size: $text-lg;
       line-height: 1.2;
     }
   }
@@ -170,13 +170,13 @@ $method-step-number-column-phone: 1.5rem + $space-sm;
         content: "*";
         position: absolute;
         left: -$space-xxl;
-        // Nudged down: a 1.4rem marker at line-height 1 sits higher than the
+        // Nudged down: a marker this size at line-height 1 sits higher than the
         // text beside it.
         top: 0.25rem;
         color: $color-step-number;
         font-family: $font-headings;
         font-weight: 700;
-        font-size: 1.4rem;
+        font-size: $head-xs;
         line-height: 1;
       }
     }
@@ -190,7 +190,7 @@ $method-step-number-column-phone: 1.5rem + $space-sm;
         content: "·";
         left: -$space-lg;
         font-weight: 400;
-        font-size: 1rem;
+        font-size: $text-lg;
         color: $color-marker-accent;
         top: 0.1rem;
       }

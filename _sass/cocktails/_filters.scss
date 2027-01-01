@@ -34,7 +34,7 @@
   // food's, and weight 400: a bold stem merges with the white copy the punched
   // treatment paints beside it and reads as smudged (#680). Courier Prime
   // ships 400 and 700 only.
-  @include index-section-label($size: 1.4rem, $tracking: 0.14em, $weight: 400);
+  @include index-section-label($size: $head-xs, $tracking: 0.14em, $weight: 400);
 
   color: $color-text;
   margin: 0;
@@ -167,7 +167,7 @@
   background: none;
   padding: 0;
   font-family: $font-body;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   font-weight: 400;
   text-transform: lowercase;
   letter-spacing: 0.02em;
@@ -189,7 +189,7 @@
 // the filter chips are %drink-btn-naked, below.
 %drink-btn-base {
   font-family: $font-body;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   padding: $space-xs $space-md;
   border: 1.5px solid $color-border;
   background: $color-surface;
@@ -202,7 +202,7 @@
 // override its size, padding and resting colour for this ground.
 %drink-btn-naked {
   font-family: $font-headings;
-  font-size: 0.75rem;
+  font-size: $text-xs;
   text-transform: lowercase;
   font-weight: 700;
   border: 0;
@@ -280,7 +280,7 @@
 // white, so hover has to change hue: there is nothing brighter to move to.
 .btn-mood,
 .btn-chaos {
-  font-size: 0.9rem;
+  font-size: $text-md;
   font-weight: 700;
   color: $color-white;
   padding: 0.3rem 0.75rem;
@@ -373,7 +373,7 @@
 // (`.exclude-count`). Quiet prose, not a control: the chips are the only
 // thing in the row you can click.
 .drink-pool-hiding {
-  font-size: 0.78rem;
+  font-size: $text-xs;
   color: $color-clear-text;
 }
 
@@ -453,7 +453,7 @@ $pool-chip-rest: color.mix($color-text, $color-bg, 73%);
   // Not a flex row. A flex container discards whitespace between its items,
   // which removes the word space between the number and "survivors" (#675).
   font-family: $font-body;
-  font-size: 1rem;          // body default; no size of its own
+  font-size: $text-lg;          // body default; no size of its own
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0.01em;   // matches the `body, button` rule in shared/_base
@@ -500,7 +500,7 @@ $pool-chip-rest: color.mix($color-text, $color-bg, 73%);
   white-space: nowrap;
   justify-self: end;
   font-family: $font-headings;
-  font-size: 0.72rem;
+  font-size: $text-xxs;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: $color-clear-text;
@@ -558,7 +558,7 @@ $pool-chip-rest: color.mix($color-text, $color-bg, 73%);
 // keeps ordinary sentence capitalisation.
 .drink-none {
   font-family: $font-headings;
-  font-size: 1.2rem;
+  font-size: $head-xxs;
   font-weight: 700;
   text-transform: lowercase;
   letter-spacing: 0.04em;
@@ -649,7 +649,7 @@ $pool-chip-rest: color.mix($color-text, $color-bg, 73%);
   align-items: center;
   margin: $space-xl 0;
   font-family: $font-headings;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
 }
 
@@ -673,7 +673,7 @@ $pool-chip-rest: color.mix($color-text, $color-bg, 73%);
   background: none;
   border: none;
   color: $color-text;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   cursor: pointer;
   padding: $space-xs $space-sm;
   transition: color 0.12s ease-in-out;

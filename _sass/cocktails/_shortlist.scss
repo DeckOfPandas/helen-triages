@@ -28,7 +28,7 @@
 .btn-shortlist-only {
   @extend %drink-btn-base;
   font-family: $font-headings;
-  font-size: 0.8rem;
+  font-size: $text-xs;
   // Actions are set in capitals (#1005); food's twin does the same.
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -66,7 +66,7 @@
   // Matched to `.cocktail-toggle-label`, the read-it/make-it pair this control
   // sits with on the drink page: same face, same size, same tracking.
   @extend %cocktail-heading-face;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   letter-spacing: 0.08em;
 
   background: none;
@@ -132,7 +132,7 @@
 
 // The mark's size, named because two rules depend on it: the button below,
 // and the title's reservation further down, which is computed from it (#962).
-$card-shortlist-size: 1.15rem;
+$card-shortlist-size: $head-xxs;
 
 .btn-shortlist--card {
   position: absolute;
@@ -277,7 +277,7 @@ $card-tagline-mark-step: calc(0.85 * #{$card-shortlist-size} + 2 * #{$space-xs})
   display: flex;
   align-items: baseline;
   gap: $space-xs;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   letter-spacing: 0.08em;
   color: $color-clear-text;
 
@@ -296,7 +296,7 @@ $card-tagline-mark-step: calc(0.85 * #{$card-shortlist-size} + 2 * #{$space-xs})
     // Block, so the choice rows below can be blocks of their own. The number
     // box and the name stay on one line because both are inline.
     display: block;
-    font-size: 0.9rem;
+    font-size: $text-md;
     color: $color-text;
 
     & + & { margin-top: $space-xs; }
@@ -329,7 +329,7 @@ $card-tagline-mark-step: calc(0.85 * #{$card-shortlist-size} + 2 * #{$space-xs})
 .shopping-list-choice {
   display: block;
   margin: 0.15rem 0 0 calc(#{$space-lg} + #{$space-xs});
-  font-size: 0.82rem;
+  font-size: $text-sm;
   line-height: 1.5;
 }
 
@@ -409,7 +409,7 @@ $card-tagline-mark-step: calc(0.85 * #{$card-shortlist-size} + 2 * #{$space-xs})
 .shopping-list-untick {
   @include shopping-untick-held;
   @extend %cocktail-heading-face;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -431,13 +431,13 @@ $card-tagline-mark-step: calc(0.85 * #{$card-shortlist-size} + 2 * #{$space-xs})
   flex: 0 0 7rem;
   font-family: $font-label;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: $text-md;
   font-variant-numeric: tabular-nums;
   color: $color-text;
 }
 
 .shopping-list-name {
-  font-size: 0.95rem;
+  font-size: $text-md;
   color: $color-text;
   min-width: 0;
 }
@@ -446,7 +446,7 @@ $card-tagline-mark-step: calc(0.85 * #{$card-shortlist-size} + 2 * #{$space-xs})
 // the same line as the generic — the drink page's `.cocktail-suggestion`
 // shape. Inline, not a block, so an entry stays one line.
 .shopping-list-note {
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
 }
 
@@ -473,7 +473,7 @@ $card-tagline-mark-step: calc(0.85 * #{$card-shortlist-size} + 2 * #{$space-xs})
   flex: 0 1 auto;
   padding-left: $space-sm;
   font-family: $font-label;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   font-variant-numeric: tabular-nums;
   color: $color-clear-text;
   text-align: right;
@@ -489,13 +489,13 @@ $card-tagline-mark-step: calc(0.85 * #{$card-shortlist-size} + 2 * #{$space-xs})
   margin: $space-sm 0 0;
   padding-top: $space-xs;
   font-family: $font-label;
-  font-size: 0.9rem;
+  font-size: $text-md;
   font-variant-numeric: tabular-nums;
   color: $color-text;
   text-align: right;
 }
 
 .shopping-list-empty {
-  font-size: 0.95rem;
+  font-size: $text-md;
   color: $color-clear-text;
 }

@@ -128,9 +128,9 @@ article.recipe a:not(.badge, .shortlists-link, .btn-pdf, .tc-row-link) {
   display: inline-block;
   position: relative;
   color: $color-text;
-  // Larger than .recipe-section-heading's 1.8rem: both extend %heading-base
+  // Larger than .recipe-section-heading: both extend %heading-base
   // and wear the same lettering, so size is all that keeps the h1 above an h2.
-  font-size: 2.2rem;
+  font-size: $head-lg;
   // Display tier, shared only with the wordmark; the reference-page and about
   // titles use this class and come with it. See LETTERING.md.
   @include lettering(display, var(--emboss-offset-lg));
@@ -147,7 +147,7 @@ article.recipe a:not(.badge, .shortlists-link, .btn-pdf, .tc-row-link) {
 
 // --- Tagline -----------------------------------------------------------------
 .recipe-tagline {
-  font-size: 0.95rem;
+  font-size: $text-md;
   font-style: italic;
   color: lightness.shift($color-text, 20%);
   // No margins of its own. The gap above comes from .recipe-title and the gap
@@ -189,7 +189,7 @@ article.recipe a:not(.badge, .shortlists-link, .btn-pdf, .tc-row-link) {
     strong {
       @extend %heading-base;
       display: block;
-      font-size: 0.85rem;
+      font-size: $text-sm;
       letter-spacing: $letter-spacing-label;
       color: $color-text;
       @include lettering(label);
@@ -198,7 +198,7 @@ article.recipe a:not(.badge, .shortlists-link, .btn-pdf, .tc-row-link) {
 
     span {
       // font-family, font-weight, color inherited from article.recipe
-      font-size: 0.88rem;
+      font-size: $text-sm;
       line-height: 1.5;
     }
   }
@@ -209,7 +209,7 @@ article.recipe a:not(.badge, .shortlists-link, .btn-pdf, .tc-row-link) {
 // legible, not a muted footnote (#96).
 .recipe-source {
   font-family: $font-headings;
-  font-size: 0.82rem;
+  font-size: $text-sm;
   color: $color-clear-text;
   letter-spacing: 0.04em;
   text-transform: lowercase;
@@ -231,7 +231,7 @@ article.recipe a:not(.badge, .shortlists-link, .btn-pdf, .tc-row-link) {
   // below the lettering. Roughly three to one, above to below, is what makes
   // a heading belong to what follows it.
   margin: $spacing-section-top 0 $space-xxl 0;
-  font-size: 1.8rem;
+  font-size: $head-md;
   letter-spacing: 0.08em;
   color: $color-text;
   // Heading tier. See LETTERING.md.
@@ -397,12 +397,13 @@ article.recipe a:not(.badge, .shortlists-link, .btn-pdf, .tc-row-link) {
 }
 
 // A narrow phone steps the title down a size and tightens its leading (#1086),
-// so a title wrapping to several lines still reads as one. It stays above
-// .recipe-section-heading's 1.8rem. last-line-rule.js re-measures on load, so
-// the mark still finds the last line.
+// so a title wrapping to several lines still reads as one. That is
+// .recipe-section-heading's size, by Helen's choice (DECISIONS §13.10).
+// last-line-rule.js re-measures on load, so the mark still finds the last
+// line.
 @media (max-width: 400px) {
   .recipe-title-text {
-    font-size: 1.9rem;
+    font-size: $head-md;
     line-height: 1.1;
   }
 }

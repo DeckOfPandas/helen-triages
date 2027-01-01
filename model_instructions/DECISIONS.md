@@ -5593,12 +5593,13 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   its 0.75rem and its faux-bold: *"I think it's right that the colour stays
   muted, but yes, please take off the capitalisation on hit."* The title-search
   hit still goes to capitals; that was her own ask.
-- **2026-10-11, #1219 — food's index section headings are 1.4rem, cocktails'
-  size.** Helen: *"Please increase the size of food's headings to match
+- **2026-10-11, #1219 — food's index section headings are cocktails' size,
+  `$head-xs`.** Helen: *"Please increase the size of food's headings to match
   cocktails' as well, because they're a bit lost amongst the newly chunky
   chips."* Size only: cocktails' weight 400 and 0.14em tracking are #680's
   corrections for light type on a dark ground. Replaces the 1.05rem of the
-  2026-09-02 fold tightening.
+  2026-09-02 fold tightening. Ruled at 1.4rem; 1.3rem on both sites since the
+  type scale (§13.10).
 - **2026-10-11, #1219 — cocktails' HAS TO HAVE and LEAVE OUT pools take ALL
   their styling from food's, from the same code.** Helen, correcting a literal
   first build: *"I would like the cocktail has to have and leave out search
@@ -5737,9 +5738,10 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 
 **§13.6 The recipe list.**
 
-- **2026-09-04 — a food row's title is 1.2rem / 700 (`$recipe-title-size`).**
-  The design audit's critical #2: "the list reads as metadata with a name
-  attached". A punched version was tried and read as "fuzzy".
+- **2026-09-04 — a food row's title is `$head-xxs` / 700
+  (`$recipe-title-size`).** The design audit's critical #2: "the list reads as
+  metadata with a name attached". A punched version was tried and read as
+  "fuzzy". Ruled at 1.2rem; 1.15rem since the type scale (§13.10).
 - **Undated — a row reads title, ingredient line, then pills, in that
   order.** The ingredient line outranks the pills because, in Helen's words,
   scanning it *"makes the decision about opening the page or not"*. It carries
@@ -5909,10 +5911,16 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   size, Helen: *"I think fitting headings too is best for overall tidiness.
   Things will only continue to sprawl from here."* The steps themselves she
   left to the session (*"Do what you think is best"*): they are the sizes
-  already most used, so folding the 38 sizes in moves the fewest. A size
-  ruled before this date gives way to its nearest step when its page type is
-  folded in, one page type at a time, each with her looking. Of the drink
-  page, the first: *"honestly identical to my limited human eye!"*
+  already most used, so folding the 38 sizes in moves the fewest. Of the
+  drink page, the first folded in: *"honestly identical to my limited human
+  eye!"* The other page types followed in one pass, on her word not to wait
+  for her between them. A size ruled before this date gave way to its nearest
+  step, and its entry now names the step. Not steps, on purpose: the
+  wordmark, the back arrow's 3rem (#411), the 404's numeral and the letter in
+  the (i) ring. Food's section heading was 1.8rem, and its nearest step
+  is the narrow-phone title's; given that and 1.5rem, the drink page's
+  heading size, Helen: *"1.9rem for food headings"*. It is `$head-md`, level
+  with the recipe title at 400px and under.
 - **2026-08-26, #373 — three self-hosted faces: Selawik, Courier Prime, IBM
   Plex Mono.** With no `@font-face` every reader saw a different typeface.
   Rejected: Open Sans (*"aggressively blah"*), Cousine, Myriad Pro.
@@ -6390,11 +6398,12 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   Helen: *"glasses are too large and are overflowing vertically on cocktail
   cards at medium screen widths."* A session's measured value: below 720px a
   card is `height: auto`, the shortest is 128px, and 7.5rem clips none.
-- **2026-10-10, #1357 — a drink title is 1.6rem on a phone
+- **2026-10-10, #1357 — a drink title is `$head-sm` on a phone
   (`$title-size-phone`).** Helen: *"We can reduce font size a little for
   cocktail titles on mobile to reduce the linebreaking"*. A session's value:
   `scripts/title_phone_lines.py` counts one three-line title at 1.6rem against
-  sixteen of 212 at 2rem. 1.75rem was the gentler candidate.
+  sixteen of 212 at 2rem. 1.75rem was the gentler candidate. Ruled at 1.6rem;
+  1.5rem since the type scale (§13.10), where no title takes three lines.
 - **2026-10-10, #1324 — a long name in the universe line stays beside its
   glass.** Helen: *"The glass is on its own line with the rest below."* A
   session's fix: the name is capped to what is left of the glass's line and may

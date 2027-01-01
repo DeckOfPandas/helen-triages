@@ -31,7 +31,7 @@
   align-items: baseline;
   gap: $space-xs;
   font-family: $font-label;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   letter-spacing: 0.08em;
   color: $color-clear-text;
 
@@ -82,6 +82,6 @@
 .recipe-scale-weight {
   margin: $space-sm 0 0;
   max-width: 65ch;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
 }

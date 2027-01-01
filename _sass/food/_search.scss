@@ -186,7 +186,7 @@
   // thing in this row you can click, and the only thing that should look it.
   .exclude-count {
     font-family: $font-body;
-    font-size: 0.78rem;
+    font-size: $text-xs;
     font-weight: 400;
     color: lightness.shift($color-clear-text, 10%);
   }

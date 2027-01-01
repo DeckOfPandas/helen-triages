@@ -111,7 +111,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 .shortlists-title {
   margin-top: 0;
 
-  .recipe-title-text { font-size: 1.8rem; }
+  .recipe-title-text { font-size: $head-md; }
 
   .recipe-main-title {
     max-width: 100%;
@@ -124,7 +124,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 // --- what the page says about itself -----------------------------------------
 // One grey size for every fact: counts, what a recipe adds, why a row is off.
 .shortlists-fact {
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
 }
 
@@ -133,7 +133,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 .shortlists-label,
 .shortlists-tick {
   font-family: $font-label;
-  font-size: 0.72rem;
+  font-size: $text-xxs;
   font-weight: 600;
   letter-spacing: $letter-spacing-label;
   text-transform: uppercase;
@@ -192,7 +192,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 // Why a typed name was refused, under the box it was typed in.
 .shortlists-name-problem {
   margin: $space-xs 0;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-ingredient-active;
 }
 
@@ -214,7 +214,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
   input {
     @include shopping-tick($color-clear-text, $color-recipe-link, $color-bg, $color-bg);
     top: 0;
-    font-size: 1rem;
+    font-size: $text-lg;
   }
 }
 
@@ -261,7 +261,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
   background: none;
   text-align: left;
   font-family: $font-headings;
-  font-size: 1rem;
+  font-size: $text-lg;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: $recipe-title-line-height;
@@ -340,7 +340,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 // The index row's title (_recipe-list.scss) at the body's size.
 .shortlists-row-title {
   font-family: $font-headings;
-  font-size: 1rem;
+  font-size: $text-lg;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: $recipe-title-line-height;
@@ -392,7 +392,7 @@ a.shortlists-row-title:hover { color: $color-star-root; }
 }
 
 .shortlists-step-n {
-  font-size: 0.9rem;
+  font-size: $text-md;
   font-variant-numeric: tabular-nums;
   letter-spacing: normal;
   color: $color-text;
@@ -553,7 +553,7 @@ a.shortlists-row-title:hover { color: $color-star-root; }
   margin: 0;
   padding-left: 0.5em;
   font-family: $font-headings;
-  font-size: 1.05rem;
+  font-size: $text-lg;
   font-weight: 700;
   letter-spacing: 0.5em;
 }
@@ -566,7 +566,7 @@ a.shortlists-row-title:hover { color: $color-star-root; }
   border: 0;
   background: none;
   font-family: $font-headings;
-  font-size: 0.9rem;
+  font-size: $text-md;
   text-transform: lowercase;
   overflow-wrap: anywhere;
   color: $color-clear-text;
@@ -592,7 +592,7 @@ p.shortlists-menu-name { cursor: auto; }
 .shortlists-menu-orn,
 .shortlists-menu-dot {
   margin: $space-sm 0 0;
-  font-size: 1.25rem;
+  font-size: $head-xs;
   line-height: 1;
   color: $color-clear-text;
 }
@@ -612,7 +612,7 @@ p.shortlists-menu-name { cursor: auto; }
   li {
     padding: $space-xs;
     font-family: $font-headings;
-    font-size: 0.9rem;
+    font-size: $text-md;
     line-height: $recipe-title-line-height;
     text-transform: lowercase;
     text-wrap: balance;
@@ -639,7 +639,7 @@ p.shortlists-menu-name { cursor: auto; }
 
 .shortlists-menu-none {
   margin: $space-md 0 $space-xs;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
 }
 
@@ -673,9 +673,9 @@ p.shortlists-menu-name { cursor: auto; }
     padding: $spacing-section-gap $space-xxl $space-xxl;
   }
 
-  .shortlists-menu-word { font-size: 1.5rem; }
+  .shortlists-menu-word { font-size: $head-sm; }
 
-  .shortlists-menu-name { font-size: 1rem; }
+  .shortlists-menu-name { font-size: $text-lg; }
 
   .shortlists-menu-dishes li { font-size: $recipe-title-size; }
 

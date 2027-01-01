@@ -25,7 +25,7 @@
   @include tap-area(44px);
   display: inline-block;
   font-family: $font-headings;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   font-weight: 400;
   line-height: 1.6;
   text-transform: uppercase;

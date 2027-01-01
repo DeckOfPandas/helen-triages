@@ -14,7 +14,7 @@
 
 // The page's opening sentence, under the title.
 .ct-strapline {
-  font-size: 1.06rem;
+  font-size: $text-lg;
   line-height: 1.5;
   max-width: 62ch;
   margin: $space-xl 0 0 0;
@@ -71,7 +71,7 @@
 
   > span {
     font-family: $font-headings;
-    font-size: 0.7rem;
+    font-size: $text-xxs;
     text-transform: uppercase;
     letter-spacing: $letter-spacing-label;
     color: $color-text;
@@ -85,7 +85,7 @@
     // Courier: it names the input.
     font-family: $font-label;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: $text-lg;
     color: $color-text;
     background: $color-bg;
     border: 1px solid $color-border;
@@ -113,7 +113,7 @@
 .ct-level {
   font-family: $font-label;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-text;
   background: $color-bg;
   border: 1px solid $color-border;
@@ -134,7 +134,7 @@
 }
 
 .ct-summary {
-  font-size: 1.06rem;
+  font-size: $text-lg;
   line-height: 1.5;
   margin: 0 0 $space-xl 0;
   max-width: 62ch;
@@ -156,7 +156,7 @@
 // _recipe-notes-body.scss (0.78rem, grey) otherwise wins.
 article.recipe .recipe-body-content h3.ct-group-name {
   @extend %heading-base;
-  font-size: 1.15rem;
+  font-size: $head-xxs;
   letter-spacing: $letter-spacing-label;
   color: $color-text;
   @include lettering(heading);
@@ -173,7 +173,7 @@ article.recipe .recipe-body-content h3.ct-group-name {
 .ct-group-cuts {
   display: block;
   font-family: $font-body;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
@@ -196,7 +196,7 @@ article.recipe .recipe-body-content p.ct-group-note {
 }
 
 .ct-group-doneness-label {
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
 }
 
@@ -246,7 +246,7 @@ article.recipe .recipe-body-content .ct-methods {
 .ct-method-outcome {
   grid-area: outcome;
   font-family: $font-headings;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: $letter-spacing-label;
@@ -259,7 +259,7 @@ article.recipe .recipe-body-content .ct-methods {
 .ct-method-name {
   grid-area: name;
   font-family: $font-headings;
-  font-size: 0.75rem;
+  font-size: $text-xs;
   letter-spacing: 0.02em;
   color: $color-text;
   line-height: 1.4;
@@ -298,7 +298,7 @@ article.recipe .recipe-body-content .ct-method-name a {
   margin-top: $space-xs;
   font-family: $font-label;
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   color: $color-text;
   line-height: 1.5;
 }
@@ -316,7 +316,7 @@ article.recipe .recipe-body-content .ct-method-name a {
 }
 
 .ct-temp {
-  font-size: 0.9rem;
+  font-size: $text-md;
   color: $color-text;
   line-height: 1.45;
 }
@@ -331,7 +331,7 @@ article.recipe .recipe-body-content .ct-method-name a {
 }
 
 .ct-check {
-  font-size: 0.7rem;
+  font-size: $text-xxs;
   color: $color-clear-text;
   margin-top: $space-xs;
 }

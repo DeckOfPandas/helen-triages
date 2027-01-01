@@ -48,7 +48,7 @@
 
 .universe-label {
   font-family: $font-headings;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -64,7 +64,7 @@
   font-weight: 600;
   // Bigger than the line beside it so a thumb finds it (Helen's pick on the
   // tap-areas candidates page); the padding is tap room, not look.
-  font-size: 0.92rem;
+  font-size: $text-md;
   white-space: nowrap;
   -webkit-text-stroke: 0;
   text-shadow: none;
@@ -183,7 +183,7 @@ $universe-glass-slot:   2.3rem;   // 1.4rem × 1.505 (punch bowl) + air
   order: 5;
   flex: none;
   color: $color-clear-text;
-  font-size: 0.82rem;   // matches .drink-card-ingredients
+  font-size: $text-sm;   // matches .drink-card-ingredients
 
   // Cancels the flex gap at this one seam (#744). `(` is a `::before` hard
   // against the first word; `)` is a flex item with the container's gap in

@@ -187,7 +187,7 @@ $page-search-faux-bold: 0.05em currentColor;
 // `inline-block` so the background each site paints on it hugs the words and
 // does not run the dropdown's width (#1136).
 .page-search-group-label {
-  @include index-section-label($size: 0.78rem);
+  @include index-section-label($size: $text-xs);
   -webkit-text-stroke: $page-search-faux-bold;
   line-height: 1;
   display: inline-block;
@@ -207,7 +207,7 @@ $page-search-faux-bold: 0.05em currentColor;
   display: block;
   padding: $space-xs $space-md;
   font-family: $font-headings;
-  font-size: 0.84rem;
+  font-size: $text-sm;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.35;
@@ -241,7 +241,7 @@ $page-search-faux-bold: 0.05em currentColor;
   margin: 0;
   padding: $space-xs $space-md 0;
   font-family: $font-body;
-  font-size: 0.74rem;
+  font-size: $text-xxs;
   color: $color-clear-text;
 }
 
@@ -308,7 +308,7 @@ $page-search-faux-bold: 0.05em currentColor;
 .quiet-action {
   @include tap-area(40px);
   font-family: $font-headings;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
