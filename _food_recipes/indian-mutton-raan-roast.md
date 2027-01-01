@@ -11,7 +11,7 @@ main_ingredients: ["mutton leg", "plain curd", "mustard oil", "ghee", "onions", 
 star_ingredients: ["lamb"]
 internal_temp_ref: slow_cooked
 cooking_methods: lamb
-tags: ["showstopper", "fiddly and fun", "main", "knife and fork"]
+tags: ["showstopper", "fiddly and fun", "main", "knife and fork", "make-ahead"]
 ingredient_groups:
   - name: "mutton"
     items:

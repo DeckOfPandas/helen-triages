@@ -11,7 +11,7 @@ main_ingredients: ["whole goose", "lemons", "limes", "five-spice powder", "honey
 star_ingredients: ["poultry"]
 internal_temp_ref: poultry.whole_duck_or_goose
 cooking_methods: goose
-tags: ["festive", "showstopper", "main", "knife and fork"]
+tags: ["festive", "showstopper", "main", "knife and fork", "make-ahead"]
 ingredient_groups:
   - items:
     - amount: "1 (about 4–5.5 kg)"

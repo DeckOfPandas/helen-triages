@@ -17,7 +17,7 @@ star_ingredients: ["poultry"]
 internal_temp_ref: poultry.whole
 temp_this_recipe: hot_oven
 cooking_methods: turkey
-tags: ["main", "knife and fork", "festive", "showstopper"]
+tags: ["main", "knife and fork", "festive", "showstopper", "make-ahead"]
 ingredient_groups:
   - name: "brine"
     items:

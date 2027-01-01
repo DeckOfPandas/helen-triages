@@ -10,7 +10,7 @@ main_ingredients: ["duck legs", "five-spice powder", "bay leaves", "fresh thyme"
 star_ingredients: ["duck"]
 internal_temp_ref: poultry.duck_leg
 cooking_methods: duck
-tags: ["showstopper", "main", "knife and fork"]
+tags: ["showstopper", "main", "knife and fork", "make-ahead"]
 ingredient_groups:
   - name: "duck"
     items:
