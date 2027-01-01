@@ -92,8 +92,9 @@ tags:
     # The freezer does most of the work: a whole dish to portion and freeze, or
     # the big part of one that needs only a fresh finishing touch, such as a
     # sponge to ice later. What to hold back goes in a note. Not what is frozen
-    # by definition, as an ice cream base is. A single-baked soufflé says in its
-    # method group's title that the base freezes. Never a co-tag of `make-ahead`.
+    # by definition, as an ice cream base is. A twice-baked soufflé always is; a
+    # single-baked one says in its method group's title that the base freezes.
+    # Never a co-tag of `make-ahead`.
     # A recipe without the tag is unknown, not unfreezable.
     - freezable
     # This could be dinner. Never with dessert, sweet treat, ice cream, drinks

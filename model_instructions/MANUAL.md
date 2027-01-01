@@ -1165,7 +1165,7 @@ regardless.
   its snowflake or in words, sets the tag at ingest; elsewhere it is Helen's.
   It covers a whole dish, or the big part of one that needs only a fresh
   finishing touch: a sponge to ice later counts, a lesser component does not.
-  A twice-baked soufflé is `make-ahead`; a single-baked one has neither tag,
+  A twice-baked soufflé is always both; a single-baked one has neither tag,
   and the method group that makes its base is titled `Make the base (can be
   frozen)`.
 - `drinks` is anything drinkable that is not a cocktail.

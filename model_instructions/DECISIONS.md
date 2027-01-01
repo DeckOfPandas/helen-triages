@@ -1370,9 +1370,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   a snowflake printed "sponge only" sets it; a lesser component, "confit
   chicken only", does not. Nor is a thing frozen by definition `freezable`, so
   the sweet cream bases lose the tag. What to hold back goes in a note.
-- **2027-01-01 — a twice-baked soufflé is `make-ahead`; a single-baked one
-  says in its method group's title that the base can be frozen.** Helen:
-  *"twice-baked souffles get make ahead please"*, and a single-baked one *"can
+- **2027-01-01 — a twice-baked soufflé is always `make-ahead` and
+  `freezable`; a single-baked one says in its method group's title that the
+  base can be frozen.** Helen: *"Twice-baked souffles are freezable, always,
+  they're in fact the most freezable souffle!"* A single-baked one *"can
   get a note that the base can be frozen, such as words in the method group
   title -- none of my current recipes are suitable for entire freezing before
   cooking."* So a single-baked one takes neither tag, and the title reads

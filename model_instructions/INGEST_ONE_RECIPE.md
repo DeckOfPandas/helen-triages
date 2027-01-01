@@ -663,7 +663,8 @@ Meanings you would not guess:
   the snowflake badge or in words, for the whole dish or the big part of
   it: a sponge to ice later counts, "confit chicken only" does not. Say in a
   note what to hold back. From any other source, propose it.
-- **A twice-baked soufflé is `make-ahead`.** A single-baked one takes neither
+- **A twice-baked soufflé is always `make-ahead` and `freezable`**, whatever
+  the source says. A single-baked one takes neither
   tag: title the method group that makes its base `Make the base (can be
   frozen)`.
 - **`drinks`** is anything drinkable that is not a cocktail — a cordial, a hot
