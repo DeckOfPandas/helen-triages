@@ -250,7 +250,7 @@ ALL_DRAFTS = _load(DRAFTS_DIR)
 STAGED_FOLDERS = ("3-keep", "4-promote")
 HELENS_RULES = frozenset({
     "test_no_qq_placeholder", "test_no_estimated_timings",
-    "test_tagline_is_not_blank", "test_ingredient_group_order_matches_title",
+    "test_tagline_is_not_blank",
     "test_ingredient_notes_are_lowercase_fragments",
     "test_spice_order_within_group",
 })

@@ -195,6 +195,9 @@ What to get right, in descending order of how much it costs if wrong:
   `amount: "1"`, `item: "lime, zest and juice"`.
 - **Size words go with the count**: `amount: "2 large"`, `item: "onions"`. Not
   `item: "large onions"`.
+- **List the groups in the order the method first calls for them**, and the
+  ingredients in a group likewise, whatever the title names: a dressing made
+  before the salad goes above it.
 - **Split the groups if the source does.** A custard, then a meringue, then the
   assembly. This is cheap while you have the whole recipe in front of you and
   expensive afterwards. One unnamed group is fine if the recipe genuinely has

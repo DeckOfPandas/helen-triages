@@ -392,6 +392,9 @@ else has already done (MANUAL §9.1).
   - The converse still holds and is not a licence: one phase means one unnamed
     ingredient group and a flat `method:`. Do not split a sequence the source
     ran as one.
+  - **Groups are listed in the order the method first calls for them**, and
+    the ingredients in a group likewise, whatever the title names
+    (DECISIONS §4).
   - **Few groups, never a heading per step.** Helen: *"not to split the
     method into too many groups (it's really annoying!)"*. A group makes its
     own thing or happens at another time; a soup's soften, simmer and blend
