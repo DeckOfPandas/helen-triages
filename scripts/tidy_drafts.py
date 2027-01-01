@@ -15,8 +15,8 @@ of its `fix_*` function.
 
 `--only` takes a comma-separated subset of RULE_NAMES: `notes`, `quoting`,
 `dashes`, `typography`, `units`, `accents` and `order` run on both collections,
-`meta`, `size`, `incidentals`, `citrus` and `stars` on food alone, `titles` on cocktails
-alone.
+`meta`, `size`, `incidentals`, `citrus` and `stars` on food alone, `titles`
+on cocktails alone.
 
 It reads every `.md` with front matter under the two drafts folders (a file
 without front matter, such as a README, is named and skipped),

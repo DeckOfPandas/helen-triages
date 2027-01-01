@@ -194,8 +194,8 @@ def derive(fm: dict, t: Tables) -> list[str]:
 
     The sort is Helen's four signals in her own order:
 
-      1. what the dish is about first: its lead star, then its others
-         and whatever the title names;
+      1. what the dish is about first: its lead star, then its others and
+         whatever the title names;
       2. how much of a game over it would be: a pantry staple ranks lower,
          because you already have it. It never excludes;
       3. proportion, biggest first;

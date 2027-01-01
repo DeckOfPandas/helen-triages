@@ -603,9 +603,8 @@ so clearly in your list. That is the correct outcome for such a file.
 
 ## 4. The closed vocabularies — these are complete, invent nothing
 
-An undeclared tag fails her test suite. These lists are the
-whole vocabulary. If nothing fits, **leave the field out** rather than coin a
-term.
+An undeclared tag fails her test suite. These lists are the whole vocabulary.
+If nothing fits, **leave the field out** rather than coin a term.
 
 ### `tags` — pick from these and no others
 

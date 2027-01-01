@@ -91,7 +91,7 @@ module RelatedLists
         score += 1
         contains(pantry, key) ? larder += 1 : real += 1
       end
-      # The last group is the lead: shop order puts fish and meat after the veg.
+      # The last star is the lead: shop order puts fish and meat after the veg.
       star = if other[:stars].include?(me[:stars].last) then 2
              elsif (me[:stars] & other[:stars]).any? then 1
              else 0

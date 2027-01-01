@@ -579,13 +579,13 @@ else has already done (MANUAL §9.1).
 
 ## TIER 2 -- fill in, and say plainly they are proposals
 
-`main_ingredients` and `tags`. Cheap for her to correct and
-expensive to originate. **Not a cocktail's `mood`**: the derived moods come from
+`main_ingredients` and `tags`. Cheap for her to correct and expensive to
+originate. **Not a cocktail's `mood`**: the derived moods come from
 `derive_cocktail_moods.py --write` and a hand edit to one is reverted on the
 next run, and the hand-assigned ones (`moods_by_hand` in
 `_data/cocktails/taxonomy.yml`) are Helen's alone, so a new cocktail lacks those
-until she is asked. Nothing can be invented -- an undeclared tag fails
-the suite. **Be generous with `main_ingredients`**: the cap of eight is a guide
+until she is asked. Nothing can be invented -- an undeclared tag fails the
+suite. **Be generous with `main_ingredients`**: the cap of eight is a guide
 that has been read as a budget, and her own recipes run to fourteen.
 
 ## TIER 3 -- never, at ingest or after

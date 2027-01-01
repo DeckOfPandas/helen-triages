@@ -27,8 +27,12 @@
   // substring (#1050). `yolo` is cocktails' YOLO? switch.
   var KINDS = ['star', 'tag', 'mood', 'ing', 'out', 'yolo'];
 
-  // A value a saved link may still carry -> what it is called now.
-  var RENAMED = { star: { 'legumes': 'pulses', 'root veg': 'roots and squash' } };
+  // A value a saved link may still carry -> the kind and value it is now.
+  var MOVED = { star: {
+    'legumes': ['star', 'pulses'],
+    'root veg': ['star', 'roots and squash'],
+    'chocolate': ['tag', 'chocolatissimo']
+  } };
 
   var EXCLUDE_PREFIX = '-';
 
@@ -65,8 +69,8 @@
         if (rawValue.charAt(0) === EXCLUDE_PREFIX) return;
         var value = decodeValue(rawValue).trim();
         if (!value || value.charAt(0) === EXCLUDE_PREFIX) return;
-        value = (RENAMED[kind] || {})[value] || value;
-        if (out[kind].indexOf(value) === -1) out[kind].push(value);
+        var now = (MOVED[kind] || {})[value] || [kind, value];
+        if (out[now[0]].indexOf(now[1]) === -1) out[now[0]].push(now[1]);
       });
     });
 
@@ -189,7 +193,7 @@
     // The tag buttons. Multi-select: a row needs every active tag.
     tags: { empty: function () { return new Set(); }, narrows: true },
 
-    // The star ingredient. Single-select.
+    // Star ingredient. Single-select.
     star: { empty: function () { return null; }, narrows: true },
 
     // LEAVE OUT (#52). Entries from the derived ingredient index
@@ -362,7 +366,7 @@
     }
     if (missing) return false;
 
-    // A row answers every star ingredient it is in.
+    // A row answers every star ingredient it has.
     if (s.star && (r.stars || []).indexOf(s.star) === -1) return false;
 
     if (s.nameQuery && LV.titleNeedle(String(r.titleFolded || ''), s.nameQuery) === null) return false;
@@ -464,7 +468,6 @@
 
   var api = {
     KINDS: KINDS,
-    RENAMED: RENAMED,
     EXCLUDE_PREFIX: EXCLUDE_PREFIX,
     parseQuery: parseQuery,
     parseName: parseName,

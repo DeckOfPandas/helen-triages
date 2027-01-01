@@ -656,26 +656,29 @@ test('chosen tags are AND, not OR -- two tags means a row carrying both', () => 
   );
 });
 
-test('a row answers every star ingredient it is in, and no other', () => {
+test('a row answers every star ingredient it has, and no other', () => {
   const state = EMPTY();
   const both = ROW({ stars: ['shellfish', 'poultry'] });
   for (const [group, answers] of [['shellfish', true], ['poultry', true], ['lamb', false]]) {
     state.star = group;
     assert.strictEqual(FS.rowMatchesFilters(both, state, EXACT), answers, group);
     assert.strictEqual(FS.rowMatchesFilters(ROW({ stars: [] }), state, EXACT), false,
-      'a row in no group answered ' + group);
+      'a row with no star answered ' + group);
   }
 });
 
-test('a row in no group is fine while nothing is selected', () => {
+test('a row with no star is fine while nothing is selected', () => {
   assert.strictEqual(FS.rowMatchesFilters(ROW({ stars: [] }), EMPTY(), EXACT), true);
 });
 
-test('a saved link on a renamed group still finds it', () => {
+test('a saved link on a star that moved still finds it', () => {
   assert.deepStrictEqual(FS.parseQuery('?star=root+veg').star, ['roots and squash']);
   assert.deepStrictEqual(FS.parseQuery('?star=legumes').star, ['pulses']);
   assert.deepStrictEqual(FS.parseQuery('?star=lamb').star, ['lamb']);
   assert.deepStrictEqual(FS.parseQuery('?tag=legumes').tag, ['legumes']);
+  const chocolate = FS.parseQuery('?star=chocolate&tag=bakes');
+  assert.deepStrictEqual(chocolate.star, []);
+  assert.deepStrictEqual(chocolate.tag.sort(), ['bakes', 'chocolatissimo']);
 });
 
 test('the name query is a substring of the FOLDED title, both sides folded', () => {

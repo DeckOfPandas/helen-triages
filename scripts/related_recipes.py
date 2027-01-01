@@ -100,7 +100,7 @@ def scored_against(slug, doc, corpus, moods, larder=None):
         score = len(shared_tags - shared_moods) + len(shared_ings)
         theirs = lowered(other.get("star_ingredients"))
         shared_stars = (2 if stars and stars[-1] in theirs
-                         else 1 if theirs & set(stars) else 0)
+                        else 1 if theirs & set(stars) else 0)
         if score > 0 or shared_moods or shared_stars:
             rows.append({
                 "slug": other_slug, "title": other.get("title", ""),
