@@ -125,7 +125,8 @@ NOT_FOR_DRAFTS = {
         "an ingest writes `Estimated N mins` for an unprinted time (DECISIONS "
         "§4), so the pool is full of them on purpose; "
         "test_no_estimated_time_reaches_promotion holds them at 4-promote/",
-    "test_ingredient_group_order_matches_title": "6 drafts; flag-only for recipes too",
+    "test_ingredient_groups_follow_the_method":
+        "done at ingest; the staged drafts already run it as `recipe`",
     "test_spice_order_within_group": "16 drafts; content judgement, MANUAL 10",
     "test_no_bare_seasoning_line":
         "content judgement, tidied as each draft comes through (#1548); "

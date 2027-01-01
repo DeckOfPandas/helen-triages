@@ -196,6 +196,9 @@ What to get right, in descending order of how much it costs if wrong:
   `amount: "1"`, `item: "lime, zest and juice"`.
 - **Size words go with the count**: `amount: "2 large"`, `item: "onions"`. Not
   `item: "large onions"`.
+- **List the groups in the order the method first calls for them**, and the
+  ingredients in a group likewise, whatever the title names: a dressing made
+  before the salad goes above it.
 - **Split the groups if the source does.** A custard, then a meringue, then the
   assembly. This is cheap while you have the whole recipe in front of you and
   expensive afterwards. One unnamed group is fine if the recipe genuinely has
@@ -647,16 +650,22 @@ Meanings you would not guess:
 - **`no-cook`** answers "can I put this on the table without cooking?" A spice
   blend is uncooked and a useless answer to that question, so it stays untagged.
   Melting chocolate is prep, not cooking: a fridge cake is `no-cook`.
-- **`make-ahead`** — all or most of the dish can be made in advance of when
-  you eat it: a convenience. **What is left on the day may be cooking, if it
+- **`make-ahead`** — the hard part CAN be over before anyone arrives, and the
+  dish is as good for it. It says nothing about having to start early, which
+  is the `start` field. Pickles, chutneys and mincemeat count. **What is left on the day may be cooking, if it
   is no more than cooking**: roast potatoes boiled and coated the day before
   are make-ahead however long they roast. **A bake that merely keeps is not
   make-ahead** ("will keep three days in a tin" describes leftovers), and
-  **an overnight marinade is not make-ahead** (the dish still has to be made
-  at serving time).
+  **an overnight marinade alone is not** (the dish still has to be made at
+  serving time), nor is a base recipe.
 - **`freezable`** and **`make-ahead`** are separate axes. Neither implies the
   other. **From Good Food, take `freezable` whenever the page gives it**, by
-  the snowflake badge or in words. From any other source, propose it.
+  the snowflake badge or in words, for the whole dish or the big part of
+  it: a sponge to ice later counts, "confit chicken only" does not. Say in a
+  note what to hold back. From any other source, propose it.
+- **A twice-baked soufflé is `make-ahead`.** A single-baked one takes neither
+  tag: title the method group that makes its base `Make the base (can be
+  frozen)`.
 - **`drinks`** is anything drinkable that is not a cocktail — a cordial, a hot
   chocolate, a frappé, a spiced tea. The rough line is alcohol: a drink with
   none is a food recipe, a drink with some goes to the cocktails site.

@@ -15,6 +15,15 @@ main_ingredients: ["blackberries", "whole milk", "whipping cream", "golden granu
 star_ingredients: ["fruit"]
 tags: ["dessert", "ice cream", "make-ahead"]
 ingredient_groups:
+  - name: "purée"
+    items:
+    - amount: "500 g"
+      item: "fresh or frozen blackberries"
+      note: "thaw and drain first if using frozen"
+    - amount: "30 g"
+      item: "golden granulated sugar"
+    - amount: "1 tbsp"
+      item: "freshly squeezed lemon juice"
   - name: "gelato"
     items:
     - amount: "130 g"
@@ -27,15 +36,6 @@ ingredient_groups:
       item: "whole milk"
     - amount: "125 ml"
       item: "whipping cream, about 38% fat"
-  - name: "purée"
-    items:
-    - amount: "500 g"
-      item: "fresh or frozen blackberries"
-      note: "thaw and drain first if using frozen"
-    - amount: "30 g"
-      item: "golden granulated sugar"
-    - amount: "1 tbsp"
-      item: "freshly squeezed lemon juice"
 method_groups:
   - name: "purée"
     steps:

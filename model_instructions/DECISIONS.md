@@ -700,15 +700,13 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `tests/test_source_attribution.py` refuses one on recipes and drafts alike.
   A bracket that is part of the real title is the one way through, and the
   failure message says how to declare it.
-- **Undated, #69, #68 — ingredient groups are ordered by title relevance: the
-  group named for the dish leads; within a group, ingredients follow call
-  order.** Helen's ruling; no words of hers were recorded. A dressing,
-  marinade or glaze the title does not call out never sits above the group
-  the dish is named for. `test_ingredient_group_order_matches_title` holds the
-  group order, conservatively: it compares only a non-matching group listed
-  before a matching one. Call order within a group (#68) is the rule too, but
-  it is not reliably automatable and has no test, so a green suite says
-  nothing about it.
+- **2027-01-01, #69, #68 — ingredient groups are listed in the order the
+  method mentions them, and so are the ingredients within a group.** Helen:
+  *"Let's keep method mention order, here and everywhere."* So a dressing made
+  before the salad is listed above it, whatever the title names.
+  `test_ingredient_groups_follow_the_method` compares the groups that share a
+  name with a method group; the other groups, and the order within a group,
+  are read at ingest and have no test.
 - **2026-12-16, #1548 — a seasoning line stays in an ingredients list only if
   it tells the cook something the method can't.** Helen: *"I mostly don't
   actually want seasoning in the ingredients list. Sometimes salt is
@@ -903,6 +901,14 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   not hold. A caveat rendered on every page for about an hour and she had it
   removed on sight: *"I am the user, and I know exactly what is going on."*
   The separate test file keeps the recipe guards unconditional.
+- **2027-01-01 — a magic-bag entry is Helen's own notes, kept as she wrote
+  them, with just enough front matter to be searched.** Helen: *"I often don't
+  want a 'real' recipe, just a reminder, and I'll make up the amounts on the
+  spot"*, and *"we don't want much/any format -- they're just "get-started"
+  notes for me, but need to come up in ingredient searches"*. The notes are the
+  body of the file, method and amounts included. Nobody rewrites them, groups
+  them or asks about a gap in them. Various meats will arrive this way, and
+  basics such as a roux.
 - **2026-10-04, #1201, #507 — the magic bag is filled, not retired, and it
   gets a quiet mark, not a filter.** Helen: *"I don't need to filter by this.
   Let's just give it a quiet mark, where "draft" is on the live site, and next
@@ -1306,6 +1312,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `roots and squash`, `pulses`, `mushrooms`, `fruit`, `shellfish`, `white
   fish`, `oily fish`, `game`, `beef`, `lamb`, `pork`, `poultry`, `duck` and
   `eggs`, and the buttons run in that shop order.
+- **2027-01-01 — the star list stays short, and a session never proposes
+  another.** Helen: *"I want to be conservative with stars and would actually
+  prefer to reduce the number not add to it. Otherwise the filter becomes
+  pointless next to the searches."* Cutting the list is hers to start.
 - **2027-01-01 — a recipe's groups are written into its file at ingest and held
   by a test, never worked out at site build.** Helen: *"For other rules like
   ingredients in order of mention, we tidy at ingest then enforce using
@@ -1354,6 +1364,19 @@ No live ruling. The layering, its helpers and the traps met building it are in `
 - **2026-12-30 — `freezable` is taken from Good Food without asking.** Helen:
   *"please always take from Good Food going forward."* The page says it with a
   snowflake or in words. Any other source is still a question for her.
+- **2027-01-01 — `freezable` is for a dish that freezes whole, or the big part
+  of one that needs only a fresh finishing touch.** One tag covers both;
+  Helen: *"Yes, okay."* A cake whose sponge freezes, to ice later, counts, so
+  a snowflake printed "sponge only" sets it; a lesser component, "confit
+  chicken only", does not. Nor is a thing frozen by definition `freezable`, so
+  the sweet cream bases lose the tag. What to hold back goes in a note.
+- **2027-01-01 — a twice-baked soufflé is `make-ahead`; a single-baked one
+  says in its method group's title that the base can be frozen.** Helen:
+  *"twice-baked souffles get make ahead please"*, and a single-baked one *"can
+  get a note that the base can be frozen, such as words in the method group
+  title -- none of my current recipes are suitable for entire freezing before
+  cooking."* So a single-baked one takes neither tag, and the title reads
+  `Make the base (can be frozen)`.
 - **2026-08-12, #187 — a dish is `eggs` only where it is about the egg**, which
   is where its title says so: ajitsuke tamago, baked eggs, a frittata. Egg as
   technique or structure is not: crème brûlée, a custard, a soufflé, a
@@ -1433,21 +1456,18 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   is one; a cake cut up to serve is not. Helen: *"I think sweet snacks are
   individual things, not slices of something else."* So not a traybake cut
   into squares either.
-- **2026-08-16, #216 — `make-ahead` means a substantial part of the dish, or
-  all of it, is prepared well ahead of serving; it is a separate axis from
-  `freezable`.** Helen: *"a substantial part -- or the entirety -- of the dish
-  can be prepared well in advance of serving without losing quality, flavour
-  or structural integrity."* Not a bake that merely keeps, an overnight
-  marinade, a base recipe or a condiment, and `freezable` is never a co-tag of
-  it. Refined 2026-10-10: where the advance work is the real work the tag
-  stays, as on a BBQ spatchcock duck rubbed a day ahead, *"keep make ahead --
-  the rub is the thing here, and roasting on the day is trivial."* A Christmas
-  turkey buttered the day before is not. Refined 2026-10-29: what is left may
-  be plain cooking of any length, if nothing else is. Helen, on roast potatoes
-  boiled and coated the day before: *"given they can be assembled the day
-  before, with zero extra steps, the roast lasting 5 mins or 1 hour doesn't
-  really matter."* In her words the tag is a convenience: *"all or most of
-  this can be made in advance of when you want to eat it."*
+- **2027-01-01, #216 — `make-ahead` means the hard part CAN be over before
+  anyone arrives, and the dish is as good for it.** What is left for the day is
+  trivial or plain cooking, of any length. Helen, on roast potatoes boiled and
+  coated the day before: *"given they can be assembled the day before, with
+  zero extra steps, the roast lasting 5 mins or 1 hour doesn't really
+  matter."* Work done early counts where it is the real work, as on a duck
+  rubbed a day ahead: *"the rub is the thing here, and roasting on the day is
+  trivial."* Pickles, chutney and mincemeat count, *"because in the run up to
+  Christmas they're exactly the jobs I want done in November."* Not a bake that
+  merely keeps, a base recipe, or a turkey only buttered the day before. It is
+  a separate axis from `freezable`, and from `start`, which is for what must be
+  begun early.
 - **2026-10-10 — feta does not count for `cheese-tastic`, even a whole baked
   block; burrata does.** Helen: *"oooh, yeah, feta doesn't count for
   cheese-tastic"*. The tag is for cheese as the pleasure of the dish, and the

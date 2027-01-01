@@ -943,7 +943,10 @@ selector never renders (§12's equal-specificity trap).
 ### 4.3 The magic bag — dishes with no recipe
 
 `_food_magic_bag/` holds dishes Helen cooks from memory and will never write
-up. The directory does not exist until the first dish is written.
+up, and basics such as a roux. **Her notes go in the body, as she wrote
+them**, amounts and method included, with only the typography house style asks
+for. The front matter is what makes them findable, and the page prints its
+`ingredients` only where the body is empty.
 
 ```yaml
 title: "Fridge-end fried rice"
@@ -951,7 +954,7 @@ tagline: "The thing that happens to yesterday's rice."   # key required, value m
 main_ingredients: ["rice", "eggs", "spring onions"]      # what makes it findable
 tags: ["fakeaway"]                                        # optional here
 ingredients:                                              # flat, incomplete
-  - "cold cooked rice"
+  - "cold cooked rice"                                    # what a shopping list needs
   - item: "dark soy sauce"
     note: "Light soy makes it taste thin."
 notes:                                                    # optional, {label, text}
@@ -970,8 +973,8 @@ nearly free. `meta:` is `awaiting_fix` then `proofread` — `rewritten` has no
 meaning without a source, and `proofread` is required because the gate reads
 it (§4.0). An ingredient is a bare string or `{item, note}`, never with an
 `amount`. The page carries no standing caveat about incompleteness.
-`test_no_recipe_only_keys` catches a dish being written up in place:
-promotion means moving it to `_food_drafts/` and taking the recipe schema.
+`test_no_recipe_only_keys` catches a dish being written up in place, in
+recipe keys; notes in the body are not that. Promotion means moving it to `_food_drafts/` and taking the recipe schema.
 
 **What `food/index.html` does for it**, most of which fails silently if
 undone:
@@ -1154,10 +1157,17 @@ regardless.
 
 - `one-handed food` — eat it curled on the sofa. Anything that rolls, spills
   or needs chasing is out, and no soup takes it, however thick.
-- `make-ahead` — a substantial part is genuinely finished ahead. A bake that
-  merely keeps is not; an overnight marinade is not. `freezable` and
+- `make-ahead` — the hard part can be over before anyone arrives, and what is
+  left is trivial or plain cooking. Pickles, chutneys and mincemeat count. A
+  bake that merely keeps does not, nor a base recipe, nor an overnight
+  marinade alone. Having to start early is `start`, not this. `freezable` and
   `make-ahead` are separate axes. A Good Food page that says freezable, by
   its snowflake or in words, sets the tag at ingest; elsewhere it is Helen's.
+  It covers a whole dish, or the big part of one that needs only a fresh
+  finishing touch: a sponge to ice later counts, a lesser component does not.
+  A twice-baked soufflé is `make-ahead`; a single-baked one has neither tag,
+  and the method group that makes its base is titled `Make the base (can be
+  frozen)`.
 - `drinks` is anything drinkable that is not a cocktail.
 - `side` is a dish served beside a main (mash, a gratin, roast veg, a slaw);
   `extras` is what is not a dish at all (sauces, stocks, pickles, doughs).

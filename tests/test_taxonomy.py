@@ -760,7 +760,7 @@ def test_ingredient_notes_are_lowercase_fragments(recipe, taxonomy):
     )
 
 
-# --- ingredient group order (GitHub issue #69) -------------------------------
+# --- ingredient group order --------------------------------------------------
 
 def _title_head_clause(title: str) -> str:
     """The part of a title naming the dish itself, before any "with ..."
@@ -775,48 +775,84 @@ def _title_head_clause(title: str) -> str:
     return head.strip().lower()
 
 
-def _group_matches_title(title_head: str, group_name: str) -> bool:
-    """Whether group_name names the dish itself, not just any word overlap.
+def _group_key(name) -> str:
+    """A group's name without a trailing aside: "Compote (2 days ahead)" is the
+    ingredient group "compote"."""
+    return _fold(re.sub(r"\s*\([^)]*\)\s*$", "", str(name or ""))).strip()
 
-    English puts modifiers before the head noun, so "matches" means "is the
-    head clause's tail": 'turkey' matches "Christmas Roast Turkey", and
-    'meringue' does not match "Lemon Meringue Pie".
+
+def _step_text(step) -> str:
+    return str((step.get("step") if isinstance(step, dict) else step) or "")
+
+
+def _own_words(groups, n) -> set[str]:
+    """Words naming group `n`: its name, and its items' words no other group has."""
+    def words(group):
+        items = [i.get("item") if isinstance(i, dict) else i
+                 for i in group.get("items") or []]
+        heads = " ".join(re.split(r"[,(]", str(i or ""))[0] for i in items)
+        return set(re.findall(r"[a-z]{4,}", _fold(heads)))
+    others = set().union(*(words(g) for k, g in enumerate(groups) if k != n))
+    return (words(groups[n]) - others) | {_group_key(groups[n].get("name"))}
+
+
+def groups_out_of_method_order(fm) -> list[tuple[str, str]]:
+    """(listed first, should come first) for ingredient groups the method
+    reaches in the other order.
+
+    It compares only groups that share a name with a method group, and lets a
+    pair go where the method calls for the first-listed group before its own
+    section: "Rub the beef with the ginger" opens the marinade.
     """
-    name = (group_name or "").strip().lower()
-    return bool(name) and title_head.endswith(name)
-
-
-def test_ingredient_group_order_matches_title(recipe):
-    """A group named for the dish itself leads; a group named for a
-    component the title doesn't call out (dressing, marinade, glaze) does not
-    come first (#69).
-
-    Conservative on purpose: it only flags a non-matching group sitting
-    before a matching one. Two groups that both match, or both don't, are
-    never compared. Call order within a group (#68) is not tested.
-    """
-    groups = recipe.fm.get("ingredient_groups") or []
-    if len(groups) < 2:
-        return
-    title_head = _title_head_clause(recipe.fm.get("title") or "")
-    names = [g.get("name") for g in groups]
-    matches = [_group_matches_title(title_head, n) for n in names]
-    if not any(matches):
-        return
-    problems = []
-    for i in range(len(groups)):
-        if matches[i]:
+    sections = fm.get("method_groups") or []
+    at = {}
+    for n, section in enumerate(sections):
+        at.setdefault(_group_key(section.get("name")), n)
+    groups = fm.get("ingredient_groups") or []
+    names = [_group_key(g.get("name")) for g in groups]
+    out = []
+    for i, first in enumerate(names):
+        if not first or first not in at:
             continue
-        for j in range(i + 1, len(groups)):
-            if matches[j]:
-                problems.append(
-                    f"{names[i]!r} (no title match) is listed before "
-                    f"{names[j]!r} (matches the title)"
-                )
-    assert not problems, (
-        f"{where(recipe)} ingredient_groups order:\n  " + "\n  ".join(problems)
-        + f"\n\ntitle head clause checked against: {title_head!r}"
-    )
+        before = _fold(" ".join(
+            _step_text(step) for section in sections[:at[first]]
+            for step in section.get("steps") or []))
+        if any(re.search(rf"\b{re.escape(w)}\b", before) for w in _own_words(groups, i)):
+            continue
+        out += [(first, later) for later in names[i + 1:]
+                if at.get(later, at[first]) < at[first]]
+    return out
+
+
+@pytest.mark.parametrize("listed,sections,want", [
+    (["salad", "dressing"], [("dressing", "Whisk."), ("salad", "Toss.")],
+     [("salad", "dressing")]),
+    (["dressing", "salad"], [("Dressing", "Whisk."), ("Salad", "Toss.")], []),
+    (["beef", "stuffing"],
+     [("stuffing", "Bring the beef to room temperature."), ("beef", "Roast.")], []),
+    (["ramen", "marinade"],
+     [("marinade", "Rub the brisket."), ("ramen", "Sear it.")], []),
+    (["salad", "dressing"], [("Make it", "Whisk."), ("Serve", "Toss.")], []),
+    (["syllabub", "compote"],
+     [("Compote (2 days ahead)", "Simmer."), ("Syllabub (on the day)", "Whisk.")],
+     [("syllabub", "compote")]),
+])
+def test_groups_out_of_method_order_on_fixtures(listed, sections, want):
+    items = {"ramen": [{"item": "beef brisket, trimmed"}]}
+    fm = {"ingredient_groups": [{"name": n, "items": items.get(n, [])} for n in listed],
+          "method_groups": [{"name": n, "steps": [s]} for n, s in sections]}
+    assert groups_out_of_method_order(fm) == want
+
+
+def test_ingredient_groups_follow_the_method(recipe):
+    """Ingredient groups are listed in the order the method reaches them,
+    whatever the title names (DECISIONS §4). Order within a group is not
+    tested."""
+    wrong = groups_out_of_method_order(recipe.fm)
+    assert not wrong, (
+        f"{where(recipe)} lists ingredient groups out of method order:\n  "
+        + "\n  ".join(f"{a!r} is listed before {b!r}, which the method makes first"
+                      for a, b in wrong))
 
 
 # --- title and slug shouldn't diverge -----------------------------------

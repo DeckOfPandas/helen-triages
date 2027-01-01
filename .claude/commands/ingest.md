@@ -108,6 +108,10 @@ an ingest needs from it:
 
 - **A new ingest lands in the ROOT** of `_food_drafts/` or `_cocktail_drafts/`
   -- the pool.
+- **"For the magic bag" means `_food_magic_bag/` in the public repo**, not a
+  draft. Her text is the body, as she wrote it: no `QQ` lines, no rewrite, no
+  questions about gaps. Write only the front matter in MANUAL §4.3, with every
+  ingredient she names, any alternative included, in `main_ingredients`.
 - **The numbered folders are Helen's.** They record where she is with a file,
   which no flag can say. Move a file between them only on her word, and her
   word is one of `rewrite`, `make`, `keep`, `ready` or `bin` followed by the
@@ -395,6 +399,9 @@ else has already done (MANUAL §9.1).
   - The converse still holds and is not a licence: one phase means one unnamed
     ingredient group and a flat `method:`. Do not split a sequence the source
     ran as one.
+  - **Groups are listed in the order the method first calls for them**, and
+    the ingredients in a group likewise, whatever the title names
+    (DECISIONS §4).
   - **Few groups, never a heading per step.** Helen: *"not to split the
     method into too many groups (it's really annoying!)"*. A group makes its
     own thing or happens at another time; a soup's soften, simmer and blend

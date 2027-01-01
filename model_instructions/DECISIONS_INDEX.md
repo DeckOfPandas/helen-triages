@@ -119,7 +119,7 @@ argument and the rules each field is read by.
 - 2026-11-19 · §4 · #406 · (replacing 2026-08-21, #406) — a book source names its author, as <title>, <author> or <Author>'s <title>, unless it is a collection.
 - 2026-09-11 · §4 · #406 · source: "unknown" is the closed answer, and only Helen closes it.
 - 2026-08-20 · §4 · #406 · a citation names its source and never its publisher.
-- undated · §4 · #69 #68 · Undated, #69, #68 — ingredient groups are ordered by title relevance: the group named for the dish leads; within a group, ingredients follow call order.
+- 2027-01-01 · §4 · #69 #68 · ingredient groups are listed in the order the method mentions them, and so are the ingredients within a group.
 - 2026-12-16 · §4 · #1548 · a seasoning line stays in an ingredients list only if it tells the cook something the method can't.
 - 2027-01-01 · §4 · ON TRIAL — a recipe that must be begun the day before or earlier says so in start, and the test is whether there is a same-day version.
 - 2026-08-18 · §4.0 · the gate flag is awaiting_fix, with an underscore, and the gate fails CLOSED.
@@ -144,6 +144,7 @@ argument and the rules each field is read by.
 - 2026-09-09 · §4.0 · #624 · a recipe Helen proofread in the private repo is promoted already proofread: true, as an unchanged copy, and the promotion needs a baseline move.
 - 2026-09-10 · §4.0 · Helen may grant proofread: true ahead of her own read, and only she may; a red main is what has made her do it.
 - 2026-08-26 · §4.3 · the magic bag is its own collection with its own schema and test file, and its pages carry no standing caveat.
+- 2027-01-01 · §4.3 · a magic-bag entry is Helen's own notes, kept as she wrote them, with just enough front matter to be searched.
 - 2026-10-04 · §4.3 · #1201 #507 · the magic bag is filled, not retired, and it gets a quiet mark, not a filter.
 - 2026-10-04 · §4.3 · #1201 · a magic-bag dish can be a draft, and magic bag always sits on the right.
 - 2026-10-04 · §4.3 · #1201 · the magic-bag schema is tested through a committed fixture entry, not by asserting the collection is non-empty.
@@ -201,6 +202,7 @@ argument and the rules each field is read by.
 - 2027-01-01 · §7 · chocolate is a mood, not a star ingredient.
 - 2027-01-01 · §7 · eat my feelings is comfort that can be cooked on a terrible day.
 - 2027-01-01 · §7 · ingredients are sorted once, and a recipe has every star it belongs to.
+- 2027-01-01 · §7 · the star list stays short, and a session never proposes another.
 - 2027-01-01 · §7 · a recipe's groups are written into its file at ingest and held by a test, never worked out at site build.
 - 2027-01-01 · §7 · greens is whatever wilts within days — asparagus, leeks, fennel, peas, and beans eaten green or in the pod included.
 - 2027-01-01 · §7 · summer veg is sorted and has no button and no badge.
@@ -213,6 +215,8 @@ argument and the rules each field is read by.
 - 2026-10-21 · §7 · knife and fork and herbivore-ish are moods.
 - 2026-08-09 · §7 · #72 · per-recipe tag calls stand and are not "fixed" for consistency.
 - 2026-12-30 · §7 · freezable is taken from Good Food without asking.
+- 2027-01-01 · §7 · freezable is for a dish that freezes whole, or the big part of one that needs only a fresh finishing touch.
+- 2027-01-01 · §7 · a twice-baked soufflé is make-ahead; a single-baked one says in its method group's title that the base can be frozen.
 - 2026-08-12 · §7 · #187 · a dish is eggs only where it is about the egg
 - 2026-10-08 · §7 · food gets no tag deriver; it gets a report.
 - 2026-10-10 · §7 · food tags are proposed by a session reading the draft against each tag's written meaning, for Helen's yes or no.
@@ -226,7 +230,7 @@ argument and the rules each field is read by.
 - 2026-10-11 · §7 · no soup is one-handed food — Helen: "soup is never called one-handed food".
 - 2026-10-11 · §7 · melting chocolate is prep, so a fridge cake is no-cook.
 - 2026-10-11 · §7 · a sweet treat is named for the piece — A brownie or a bar is one; a cake cut up to serve is not.
-- 2026-08-16 · §7 · #216 · make-ahead means a substantial part of the dish, or all of it, is prepared well ahead of serving; it is a separate axis from freezable.
+- 2027-01-01 · §7 · #216 · make-ahead means the hard part CAN be over before anyone arrives, and the dish is as good for it.
 - 2026-10-10 · §7 · feta does not count for cheese-tastic, even a whole baked block; burrata does.
 - 2026-10-10 · §7 · fiddly and fun needs a fiddle a cook would really do, and threading skewers is not one.
 - 2026-10-10 · §7 · a meatball on its own is one-handed food; on spaghetti or in a broth it is not.
