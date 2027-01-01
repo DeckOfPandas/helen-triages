@@ -12,7 +12,7 @@ serves: "2"
 prep_time: "10 mins"
 cook_time: "3 mins"
 main_ingredients: ["mackerel", "beetroot", "fennel", "apple", "cucumber", "yoghurt", "dill", "lemon"]
-star_ingredient: "oily fish"
+star_ingredients: ["greens", "roots and squash", "oily fish"]
 tags: ["salad", "starter", "virtuous", "main"]
 ingredient_groups:
   - items:

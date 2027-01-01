@@ -12,7 +12,7 @@ serves: "8 as a side"
 prep_time: "20 mins"
 cook_time: "2 hrs 30 mins–3 hrs"
 main_ingredients: ["red cabbage", "Bramley apple", "red onion", "salted butter", "apple cider vinegar", "red wine", "light brown muscovado sugar", "orange", "juniper berries", "whole cloves", "cinnamon stick", "fresh bay leaf"]
-star_ingredient: "greens"
+star_ingredients: ["greens"]
 tags: ["side", "festive", "make-ahead", "freezable"]
 ingredient_groups:
   - name: "cabbage"

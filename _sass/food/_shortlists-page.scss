@@ -111,7 +111,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 .shortlists-title {
   margin-top: 0;
 
-  .recipe-title-text { font-size: 1.8rem; }
+  .recipe-title-text { font-size: $head-md; }
 
   .recipe-main-title {
     max-width: 100%;
@@ -121,10 +121,77 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
   .recipe-main-title:focus { outline: none; }
 }
 
+// The open list's name is pressed to type over it: a button that wears all
+// of the title's lettering and none of its own.
+.shortlists-title-name {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-shadow: inherit;
+  text-align: inherit;
+  color: inherit;
+  cursor: text;
+
+  &:focus-visible {
+    outline: 2px solid $color-recipe-link;
+    outline-offset: $space-xxs;
+  }
+}
+
+// The open list's name with, at its right, the button that sends the list.
+.shortlists-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-sm;
+
+  .shortlists-title {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// A drawn mark in a 44px box, as the ✕ is.
+.shortlists-share {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-clear-text;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-expanded="true"] { color: $color-recipe-link; }
+
+  &:focus-visible {
+    outline: 2px solid $color-recipe-link;
+    outline-offset: -4px;
+  }
+}
+
+.shortlists-share-mark {
+  width: $page-search-mark-size;
+  height: $page-search-mark-size;
+}
+
+// The list's link, in the export panel's box, and how copying it went.
+.shortlists-share-panel {
+  max-width: $index-search-max-width;
+  margin: 0 0 $space-sm;
+
+  p { margin: $space-xs 0 0; }
+}
+
 // --- what the page says about itself -----------------------------------------
 // One grey size for every fact: counts, what a recipe adds, why a row is off.
 .shortlists-fact {
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
 }
 
@@ -133,7 +200,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 .shortlists-label,
 .shortlists-tick {
   font-family: $font-label;
-  font-size: 0.72rem;
+  font-size: $text-xxs;
   font-weight: 600;
   letter-spacing: $letter-spacing-label;
   text-transform: uppercase;
@@ -142,8 +209,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 }
 
 // --- the small actions -------------------------------------------------------
-// A row of `.quiet-action`, a dot apart as print and pdf are. The row under
-// the title has no dots: it is spread across its column instead.
+// A row of `.quiet-action`, a dot apart as print and pdf are.
 .shortlists-acts {
   display: flex;
   flex-wrap: wrap;
@@ -152,9 +218,12 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
   margin: 0;
 }
 
-.shortlists-acts--spread {
+// Under the open list: what clears it at the left, deleting it at the right.
+.shortlists-foot {
   justify-content: space-between;
-  column-gap: $space-lg;
+  margin-top: $space-md;
+
+  [data-act="delete"] { margin-left: auto; }
 }
 
 // A link inside a sentence, with the arrow of somewhere to go.
@@ -192,7 +261,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 // Why a typed name was refused, under the box it was typed in.
 .shortlists-name-problem {
   margin: $space-xs 0;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-ingredient-active;
 }
 
@@ -214,24 +283,38 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
   input {
     @include shopping-tick($color-clear-text, $color-recipe-link, $color-bg, $color-bg);
     top: 0;
-    font-size: 1rem;
+    font-size: $text-lg;
   }
 }
 
 // --- the lists, on the left --------------------------------------------------
+// Two columns under their headings: a list's name, in from its grip, and its
+// "menu" box. Space parts the rows, not rules.
+$shortlists-grip-width: 24px;
+
+.shortlists-rail-head {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 $space-xxs;
+  padding: 0 $space-xs 0 calc(#{$shortlists-grip-width} + #{$space-xs});
+}
 
 .shortlists-lists {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid $color-border;
 
   > li {
     display: flex;
     align-items: center;
     gap: $space-xs;
-    border-bottom: 1px solid $color-border;
+    padding: $space-xs 0;
     background: $color-bg;
+  }
+
+  .shortlists-tick {
+    justify-content: center;
+    padding-top: 0;
   }
 
   > li.is-open { box-shadow: inset 3px 0 0 $color-dazzling-dragonfruit; }
@@ -256,12 +339,12 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
   display: flex;
   flex-direction: column;
   gap: $space-xxs;
-  padding: $space-sm 0;
+  padding: $space-xs 0;
   border: 0;
   background: none;
   text-align: left;
   font-family: $font-headings;
-  font-size: 1rem;
+  font-size: $text-lg;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: $recipe-title-line-height;
@@ -289,6 +372,17 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 }
 
 // --- the open list -----------------------------------------------------------
+
+// The open list's count with, at its right, what is done to its recipes.
+.shortlists-count-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 $space-lg;
+
+  .shortlists-count { margin: 0; }
+}
 
 .shortlists-count { margin: $space-xs 0 0; }
 
@@ -340,7 +434,7 @@ main:has(> .shortlists-page--desk) { max-width: $shortlists-desk-width; }
 // The index row's title (_recipe-list.scss) at the body's size.
 .shortlists-row-title {
   font-family: $font-headings;
-  font-size: 1rem;
+  font-size: $text-lg;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: $recipe-title-line-height;
@@ -392,7 +486,7 @@ a.shortlists-row-title:hover { color: $color-star-root; }
 }
 
 .shortlists-step-n {
-  font-size: 0.9rem;
+  font-size: $text-md;
   font-variant-numeric: tabular-nums;
   letter-spacing: normal;
   color: $color-text;
@@ -553,7 +647,7 @@ a.shortlists-row-title:hover { color: $color-star-root; }
   margin: 0;
   padding-left: 0.5em;
   font-family: $font-headings;
-  font-size: 1.05rem;
+  font-size: $text-lg;
   font-weight: 700;
   letter-spacing: 0.5em;
 }
@@ -566,7 +660,7 @@ a.shortlists-row-title:hover { color: $color-star-root; }
   border: 0;
   background: none;
   font-family: $font-headings;
-  font-size: 0.9rem;
+  font-size: $text-md;
   text-transform: lowercase;
   overflow-wrap: anywhere;
   color: $color-clear-text;
@@ -592,7 +686,7 @@ p.shortlists-menu-name { cursor: auto; }
 .shortlists-menu-orn,
 .shortlists-menu-dot {
   margin: $space-sm 0 0;
-  font-size: 1.25rem;
+  font-size: $head-xs;
   line-height: 1;
   color: $color-clear-text;
 }
@@ -612,7 +706,7 @@ p.shortlists-menu-name { cursor: auto; }
   li {
     padding: $space-xs;
     font-family: $font-headings;
-    font-size: 0.9rem;
+    font-size: $text-md;
     line-height: $recipe-title-line-height;
     text-transform: lowercase;
     text-wrap: balance;
@@ -639,7 +733,7 @@ p.shortlists-menu-name { cursor: auto; }
 
 .shortlists-menu-none {
   margin: $space-md 0 $space-xs;
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
 }
 
@@ -673,9 +767,9 @@ p.shortlists-menu-name { cursor: auto; }
     padding: $spacing-section-gap $space-xxl $space-xxl;
   }
 
-  .shortlists-menu-word { font-size: 1.5rem; }
+  .shortlists-menu-word { font-size: $head-sm; }
 
-  .shortlists-menu-name { font-size: 1rem; }
+  .shortlists-menu-name { font-size: $text-lg; }
 
   .shortlists-menu-dishes li { font-size: $recipe-title-size; }
 
@@ -689,9 +783,10 @@ p.shortlists-menu-name { cursor: auto; }
   margin-top: $space-lg;
 }
 
-// "copied" wears the drawn tick before it for the moment it shows
-// (menu-page.js sets the class). The margin is the shortlist button's.
-.shortlists-menu-page-acts .is-copied::before {
+// "copied" wears the drawn tick before it while it shows (the page's script
+// sets the class). The margin is the shortlist button's.
+.shortlists-menu-page-acts .is-copied::before,
+.shortlists-share-panel .is-copied::before {
   @include shopping-tick-mark(0.85em, 135%);
   margin: -0.15em 0.25em 0 0;
   vertical-align: -0.08em;
@@ -738,12 +833,36 @@ p.shortlists-menu-name { cursor: auto; }
 
 // --- back up or bring in -----------------------------------------------------
 // The export panel (shared/_shortlist-export.scss), with a box tall enough
-// for a backup and wide enough to read one.
+// for the lists' data and wide enough to read it.
 .shortlists-backup { margin-top: $spacing-section-gap; }
 
 .shortlists-backup-box { max-width: $index-search-max-width; }
 
 .shortlists-backup .shortlists-acts { margin-top: $space-sm; }
+
+// What to do with the box, one to a line: each is a sentence, so it wraps.
+.shortlists-backup-acts {
+  list-style: none;
+  max-width: $index-search-max-width;
+  margin: $space-sm 0 0;
+  padding: 0;
+
+  li { margin: $space-sm 0 0; }
+
+  .quiet-action {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.4;
+  }
+}
+
+// An icon before an action's words, at the words' height.
+.shortlists-icon {
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: $space-xs;
+  vertical-align: -0.25em;
+}
 
 .shortlists-backup-msg {
   max-width: 65ch;

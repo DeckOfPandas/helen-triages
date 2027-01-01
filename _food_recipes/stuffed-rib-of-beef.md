@@ -15,7 +15,7 @@ cook_time: "2 hrs 30 mins – 3 hrs 15 mins"
 internal_temp_ref: beef.joint.hot_oven
 cooking_methods: beef
 main_ingredients: ["rib of beef", "baby spinach", "portobello mushrooms", "tarragon", "breadcrumbs", "lemon thyme", "English mustard powder", "carrots", "parsnips", "egg yolk"]
-star_ingredient: "beef"
+star_ingredients: ["beef"]
 tags: ["showstopper", "fiddly and fun", "main", "knife and fork"]
 ingredient_groups:
   - name: "beef"

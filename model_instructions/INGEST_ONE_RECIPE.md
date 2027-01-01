@@ -109,7 +109,6 @@ serves: "4"
 prep_time: "20 mins"
 cook_time: "1 hr 30 mins"
 main_ingredients: ["cavolo nero", "butter beans", "lemon"]
-star_ingredient: "greens"
 tags: ["soup"]
 ingredient_groups:
   - name: "soup"
@@ -151,7 +150,6 @@ name you give is a courtesy rather than a contract.
 | the yield's number | **`serves:` opens with a number of people; `makes:` opens with a count of a named thing**: "one 20-cm cake (about 10 slices)", "2 loaf cakes", "950 ml", "1 batch" for a sauce or spice blend. The source's other words follow the figure: "4, depending on appetite". **One figure, not an alternative:** "9 large or 16 small biscuits" reads as nine of something called "large", so write the one the source leads with ("9 biscuits"). **`makes` is never read as people** however numeric it looks. **A dessert, cake or bake makes the thing, sized from its tin, with the source's slices in brackets**: `"one 20-cm cake (about 10 slices)"`, `"one 900-g loaf (8–10 slices)"`; with no slices given, `"one 23-cm cake"`. A pudding or trifle is sized from its basin or bowl: `"one 1.1-litre pudding (serves 4–6)"`, `"one 20-cm trifle (serves 8–10)"`. Never portions as the count. Helen: *"one 20-cm cake (about 10 slices). Let's always use that. If we don't know slices, then leave them out."* **The figure is a whole number**: `"About 2500 ml"`, never `"About 2.5 litres"` or `"2½ litres"`, which leave the scaler nothing to count. **Where the source prints no figure, write `"QQ"`** and put a suggested one in your list (for a bake, the thing its tin makes: "one 20-cm cake"); never a guessed number in the file. There is no `serves_estimate` field: it is retired, and the suite refuses it. |
 | `prep_time` / `cook_time` | `"20 mins"`, `"1 hr 30 mins"`, `"2 hrs"`. **Not in the source? Estimate it, as `"Estimated 20 mins"`, and say so in your list** — Helen: *"I would like "Estimated 10 mins" to be written, then our tidying scripts block promotion for recipes with estimated times."* Her repository refuses to promote a recipe whose time still says `Estimated`, so a guess never publishes. Write `"QQ"` only where you cannot estimate at all. `cook_time: "None"` for a genuinely uncooked dish. **Cooling is never part of `cook_time`**: it follows the figure, `"20 mins, plus overnight cooling"`, or `"None, plus overnight cooling"` where the oven is off before cooking starts. |
 | `main_ingredients` | Section 4. Lowercase, a flat list. |
-| `star_ingredient` | Section 4. **Optional** — leave it out rather than force one. |
 | `tags` | Section 4. Only from the declared list. |
 | `ingredient_groups` | Below. |
 | `method` **xor** `method_groups` | Section 3 — the part that matters most. Flat `method:` for a recipe with one phase, `method_groups:` when the source has more. **Never both** — the layout renders one and silently drops the other. |
@@ -605,17 +603,16 @@ so clearly in your list. That is the correct outcome for such a file.
 
 ## 4. The closed vocabularies — these are complete, invent nothing
 
-An undeclared tag or star ingredient fails her test suite. These lists are the
-whole vocabulary. If nothing fits, **leave the field out** rather than coin a
-term.
+An undeclared tag fails her test suite. These lists are the whole vocabulary.
+If nothing fits, **leave the field out** rather than coin a term.
 
 ### `tags` — pick from these and no others
 
 **Mood** — *what you feel like eating, a craving:*
 <!-- vocab:tags:mood start -->
-`bakes`, `carbs party`, `cheese-tastic`, `dessert`, `drinks`, `fakeaway`,
-`fiddly and fun`, `herbivore-ish`, `ice cream`, `knife and fork`, `nibbles`,
-`one-handed food`, `salad`, `savoury snack`, `showstopper`, `soup`,
+`bakes`, `carbs party`, `cheese-tastic`, `chocolatissimo`, `dessert`, `drinks`,
+`fakeaway`, `fiddly and fun`, `herbivore-ish`, `ice cream`, `knife and fork`,
+`nibbles`, `one-handed food`, `salad`, `savoury snack`, `showstopper`, `soup`,
 `sweet treat`, `virtuous`
 <!-- vocab:tags:mood end -->
 
@@ -640,9 +637,6 @@ Meanings you would not guess:
 - **`side`** is a dish served beside a main: mash, a gratin, rice, roast veg,
   a slaw. **`extras`** is what is not a dish at all: a sauce, a stock, a
   pickle, a dough.
-- **A star stays blank where the dish has two leads** (chicken and prawns).
-  **`fruit` goes on a cake only where the fruit is the point**, never on a
-  sponge that is only flavoured with lemon or orange.
 - **`one-handed food`** — eat it curled on the sofa. Anything that rolls, spills
   or has to be chased is out. A soup never takes it, however thick.
 - **`no-cook`** answers "can I put this on the table without cooking?" A spice
@@ -701,6 +695,9 @@ And the plainer ones, as Helen means them:
   dumplings.
 - **`cheese-tastic`** — cheese is the pleasure of the dish, not a garnish.
   Feta does not count; burrata does.
+- **`chocolatissimo`** — would fix a chocolate craving: dark or milk
+  chocolate, or cocoa, is the main flavour. Not chocolate chips, a coating or a
+  drizzle, and never white chocolate alone. Judge the dish, not its title.
 - **`fakeaway`** — a home version of something you would order in.
 - **`savoury snack`** — a small savoury thing for one or two between meals,
   hot or cold: toasties, fritters, crumpets, things on toast, kale crisps.
@@ -720,27 +717,6 @@ And the plainer ones, as Helen means them:
 
 **Two or three tags is normal. None is legitimate.** Being wrong here is cheap
 for her to fix, so propose rather than agonise — but propose only from the list.
-
-### `star_ingredient` — one of these, or omit
-
-<!-- vocab:stars start -->
-`beef`, `chocolate`, `duck`, `eggs`, `fruit`, `game`, `greens`, `lamb`,
-`legumes`, `mushrooms`, `oily fish`, `pork`, `poultry`, `root veg`, `shellfish`,
-`white fish`
-<!-- vocab:stars end -->
-
-**It is the one thing the recipe is ABOUT, and about a quarter of her collection
-correctly leaves it blank.** A plain sponge, a dressing, a spice blend has no
-hero. Egg as a binder or a leavening mechanism is not `eggs`; a dish that is
-literally about the egg is. `chocolate` is a dish that tastes of chocolate,
-cocoa powder alone included; cocoa as a colour is not. Squash and potatoes
-count as `root veg`. Goose is `poultry`. `greens`
-is leaves, brassicas and beans eaten whole in the pod (kale, cabbage, sprouts,
-broccoli, cauliflower, chard, spinach; green, fine and runner beans,
-mangetout, sugar snaps); a tomato, courgette, pepper or leek dish has no star,
-and a shelled bean, lentil or chickpea one is `legumes`. A pod-bean dish is
-starred `greens` and the legumes filter finds it too, by itself. **If you find yourself
-arguing for one, that is the signal to omit it.**
 
 ### `main_ingredients`
 
@@ -868,7 +844,7 @@ batch comes from one of them, the index may say so once.
 
 - **Quote every scalar string, and every list member.** `serves: "4"`, not
   `serves: 4`. `tags: ["soup"]`, not `tags: [soup]`. This applies to `title`,
-  `tagline`, `source`, `prep_time`, `cook_time`, `star_ingredient`, `makes`,
+  `tagline`, `source`, `prep_time`, `cook_time`, `makes`,
   `serves`, to every entry in `main_ingredients` and `tags`, **and to every
   group's `name`** on both sides — `- name: "dressing"`, `- name: "Make the
   custard"`, never `- name: dressing`. It does not
@@ -938,7 +914,7 @@ agonising over.** Get it right where it is easy; do not let it slow down section
 - **Never set `meta.rewritten` or `meta.proofread` to `true`.** Those are
   Helen's claims about her own reading, not yours.
 - **Never remove a `QQ`**, of any kind, or delete a `QQ original` line.
-- **Never coin a tag or a star ingredient.**
+- **Never coin a tag.**
 - **Never fill a silence in the source from general cooking knowledge.**
 - **Never draft a tagline of your own.** An intro becomes the `QQ original` /
   `QQ Claude` pair; no intro is a bare `QQ`.
@@ -1054,7 +1030,6 @@ notes:
 - **The recipe is cut off.** The source ends mid-build: the gnocchi are drained, the butter is made, and no step brings them together or uses the parmesan. Flagged in a note rather than finished.
 - **No `tagline`.** The source has no intro, so a bare `QQ` and nothing drafted in its place.
 - **The salted water in step 1 is not an ingredient line.** The method names it and the source's list does not, so it stays in the step. "Salt and pepper" is in the source's list, and is kept.
-- **No `star_ingredient`.** Gnocchi is not on the list and nothing else is the hero.
 - **`carbs party` is a proposal.** `cheese-tastic` is arguable on 30 g of parmesan; I did not add it.
 - **"Medium heat" is the source's own**, and there is no oven, so no fan-temperature question arises here.
 

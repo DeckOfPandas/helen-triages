@@ -7,6 +7,7 @@ makes: "approx. 140 g"
 prep_time: "None"
 cook_time: "10 mins"
 main_ingredients: ["bay leaves", "green cardamom pods", "whole cloves", "black peppercorns", "cinnamon sticks", "whole nutmeg", "star anise", "black cardamom pods", "mace", "cumin seeds", "coriander seeds", "fennel seeds"]
+star_ingredients: []
 tags: ["extras"]
 ingredient_groups:
   - name: "spices"

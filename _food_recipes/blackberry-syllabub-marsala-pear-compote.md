@@ -12,7 +12,7 @@ makes: "one 24-cm trifle bowl (about 15 portions)"
 prep_time: "45 mins"
 cook_time: "30 mins"
 main_ingredients: ["blackberries", "pears", "double cream", "marsala", "dessert wine", "golden caster sugar", "lemon", "vanilla pod"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["dessert", "make-ahead"]
 ingredient_groups:
   - name: "syllabub"

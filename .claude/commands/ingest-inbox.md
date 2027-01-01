@@ -85,7 +85,7 @@ and what is `QQ` is `QQ` by her standing rulings, not by omission.
    (it parses every envelope as food and reads `_food_drafts/`, so a cocktail
    batch's page is written by hand, in the same shape) and put in the drafts
    PR's description: a table of every recipe's tags,
-   star, servings and times as the drafts now stand, for her to answer with
+   stars, servings and times as the drafts now stand, for her to answer with
    corrections only, then every hand-back bullet no standing ruling settles.
    A bullet a ruling settles (`ingest_inbox.FOLDS`, and per source
    `_data/food/sources.yml`) is counted, not asked; a bullet that asks
@@ -134,9 +134,8 @@ a dictionary settles (step 4); everything else here binds the session too.
 - **Commit, push, or close an issue.** The session commits and pushes; the
   `Fixes #N` trailer closes. Nobody closes one by API, and nobody commits on a
   `main`.
-- **Fill in a `generic`, a `suggestion`, a `tagline`, a glass or a
-  `star_ingredient`**, rewrite the prose, re-derive `main_ingredients`, or
-  "improve" a `QQ Claude` line. The script writes the envelope's values as they
+- **Fill in a `generic`, a `suggestion`, a `tagline` or a glass**, rewrite the
+  prose, re-derive `main_ingredients`, or "improve" a `QQ Claude` line. The script writes the envelope's values as they
   came. Afterwards `resolve_pours.py` types only the generics and suggestions
   an exact match settles, and the session types none by hand: a rewrite pass
   has already happened, and redoing it burns Helen's review twice.

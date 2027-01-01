@@ -7,7 +7,7 @@ serves: "3 — however many people want to eat 150 g rice"
 prep_time: "10 mins"
 cook_time: "20 mins"
 main_ingredients: ["brown rice", "cashews", "sultanas", "dark soy sauce", "ginger paste", "lemon", "garlic purée"]
-star_ingredient:
+star_ingredients: []
 tags: ["salad", "make-ahead", "side"]
 ingredient_groups:
   - items:

@@ -197,17 +197,23 @@ argument and the rules each field is read by.
 - 2026-11-12 · §6 · an entry is written in the number its ingredient list uses, and the picker merges the two numbers into one chip.
 - 2026-08-01 · §7 · "declared" and "filterable" are the same thing: a tag shown on the page with no filter button was proposed and rejected.
 - 2026-08-02 · §7 · one-pot and scalable are retired, freezable is kept, and breakfast, extras, festive and starter are practicalities, not moods.
-- 2026-08-09 · §7 · something unusual is retired — Culturally relative, not a real craving, and barely used.
-- 2026-10-30 · §7 · cocoa powder alone earns chocolate where the dish tastes of chocolate.
-- 2026-10-21 · §7 · legumes and mushrooms are star ingredients, and greens means leaves and brassicas.
-- 2027-01-01 · §7 · the star list stays short: no new star for the vegetables that have none.
-- 2026-10-29 · §7 · beans eaten whole in the pod are greens, and the legumes filter finds them too; potatoes are root veg.
+- 2027-01-01 · §7 · chocolate is a mood, not a star ingredient.
+- 2027-01-01 · §7 · ingredients are sorted once, and a recipe has every star it belongs to.
+- 2027-01-01 · §7 · the star list stays short, and a session never proposes another.
+- 2027-01-01 · §7 · a recipe's groups are written into its file at ingest and held by a test, never worked out at site build.
+- 2027-01-01 · §7 · greens is whatever wilts within days — asparagus, leeks, fennel, peas, and beans eaten green or in the pod included.
+- 2027-01-01 · §7 · summer veg is sorted and has no button and no badge.
+- 2027-01-01 · §7 · fruit, and bacon and its kin, count only when no other group with a button leads.
+- 2027-01-01 · §7 · anchovies are oily fish — Helen: "More will come, this is a pet category for us".
+- 2027-01-01 · §7 · duck keeps its own group — Helen: "Missing it out feels weird if we're listing the other big UK names, so if it's the only one we'd miss then let's keep it."
+- 2027-01-01 · §7 · salsify, radishes and mooli are roots and squash; peppers, aubergine, celery, avocado and globe artichokes are in no group.
+- 2027-01-01 · §7 · a stock is in no group — whatever bones it is made from.
 - 2026-11-19 · §7 · goose is poultry — Helen: "Goose is poultry, I was wrong earlier.
 - 2026-10-21 · §7 · knife and fork and herbivore-ish are moods.
 - 2026-08-09 · §7 · #72 · per-recipe tag calls stand and are not "fixed" for consistency.
 - 2026-12-30 · §7 · freezable is taken from Good Food without asking.
 - 2027-01-01 · §7 · freezable is for a dish that freezes whole, or almost.
-- 2026-08-12 · §7 · #187 · eggs is a star ingredient only where the dish is about the egg.
+- 2026-08-12 · §7 · #187 · a dish is eggs only where it is about the egg
 - 2026-10-08 · §7 · food gets no tag deriver; it gets a report.
 - 2026-10-10 · §7 · food tags are proposed by a session reading the draft against each tag's written meaning, for Helen's yes or no.
 - 2026-10-10 · §7 · bakes means "would this appear on Great British Bake Off?"
@@ -216,8 +222,7 @@ argument and the rules each field is read by.
 - 2026-10-11 · §7 · main is a real practicality tag, seeded by subtraction, and the same rule is the proposal at ingest.
 - 2026-10-21 · §7 · a frittata, baked eggs, a vegetable fritter or a griddle cake may be a main; savoury pancakes are breakfast or a snack, never a main.
 - 2026-10-21 · §7 · side is a practicality, split out of extras.
-- 2026-10-21 · §7 · a dish with two leads has no star — Helen, on a chicken and prawn pad thai: "recipes with multiple leads have no star".
-- 2026-10-21 · §7 · fruit is a cake's star only where the fruit is the point.
+- 2026-10-21 · §7 · a cake is fruit only where the fruit is the point.
 - 2026-10-11 · §7 · no soup is one-handed food — Helen: "soup is never called one-handed food".
 - 2026-10-11 · §7 · melting chocolate is prep, so a fridge cake is no-cook.
 - 2026-10-11 · §7 · a sweet treat is named for the piece — A brownie or a bar is one; a cake cut up to serve is not.
@@ -307,6 +312,10 @@ argument and the rules each field is read by.
 - 2026-12-25 · §8.3 · #1603 · a row and a dish quote one portion, and the menu has no total.
 - 2026-12-24 · §8.3 · #1603 · a recipe this site lacks is kept, greyed and named.
 - 2026-12-24 · §8.3 · #1603 · one key whose stored shape is the backup's; nothing clears storage and no cocktails key is touched.
+- 2026-12-31 · §8.3 · #1675 · open, the backup box holds the data for the lists, and its three buttons are sentences, one to a line.
+- 2026-12-31 · §8.3 · #1674 · a share mark, three joined dots, sits to the right of the open list's name.
+- 2026-12-31 · §8.3 · #1673 · the open list's name is pressed to rename it, "delete this list" sits under its rows, and the rail has LIST and MENU headings over rows parted by space.
+- 2026-12-31 · §8.3 · #1673 · the line under the open list reads "8 recipes, 1 staged for cooking (8 not on this site)", and an empty list says "Nothing on [list name] yet. browse recipes ->".
 - 2026-12-25 · §8.3 · #1603 · a typed list name already in use is refused; a list that arrives in a batch takes "(2)".
 - 2026-12-25 · §8.3 · #1603 · the old single shortlist arrives ticked to cook, and an old link is shown, not saved.
 - 2026-12-18 · §8.3 · #1521 · no list colours — Helen: "Remove per-list colours completely".
@@ -828,7 +837,7 @@ argument and the rules each field is read by.
 - 2026-08-30 · §13 · #562 · the list carries no chips about how finished an entry is.
 - 2026-09-04 · §13 · the food index has no "the universe says…" line.
 - 2026-09-06 · §13 · the food index has no META FILTERS block.
-- 2026-11-03 · §13 · #1462 · D1 — a declared STAR INGREDIENT no published recipe answers is not offered on the index.
+- 2026-11-03 · §13 · #1462 · D1 — a declared star ingredient no published recipe answers is not offered on the index.
 - 2026-11-03 · §13 · #1462 · E5 — an index page's <title> is the site's name alone.
 - 2026-11-03 · §13 · #1462 · C1 — a bare HAS TO HAVE chip for a never_family word matches only where the word names the thing.
 - 2026-11-05 · §13 · #1462 · C3 — the address bar follows the filters, on both indexes.
@@ -838,7 +847,7 @@ argument and the rules each field is read by.
 - 2026-10-11 · §13 · #1219 · both indexes wear one filter chip: cocktails' type on food's torn tape.
 - 2026-10-11 · §13 · #1219 · a chip under the pointer or chosen takes its section's hue on the tape; the hovered word is a dark of that hue, the chosen word is black.
 - 2026-10-11 · §13 · #1219 · nothing chosen changes case, on either index.
-- 2026-10-11 · §13 · #1219 · food's index section headings are 1.4rem, cocktails' size.
+- 2026-10-11 · §13 · #1219 · food's index section headings are cocktails' size, $head-xs.
 - 2026-10-11 · §13 · #1219 · cocktails' HAS TO HAVE and LEAVE OUT pools take ALL their styling from food's, from the same code.
 - 2026-10-11 · §13 · #1219 · a LEAVE OUT hit is the base grey, heavier, on both sites.
 - 2026-10-11 · §13 · #1219 · food's chosen LEAVE OUT pills sit above the candidates, as cocktails' do.
@@ -861,7 +870,7 @@ argument and the rules each field is read by.
 - undated · §13 · Undated — tag-shape-2 is stretched 10% on long tags only.
 - 2026-08-03 · §13 · a search row's heading never wraps; the input absorbs the squeeze.
 - undated · §13 · #589 · Undated, #589 — an empty search-results pool reserves no space.
-- 2026-09-04 · §13 · a food row's title is 1.2rem / 700 ($recipe-title-size).
+- 2026-09-04 · §13 · a food row's title is $head-xxs / 700 ($recipe-title-size).
 - undated · §13 · Undated — a row reads title, ingredient line, then pills, in that order.
 - 2026-08-26 · §13 · the index's two empty-state lines are typed as recipe row titles.
 - 2026-09-06 · §13 · #552 · a food index row shows one line of main ingredients, two on a phone, with no fade.
@@ -925,7 +934,7 @@ argument and the rules each field is read by.
 - 2026-09-07 · §13 · #783 · the footer's columns sit under the sides of the main page container.
 - 2026-09-14 · §13 · #1005 · a recipe page and a drink page carry the same controls; the scaler and "if you liked this" are on both.
 - 2026-09-14 · §13 · #1005 · food scales by portions, or by the thing made; drinks scale by whole recipes.
-- 2026-09-28 · §13 · #1090 · related recipes rank by the same star ingredient, then shared mood tags, then shared other tags plus main ingredients, then shared real ingredients, larder staples, and A–Z.
+- 2026-09-28 · §13 · #1090 · related recipes rank by the same lead star, then any shared star, then shared mood tags, then shared other tags plus main ingredients, then shared real ingredients, larder …
 - 2026-09-14 · §13 · every action is in Courier capitals, on both sites.
 - 2026-12-31 · §13 · #1637 · below 600px the recipe's SERVES / PREP / COOK stack, each value beside its label, with a hairline between.
 - 2026-09-15 · §13 · #1086 · below 400px a recipe title is 1.9rem at 1.1 line-height.
@@ -970,7 +979,7 @@ argument and the rules each field is read by.
 - 2026-09-21 · §13 · #1161 · the drink page's glass has side inset and the glass / garnish / ship block a wider left margin.
 - 2026-09-21 · §13 · #1162 · an unpublished cocktail wears a DRAFT mark on the local site, in the card's quiet text colour.
 - 2026-09-21 · §13 · #1165 · between 400 and 720px the card glass is 7.5rem.
-- 2026-10-10 · §13 · #1357 · a drink title is 1.6rem on a phone ($title-size-phone).
+- 2026-10-10 · §13 · #1357 · a drink title is $head-sm on a phone ($title-size-phone).
 - 2026-10-10 · §13 · #1324 · a long name in the universe line stays beside its glass.
 - 2026-10-10 · §13 · #1358 · both indexes have a hide drafts / show drafts pill under SHORTLISTED, local builds only.
 - 2026-09-05 · §13 · the shortlist mark and its word are centred on each other, and the word does not move when + becomes a tick.

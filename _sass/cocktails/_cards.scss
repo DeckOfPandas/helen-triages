@@ -197,7 +197,7 @@ $card-tape-bleed-right: 0.85rem; // into the card's own 1.15rem of padding
   // big this title is (1rem on a card; _cocktail.scss sets it for the drink
   // page's title), and `--card-name-scale` is the step the fitting script
   // applies. Multiplied, so one step rule works at both sizes.
-  font-size: calc(var(--card-name-size, 1rem) * var(--card-name-scale, 1));
+  font-size: calc(var(--card-name-size, #{$text-lg}) * var(--card-name-scale, 1));
   letter-spacing: 0.03em;
   text-transform: uppercase;
   margin: 0 0 0.3rem;
@@ -335,7 +335,7 @@ $card-name-step: 0.86;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  font-size: 0.82rem;
+  font-size: $text-sm;
   line-height: 1.5;
   color: $color-text;
   margin: 0.5rem 0 0;
@@ -357,7 +357,7 @@ $card-tagline-top: 0.584rem;
   display: none;
   margin: $card-tagline-top 0 0;
   font-family: $font-headings;
-  font-size: 0.9rem;
+  font-size: $text-md;
   line-height: 1.45;
   color: $color-text;
 }
@@ -524,7 +524,7 @@ $card-tagline-top: 0.584rem;
 // filter button's `.is-on` is.
 .drink-card-mood {
   font-family: $font-headings;
-  font-size: 0.72rem;
+  font-size: $text-xxs;
   font-weight: 700;
   text-transform: lowercase;
   line-height: $chip-line;
@@ -622,7 +622,7 @@ $card-tagline-top: 0.584rem;
   justify-content: flex-end;
   gap: 0.45rem;
   font-family: $font-headings;
-  font-size: 0.72rem;
+  font-size: $text-xxs;
   line-height: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -688,7 +688,7 @@ a.drink-card-ship {
 // reused.
 .drink-draft-badge {
   font-family: $font-headings;
-  font-size: 0.62rem;
+  font-size: $text-xxs;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;

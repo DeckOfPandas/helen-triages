@@ -7,7 +7,7 @@ serves: "4"
 prep_time: "20 mins"
 cook_time: "2 hrs"
 main_ingredients: ["venison haunch", "lemongrass stalks", "fresh ginger", "cinnamon stick", "star anise", "fish sauce", "coconut palm sugar", "beef stock", "yellow loomi"]
-star_ingredient: "game"
+star_ingredients: ["game"]
 tags: ["make-ahead", "main", "knife and fork"]
 ingredient_groups:
   - items:

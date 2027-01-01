@@ -14,9 +14,13 @@
    `#filter-{{ group.name }}` match the `section_id` values food/index.html
    passes to filter_group.html. {% endcomment %}
 
-{% if include.recipe.star_ingredient %}
-  <a class="badge badge-star" data-star="{{ include.recipe.star_ingredient }}" href="{{ '/food/' | relative_url }}?star={{ include.recipe.star_ingredient | url_encode }}#filter-star"><span class="tag-shape" aria-hidden="true"></span>{{ include.recipe.star_ingredient }}</a>
-{% endif %}
+{% comment %} One badge per star ingredient that has a button (_data/food/stars.yml). {% endcomment %}
+{% assign button_groups = site.data.food.stars.groups | where_exp: "g", "g.button != false" | map: "name" %}
+{% for group in include.recipe.star_ingredients %}
+  {% if button_groups contains group %}
+  <a class="badge badge-star" data-star="{{ group }}" href="{{ '/food/' | relative_url }}?star={{ group | url_encode }}#filter-star"><span class="tag-shape" aria-hidden="true"></span>{{ group }}</a>
+  {% endif %}
+{% endfor %}
 
 {% comment %} Group membership comes from _data/food/taxonomy.yml; the badge class is
    derived from the group name, so adding a tag group needs no change here. The

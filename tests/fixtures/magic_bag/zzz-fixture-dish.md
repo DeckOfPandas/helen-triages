@@ -2,6 +2,7 @@
 title: "Fixture dish"
 tagline: "Not a real dish. It exists so the magic bag's schema is always tested against something."
 main_ingredients: ["rice", "eggs"]
+star_ingredients: []
 tags: ["fakeaway"]
 ingredients:
   - "cold cooked rice"

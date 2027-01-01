@@ -9,7 +9,7 @@ reads the envelopes, as `ingest_inbox.py --from-file` does, and the draft
 each one became, by slug, as it stands now (after the finishing pass). It
 writes markdown for the drafts PR's description:
 
-  1. a table, one row per recipe: tags, star, servings and times, for her to
+  1. a table, one row per recipe: tags, star ingredients, servings and times, for her to
      answer with corrections only;
   2. the web Claude's reasons for each row's tags, folded away;
   3. every hand-back bullet no standing ruling settles, by recipe;
@@ -36,7 +36,7 @@ import ingest_inbox as inbox  # noqa: E402
 
 # GitHub's limit on an issue or PR body, in characters (CLAUDE_WEB_INGEST.md §1).
 BODY_LIMIT = 65536
-REPLY_SHAPE = ("`12: +make-ahead -main; star poultry; serves ~4`, by row number, "
+REPLY_SHAPE = ("`12: +make-ahead -main; serves ~4`, by row number, "
                "one line per recipe you would change. Silence means the row stands.")
 
 
@@ -81,7 +81,7 @@ def review(paths: list, root: Path) -> str:
         plans.append(plan)
         name = _cell(fm.get("title")) + (" (not written)" if unwritten else "")
         rows.append(f"| {len(rows) + 1} | {name} | {_cell(', '.join(fm.get('tags') or []))} "
-                    f"| {_cell(fm.get('star_ingredient') or '')} | {_cell(_serves(fm))} "
+                    f"| {_cell(', '.join(fm.get('star_ingredients') or []))} | {_cell(_serves(fm))} "
                     f"| {_cell(_times(fm))} |")
         reasons = [b for label, b in plan.folded if label == inbox.TAGS_LABEL]
         if reasons:
@@ -89,10 +89,10 @@ def review(paths: list, root: Path) -> str:
         if plan.kept:
             questions.append((f"{len(rows)}. {fm.get('title')}", plan.kept))
 
-    out = [f"## Tags, star and servings: {len(rows)} recipes", "",
+    out = [f"## Tags, stars and servings: {len(rows)} recipes", "",
            f"Reply with corrections only: {REPLY_SHAPE} \"est.\" is an "
            f"estimated time, which `4-promote/` refuses until it is replaced.", "",
-           "| # | Recipe | Tags | Star | Serves | Prep / cook |",
+           "| # | Recipe | Tags | Stars | Serves | Prep / cook |",
            "|---|---|---|---|---|---|", *rows, ""]
     if why:
         out += ["<details><summary>Why these tags (the web Claude's reasons)</summary>",

@@ -7,7 +7,7 @@ serves: "4"
 prep_time: "15 mins"
 cook_time: "1 hr 20 mins"
 main_ingredients: ["chicken thighs and drumsticks", "cider", "cooking apples", "crème fraîche", "turnips", "green beans", "tarragon"]
-star_ingredient: "poultry"
+star_ingredients: ["poultry"]
 tags: ["one-handed food", "virtuous", "freezable", "make-ahead", "main"]
 ingredient_groups:
   - items:

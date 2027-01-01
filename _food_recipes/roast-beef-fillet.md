@@ -7,7 +7,7 @@ serves: "4–6"
 prep_time: "20 mins"
 cook_time: "About 30 mins"
 main_ingredients: ["beef fillet"]
-star_ingredient: "beef"
+star_ingredients: ["beef"]
 internal_temp_ref: beef.joint.fillet_sear
 cooking_methods: beef
 doneness: medium_rare

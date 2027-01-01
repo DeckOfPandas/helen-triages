@@ -243,7 +243,7 @@ $rule-under-inset-right-title: 0.11em;   // 0.08 side bearing + ~0.03 tracking
 // heavier (#680). Arguments, not an override after the @include, which
 // compiles both values into one block where
 // test_no_selector_declares_the_same_property_twice cannot see the duplicate.
-@mixin index-section-label($size: 1.05rem, $tracking: 0.08em, $weight: 700) {
+@mixin index-section-label($size: $text-lg, $tracking: 0.08em, $weight: 700) {
   font-family: $font-headings;
   text-transform: uppercase;
   font-size: $size;
@@ -334,7 +334,7 @@ $rule-under-inset-right-title: 0.11em;   // 0.08 side bearing + ~0.03 tracking
 // both sites.
 @mixin index-search-input-type {
   font-family: $font-headings;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   font-weight: 700;
   text-transform: lowercase;
   letter-spacing: 0.04em;
@@ -412,7 +412,7 @@ $rule-under-inset-right-title: 0.11em;   // 0.08 side bearing + ~0.03 tracking
   box-sizing: border-box;
   width: 2rem;
   height: 2rem;
-  font-size: 1.25rem;
+  font-size: $head-xs;
   line-height: 1;
   padding: 0;
   border: 1px solid transparent;
@@ -538,7 +538,7 @@ $rule-under-inset-right-title: 0.11em;   // 0.08 side bearing + ~0.03 tracking
   color: $rest;
   padding: $space-xs $space-md;
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: $text-xs;
   margin: 0.2rem 0.45rem 0.2rem 0;
   transition: all 0.1s ease-in-out;
 }

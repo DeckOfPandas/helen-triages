@@ -8,7 +8,7 @@ old_portions: 4
 prep_time: "30 mins"
 cook_time: "1 hr 10 mins – 1 hr 30 mins, plus 20 mins resting"
 main_ingredients: ["whole duck", "blood oranges", "cavolo nero", "star anise", "white wine", "fresh thyme"]
-star_ingredient: "duck"
+star_ingredients: ["duck"]
 internal_temp_ref: poultry.whole_duck_or_goose
 cooking_methods: duck
 tags: ["showstopper", "main", "knife and fork"]

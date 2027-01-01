@@ -48,5 +48,4 @@ meta:
 
 - **The recipe is cut off.** The source ends mid-build: the gnocchi are drained, the butter is made, and no step brings them together or uses the parmesan.
 - **No `tagline`.** The source's intro was marketing copy, so `QQ`.
-- **No `star_ingredient`.** Gnocchi is not one of the fourteen.
 - **`carbs party` is a proposal.** `cheese-tastic` is arguable on 30 g of parmesan.

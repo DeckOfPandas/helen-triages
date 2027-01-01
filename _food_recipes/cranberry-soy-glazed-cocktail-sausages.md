@@ -12,7 +12,7 @@ makes: "50 cocktail sausages"
 prep_time: "5 mins"
 cook_time: "30–40 mins"
 main_ingredients: ["cocktail sausages", "cranberry sauce", "light soy sauce", "dark brown soft sugar", "clementine", "lime"]
-star_ingredient: "pork"
+star_ingredients: ["pork"]
 tags: ["nibbles", "festive"]
 ingredient_groups:
   - name: ""

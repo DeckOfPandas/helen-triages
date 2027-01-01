@@ -7,8 +7,8 @@ serves: "2"
 prep_time: "5 mins"
 cook_time: "None"
 main_ingredients: ["ice", "whole milk", "Hershey's chocolate syrup", "cocoa powder", "xanthan gum", "vanilla essence", "golden granulated sugar"]
-star_ingredient: "chocolate"
-tags: ["drinks", "no-cook"]
+star_ingredients: []
+tags: ["drinks", "no-cook", "chocolatissimo"]
 ingredient_groups:
   - items:
     - amount: "250 g"

@@ -24,7 +24,7 @@
   box-shadow: $shadow-float;
   text-align: left;
   font-family: $font-body;
-  font-size: 1rem;
+  font-size: $text-lg;
   text-transform: none;
   letter-spacing: normal;
   white-space: normal;
@@ -68,14 +68,14 @@
 .shortlist-picker-list input {
   @include shopping-tick($color-clear-text, $color-recipe-link, $color-bg, $color-bg);
   top: 0;
-  font-size: 1rem;
+  font-size: $text-lg;
 }
 
 // A list's name, as on the shortlists page's left.
 .shortlist-list-name {
   min-width: 0;
   font-family: $font-headings;
-  font-size: 1rem;
+  font-size: $text-lg;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: lowercase;

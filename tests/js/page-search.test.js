@@ -31,15 +31,15 @@ const FOOD = {
   ],
   items: [
     { t: 'Chocolate mousse', u: '/helen-triages/food/recipes/chocolate-mousse/',
-      star: 'chocolate', tags: ['dessert', 'make-ahead'], ing: ['dark chocolate', 'eggs'] },
+      star: [], tags: ['dessert', 'make-ahead'], ing: ['dark chocolate', 'eggs'] },
     { t: 'Chicken sorrel potato stew', u: '/helen-triages/food/recipes/chicken-sorrel-potato-stew/',
-      star: 'poultry', tags: ['soup'], ing: ['chicken thighs', 'sorrel', 'potatoes'] },
+      star: ['poultry'], tags: ['soup'], ing: ['chicken thighs', 'sorrel', 'potatoes'] },
     { t: 'Duck à l’orange sanguine', u: '/helen-triages/food/recipes/duck-a-lorange-sanguine/',
-      star: 'duck', tags: ['showstopper'], ing: ['duck', 'blood oranges'] },
+      star: ['duck'], tags: ['showstopper'], ing: ['duck', 'blood oranges'] },
     { t: 'Lemony cavolo nero butter bean soup', u: '/helen-triages/food/recipes/lemony-cavolo-nero-butter-bean-soup/',
-      star: 'greens', tags: ['soup', 'freezable'], ing: ['cavolo nero', 'butter beans', 'lemon'] },
+      star: ['greens', 'pulses'], tags: ['soup', 'freezable'], ing: ['cavolo nero', 'butter beans', 'lemon'] },
     { t: 'Sticky oxtail stew', u: '/helen-triages/food/recipes/sticky-oxtail-stew/',
-      star: 'beef', tags: [], ing: ['oxtail'] }
+      star: ['beef'], tags: [], ing: ['oxtail'] }
   ]
 };
 

@@ -48,12 +48,31 @@ test('a hand-edited menu link keeps only usable slugs and drops an empty course'
 
 test('a link from the single shortlist reads as its slugs, in order', () => {
   assert.deepStrictEqual(S.read('?shortlist=dal,scones'),
-    { name: '', items: [{ slug: 'dal', portions: null, cooking: false }, { slug: 'scones', portions: null, cooking: false }] });
+    { name: '', ticks: false, items: [{ slug: 'dal', portions: null, cooking: false }, { slug: 'scones', portions: null, cooking: false }] });
 });
 
-test('a link from the named lists that were taken out reads with its portions, cook list, made marks and name', () => {
+test('a list goes as one link and reads back with its name, its ticks and its counts', () => {
+  const sent = { name: 'Boxing  day & after', on_menu: true, recipes: [
+    { slug: 'dal', title: 'Dal', cook: false },
+    { slug: 'turkey', title: 'Turkey', cook: true, portions: 2 },
+    { slug: 'sprouts', title: 'Sprouts', cook: true, crossed_out: true }
+  ] };
+  const link = S.listLink('https://x.test/food/shortlists/', sent);
+  assert.strictEqual(link,
+    'https://x.test/food/shortlists/?shortlist=dal,turkey&list=Boxing%20day%20%26%20after&cook=0,1&portions=,2&made=0,1',
+    'a crossed-out recipe should stay behind');
+  assert.deepStrictEqual(S.read(link), { name: 'Boxing day & after', ticks: true, items: [
+    { slug: 'dal', portions: null, cooking: false },
+    { slug: 'turkey', portions: 2, cooking: true, made: true }
+  ] });
+  const plain = S.listLink('/food/shortlists/', { name: 'ideas', recipes: [{ slug: 'dal' }, { slug: 'scones' }] });
+  assert.strictEqual(plain, '/food/shortlists/?shortlist=dal,scones&list=ideas&cook=0,0', 'no count, so no portions or made');
+  assert.strictEqual(S.read(plain).ticks, true, 'a list with nothing ticked still says so');
+});
+
+test('a link from a list reads with its portions, cook list, made marks and name', () => {
   const read = S.read('https://x.test/food/shortlists/?shortlist=dal,turkey&portions=6,2&cook=0,1&made=0,1&list=Boxing%20day');
-  assert.deepStrictEqual(read, { name: 'Boxing day', items: [
+  assert.deepStrictEqual(read, { name: 'Boxing day', ticks: true, items: [
     { slug: 'dal', portions: 6, cooking: false },
     { slug: 'turkey', portions: 2, cooking: true, made: true }
   ] });

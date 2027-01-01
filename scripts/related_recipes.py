@@ -9,7 +9,8 @@ The related recipes at the foot of a recipe page are chosen in Liquid by
 over `_food_recipes/`, read directly, so it needs no build; it also reads
 `_data/food/taxonomy.yml` and `_data/food/pantry.yml`, and writes nothing.
 
-  1. the same star ingredient;
+  1. the same lead star, then any shared one. The lead is the last in the
+     recipe's `star_ingredients`: shop order puts fish and meat after the veg;
   2. then more shared mood tags;
   3. then more shared other tags plus shared main_ingredients;
   4. then more shared non-pantry main ingredients, then more shared pantry
@@ -87,7 +88,7 @@ def scored_against(slug, doc, corpus, moods, larder=None):
     larder = pantry() if larder is None else larder
     tags = lowered(doc.get("tags"))
     mine = lowered(doc.get("main_ingredients"))
-    star = (doc.get("star_ingredient") or "").strip().lower()
+    stars = [str(g).lower() for g in doc.get("star_ingredients") or []]
     rows = []
     for other_slug, other in corpus:
         if other_slug == slug:
@@ -97,16 +98,17 @@ def scored_against(slug, doc, corpus, moods, larder=None):
         shared_ings = mine & lowered(other.get("main_ingredients"))
         real = {i for i in shared_ings if i not in larder}
         score = len(shared_tags - shared_moods) + len(shared_ings)
-        other_star = (other.get("star_ingredient") or "").strip().lower()
-        same_star = bool(star) and other_star == star
-        if score > 0 or shared_moods or same_star:
+        theirs = lowered(other.get("star_ingredients"))
+        shared_stars = (2 if stars and stars[-1] in theirs
+                        else 1 if theirs & set(stars) else 0)
+        if score > 0 or shared_moods or shared_stars:
             rows.append({
                 "slug": other_slug, "title": other.get("title", ""),
-                "star": same_star, "moods": len(shared_moods),
+                "stars": shared_stars, "moods": len(shared_moods),
                 "score": score, "real": len(real),
                 "larder": len(shared_ings) - len(real),
             })
-    rows.sort(key=lambda r: (not r["star"], -r["moods"], -r["score"],
+    rows.sort(key=lambda r: (-r["stars"], -r["moods"], -r["score"],
                              -r["real"], -r["larder"], r["title"].lower() + "~"))
     return rows
 
@@ -130,12 +132,12 @@ def main():
             if slug != wanted:
                 continue
             print(f"\n{doc.get('title')}")
-            print("  star:  ", doc.get("star_ingredient") or "(none)")
+            print("  stars:", ", ".join(doc.get("star_ingredients") or []) or "(none)")
             print("  tags:  ", ", ".join(sorted(lowered(doc.get("tags")))))
             print("  mains: ", ", ".join(sorted(lowered(doc.get("main_ingredients")))))
             print("\n  offered (the first three are what the page shows):")
             for row in scored_against(slug, doc, corpus, moods)[:8]:
-                flag = "  same star" if row["star"] else ""
+                flag = ("", "  shares a star", "  same lead")[row["stars"]]
                 print(f"    {row['title']:44s} moods={row['moods']}  "
                       f"score={row['score']} (real {row['real']}, "
                       f"larder {row['larder']}){flag}")

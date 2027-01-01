@@ -29,7 +29,7 @@
   width: 3.4em;
   padding: 0.15em 0.3em;
   font-family: $font-label;
-  font-size: 0.9rem;
+  font-size: $text-md;
   font-variant-numeric: tabular-nums;
   color: $color-text;
   background: $color-bg;
@@ -45,7 +45,7 @@
 // "(1¼ in the recipes)" beside an amount that was rounded up to a whole one
 // (#1297): a note on the row, after its name.
 .shopping-list-aside {
-  font-size: 0.85rem;
+  font-size: $text-sm;
   color: $color-clear-text;
 }
 
@@ -70,7 +70,7 @@
 .shopping-list-yield-missing {
   margin-left: $space-xs;
   font-family: $font-label;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   color: $color-clear-text;
 
   code {
@@ -89,7 +89,7 @@
   padding-bottom: $space-xxs;
   border-bottom: 2px solid $color-dazzling-dragonfruit;
   font-family: $font-headings;
-  font-size: 0.8rem;
+  font-size: $text-xs;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -142,14 +142,14 @@ $shopping-amount: 8.5rem;
 .shopping-list-amount {
   font-family: $font-label;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: $text-md;
   font-variant-numeric: tabular-nums;
   color: $color-text;
   overflow-wrap: anywhere;
 }
 
 .shopping-list-name {
-  font-size: 0.95rem;
+  font-size: $text-md;
   color: $color-text;
   overflow-wrap: anywhere;
 }
@@ -183,7 +183,7 @@ $shopping-amount: 8.5rem;
   border: 0;
   background: none;
   font-family: $font-body;
-  font-size: 0.8rem;
+  font-size: $text-xs;
   color: $color-clear-text;
   white-space: nowrap;
   cursor: pointer;
@@ -213,13 +213,13 @@ $shopping-amount: 8.5rem;
 
   li {
     padding: $space-xxs 0 0;
-    font-size: 0.85rem;
+    font-size: $text-sm;
   }
 }
 
 // Shopping for every list: which list a recipe is cooked from, small and grey.
 .shopping-list-from-list {
-  font-size: 0.78rem;
+  font-size: $text-xs;
   color: $color-clear-text;
   text-transform: lowercase;
 }
@@ -234,7 +234,7 @@ $shopping-amount: 8.5rem;
   grid-column: 3;
   justify-self: end;
   font-family: $font-body;
-  font-size: 0.9rem;
+  font-size: $text-md;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   color: $color-clear-text;
@@ -245,7 +245,7 @@ $shopping-amount: 8.5rem;
   margin: $space-sm 0 0;
   padding-top: $space-xs;
   font-family: $font-body;
-  font-size: 0.95rem;
+  font-size: $text-md;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   color: $color-text;
@@ -260,7 +260,7 @@ $shopping-amount: 8.5rem;
 .shopping-list-untick {
   @include shopping-untick-held;
   font-family: $font-headings;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;

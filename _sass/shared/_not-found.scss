@@ -28,7 +28,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0.55em 1.2em;
-  font-size: 1.15rem;
+  font-size: $head-xxs;
 }
 
 // The band is centred by moving the artwork: every tape SVG sits 1.765% low in
@@ -81,7 +81,7 @@
   margin: 0 0 $space-xl;
   max-width: none;
   font-family: $font-body;
-  font-size: 1.4rem;
+  font-size: $head-xs;
   color: $color-text;
 }
 

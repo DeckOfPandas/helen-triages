@@ -45,10 +45,6 @@ module RelatedLists
     keys.split(";").sort { |a, b| a.to_s.casecmp(b.to_s) }
   end
 
-  def default_blank(value)
-    !value || (value.respond_to?(:empty?) && value.empty?) ? "" : value
-  end
-
   # One recipe's strings, as the layout captured them.
   def food_facts(drop)
     {
@@ -60,7 +56,7 @@ module RelatedLists
       tags: drop["tags"],
       my_ings: "|" + each(drop["main_ingredients"]).map { |i| "#{i.to_s.downcase}|" }.join,
       main_ingredients: each(drop["main_ingredients"]),
-      star: default_blank(drop["star_ingredient"]).to_s.downcase,
+      stars: each(drop["star_ingredients"]).map { |g| g.to_s.downcase },
     }
   end
 
@@ -95,10 +91,14 @@ module RelatedLists
         score += 1
         contains(pantry, key) ? larder += 1 : real += 1
       end
-      star = me[:star] != "" && other[:star] == me[:star] ? "0" : "1"
-      next unless score.positive? || moods.positive? || star == "0"
+      # The last star is the lead: shop order puts fish and meat after the veg.
+      star = if other[:stars].include?(me[:stars].last) then 2
+             elsif (me[:stars] & other[:stars]).any? then 1
+             else 0
+             end
+      next unless score.positive? || moods.positive? || star.positive?
 
-      keys << "#{star}~#{99 - moods}~#{999 - score}~#{99 - real}~#{99 - larder}~" \
+      keys << "#{2 - star}~#{99 - moods}~#{999 - score}~#{99 - real}~#{99 - larder}~" \
               "#{other[:title]}~#{other[:url]};"
     end
     sorted(keys)

@@ -12,7 +12,7 @@ serves: "2"
 prep_time: "20 mins"
 cook_time: "25 mins"
 main_ingredients: ["courgettes", "mozzarella", "peas", "pea shoots", "mint", "sherry vinegar"]
-star_ingredient:
+star_ingredients: ["greens", "summer veg"]
 tags: ["salad", "virtuous", "main", "herbivore-ish"]
 ingredient_groups:
   - items:

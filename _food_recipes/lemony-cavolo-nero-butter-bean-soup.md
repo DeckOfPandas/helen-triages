@@ -7,7 +7,7 @@ serves: "4"
 prep_time: "15 mins"
 cook_time: "20 mins"
 main_ingredients: ["cavolo nero", "butter beans", "carrots", "lemons", "onion", "tomato purée", "vegetable stock"]
-star_ingredient: "greens"
+star_ingredients: ["greens", "pulses"]
 tags: ["make-ahead", "one-handed food", "virtuous", "main", "herbivore-ish"]
 ingredient_groups:
   - items:

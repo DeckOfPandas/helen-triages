@@ -26,12 +26,15 @@
   var liveEl = root.querySelector('[data-shortlists-live]');
   var indexUrl = root.getAttribute('data-index-url') || '';
   var menuUrl = root.getAttribute('data-menu-url') || '';
+  var pageUrl = location.origin + location.pathname;
   var CUPBOARD = 'check the cupboard';
   var SEP = '<span class="page-print-sep" aria-hidden="true">·</span>';
   var ARROW = '<span aria-hidden="true">&nbsp;→</span>';
+  var shareIcon = root.querySelector('template[data-icon="share"]');
+  var SHARE = shareIcon ? shareIcon.innerHTML : '';
 
-  // What is being typed, asked or moved: this visit's, never stored.
-  var ui = { edit: '', confirm: false, move: null, problem: '', said: '' };
+  // What is being typed, asked, moved or sent: this visit's, never stored.
+  var ui = { edit: '', confirm: false, move: null, problem: '', said: '', share: null };
 
   function announce(text) {
     liveEl.textContent = '';
@@ -64,7 +67,8 @@
       recipes: fromLink.items.map(function (item) {
         // A number the link does not mark is from before a recipe's move.
         var n = item.portions && !item.made ? lists.inBatches(item.slug, item.portions) : item.portions;
-        var recipe = { slug: item.slug, title: site.title(item.slug), cook: true };
+        // A link that says nothing of ticks is one list that was all for cooking.
+        var recipe = { slug: item.slug, title: site.title(item.slug), cook: fromLink.ticks ? item.cooking : true };
         if (n > 0) recipe.portions = n;
         return recipe;
       })
@@ -92,6 +96,7 @@
     ui.confirm = false;
     ui.move = null;
     ui.problem = '';
+    ui.share = null;
     if (view() === 'shop') {
       history.pushState(null, '', location.pathname + location.search);
     }
@@ -159,10 +164,13 @@
   }
 
   // The page's one title, in the recipe page's lettering. While a name is
-  // being typed over it stays for a screen reader only.
-  function titleHtml(text, more, unseen) {
+  // being typed over it stays for a screen reader only. `rename` makes the
+  // name the button that starts the typing.
+  function titleHtml(text, more, unseen, rename) {
+    var name = '<span class="recipe-title-text" data-last-line-rule="skip" data-title>' + esc(text) + '</span>';
     return '<div class="recipe-title shortlists-title' + (unseen ? ' visually-hidden' : '') + '"><h1 class="recipe-main-title"' +
-      (more || '') + '><span class="recipe-title-text" data-last-line-rule="skip" data-title>' + esc(text) + '</span></h1></div>';
+      (more || '') + '>' + (rename ? '<button type="button" class="shortlists-title-name" data-act="rename" data-fk="rename" ' +
+        'title="rename">' + name + '</button>' : name) + '</h1></div>';
   }
 
   function fact(text) {
@@ -186,32 +194,56 @@
         (open && open.name === name ? ' aria-current="true"' : '') + '>' +
         '<span class="shortlists-list-name">' + esc(name) + '</span>' +
         '<span class="shortlists-list-meta shortlists-fact">' + esc(V.railText(list, site.known)) + '</span></button>' +
-        tickBox('menu', { 'data-chg': 'on-menu', 'data-list': name, 'data-fk': 'menu|' + name }, list.on_menu,
+        tickBox('', { 'data-chg': 'on-menu', 'data-list': name, 'data-fk': 'menu|' + name }, list.on_menu,
           'put ' + name + ' on the menu') + '</li>';
     }).join('');
-    return '<ol class="shortlists-lists" data-sort="lists">' + rows + '</ol>' + newListForm('rail');
+    // The two columns' headings, said by each row's own labels.
+    return (rows ? '<p class="shortlists-rail-head shortlists-label" aria-hidden="true"><span>list</span><span>menu</span></p>' : '') +
+      '<ol class="shortlists-lists" data-sort="lists">' + rows + '</ol>' + newListForm('rail');
   }
 
   // --- the open list, in the middle ------------------------------------------
 
+  // The list as one link, in a box to copy it from: ui.share.said is how the
+  // copying went.
+  function shareHtml(list) {
+    if (!ui.share) return '';
+    return '<div class="shortlists-share-panel"><input type="text" readonly class="shortlist-share-link" data-share-link ' +
+      'aria-label="' + esc('a link to ' + list.name) + '" value="' + esc(HTF.listsShare.listLink(pageUrl, list)) + '">' +
+      '<p class="shortlists-fact' + (ui.share.said === 'copied' ? ' is-copied' : '') + '" role="status">' +
+      esc(ui.share.said === 'copied' ? 'link copied' : ui.share.said === 'refused' ? 'Copying was refused here: select the link and copy it.'
+        : 'Select the link and copy it.') + '</p></div>';
+  }
+
   function headHtml(list) {
+    var sendable = V.kept(list).length > 0;
     var name = ui.edit === 'list'
       ? titleHtml(list.name, '', true) +
         '<form class="shortlists-new" data-form="rename"><label class="visually-hidden" for="shortlists-rename">list name</label>' +
         '<input type="text" id="shortlists-rename" class="shortlists-name-input" data-edit maxlength="' +
         lists.NAME_MAX + '" value="' + esc(list.name) + '" autocomplete="off"></form>'
-      : titleHtml(list.name);
+      : '<div class="shortlists-title-row">' + titleHtml(list.name, '', false, true) +
+        (sendable ? '<button type="button" class="shortlists-share" data-act="share" data-fk="share-list" aria-expanded="' + !!ui.share +
+          '" aria-label="' + esc('copy a link to ' + list.name) + '">' + SHARE + '</button>' : '') + '</div>' +
+        (sendable ? shareHtml(list) : '');
     var problem = ui.problem ? '<p class="shortlists-name-problem" role="status">' + esc(ui.problem) + '</p>' : '';
-    var confirm = ui.confirm
+    var moving = !!ui.move;
+    var costs = costsButton();
+    return '<div class="shortlists-head">' + name + problem +
+      '<div class="shortlists-count-row"><p class="shortlists-count shortlists-fact">' + esc(V.countText(list, site.known)) + '</p>' +
+      '<p class="shortlists-acts">' + act('move', {}, moving ? 'done moving' : 'move recipes', ' aria-pressed="' + moving + '"') +
+      (costs ? SEP + costs : '') + '</p></div>' + (moving ? moveBarHtml(list) : '') + '</div>';
+  }
+
+  // Under the list: clearing what is crossed out, and deleting the list,
+  // which asks first.
+  function footHtml(list) {
+    var outs = V.crossed(list).length;
+    return (ui.confirm
       ? '<div class="shortlists-confirm" role="alertdialog" aria-label="delete list"><span>' + esc(V.deleteQuestion(list)) +
         '</span><span class="shortlists-acts">' + act('delete-yes', {}, 'delete') + SEP + act('delete-no', {}, 'keep') + '</span></div>'
-      : '';
-    var moving = !!ui.move;
-    return '<div class="shortlists-head">' + name + problem +
-      '<p class="shortlists-acts shortlists-acts--spread">' + act('rename', {}, 'rename') + act('delete', {}, 'delete') +
-      act('move', {}, moving ? 'done moving' : 'move recipes', ' aria-pressed="' + moving + '"') + costsButton() + '</p>' +
-      confirm + '<p class="shortlists-count shortlists-fact">' + esc(V.countText(list, site.known)) + '</p>' +
-      (moving ? moveBarHtml(list) : '') + '</div>';
+      : '') + '<p class="shortlists-acts shortlists-foot">' + (outs ? act('clear-out', {}, esc(V.crossedText(outs))) : '') +
+      act('delete', {}, 'delete this list') + '</p>';
   }
 
   function moveBarHtml(list) {
@@ -257,10 +289,9 @@
     var off = out || !here;
     var data = { list: list.name, slug: r.slug };
     var n = here ? site.count(r.slug, r.portions) : 0;
-    var remove = act('remove', data, 'remove');
     var sub;
-    if (!here) sub = fact('not on this site') + remove;
-    else if (out) sub = fact('crossed out') + act('put-back', data, 'put back') + SEP + remove;
+    if (out) sub = fact(V.offText(r, here)) + act('put-back', data, 'put back') + SEP + act('remove', data, 'remove');
+    else if (!here) sub = fact(V.offText(r, here));
     else if (r.cook === true) sub = (site.scalable(r.slug) ? stepperHtml(list.name, r, n) : '') + priceHtml(r.slug);
     else sub = fact(V.addsText(V.newThings(site.lineKeys(r.slug), have))) + priceHtml(r.slug);
 
@@ -273,25 +304,22 @@
       ? '<a class="shortlists-row-title" href="' + esc(site.href(r.slug)) + '"><span>' + esc(title) + '</span></a>'
       : '<span class="shortlists-row-title"><span>' + esc(title) + '</span></span>';
     return '<li' + (plain ? '' : ' data-reorder-item') + ' data-slug="' + esc(r.slug) + '" class="shortlists-row' +
-      (r.cook === true && !off ? ' is-cook' : '') + (out && here ? ' is-out' : '') + (here ? '' : ' is-missing') + '">' +
+      (r.cook === true && !off ? ' is-cook' : '') + (out ? ' is-out' : '') + (here ? '' : ' is-missing') + '">' +
       (plain ? '' : '<button type="button" class="reorder-grip" data-fk="grip|' + esc(list.name + '|' + r.slug) +
         '" aria-describedby="shortlists-move-help" aria-label="' +
         esc('move ' + title + ': drag to reorder, or onto another list; arrow keys reorder') + '"></button>') +
       box + '<div class="shortlists-row-main">' + name + (plain ? '' : mainsHtml(r.slug)) + '<div class="shortlists-row-sub">' + sub + '</div></div>' +
-      (plain || off ? '' : '<button type="button" class="shortlists-cross" data-act="cross-out" data-list="' + esc(list.name) +
+      (plain || out ? '' : '<button type="button" class="shortlists-cross" data-act="cross-out" data-list="' + esc(list.name) +
         '" data-slug="' + esc(r.slug) + '" data-fk="cross|' + esc(list.name + '|' + r.slug) +
         '" aria-label="' + esc('cross out ' + title) + '"></button>') + '</li>';
   }
 
   function rowsHtml(list, have) {
     if (!list.recipes.length) {
-      return '<p class="shortlists-empty">Nothing on ' + esc(list.name) + ' yet. Every + SHORTLIST button offers it. ' +
-        browseLink() + '</p>';
+      return '<p class="shortlists-empty">' + esc(V.emptyText(list)) + ' ' + browseLink() + '</p>';
     }
-    var outs = V.crossed(list).length;
     return '<ol class="shortlists-rows" data-sort="recipes">' +
-      list.recipes.map(function (r) { return rowHtml(list, r, have); }).join('') + '</ol>' +
-      (outs ? '<p class="shortlists-acts">' + act('clear-out', {}, esc(V.crossedText(outs))) + '</p>' : '');
+      list.recipes.map(function (r) { return rowHtml(list, r, have); }).join('') + '</ol>';
   }
 
   function listHtml(all) {
@@ -301,7 +329,7 @@
         '<p class="shortlists-empty">No shortlists yet. + SHORTLIST on any recipe starts one. ' + browseLink() + '</p>';
     }
     var have = site.flat(shop.build(site.entries(menuItems(all)))).map(function (row) { return row.key; });
-    return headHtml(list) + rowsHtml(list, have);
+    return headHtml(list) + rowsHtml(list, have) + footHtml(list);
   }
 
   // --- the menu card, on the right -------------------------------------------
@@ -428,23 +456,24 @@
   // --- a link from before this page, shown and not kept -----------------------
 
   function sharedHtml() {
-    var here = V.live(shared, site.known);
+    var staged = V.cooked(shared, site.known);
     var lacking = V.missing(shared, site.known).length;
-    return '<div class="shortlists-head">' + titleHtml('a shared shortlist (' + shared.recipes.length + ')') +
-      '<p class="shortlists-count shortlists-fact">Sent as a link. Nothing is saved until “keep these”.' +
+    return '<div class="shortlists-head">' + titleHtml(fromLink.name || 'a shared shortlist (' + shared.recipes.length + ')') +
+      '<p class="shortlists-count shortlists-fact">' + (fromLink.name ? esc(V.plural(shared.recipes.length, 'recipe')) + '. ' : '') +
+      'Sent as a link. Nothing is saved until “keep these”.' +
       (lacking ? ' ' + esc(V.plural(lacking, 'recipe')) + ' not on this site.' : '') + '</p>' +
       '<p class="shortlists-acts">' + act('keep-shared', {}, 'keep these') + SEP + act('drop-shared', {}, 'not now') + '</p></div>' +
       '<ol class="shortlists-rows">' + shared.recipes.map(function (r) {
         var known = site.known(r.slug);
         var n = known ? site.count(r.slug, r.portions) : 0;
-        return '<li data-slug="' + esc(r.slug) + '" class="shortlists-row' + (known ? ' is-cook' : ' is-missing') +
+        var sub = !known ? 'not on this site' : r.cook === true ? (n === 0.5 ? '½' : n) + ' ' + site.unitWord(r.slug, n) : '';
+        return '<li data-slug="' + esc(r.slug) + '" class="shortlists-row' + (!known ? ' is-missing' : r.cook === true ? ' is-cook' : '') +
           '"><div class="shortlists-row-main">' +
           (known ? '<a class="shortlists-row-title" href="' + esc(site.href(r.slug)) + '"><span>' + esc(site.title(r.slug)) + '</span></a>'
             : '<span class="shortlists-row-title"><span>' + esc(V.nameOf(r)) + '</span></span>') +
-          '<div class="shortlists-row-sub">' + fact(known ? (n === 0.5 ? '½' : n) + ' ' + site.unitWord(r.slug, n) : 'not on this site') +
-          '</div></div></li>';
+          (sub ? '<div class="shortlists-row-sub">' + fact(sub) + '</div>' : '') + '</div></li>';
       }).join('') + '</ol>' +
-      '<div class="shortlists-shopping">' + shoppingHtml(here, null) + '</div>';
+      (staged.length ? '<div class="shortlists-shopping">' + shoppingHtml(staged, null) + '</div>' : '');
   }
 
   // --- drawing ---------------------------------------------------------------
@@ -471,6 +500,7 @@
     markTitle();
     markCooked();
     if (HTF.tagShapes) HTF.tagShapes();
+    showData();
   }
 
   // The title's rule goes under its last line once last-line-rule.js, which
@@ -527,7 +557,16 @@
       if (shared) return;
       setOpen(d.list);
     },
-    rename: function () { ui.edit = 'list'; ui.confirm = false; ui.problem = ''; },
+    rename: function () { ui.edit = 'list'; ui.confirm = false; ui.problem = ''; ui.share = null; },
+    share: function () {
+      var list = openList();
+      if (ui.share || !list) { ui.share = null; return; }
+      var sent = ui.share = { said: '' };
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(HTF.listsShare.listLink(pageUrl, list)).then(
+        function () { sent.said = 'copied'; if (ui.share === sent) render(); },
+        function () { sent.said = 'refused'; if (ui.share === sent) render(); });
+    },
     'delete': function () { ui.confirm = true; ui.edit = ''; },
     'delete-no': function () { ui.confirm = false; },
     'delete-yes': function () {
@@ -593,6 +632,11 @@
     if (!actions[name]) return;
     actions[name](button.dataset);
     render();
+  });
+
+  // The link is copied by selecting it where the clipboard is refused.
+  root.addEventListener('focusin', function (ev) {
+    if (ev.target.hasAttribute && ev.target.hasAttribute('data-share-link')) ev.target.select();
   });
 
   root.addEventListener('change', function (ev) {
@@ -723,12 +767,23 @@
     msg.textContent = text;
   }
 
+  // While the section is open the box holds the lists as they are, until
+  // something else is pasted over it: `shown` is what the page last put there.
+  var shown = '';
+  function showData() {
+    if (!backup.open || (box.value.trim() !== '' && box.value !== shown)) return;
+    shown = lists.text();
+    box.value = shown;
+  }
+
+  backup.addEventListener('toggle', showData);
+
   function bring(replace) {
     confirmEl.hidden = true;
     var read = lists.read(box.value);
     if (read.error) { say(read.error); return; }
     if (!replace && box.value.trim() === lists.text()) {
-      say('The box holds the backup of what is here already. Paste a different backup to add it.');
+      say('The box holds the data for the lists here already. Paste other data over it to import.');
       return;
     }
     var lacking = 0;
@@ -739,17 +794,19 @@
     ui.confirm = false;
     ui.move = null;
     say(V.broughtText(read.state.lists.length, replace, lacking));
+    box.value = '';
     render();
   }
 
   backup.querySelector('[data-backup-copy]').addEventListener('click', function () {
-    box.value = lists.text();
+    box.value = '';
+    showData();
     confirmEl.hidden = true;
-    say('The backup is in the box.');
+    say('The data is in the box: select it and copy.');
     if (!navigator.clipboard || !navigator.clipboard.writeText) return;
     navigator.clipboard.writeText(box.value).then(
-      function () { say('Copied. The backup is in the box too.'); },
-      function () { say('Copying was refused here. The backup is in the box: select it and copy.'); });
+      function () { say('Copied.'); },
+      function () { say('Copying was refused here. The data is in the box: select it and copy.'); });
   });
 
   backup.querySelector('[data-backup-add]').addEventListener('click', function () { bring(false); });

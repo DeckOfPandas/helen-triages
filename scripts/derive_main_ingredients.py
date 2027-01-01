@@ -11,7 +11,7 @@
 
 It reads every draft under `_food_drafts/` (a README.md aside) and, from
 `_data/food/`, `ingredient_words.yml`, `aisles.yml`, `pantry.yml` and
-`taxonomy.yml`. With `--write` it replaces the `main_ingredients:` line of
+`stars.yml`. With `--write` it replaces the `main_ingredients:` line of
 each draft that changes, as text. It never writes to `_food_recipes/`: the
 published lists are the ones Helen has read, and `--score` reads them as the
 yardstick. DECISIONS §6.
@@ -20,7 +20,7 @@ The rules:
 
   - A draft that has a list is REORDERED and its members are left alone; a
     draft with none gets a derived list. `--derive` replaces every list.
-  - The order is Helen's four signals: the star ingredient first, then how
+  - The order is Helen's four signals: what the dish is about first, then how
     much of a game over it would be not to have it (a pantry staple ranks
     lower and is never excluded), then proportion, then the aisle order as a
     tie-break.
@@ -47,6 +47,8 @@ import statistics
 import unicodedata
 
 import yaml
+
+import derive_stars
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "_data" / "food"
@@ -116,23 +118,6 @@ class Tables:
             for k, aisle in pairs]
         self.never_aisle = {fold(n) for n in (aisles.get("never") or [])}
 
-        # A category star (`poultry`) names no item, so it also matches the
-        # title words taxonomy.yml's tag_hints give it (`chicken`, `turkey`).
-        tax = _yaml(DATA / "taxonomy.yml")
-        hints = (tax.get("tag_hints") or {}).get("star_ingredient") or {}
-        self.star_words = {fold(s): {fold(s)} | {fold(w) for w in (h or {}).get("title") or []}
-                           for s, h in hints.items()}
-
-    def is_star(self, key: str, stars) -> bool:
-        """`key` contains, or is contained in, a star or one of its words. A
-        stock is never the star: `beef stock` is not the beef."""
-        if re.search(r"\bstock\b", key):
-            return False
-        words = set()
-        for s in stars:
-            words |= self.star_words.get(fold(s), {fold(s)})
-        return any(w in key or key in w for w in words)
-
     def aisle(self, name: str) -> int:
         """The aisle's rank in Helen's walk round the shop; last if unmatched."""
         key = fold(name)
@@ -142,6 +127,24 @@ class Tables:
             if pattern.search(key):
                 return self.aisle_order.index(aisle)
         return len(self.aisle_order)
+
+
+def lead_groups(fm: dict) -> list[str]:
+    """The recipe's star ingredients, in shop order, or those its title names
+    before it has any: they are derived from the order this script sets."""
+    stars = derive_stars.load()
+    named = {h.group for h in stars.title_groups(fm)}
+    return list(fm.get("star_ingredients") or [g for g in stars.order if g in named])
+
+
+def lead_rank(key: str, groups: list[str], title: str) -> int:
+    """0 in the lead group, the last, since shop order puts fish and meat after
+    the veg; 1 in another of its groups, or named by the title; 2 otherwise."""
+    mine = {h.group for h in derive_stars.load().hits(key)}
+    if groups and groups[-1] in mine:
+        return 0
+    named = re.search(rf"\b{re.escape(key.split()[-1])}\b", fold(title)) if key else None
+    return 1 if named or mine & set(groups) else 2
 
 
 def bare(text: str, t: Tables) -> str:
@@ -191,16 +194,14 @@ def derive(fm: dict, t: Tables) -> list[str]:
 
     The sort is Helen's four signals in her own order:
 
-      1. the star first: an item whose name contains a `star_ingredient`
-         value or one of its title words in taxonomy.yml, or is contained in
-         one;
+      1. what the dish is about first: its lead star, then its others and
+         whatever the title names;
       2. how much of a game over it would be: a pantry staple ranks lower,
          because you already have it. It never excludes;
       3. proportion, biggest first;
       4. the aisle order, as a tie-break, so a tie reads like a shopping list.
     """
-    stars = fm.get("star_ingredient")
-    stars = {stars} if isinstance(stars, str) else set(stars or [])
+    leads = lead_groups(fm)
 
     rows, seen = [], set()
     for group in (fm.get("ingredient_groups") or []):
@@ -212,9 +213,9 @@ def derive(fm: dict, t: Tables) -> list[str]:
             if not name or not key or key in seen or NEVER.match(key):
                 continue
             seen.add(key)
-            is_star = t.is_star(key, stars)
+            lead = lead_rank(key, leads, fm.get("title") or "")
             rows.append((
-                0 if is_star else 1,
+                lead,
                 1 if key in t.pantry else 0,
                 -millilitres_ish(item.get("amount") or ""),
                 t.aisle(name),
@@ -242,8 +243,7 @@ def reorder(fm: dict, t: Tables) -> list[str]:
             if isinstance(item, dict) and item.get("item"):
                 ranked[fold(item["item"])] = item
 
-    stars = fm.get("star_ingredient")
-    stars = {stars} if isinstance(stars, str) else set(stars or [])
+    leads = lead_groups(fm)
 
     rows = []
     for i, name in enumerate(fm.get("main_ingredients") or []):
@@ -251,9 +251,9 @@ def reorder(fm: dict, t: Tables) -> list[str]:
         item = ranked.get(key) or next(
             (v for k, v in ranked.items() if key and key in k), None)
         amount = (item or {}).get("amount") or ""
-        is_star = t.is_star(key, stars)
+        lead = lead_rank(key, leads, fm.get("title") or "")
         rows.append((
-            0 if is_star else 1,
+            lead,
             1 if key in t.pantry else 0,
             -millilitres_ish(amount),
             t.aisle(name),

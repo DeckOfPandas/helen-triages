@@ -131,9 +131,9 @@ Files, not lines: grep the selector.
 | `.site-logo-top` (HELEN TRIAGES) | `_sass/shared/_layout.scss` | 2rem; two thirds of that below 600px † | display |
 | `h1, h2, h3` (unstyled fallback) | `_sass/shared/_base.scss` | browser default (1rem or more) | heading |
 | `.recipe-title-text` | `_sass/food/_recipe-header.scss` | 2.2rem; 1.9rem at 400px and under | display (offset-lg) |
-| `.recipe-section-heading` | `_sass/food/_recipe-header.scss` | 1.8rem | heading (offset-lg) |
+| `.recipe-section-heading` | `_sass/food/_recipe-header.scss` | 1.9rem | heading (offset-lg) |
 | `.recipe-meta li strong` (SERVES/PREP/COOK) | `_sass/food/_recipe-header.scss` | 0.85rem | label |
-| `.category-label` (index filter heading) | `_sass/food/_category-labels.scss` | 1.4rem | heading |
+| `.category-label` (index filter heading) | `_sass/food/_category-labels.scss` | 1.3rem | heading |
 | `.ct-field > span` (timings field label) | `_sass/food/_timings.scss` | 0.7rem | label |
 | `h3.ct-group-name` (timings group name) | `_sass/food/_timings.scss` | 1.15rem | heading |
 | `.ct-group-cuts` (the cuts line inside it) | `_sass/food/_timings.scss` | 0.85rem | plain |
@@ -142,7 +142,7 @@ Files, not lines: grep the selector.
 | `.recipe-body-content h2:not(.recipe-section-heading)` | `_sass/food/_recipe-notes-body.scss` | 1rem | heading — boundary case |
 | `.recipe-body-content h3` (bare reference-page h3) | `_sass/food/_recipe-notes-body.scss` | 0.78rem | label |
 | Tips label (`li > strong:first-child`) | `_sass/food/_recipe-notes-body.scss` | `$font-size-body-sm` (0.92rem) | label |
-| Failure/diagnostic name (`ol > li > strong:first-child`) | `_sass/food/_recipe-notes-body.scss` | 1.06rem | heading — boundary case |
+| Failure/diagnostic name (`ol > li > strong:first-child`) | `_sass/food/_recipe-notes-body.scss` | 1rem | heading — boundary case |
 | `.recipe-group-heading` | `_sass/food/_recipe-notes-body.scss` | 1rem | heading — boundary case |
 | `.about-faq-item h3` (FAQ question) | `_sass/food/_about.scss` | 0.85rem | label, matching SERVES/PREP/COOK |
 | `.cocktail-section-heading` (INGREDIENTS/METHOD/NOTES on a drink page) | `_sass/cocktails/_cocktail.scss` | 1.5rem | heading, inherited from the `h1, h2, h3` rule |
@@ -156,14 +156,14 @@ natural widths (MANUAL §13.8), and a transform reports the unscaled box.
 
 ### 5.1 The three boundary cases
 
-Three elements sit at or barely past exactly 1rem, where the threshold falls.
+Three elements sit at exactly 1rem, where the threshold falls.
 Each is judged by role as well as measured:
 
 - **`.recipe-body-content h2:not(.recipe-section-heading)` (1rem)** and
   **`.recipe-group-heading` (1rem).** Both are unambiguous headings (a
   fallback for a section heading that has not opted in; "For the dressing:"
   and similar group headings) that sit exactly on the line. Heading.
-- **Failure/diagnostic name (1.06rem).** The one size in that file's longform
+- **Failure/diagnostic name (1rem).** The one size in that file's longform
   prose that is not `$font-size-body-sm`: uppercase Courier wearing a violet
   rule, one tier below a section heading. Heading.
 

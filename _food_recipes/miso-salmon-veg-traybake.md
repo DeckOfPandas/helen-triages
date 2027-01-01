@@ -7,7 +7,7 @@ serves: "2"
 prep_time: "10 mins"
 cook_time: "35 mins"
 main_ingredients: ["salmon or trout", "sweet potatoes", "broccoli", "pak choi", "white miso", "mirin", "dark brown soft sugar", "fresh ginger"]
-star_ingredient: "oily fish"
+star_ingredients: ["oily fish"]
 internal_temp_ref: fish.salmon
 doneness: medium
 tags: ["virtuous", "main", "one-handed food"]

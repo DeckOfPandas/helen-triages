@@ -7,8 +7,8 @@ serves: "4"
 prep_time: "20 mins"
 cook_time: "None"
 main_ingredients: ["dark chocolate", "eggs", "cream", "golden caster sugar", "unsalted butter"]
-star_ingredient: "chocolate"
-tags: ["dessert", "make-ahead", "no-cook"]
+star_ingredients: []
+tags: ["dessert", "make-ahead", "no-cook", "chocolatissimo"]
 ingredient_groups:
   - name: "mousse"
     items:

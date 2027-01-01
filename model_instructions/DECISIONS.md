@@ -1275,32 +1275,49 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   structure, not a craving; `freezable` is the one genuinely unguessable tag.
   `virtuous` was added, narrow. Co-tags: `ice cream → dessert, make-ahead`
   (and, from 2026-10-21, `herbivore-ish → main`).
-- **2026-08-09 — `something unusual` is retired.** Culturally relative, not a
-  real craving, and barely used. `retired_star_ingredients` makes a retired
-  value fail with its reason.
-- **2026-10-30 — cocoa powder alone earns `chocolate` where the dish tastes of
-  chocolate.** Helen chose *"Yes, if it tastes of chocolate"*; cocoa as a
-  colour or a background note does not.
-- **2026-10-21 — `legumes` and `mushrooms` are star ingredients, and `greens`
-  means leaves and brassicas.** From a tag audit once the veg-forward books
-  arrived: `legumes` had been declined in August with two candidates, and now
-  had about ten drafts where the pulse is the point and the star was blank;
-  three mushroom dishes and the leek dishes had nowhere to go; `greens` held
-  tomatoes, peppers, courgettes and beans. Helen: *"Yes"* to each. Tomatoes,
-  courgettes, peppers and alliums stay blank: scattered, and rarely the point.
-- **2027-01-01 — the star list stays short: no new star for the vegetables
-  that have none.** Offered one star for asparagus, courgettes, leeks and the
-  like, Helen: *"No, leave this with me, I want to be conservative with stars
-  and would actually prefer to reduce the number not add to it. Otherwise the
-  filter becomes pointless next to the searches."* Do not propose another;
-  cutting the list is hers to start.
-- **2026-10-29 — beans eaten whole in the pod are `greens`, and the `legumes`
-  filter finds them too; potatoes are `root veg`.** Helen: *"beans are
-  legumes, right, but while I know that I might still expect them to appear
-  under greens"*, then *"Can we show pod beans eaten whole under both greens
-  and legumes categories"*, choosing an automatic word list and the one
-  `greens` badge. `star_also` in `_data/food/taxonomy.yml` holds the list;
-  shelled beans stay `legumes`. And: *"Potatoes are root veg."*
+- **2027-01-01 — chocolate is a mood, not a star ingredient.** Helen: it *"should
+  be a mood, and should go beyond 'contains chocolate'"*. White chocolate
+  alone does not count. `chocolatissimo` is judged at ingest, recipe by recipe:
+  titles settle it on the live recipes and mislead on the drafts, where a chip
+  cookie says chocolate and a Sacher-torte does not.
+- **2027-01-01 — ingredients are sorted once, and a recipe has every star it
+  belongs to.** Helen fills a farm shop basket and wants everything she could
+  cook from it, so a dish with two leads answers both buttons. They stay
+  called star ingredients, everywhere: *"I want to keep "STAR INGREDIENT"."*
+  The stars are `greens`, `summer veg`,
+  `roots and squash`, `pulses`, `mushrooms`, `fruit`, `shellfish`, `white
+  fish`, `oily fish`, `game`, `beef`, `lamb`, `pork`, `poultry`, `duck` and
+  `eggs`, and the buttons run in that shop order.
+- **2027-01-01 — the star list stays short, and a session never proposes
+  another.** Helen: *"I want to be conservative with stars and would actually
+  prefer to reduce the number not add to it. Otherwise the filter becomes
+  pointless next to the searches."* Cutting the list is hers to start.
+- **2027-01-01 — a recipe's groups are written into its file at ingest and held
+  by a test, never worked out at site build.** Helen: *"For other rules like
+  ingredients in order of mention, we tidy at ingest then enforce using
+  tests."*
+- **2027-01-01 — `greens` is whatever wilts within days**, asparagus, leeks,
+  fennel, peas, and beans eaten green or in the pod included. Helen: *"I would
+  click greens with asparagus in mind, and leeks, fennel, more."* A pod bean
+  is not also a pulse.
+- **2027-01-01 — `summer veg` is sorted and has no button and no badge.**
+  Helen: *"I think I'd rather fix that kind of category using my seasonality
+  integration when I've built it -- and I don't want to accidentally promote
+  tomato recipes in January simply because there's a button for it."*
+- **2027-01-01 — fruit, and bacon and its kin, count only when no other group
+  with a button leads.** Helen: *"brussel sprouts with pancetta is greens not
+  pork"*. `summer veg` does not push them out.
+- **2027-01-01 — anchovies are `oily fish`.** Helen: *"More will come, this is
+  a pet category for us"*.
+- **2027-01-01 — `duck` keeps its own group.** Helen: *"Missing it out feels
+  weird if we're listing the other big UK names, so if it's the only one we'd
+  miss then let's keep it."*
+- **2027-01-01 — salsify, radishes and mooli are `roots and squash`; peppers,
+  aubergine, celery, avocado and globe artichokes are in no group.** Helen's
+  list, and final: peppers and aubergine stay out of `summer veg` too. They
+  are `no_group` in `_data/food/stars.yml`, so the unclaimed report does not
+  raise them again.
+- **2027-01-01 — a stock is in no group**, whatever bones it is made from.
 - **2026-11-19 — goose is `poultry`.** Helen: *"Goose is poultry, I was wrong
   earlier. Please fix here and everywhere."* (Replaces the same day's
   "goose is game".)
@@ -1319,7 +1336,7 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   `freezable`, `pancetta-white-bean-stew` is not: case by case, never added to
   match the other two. The lemony cavolo nero soup is not tagged `soup` (its
   own tagline calls it a stew). The goats-cheese squash griddle cakes are
-  `root veg`: squash counts.
+  `roots and squash`.
 - **2026-12-30 — `freezable` is taken from Good Food without asking.** Helen:
   *"please always take from Good Food going forward."* The page says it with a
   snowflake or in words. Any other source is still a question for her.
@@ -1327,18 +1344,16 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   Helen: *"Freezable is just for entire or almost entire foods that
   freeze...I think!"* So a snowflake printed "confit chicken only" or "sponge
   only" does not set the tag.
-- **2026-08-12, #187 — `eggs` is a star ingredient only where the dish is
-  about the egg.** Helen's explicit call, reinstating the value three days
-  after it was retired. Kept for the ajitsuke tamago, green baked eggs, pink
-  eggs and the frittata; blank where egg is technique or structure: crème
-  brûlée, a soufflé (whites are leavening), fritters (binder), the udon.
+- **2026-08-12, #187 — a dish is `eggs` only where it is about the egg**, which
+  is where its title says so: ajitsuke tamago, baked eggs, a frittata. Egg as
+  technique or structure is not: crème brûlée, a custard, a soufflé, a
+  fritter's binder.
 - **2026-10-08 — food gets no tag deriver; it gets a report.** Helen asked for
   the cocktail-mood measurement to be run on food (*"Let's do this now
   please."*). What the data can see is what the title already says (`salad`,
   `bakes`, a few stars); most tags scored at or below chance. So
   `scripts/check_food_tags.py` reads `tag_hints` and lists recipes whose tag
-  or star disagrees with the title, or whose star disagrees with the main
-  ingredients (Helen, 2027-01-01: *"Yes please"*); it writes nothing, fails nothing and is not in
+  disagrees with the title; it writes nothing, fails nothing and is not in
   `verify.py`. Helen: *"Great idea, yes, please build the checker first."*
 - **2026-10-10 — food tags are proposed by a session reading the draft
   against each tag's written meaning, for Helen's yes or no.** She had skipped
@@ -1395,12 +1410,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   discuss this, there are lots of these"*, then yes to splitting it out.
   `side` is a dish served beside a main; `extras` keeps what is not a dish at
   all: sauces, stocks, pickles, doughs, spice mixes.
-- **2026-10-21 — a dish with two leads has no star.** Helen, on a chicken and
-  prawn pad thai: *"recipes with multiple leads have no star"*. Kale with
-  chana loses `greens` on the same ground (*"legumes vs greens"*).
-- **2026-10-21 — `fruit` is a cake's star only where the fruit is the
-  point.** Helen chose it over "never for a cake" and "any fruit cake". The
-  old-fashioned cherry cake keeps it; a lemon drizzle does not take it.
+- **2026-10-21 — a cake is `fruit` only where the fruit is the point.** Helen
+  chose it over "never for a cake" and "any fruit cake". The old-fashioned
+  cherry cake is; a lemon drizzle is not, and nor is a sticky toffee pudding
+  for its dates (2027-01-01).
 - **2026-10-11 — no soup is `one-handed food`.** Helen: *"soup is never called
   one-handed food"*. Thick spoonable soups carried it until then.
 - **2026-10-11 — melting chocolate is prep, so a fridge cake is `no-cook`.**
@@ -2063,6 +2076,33 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   the storage. "back up or bring in" is one text box: adding puts the
   incoming lists at the end, replacing asks first with the count it removes,
   and text that is not a backup changes nothing.
+- **2026-12-31, #1675 — open, the backup box holds the data for the lists,
+  and its three buttons are sentences, one to a line.** Helen: *"Box shows
+  data for these lists when you open the section."* The buttons, in her
+  words: *"Copy the data for these lists"* with a copy icon, *"Import this
+  data to these lists without deleting anything"* and *"Replace these lists
+  with this data"*. What each does is unchanged.
+- **2026-12-31, #1674 — a share mark, three joined dots, sits to the right
+  of the open list's name.** Helen: *"add a standard share icon to the right
+  of the shortlist name ... Can we provide a single URL?"* A session's
+  answer: it copies one link that carries the list's name, recipes, ticks
+  and counts, read by the reader the older links already had, and kept only
+  on "keep these". The dots are her pick over a box with a rising arrow.
+- **2026-12-31, #1673 — the open list's name is pressed to rename it,
+  "delete this list" sits under its rows, and the rail has LIST and MENU
+  headings over rows parted by space.** Helen, choosing from three
+  candidates of each: *"My picks: C, B but with "LIST" to title the list
+  column to the left of MENU above the checkbox column, then B."* Of what
+  was there: the line of four links wanted *"something different"*, and the
+  list of lists *"feels cramped or fussy"*. "move recipes" and "show costs"
+  sit at the right of the count line; the word "menu" is no longer under
+  every box.
+- **2026-12-31, #1673 — the line under the open list reads "8 recipes, 1
+  staged for cooking (8 not on this site)", and an empty list says "Nothing
+  on [list name] yet. browse recipes ->".** Both strings are Helen's. A
+  session's reading: a recipe counts unless it is crossed out, and "staged
+  for cooking" replaces "ticked to cook" in the menu's and the shopping
+  view's lines too.
 - **2026-12-25, #1603 — a typed list name already in use is refused; a list
   that arrives in a batch takes "(2)".** Helen's reply to the checkpoint, as
   a design session relayed it: one principle for a new list and a rename.
@@ -5546,12 +5586,11 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 - **2026-09-06 — the food index has no META FILTERS block.** Helen: *"I don't
   want this block on the index page any more. It was useful when I was still
   ingesting recipes I know, but it's not now I've done most of that."*
-- **2026-11-03, #1462 D1 — a declared STAR INGREDIENT no published recipe
+- **2026-11-03, #1462 D1 — a declared star ingredient no published recipe
   answers is not offered on the index.** Asked whether to keep the empty
-  button as a promise or hide it, Helen: *"Hide until used."* The star stays
-  declared in `taxonomy.yml` (§7); the chip comes back when a recipe
-  publishes, through `star_ingredient` or a `star_also` rule. Cocktails
-  already skipped an empty mood.
+  button as a promise or hide it, Helen: *"Hide until used."* The group
+  stays declared in `stars.yml` (§7) and the chip comes back when a recipe
+  publishes. Cocktails already skipped an empty mood.
 - **2026-11-03, #1462 E5 — an index page's `<title>` is the site's name
   alone.** Asked about "Home | Helen Triages Food", Helen: *"Great, not
   'home'"*. Neither index sets `title:`, so the layout's fallback names it.
@@ -5604,12 +5643,13 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   its 0.75rem and its faux-bold: *"I think it's right that the colour stays
   muted, but yes, please take off the capitalisation on hit."* The title-search
   hit still goes to capitals; that was her own ask.
-- **2026-10-11, #1219 — food's index section headings are 1.4rem, cocktails'
-  size.** Helen: *"Please increase the size of food's headings to match
+- **2026-10-11, #1219 — food's index section headings are cocktails' size,
+  `$head-xs`.** Helen: *"Please increase the size of food's headings to match
   cocktails' as well, because they're a bit lost amongst the newly chunky
   chips."* Size only: cocktails' weight 400 and 0.14em tracking are #680's
   corrections for light type on a dark ground. Replaces the 1.05rem of the
-  2026-09-02 fold tightening.
+  2026-09-02 fold tightening. Ruled at 1.4rem; 1.3rem on both sites since the
+  type scale (§13.10).
 - **2026-10-11, #1219 — cocktails' HAS TO HAVE and LEAVE OUT pools take ALL
   their styling from food's, from the same code.** Helen, correcting a literal
   first build: *"I would like the cocktail has to have and leave out search
@@ -5748,9 +5788,10 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
 
 **§13.6 The recipe list.**
 
-- **2026-09-04 — a food row's title is 1.2rem / 700 (`$recipe-title-size`).**
-  The design audit's critical #2: "the list reads as metadata with a name
-  attached". A punched version was tried and read as "fuzzy".
+- **2026-09-04 — a food row's title is `$head-xxs` / 700
+  (`$recipe-title-size`).** The design audit's critical #2: "the list reads as
+  metadata with a name attached". A punched version was tried and read as
+  "fuzzy". Ruled at 1.2rem; 1.15rem since the type scale (§13.10).
 - **Undated — a row reads title, ingredient line, then pills, in that
   order.** The ingredient line outranks the pills because, in Helen's words,
   scanning it *"makes the decision about opening the page or not"*. It carries
@@ -5920,10 +5961,16 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   size, Helen: *"I think fitting headings too is best for overall tidiness.
   Things will only continue to sprawl from here."* The steps themselves she
   left to the session (*"Do what you think is best"*): they are the sizes
-  already most used, so folding the 38 sizes in moves the fewest. A size
-  ruled before this date gives way to its nearest step when its page type is
-  folded in, one page type at a time, each with her looking. Of the drink
-  page, the first: *"honestly identical to my limited human eye!"*
+  already most used, so folding the 38 sizes in moves the fewest. Of the
+  drink page, the first folded in: *"honestly identical to my limited human
+  eye!"* The other page types followed in one pass, on her word not to wait
+  for her between them. A size ruled before this date gave way to its nearest
+  step, and its entry now names the step. Not steps, on purpose: the
+  wordmark, the back arrow's 3rem (#411), the 404's numeral and the letter in
+  the (i) ring. Food's section heading was 1.8rem, and its nearest step
+  is the narrow-phone title's; given that and 1.5rem, the drink page's
+  heading size, Helen: *"1.9rem for food headings"*. It is `$head-md`, level
+  with the recipe title at 400px and under.
 - **2026-08-26, #373 — three self-hosted faces: Selawik, Courier Prime, IBM
   Plex Mono.** With no `@font-face` every reader saw a different typeface.
   Rejected: Open Sans (*"aggressively blah"*), Cousine, Myriad Pro.
@@ -6128,10 +6175,10 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   surely, then let's add a note to bitters and handfuls"*. A `makes:` recipe
   counts what it makes (§8.2, #1286), one whole bird or joint included (§4,
   #1561).
-- **2026-09-28, #1090 — related recipes rank by the same star ingredient,
-  then shared mood tags, then shared other tags plus main ingredients, then
-  shared real ingredients, larder staples, and A–Z.** Helen: *"That's a great
-  ordering. Let's go."* The poultry showstopper should suggest the duck before
+- **2026-09-28, #1090 — related recipes rank by the same lead star, then any
+  shared star, then shared mood tags, then shared other tags plus main
+  ingredients, then shared real ingredients, larder staples, and A–Z.** Helen:
+  *"That's a great ordering. Let's go."* The poultry showstopper should suggest the duck before
   the chai. Other tags stay counted with the ingredients: weighting
   ingredients above all tags was declined on measurement in #1005 (cauliflower
   cheese got both chocolate ice creams on "whole milk"). Same key in
@@ -6401,11 +6448,12 @@ designed index on 2026-08-26 (§9.13) and `_goodness.scss` is deleted.
   Helen: *"glasses are too large and are overflowing vertically on cocktail
   cards at medium screen widths."* A session's measured value: below 720px a
   card is `height: auto`, the shortest is 128px, and 7.5rem clips none.
-- **2026-10-10, #1357 — a drink title is 1.6rem on a phone
+- **2026-10-10, #1357 — a drink title is `$head-sm` on a phone
   (`$title-size-phone`).** Helen: *"We can reduce font size a little for
   cocktail titles on mobile to reduce the linebreaking"*. A session's value:
   `scripts/title_phone_lines.py` counts one three-line title at 1.6rem against
-  sixteen of 212 at 2rem. 1.75rem was the gentler candidate.
+  sixteen of 212 at 2rem. 1.75rem was the gentler candidate. Ruled at 1.6rem;
+  1.5rem since the type scale (§13.10), where no title takes three lines.
 - **2026-10-10, #1324 — a long name in the universe line stays beside its
   glass.** Helen: *"The glass is on its own line with the rest below."* A
   session's fix: the name is capped to what is left of the glass's line and may

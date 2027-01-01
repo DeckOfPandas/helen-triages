@@ -1,67 +1,10 @@
-# The food vocabulary: which star ingredients and tags exist, and how they
-# relate. Nothing about how they look: labels, classes and order are in
-# _data/food/filter_sections.yml, colour is in _sass. food/index.html builds
-# the filter buttons from this file, _includes/recipe_badges.html picks a
-# badge class from it, and tests/test_taxonomy.py holds every recipe to it.
-# A tag not listed here renders on a recipe page but has no filter button.
-# DECISIONS §7.
-
-# The one thing a recipe is about. Declared, not derived, so a typo fails a
-# test and does not create a new value. `star_ingredient` is optional: a plain
-# sponge, a spice blend or a dressing has no hero and stays blank, and so does
-# a dish with two leads, such as chicken and prawns, or chickpeas and kale.
-star_ingredients:
-  - beef
-  # Where the dish tastes of chocolate, cocoa powder alone included. Not cocoa
-  # as a colour or a background note.
-  - chocolate
-  - duck
-  # Only where the dish is about the egg. Blank where egg is technique or
-  # structure: a quiche, a soufflé, pancakes, a fritter's binder (#187).
-  - eggs
-  # Where the fruit is the point, a cake included: apricot polenta cake,
-  # banoffee. Not a sponge that is only flavoured with citrus.
-  - fruit
-  - game
-  # Leaves and brassicas: kale, cavolo nero, cabbage, sprouts, broccoli,
-  # cauliflower, chard, spinach, lettuce, radicchio. Beans eaten whole in the
-  # pod too, which `star_also` below also files under legumes. Not tomatoes,
-  # courgettes, peppers or shelled beans.
-  - greens
-  - lamb
-  # Lentils, chickpeas and beans, fresh or dried, edamame included.
-  - legumes
-  - mushrooms
-  - oily fish
-  - pork
-  - poultry
-  # Squash and potatoes count.
-  - root veg
-  - shellfish
-  - white fish
-
-# A recipe starred `from` whose main_ingredients include one of these also
-# answers the `star` filter. Its badge still names only its own star. Pod
-# beans are eaten as greens and are still beans (DECISIONS §7).
-star_also:
-  - star: legumes
-    from: greens
-    main_ingredients:
-      - green beans
-      - fine beans
-      - runner beans
-      - mangetout
-      - sugar snap peas
-
-# Retired values, each with its reason. test_star_ingredient_is_declared reads
-# this first, so a file still carrying one fails with the reason and not just
-# "not declared".
-retired_star_ingredients:
-  something unusual: >-
-    Retired 2026-08-09 -- defined relative to a subjective, cultural norm
-    rather than an actual food group, not a real craving the way "beef" or
-    "greens" are, and barely/inconsistently used. Not coming back -- blank
-    the field, don't reintroduce it.
+# The food vocabulary: which tags exist, and how they relate. The star
+# ingredients are _data/food/stars.yml. Nothing about how a tag looks: labels, classes and
+# order are in _data/food/filter_sections.yml, colour is in _sass.
+# food/index.html builds the filter buttons from this file,
+# _includes/recipe_badges.html picks a badge class from it, and
+# tests/test_taxonomy.py holds every recipe to it. A tag not listed here
+# renders on a recipe page but has no filter button. DECISIONS §7.
 
 # Two groups, different in kind. A recipe may carry any number from either.
 #   mood            what you feel like eating: a craving
@@ -80,6 +23,10 @@ tags:
     # Cheese is the pleasure of the dish, not a garnish. Feta does not count,
     # even a whole baked block; burrata does.
     - cheese-tastic
+    # Would fix a chocolate craving. Dark or milk chocolate, or cocoa, is the
+    # main flavour. Not chocolate chips, a coating or a drizzle, and never
+    # white chocolate alone.
+    - chocolatissimo
     # A pudding course served at the table.
     - dessert
     # Anything made to drink that is not a cocktail: a frappé, a cordial, a
@@ -169,14 +116,13 @@ co_tags:
   herbivore-ish:
     - main
 
-# What scripts/check_food_tags.py reads: a report, never a rule, and a hint
-# that fires may still be wrong. Judgement tags have no hint.
+# What scripts/check_food_tags.py reads: a report, never a rule. Nothing here
+# writes a tag and no test fails a recipe on one; a hint that fires says "worth
+# an eye", and the recipe may well be right. Only tags the title or text can
+# show have a hint; the judgement tags have none because there is none to find.
 #   title            any of these as a whole word in the title, plural or not
 #   ingredients_all  every one of these as a whole word in the ingredient items
 #   text_any         any of these phrases in the tagline, method or notes
-#   main             a star's extra words, looked for in main_ingredients
-#                    along with its `title` words
-#   main_not         phrases taken out of main_ingredients first (duck fat)
 tag_hints:
   # Tags that never sit together (#1526): a recipe carrying both is reported.
   clashes:
@@ -188,6 +134,7 @@ tag_hints:
     soup:      { title: [soup] }
     ice cream: { title: [ice cream] }
     bakes:     { ingredients_all: [flour, sugar] }
+    chocolatissimo: { title: [chocolate, cocoa, brownie] }
     # There is no field for freezing, so the hint reads the prose for phrases
     # that are a claim. Bare `frozen` and `freeze` are deliberately absent:
     # they are frozen peas and every ice cream's last step.
@@ -203,45 +150,6 @@ tag_hints:
         - months in the freezer
         - can be frozen
         - freeze in portions
-  star_ingredient:
-    chocolate:  { title: [chocolate], main: [cocoa powder, cacao powder] }
-    poultry:
-      title: [chicken, turkey]
-      main: [goose, cockerel]
-      main_not: [chicken stock, chicken stock cube, chicken bouillon powder, goose fat]
-    duck:       { title: [duck], main_not: [duck fat, duck egg] }
-    lamb:       { title: [lamb], main: [mutton], main_not: ["lamb's lettuce"] }
-    # Not `steak`: it fires on cauliflower steaks and venison steaks. A cut is
-    # not an animal.
-    beef:
-      title: [beef]
-      main: [oxtail, ox cheek, sirloin, sirloin steak, braising steak, fillet steak, rib-eye steak, ribeye steak]
-      main_not: [beef stock, beef broth]
-    pork:
-      title: [pork]
-      main: ["pig's cheeks", gammon, ham, sausage, sausagemeat, bacon, pancetta, chorizo, salami]
-    game:       { main: [venison, rabbit, pheasant, wild boar] }
-    oily fish:
-      title: [salmon, mackerel]
-      main: [trout, sardine, tuna, herring, kipper, anchovies, sprat]
-    white fish: { title: [cod, haddock], main: [white fish, sole, halibut, sea bass, monkfish] }
-    shellfish:
-      title: [prawn]
-      main: [crab, crab meat, crabmeat, mussel, scallop, lobster, shrimp, cockle]
-    # Not `bean`: it fires on pork chops with butter beans, where the pork is
-    # the point.
-    legumes:
-      title: [lentil, chickpea]
-      main: [butter beans, broad beans, white beans, cannellini beans, borlotti beans, mixed beans, edamame]
-    mushrooms:  { title: [mushroom], main: [ceps, morels] }
-    eggs:       { main: [egg, duck egg], main_not: [egg white, egg yolk, egg noodle] }
-    root veg:
-      main: [potato, potatoes, carrot, parsnip, beetroot, celeriac, squash, swede, pumpkin, salsify, mooli, jerusalem artichoke]
-    greens:
-      main: [kale, cavolo nero, cabbage, Brussels sprouts, broccoli, cauliflower, chard, spinach, radicchio, watercress, nettle, lettuce, green beans, fine beans, runner beans]
-    fruit:
-      main: [apple, pear, peach, peaches, apricot, cherries, berries, blackberries, raspberries, strawberries, blueberries, cranberries, gooseberries, blackcurrant, redcurrant, plum, damson, rhubarb, fig, banana, mango, orange, lemon, clementine, grapefruit, grape, watermelon, pineapple, nectarine, passion fruit, pomegranate, citrus fruit, currant, raisin, sultana, date, persimmon, mincemeat]
-      main_not: [plum tomatoes, orange marmalade, lemon juice, lemon curd, orange zest]
 
 # Words that may open an ingredient tip or note with a capital (#71); every
 # other first word must be lower case. Whether a word is a proper noun is

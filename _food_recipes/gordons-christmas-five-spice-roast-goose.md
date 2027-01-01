@@ -8,7 +8,7 @@ old_portions: 6
 prep_time: "35 mins"
 cook_time: "2 hrs 20 mins – 3 hrs 5 mins, plus 30 mins resting"
 main_ingredients: ["whole goose", "lemons", "limes", "five-spice powder", "honey", "fresh thyme", "fresh parsley", "sage"]
-star_ingredient: "poultry"
+star_ingredients: ["poultry"]
 internal_temp_ref: poultry.whole_duck_or_goose
 cooking_methods: goose
 tags: ["festive", "showstopper", "main", "knife and fork"]

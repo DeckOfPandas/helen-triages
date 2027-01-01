@@ -67,7 +67,7 @@
   border: 0;
   background: none;
   color: $color-clear-text;
-  font-size: 1.3rem;
+  font-size: $head-xs;
   line-height: 1;
   cursor: pointer;
 
@@ -79,7 +79,7 @@
 .ingredient-hint-title {
   margin: 0 $space-xl $space-md 0;
   font-family: $font-headings;
-  font-size: 0.88rem;
+  font-size: $text-sm;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -87,7 +87,7 @@
 
 .ingredient-hint-lead {
   margin: 0 0 $space-sm;
-  font-size: 0.95rem;
+  font-size: $text-md;
   font-weight: 600;
 }
 
@@ -109,19 +109,19 @@
   dt {
     font-family: $font-headings;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: $text-sm;
     white-space: nowrap;
   }
 
   dd {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: $text-md;
   }
 }
 
 .ingredient-hint-line {
   margin: $space-xs 0 0;
-  font-size: 0.95rem;
+  font-size: $text-md;
 }
 
 @media (max-width: 400px) {

@@ -7,7 +7,7 @@ serves: "4–6"
 prep_time: "1 hr 30 mins, plus overnight chilling"
 cook_time: "25–35 mins"
 main_ingredients: ["beef fillets", "puff pastry", "wild mushrooms", "Parma ham", "Dijon mustard", "egg yolks", "red wine", "shallots", "beef stock", "thyme"]
-star_ingredient: "beef"
+star_ingredients: ["beef"]
 tags: ["showstopper", "make-ahead", "fiddly and fun", "main", "knife and fork"]
 internal_temp_ref: beef.joint.wellington
 cooking_methods: beef

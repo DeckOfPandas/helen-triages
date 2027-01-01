@@ -7,7 +7,7 @@ serves: "4"
 prep_time: "15 mins"
 cook_time: "10 mins"
 main_ingredients: ["mussels", "white wine", "shallots", "salted butter", "fresh flat-leaf parsley"]
-star_ingredient: "shellfish"
+star_ingredients: ["shellfish"]
 tags: ["starter", "virtuous", "main"]
 ingredient_groups:
   - items:

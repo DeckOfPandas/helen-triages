@@ -12,7 +12,7 @@ serves: "4"
 prep_time: "30 mins soaking the morels"
 cook_time: "Up to 2 hrs 15 mins"
 main_ingredients: ["chicken legs", "vin jaune", "dried morels", "crème fraîche", "banana shallots", "salted butter", "chicken stock"]
-star_ingredient: "poultry"
+star_ingredients: ["poultry"]
 tags: ["main", "knife and fork"]
 ingredient_groups:
   - name: "morels"

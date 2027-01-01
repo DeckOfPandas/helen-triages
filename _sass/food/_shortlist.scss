@@ -45,7 +45,7 @@
   // and tracking as _sass/cocktails/_shortlist.scss's; only the colours
   // differ.
   font-family: $font-headings;
-  font-size: 0.78rem;
+  font-size: $text-xs;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -151,7 +151,7 @@
 // faces, so in em. To re-measure, crop the header's second row in one image
 // and compare ink bands with tools/dev/inkbox.py.
 .site-shortlists-count {
-  font-size: 0.68rem;
+  font-size: $text-xxs;
   position: relative;
   top: -0.12em;
 }

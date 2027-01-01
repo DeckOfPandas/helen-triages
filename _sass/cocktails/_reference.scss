@@ -34,7 +34,7 @@ $ref-col-card:    minmax(6rem, 9rem);
 .ref-title {
   // No tape: the tape is the drink's mark, and a reference page is not a
   // drink.
-  font-size: 2.2rem;
+  font-size: $head-lg;
   margin: 0;
 }
 
@@ -94,7 +94,7 @@ $ref-col-card:    minmax(6rem, 9rem);
 }
 
 .ref-section-heading {
-  font-size: 1.5rem;
+  font-size: $head-sm;
   font-weight: 400;
   letter-spacing: 0.08em;
   // $spacing-section-gap above a shelf heading (#985). `.rum-cats`' own bottom
@@ -117,7 +117,7 @@ $ref-col-card:    minmax(6rem, 9rem);
 }
 
 // The upper tier: a page's top-level sections, with the shelves inside one of
-// them. Size and space only; same hues, same mark. 2rem, because the mark is
+// them. Size and space only; same hues, same mark. One step up, because the mark is
 // the loudest thing about a heading here and is identical on both tiers, so a
 // smaller step disappears under it.
 //
@@ -125,7 +125,7 @@ $ref-col-card:    minmax(6rem, 9rem);
 // it: the bigger half goes above the rule, so the rule stays attached to the
 // heading it introduces.
 .ref-section-heading--major {
-  font-size: 2rem;
+  font-size: $head-md;
   margin-top: $spacing-section-gap;
 }
 
@@ -166,7 +166,7 @@ $ref-col-card:    minmax(6rem, 9rem);
 // about.
 .rum-cat--head {
   font-family: $font-label;
-  font-size: 0.7rem;
+  font-size: $text-xxs;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: $color-clear-text;
@@ -193,7 +193,7 @@ $ref-col-card:    minmax(6rem, 9rem);
 .rum-origin-head {
   display: block;
   font-family: $font-label;
-  font-size: 0.66rem;
+  font-size: $text-xxs;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: $color-clear-text;
@@ -212,7 +212,7 @@ $ref-col-card:    minmax(6rem, 9rem);
 .rum-cat-card {
   grid-area: card;
   color: $color-clear-text;
-  font-size: 0.84rem;
+  font-size: $text-sm;
 }
 
 // The bottles, in `.cocktail-suggestion`'s colour (see the file header). One
@@ -299,7 +299,7 @@ $ref-list-gutter: 1.3rem;
       top: 0.1rem;
       font-family: $font-headings;
       font-weight: 700;
-      font-size: 1.6rem;
+      font-size: $head-sm;
       line-height: 1;
       color: $color-clear-text;
     }
@@ -398,7 +398,7 @@ $glass-shelf-height: 11rem;
 .glass-shelf-name {
   margin-top: $space-sm;
   font-family: $font-label;
-  font-size: 0.8rem;
+  font-size: $text-xs;
   letter-spacing: 0.06em;
   color: $color-text;
 }
@@ -410,7 +410,7 @@ $glass-shelf-height: 11rem;
 }
 
 .glass-shelf-range {
-  font-size: 0.75rem;
+  font-size: $text-xs;
   color: $color-clear-text;
 }
 
@@ -438,7 +438,7 @@ $glass-shelf-height: 11rem;
   // three lines. A legibility choice: the mark is last-line-only, so the
   // number of lines no longer matters to it. The shelves already fit.
   .ref-section-heading--major {
-    font-size: 1.5rem;
+    font-size: $head-sm;
   }
 
   // Three glasses to a row on a phone, not two. A shorter stage keeps every

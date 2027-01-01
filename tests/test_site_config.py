@@ -827,7 +827,7 @@ def test_recipe_badges_are_links_carrying_their_own_filter_value():
     # value containing a space.
     assert "url_encode" in html, (
         "_includes/recipe_badges.html builds a badge href without url_encode. "
-        "Taxonomy values containing a space (oily fish, root veg, carbs "
+        "Taxonomy values containing a space (oily fish, summer veg, carbs "
         "party, savoury snack, sweet treat, one-handed food...) would produce "
         "a URL with a raw space in it."
     )

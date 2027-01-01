@@ -272,7 +272,7 @@ serves: "4"
 prep_time: "QQ, plus 30 mins resting -- it needs it"
 cook_time: "20 mins"
 main_ingredients: ["gnocchi", "sage"]
-star_ingredient: "pasta"
+star_ingredients: []
 tags: ["carbs party"]
 ingredient_groups:
   - name: "the lot"
@@ -618,7 +618,7 @@ serves: "4"
 prep_time: "10 mins"
 cook_time: "20 mins"
 main_ingredients: ["onions", "eggs"]
-star_ingredient: "eggs"
+star_ingredients: []
 tags: ["carbs party"]
 ingredient_groups:
   - name: "the lot"
@@ -666,7 +666,7 @@ serves: "4"
 prep_time: "10 mins"
 cook_time: "20 mins"
 main_ingredients: ["onions", "eggs"]
-star_ingredient: "eggs"
+star_ingredients: []
 tags: ["carbs party"]
 ingredient_groups:
   - name: "the lot"
@@ -1332,3 +1332,15 @@ def test_group_name_quoting_is_a_food_rule_under_quoting():
     assert tidy_drafts.fix_group_name_quoting not in drink_fixers, (
         "a drink has no groups; this rule has nothing to do there."
     )
+
+
+def test_the_stars_rule_writes_one_line_and_keeps_a_list_set_by_hand():
+    before = FOOD_BEFORE.replace('"gnocchi", "sage"', '"cod", "sage"')
+    retired = before.replace("star_ingredients: []", 'star_ingredient: "fish"')
+    after = before.replace("star_ingredients: []", 'star_ingredients: ["white fish"]')
+    assert after != before != retired
+    for text in (before, retired):
+        assert tidy_drafts.fix_stars(text, None) == (after, ["star_ingredients: ['white fish']"])
+    assert tidy_drafts.fix_stars(after, None) == (after, [])
+    by_hand = before.replace("star_ingredients: []", "star_ingredients: []\nstar_by_hand: true")
+    assert tidy_drafts.fix_stars(by_hand, None) == (by_hand, [])

@@ -27,6 +27,13 @@
   // substring (#1050). `yolo` is cocktails' YOLO? switch.
   var KINDS = ['star', 'tag', 'mood', 'ing', 'out', 'yolo'];
 
+  // A value a saved link may still carry -> the kind and value it is now.
+  var MOVED = { star: {
+    'legumes': ['star', 'pulses'],
+    'root veg': ['star', 'roots and squash'],
+    'chocolate': ['tag', 'chocolatissimo']
+  } };
+
   var EXCLUDE_PREFIX = '-';
 
   // Decodes one raw token. `+` becomes `%20` before decoding, so a genuine
@@ -62,7 +69,8 @@
         if (rawValue.charAt(0) === EXCLUDE_PREFIX) return;
         var value = decodeValue(rawValue).trim();
         if (!value || value.charAt(0) === EXCLUDE_PREFIX) return;
-        if (out[kind].indexOf(value) === -1) out[kind].push(value);
+        var now = (MOVED[kind] || {})[value] || [kind, value];
+        if (out[now[0]].indexOf(now[1]) === -1) out[now[0]].push(now[1]);
       });
     });
 
@@ -358,9 +366,8 @@
     }
     if (missing) return false;
 
-    // A row answers its own star and any `starAlso` (taxonomy.yml `star_also`).
-    if (s.star && (r.star || '') !== s.star
-        && (r.starAlso || []).indexOf(s.star) === -1) return false;
+    // A row answers every star ingredient it has.
+    if (s.star && (r.stars || []).indexOf(s.star) === -1) return false;
 
     if (s.nameQuery && LV.titleNeedle(String(r.titleFolded || ''), s.nameQuery) === null) return false;
 

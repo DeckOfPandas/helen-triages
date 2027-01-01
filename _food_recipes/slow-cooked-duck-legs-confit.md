@@ -7,7 +7,7 @@ serves: "1 per duck leg — however many you make"
 prep_time: "10 mins"
 cook_time: "6 hrs"
 main_ingredients: ["duck legs", "coarse sea salt", "fresh thyme", "garlic cloves", "duck fat"]
-star_ingredient: "duck"
+star_ingredients: ["duck"]
 tags: ["fiddly and fun", "make-ahead", "main", "knife and fork"]
 ingredient_groups:
   - items:

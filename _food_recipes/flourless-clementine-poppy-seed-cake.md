@@ -12,7 +12,7 @@ makes: "one 20-cm cake (8–10 slices)"
 prep_time: "10 mins"
 cook_time: "2 hrs 30 mins, boiling the clementines then baking the cake"
 main_ingredients: ["clementines", "eggs", "golden caster sugar", "ground almonds", "baking powder", "poppy seeds", "lemon"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["bakes"]
 ingredient_groups:
   - name: "cake"

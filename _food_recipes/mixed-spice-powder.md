@@ -7,7 +7,7 @@ makes: "1 batch — slightly more than half as much as my spice blender will fit
 prep_time: "5 mins"
 cook_time: "None"
 main_ingredients: ["cinnamon stick", "whole nutmeg", "whole cloves", "ground ginger", "mace"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras"]
 ingredient_groups:
   - items:

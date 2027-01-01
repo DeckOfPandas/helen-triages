@@ -632,8 +632,7 @@ function renderResultsPool() {
          update. */
       var row = {
         tags: (li.dataset.tags || '').split(',').filter(Boolean),
-        star: li.dataset.star || '',
-        starAlso: (li.dataset.starAlso || '').split(',').filter(Boolean),
+        stars: (li.dataset.star || '').split(',').filter(Boolean),
         ingredients: (li.dataset.ingredients || '').split(',').map(function(s) { return s.trim(); }),
         titleFolded: state.nameQuery
           ? HTF.ingredientSearch.fold(

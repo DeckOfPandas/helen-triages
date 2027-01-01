@@ -15,7 +15,7 @@ cook_time: "1¾–2½ hrs poaching, then 20–30 mins roasting"
 internal_temp_ref: ham.gammon.steamed_or_simmered
 cooking_methods: ham
 main_ingredients: ["gammon", "stout", "dark brown treacle", "Dijon mustard", "light brown soft sugar", "whole cloves", "cinnamon stick", "bay leaves"]
-star_ingredient: "pork"
+star_ingredients: ["pork"]
 tags: ["festive", "make-ahead", "showstopper", "main", "knife and fork"]
 ingredient_groups:
   - name: "gammon"

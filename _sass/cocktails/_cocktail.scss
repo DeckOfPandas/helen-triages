@@ -59,11 +59,11 @@ $head-pad-bottom: $spacing-block-gap;
 // place the title's size is written (#736). `--card-name-size` reads it,
 // interpolated, because Sass does not evaluate a bare variable inside a custom
 // property.
-$title-size:         2.6rem;   // the tape's size, emitted as `--card-name-size` below
+$title-size:         $head-xl;   // the tape's size, emitted as `--card-name-size` below
 // Smaller on a phone to cut line breaks (#1357). The tape's padding is em of
 // the title, so a smaller title gains twice. `scripts/title_phone_lines.py`
 // counts every title's lines at each size; re-run it when a long name arrives.
-$title-size-phone:   1.6rem;   // the same, at <= 600px -- see the phone block
+$title-size-phone:   $head-sm;   // the same, at <= 600px -- see the phone block
 // The tape's padding above and below one line of lettering, as a fraction of
 // the lettering's size: (0.7059 x 2em - 1em) / 2. Used in the tape-band block.
 $title-tape-pad-ratio: 0.2059;

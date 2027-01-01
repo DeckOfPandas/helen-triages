@@ -348,9 +348,6 @@ def check_food(path, fm, rep, ctx):
                         "Replace it from the source or from cooking it: a draft in\n"
                         "4-promote/ fails the suite while it says either.")
 
-    # A blank `star_ingredient` is not reported: it is correct for many
-    # recipes, and a report that fires on a large share of the corpus gets
-    # skimmed.
 
 
 def main():

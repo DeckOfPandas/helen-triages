@@ -7,7 +7,7 @@ makes: "one 7-inch round cake"
 prep_time: "10 mins"
 cook_time: "40 mins"
 main_ingredients: ["plain flour", "cornflour", "golden caster sugar", "eggs", "lemon", "groundnut oil"]
-star_ingredient:
+star_ingredients: []
 tags: ["bakes"]
 ingredient_groups:
   - items:

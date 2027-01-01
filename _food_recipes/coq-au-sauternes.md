@@ -12,7 +12,7 @@ serves: "4"
 prep_time: "None"
 cook_time: "Up to 2 hrs 15 mins"
 main_ingredients: ["chicken legs", "Sauternes", "dry cider", "dry vermouth", "cognac", "banana shallots", "mushrooms", "crème fraîche", "Dijon mustard", "salted butter", "chicken stock", "garlic cloves", "thyme", "bay leaf", "flat-leaf parsley", "lemon juice"]
-star_ingredient: "poultry"
+star_ingredients: ["poultry"]
 tags: ["main", "knife and fork"]
 ingredient_groups:
   - name: "chicken"

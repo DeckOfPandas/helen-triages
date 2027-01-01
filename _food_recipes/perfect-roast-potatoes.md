@@ -12,7 +12,7 @@ serves: "8"
 prep_time: "30 mins, plus 10 mins parboiling and overnight chilling"
 cook_time: "65–75 mins roasting"
 main_ingredients: ["Maris Piper potatoes", "duck fat", "garlic cloves", "rosemary"]
-star_ingredient: "root veg"
+star_ingredients: ["roots and squash"]
 tags: ["side", "carbs party", "festive", "make-ahead"]
 ingredient_groups:
   - name: ""

@@ -168,7 +168,7 @@ def test_every_vocab_block_matches_its_generator():
 
 # ---- The food document ----
 
-def test_every_recipe_block_in_the_food_doc_uses_declared_tags_and_stars():
+def test_every_recipe_block_in_the_food_doc_uses_declared_tags():
     """Both blocks, the annotated schema and the worked example: the schema
     block is the one a reader meets first and copies."""
     blocks = _file_blocks(_doc(FOOD_DOC))
@@ -185,9 +185,8 @@ def test_every_recipe_block_in_the_food_doc_uses_declared_tags_and_stars():
         for t in fm.get("tags") or []:
             if t not in declared:
                 problems.append(f"{title}: undeclared tag {t!r}")
-        star = fm.get("star_ingredient")
-        if star is not None and star not in tax["star_ingredients"]:
-            problems.append(f"{title}: undeclared star_ingredient {star!r}")
+        if "star_ingredients" in fm or "star_ingredient" in fm:
+            problems.append(f"{title}: prints a star ingredient, which only the repo derives")
     assert not problems, (
         "the food document prints a block a reader would copy verbatim, "
         "using a term taxonomy.yml does not declare:\n  " + "\n  ".join(problems)
@@ -263,7 +262,7 @@ def test_the_food_docs_example_quotes_every_scalar_and_list_member():
     )
 
 
-def test_every_tag_and_star_the_food_doc_prints_is_still_declared():
+def test_every_tag_the_food_doc_prints_is_still_declared():
     """The drift check: the document's reference lists vs `taxonomy.yml`.
 
     One direction only, deliberately. A retired term left in the document
@@ -289,17 +288,6 @@ def test_every_tag_and_star_the_food_doc_prints_is_still_declared():
         f"declares: {stale}"
     )
 
-    star_section = flat.split("one of these, or omit")[1].split("It is the one thing")[0]
-    printed_stars = {s.strip(" `*") for s in re.findall(r"`([^`]+)`", star_section)}
-    printed_stars = {s for s in printed_stars if s}
-    assert len(printed_stars) >= 12, (
-        f"only found {len(printed_stars)} star ingredients printed; scraper stale"
-    )
-    stale_stars = sorted(s for s in printed_stars if s not in tax["star_ingredients"])
-    assert not stale_stars, (
-        f"the food document prints star ingredient(s) that taxonomy.yml no "
-        f"longer declares: {stale_stars}"
-    )
 
 
 def test_the_food_docs_source_type_table_uses_declared_types():

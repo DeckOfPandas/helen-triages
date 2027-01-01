@@ -22,7 +22,7 @@
 // The gutter width and the mark size are one decision: the gutter has to hold
 // the glyph with air around it. All three lists use both, which is what puts
 // every mark on one axis.
-$about-mark-size:   1.6rem;   // between the section headings' 1.8rem and body
+$about-mark-size:   $head-sm;   // between the section headings and body
                               // text: big enough to read as a mark rather than
                               // as a character in a sentence, small enough not
                               // to compete with the heading above it
@@ -71,7 +71,7 @@ article.recipe .recipe-body-content.about-page {
       &::before {
         @extend %about-mark;
         content: counter(about-enum);
-        // Optical: a 1.6rem numeral beside a much smaller line sits visibly
+        // Optical: a numeral this size beside a much smaller line sits visibly
         // high when the two boxes are flush.
         top: 0.1rem;
       }
@@ -168,7 +168,7 @@ article.recipe .recipe-body-content.about-page {
       // Restated because the question otherwise takes the quiet grey `h3`
       // rule in food/_recipe-notes-body.scss. These are the SERVES/PREP/COOK
       // label's values, with the label tier of lettering (stroke only).
-      font-size: 0.85rem;
+      font-size: $text-sm;
       letter-spacing: $letter-spacing-label;
       color: $color-text;
       @include lettering(label);
