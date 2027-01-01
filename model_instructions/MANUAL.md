@@ -1145,13 +1145,13 @@ regardless.
   merely keeps is not; an overnight marinade is not. `freezable` and
   `make-ahead` are separate axes. A Good Food page that says freezable, by
   its snowflake or in words, sets the tag at ingest; elsewhere it is Helen's.
+- `drinks` is anything drinkable that is not a cocktail.
+- `side` is a dish served beside a main (mash, a gratin, roast veg, a slaw);
+  `extras` is what is not a dish at all (sauces, stocks, pickles, doughs).
 - `feed me now` is on trial and is never written in a recipe:
   `_plugins/feed_me_now.rb` adds the button and marks each main on the table
   in 45 minutes, at the top of any range and not counting cooling. Its `ALSO`
   holds the ones just over that are quick in spirit.
-- `drinks` is anything drinkable that is not a cocktail.
-- `side` is a dish served beside a main (mash, a gratin, roast veg, a slaw);
-  `extras` is what is not a dish at all (sauces, stocks, pickles, doughs).
 - `fiddly and fun` and `showstopper` are a pair: the first is about the
   process (you make it because you want to potter), the second about the
   result (it makes people gasp at the table). Either, both or neither. Slow
