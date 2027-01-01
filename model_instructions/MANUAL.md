@@ -1263,8 +1263,9 @@ and `counts` are what the other site expects this one to work out, and
   switch that appear keep their space by `visibility`, and the month's heart is
   out of the flow.
 - **Trap: a row's ingredients are clamped to a line, and the clamp would cut
-  the hearts.** `_sass/food/_season.scss` pads the box to hold them and covers
-  the next line's tops. A heart past the cut is `inert`.
+  the hearts.** `_sass/food/_season.scss` pads the box to hold them, and its
+  foot falls in a gap of under 2px between a heart's tip and the next line's
+  letters. A heart past the cut is `inert`.
 
 ---
 

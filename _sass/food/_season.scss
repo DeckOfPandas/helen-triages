@@ -87,26 +87,15 @@ $heart-width: 22.7px;
 // --- On an ingredient ---------------------------------------------------------
 // The clamp hides the lines after it with `overflow: hidden`, which would cut
 // the hearts too, so the box is padded to hold them and pulled back to its
-// place. A strip of the page's ground, under the hearts, covers the tops of
-// the next line's letters in that padding. Not a `clip-path`: its edge is
-// antialiased and lets specks of them through. A heart that sits lower needs
-// the lines further apart.
+// place. The foot is cut in the gap between a heart's tip, 2.5px under the
+// line, and the next line's letters, 4px under it. A heart that sits lower
+// needs the lines further apart to keep that gap.
 .recipe-list .ingredient-list:has(.season-heart) {
-  --under: calc(8px + var(--heart-drop) / 2);
-  position: relative;
+  --under: calc(3.25px + var(--heart-drop) / 2);
   max-width: none;
   line-height: calc(1.5em + var(--heart-drop));
   padding: 6px 4px var(--under) 32px;
   margin: -6px -4px calc(-1 * var(--under)) -32px;
-
-  &::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: auto 0 0;
-    height: var(--under);
-    background: $color-bg;
-  }
 
   // Past the cut altogether (season-hearts.js).
   .season-heart[inert],
@@ -142,6 +131,8 @@ $heart-width: 22.7px;
   padding: 0;
   border: 0;
   background: none;
+  // `top` is in the word's em, and a button's own size differs by browser.
+  font: inherit;
   cursor: pointer;
 
   // A bigger place to tap, short of the hearts on the lines either side.
