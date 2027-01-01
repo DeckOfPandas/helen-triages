@@ -13,7 +13,7 @@ prep_time: "10 mins"
 cook_time: "3–4 hrs, plus cooling"
 main_ingredients: ["roast cockerel carcass", "cockerel giblets", "onion", "carrots", "celery", "leek", "bay leaves", "thyme", "parsley stalks", "black peppercorns"]
 star_ingredients: []
-tags: ["extras"]
+tags: ["extras", "freezable"]
 ingredient_groups:
   - name: "bones"
     items:

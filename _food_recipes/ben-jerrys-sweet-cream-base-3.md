@@ -8,7 +8,7 @@ prep_time: "5 mins"
 cook_time: "None"
 main_ingredients: ["single cream", "sweetened condensed milk"]
 star_ingredients: []
-tags: ["extras", "freezable"]
+tags: ["extras"]
 ingredient_groups:
   - items:
     - amount: "480 ml"

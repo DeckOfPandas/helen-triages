@@ -8,7 +8,7 @@ prep_time: "2 mins"
 cook_time: "10 mins"
 main_ingredients: ["cranberries", "orange", "light brown muscovado sugar"]
 star_ingredients: ["fruit"]
-tags: ["extras", "festive", "freezable"]
+tags: ["extras", "festive", "freezable", "make-ahead"]
 ingredient_groups:
   - items:
     - amount: "100 g"

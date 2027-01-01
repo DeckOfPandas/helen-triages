@@ -8,7 +8,7 @@ prep_time: "10 mins"
 cook_time: "None"
 main_ingredients: ["eggs", "golden caster sugar", "whipping cream", "whole milk"]
 star_ingredients: []
-tags: ["extras", "freezable"]
+tags: ["extras"]
 ingredient_groups:
   - items:
     - amount: "2 large"
