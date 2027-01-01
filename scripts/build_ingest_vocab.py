@@ -136,10 +136,6 @@ def _tags(group: str) -> str:
     return _commas(_food_taxonomy()["tags"][group])
 
 
-def _stars() -> str:
-    return _commas(_food_taxonomy()["star_ingredients"])
-
-
 def _source_types() -> str:
     """The declared citation types, `VALID_TYPES`, sorted because it is a set.
 
@@ -351,7 +347,6 @@ def renderers() -> dict:
     silently.
     """
     out = {
-        "stars": _stars,
         "source_types": _source_types,
         "accents": _accents,
         "no_accent": _no_accents,
@@ -381,7 +376,7 @@ def required_blocks() -> dict:
     """
     tags = {f"tags:{group}" for group in _food_taxonomy()["tags"]}
     return {
-        FOOD_DOC: tags | {"stars", "source_types", "accents", "no_accent",
+        FOOD_DOC: tags | {"source_types", "accents", "no_accent",
                           "food_sources", "qualifiers"},
         COCKTAIL_DOC: {
             "glass", "glass_corrections", "garnish", "method", "measures",

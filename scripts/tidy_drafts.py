@@ -15,7 +15,7 @@ of its `fix_*` function.
 
 `--only` takes a comma-separated subset of RULE_NAMES: `notes`, `quoting`,
 `dashes`, `typography`, `units`, `accents` and `order` run on both collections,
-`meta`, `size`, `incidentals` and `citrus` on food alone, `titles` on cocktails
+`meta`, `size`, `incidentals`, `citrus` and `stars` on food alone, `titles` on cocktails
 alone.
 
 It reads every `.md` with front matter under the two drafts folders (a file
@@ -147,6 +147,9 @@ from test_cocktails import (  # noqa: E402
 from test_style import CM_ADJECTIVE, CM_AMOUNT_LINE, _LEADING_SIZE_WORD, citrus_juice_house  # noqa: E402
 # The tin-and-pan incidentals predicate (#1356) and its word list in data.
 from test_taxonomy import incidental_verdict  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "scripts"))
+import derive_stars  # noqa: E402
 
 FLOW_FIELDS = ["main_ingredients", "tags"]
 
@@ -868,6 +871,18 @@ def fix_citrus_juice(text, path):
     return open_ + "\n".join(lines) + close + body, changed
 
 
+def fix_stars(text, path):
+    """The `star_ingredients:` line, as `derive_stars.groups_for` derives it. It
+    replaces the retired `star_ingredient:`; `star_by_hand: true` keeps a list."""
+    parts = split_front_matter(text)
+    fm = yaml.safe_load(parts[1]) if parts else None
+    if not fm or not fm.get("main_ingredients"):
+        return text, []
+    groups = derive_stars.groups_for(fm)
+    new = derive_stars.rewrite(text, groups)
+    return new, [] if new == text else [f"star_ingredients: {groups}"]
+
+
 def report_size_words_with_no_count(path, text):
     """A size word on an item with no `amount:` to carry it. Surfaced, never moved.
 
@@ -1127,6 +1142,7 @@ FOOD_FIXERS = [
     ("size", fix_size_words),
     ("incidentals", fix_incidentals),
     ("citrus", fix_citrus_juice),
+    ("stars", fix_stars),
     # LAST, for the reason the drinks table gives.
     ("order", fix_food_meta_first),
 ]

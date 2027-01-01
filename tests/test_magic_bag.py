@@ -27,6 +27,7 @@ import yaml
 
 import conftest
 from conftest import MAGIC_BAG_FIXTURE, where
+from test_stars import check_stars
 from test_style import ISO_DATE, NUMBER_RANGE, SPELLINGS, TYPOGRAPHY
 
 pytestmark = pytest.mark.food
@@ -37,7 +38,7 @@ pytestmark = pytest.mark.food
 # publish gate. `tags` is not required, unlike on a recipe: a dish is found by
 # its ingredients, and a taxonomy decision at jot-down time is friction. Tags
 # are still validated when present.
-REQUIRED = ["title", "tagline", "main_ingredients", "ingredients", "meta"]
+REQUIRED = ["title", "tagline", "main_ingredients", "star_ingredients", "ingredients", "meta"]
 
 # Keys that mean this has stopped being a magic-bag entry. Each is silently
 # ignored by _layouts/magic_bag.html, so a dish written up properly here looks
@@ -230,27 +231,13 @@ def test_main_ingredients_is_a_non_empty_list(magic_bag):
 
 
 # --- the shared vocabulary applies unchanged ---------------------------------
-# `tags` and `star_ingredient` are optional here but not free-form:
+# `tags` are optional here but not free-form:
 # _data/food/taxonomy.yml is the only place food's vocabulary is declared, and
 # an undeclared term renders nowhere -- no badge, no filter button, no error.
 
 
-def test_star_ingredient_is_declared(magic_bag, taxonomy):
-    star = magic_bag.fm.get("star_ingredient")
-    if star in (None, ""):
-        return
-    retired = taxonomy.get("retired_star_ingredients") or {}
-    assert star not in retired, (
-        f"{where(magic_bag)} has `star_ingredient: {star!r}`, which was "
-        f"retired: {retired.get(star)}\nBlank the field rather than leaving the "
-        f"retired value in place."
-    )
-    declared = taxonomy.get("star_ingredients") or []
-    assert star in declared, (
-        f"{where(magic_bag)} has `star_ingredient: {star!r}`, which is not "
-        f"declared in _data/food/taxonomy.yml.\nDeclared stars are: "
-        f"{', '.join(declared)}."
-    )
+def test_every_entry_carries_its_star_ingredients(magic_bag):
+    check_stars(magic_bag)
 
 
 def test_tags_are_declared(magic_bag, taxonomy):
@@ -418,9 +405,9 @@ BREAKAGES = {
     "no main ingredients": (
         _broken(fm=lambda fm: fm.update(main_ingredients=[])),
         lambda e, t: test_main_ingredients_is_a_non_empty_list(e)),
-    "an undeclared star": (
-        _broken(fm=lambda fm: fm.update(star_ingredient="zzz-not-a-star")),
-        lambda e, t: test_star_ingredient_is_declared(e, t)),
+    "an undeclared star ingredient": (
+        _broken(fm=lambda fm: fm.update(star_ingredients=["zzz-not-a-group"])),
+        lambda e, t: test_every_entry_carries_its_star_ingredients(e)),
     "an undeclared tag": (
         _broken(fm=lambda fm: fm.update(tags=["zzz-not-a-tag"])),
         lambda e, t: test_tags_are_declared(e, t)),

@@ -27,6 +27,9 @@
   // substring (#1050). `yolo` is cocktails' YOLO? switch.
   var KINDS = ['star', 'tag', 'mood', 'ing', 'out', 'yolo'];
 
+  // A value a saved link may still carry -> what it is called now.
+  var RENAMED = { star: { 'legumes': 'pulses', 'root veg': 'roots and squash' } };
+
   var EXCLUDE_PREFIX = '-';
 
   // Decodes one raw token. `+` becomes `%20` before decoding, so a genuine
@@ -62,6 +65,7 @@
         if (rawValue.charAt(0) === EXCLUDE_PREFIX) return;
         var value = decodeValue(rawValue).trim();
         if (!value || value.charAt(0) === EXCLUDE_PREFIX) return;
+        value = (RENAMED[kind] || {})[value] || value;
         if (out[kind].indexOf(value) === -1) out[kind].push(value);
       });
     });
@@ -185,7 +189,7 @@
     // The tag buttons. Multi-select: a row needs every active tag.
     tags: { empty: function () { return new Set(); }, narrows: true },
 
-    // Star ingredient. Single-select.
+    // The star ingredient. Single-select.
     star: { empty: function () { return null; }, narrows: true },
 
     // LEAVE OUT (#52). Entries from the derived ingredient index
@@ -358,9 +362,8 @@
     }
     if (missing) return false;
 
-    // A row answers its own star and any `starAlso` (taxonomy.yml `star_also`).
-    if (s.star && (r.star || '') !== s.star
-        && (r.starAlso || []).indexOf(s.star) === -1) return false;
+    // A row answers every star ingredient it is in.
+    if (s.star && (r.stars || []).indexOf(s.star) === -1) return false;
 
     if (s.nameQuery && LV.titleNeedle(String(r.titleFolded || ''), s.nameQuery) === null) return false;
 
@@ -461,6 +464,7 @@
 
   var api = {
     KINDS: KINDS,
+    RENAMED: RENAMED,
     EXCLUDE_PREFIX: EXCLUDE_PREFIX,
     parseQuery: parseQuery,
     parseName: parseName,

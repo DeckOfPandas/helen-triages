@@ -22,6 +22,7 @@ import drafts_schema
 from conftest import where_draft, is_qq, ALL_RECIPES, ALL_DRAFTS
 import test_front_matter as _fm
 import test_style as _st
+import test_stars as _bk
 import test_taxonomy as _tx
 from test_front_matter import REQUIRED
 from test_style import TYPOGRAPHY
@@ -757,8 +758,8 @@ def test_tags_are_declared(draft, taxonomy):
     _tx.test_tags_are_declared(draft, taxonomy)
 
 
-def test_star_ingredient_is_declared(draft, taxonomy):
-    _tx.test_star_ingredient_is_declared(draft, taxonomy)
+def test_every_recipe_carries_its_star_ingredients(draft):
+    _bk.check_stars(draft)
 
 
 def test_co_tag_rules(draft, taxonomy):

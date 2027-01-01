@@ -976,14 +976,14 @@ def test_temperatures_written_into_method_text_match_the_data(internal_temperatu
 # published recipe about a protein the data covers needs an internal_temp_ref
 # or an entry in NO_TEMPERATURE_BECAUSE, where each opt-out carries its reason.
 #
-# star_ingredient is the primary signal, because it is a declared vocabulary
-# and free text is not ("mutton leg" files under lamb). Only families the data
-# holds a node for are listed: `shellfish` joins when a shellfish node exists.
-STAR_INGREDIENTS_WITH_DATA = {
+# `star_ingredients` is the primary signal: a declared vocabulary, where free
+# text is not ("mutton leg" files under lamb). Only families the data holds a
+# node for are listed: `shellfish` joins when a shellfish node exists.
+GROUPS_WITH_DATA = {
     "beef", "duck", "game", "lamb", "pork", "poultry", "oily fish", "white fish",
 }
 
-# The fallback, used only when a recipe declares no star ingredient at all.
+# The fallback, used only when a recipe has no star ingredient.
 PROTEIN_WORDS = {
     "mutton": "lamb", "hogget": "lamb",
     "chicken": "poultry", "turkey": "poultry", "goose": "poultry", "duck": "poultry",
@@ -1062,12 +1062,11 @@ def test_every_recipe_with_a_known_protein_has_a_temperature_or_a_reason():
         fm = _yaml.safe_load(raw.split("---")[1]) or {}
         if fm.get("internal_temp_ref") or path.stem in NO_TEMPERATURE_BECAUSE:
             continue
-        # A declared star wins outright: a glaze starred "fruit" is not a
-        # duck recipe however much duck its ingredients mention. The free-text
-        # net is a fallback for a recipe with no star, not a second opinion.
-        star = (fm.get("star_ingredient") or "").strip().lower()
-        if star:
-            hits = [star] if star in STAR_INGREDIENTS_WITH_DATA else []
+        # Its groups win outright: a fruit glaze is not a duck recipe however
+        # much duck its ingredients mention. The free-text net is a fallback
+        # for a recipe in no group, not a second opinion.
+        if fm.get("star_ingredients"):
+            hits = sorted(GROUPS_WITH_DATA & set(fm["star_ingredients"]))
         else:
             mains = [str(x).lower() for x in (fm.get("main_ingredients") or [])]
             hits = sorted({fam for word, fam in PROTEIN_WORDS.items()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report food recipes whose tags or star disagree with what the title says.
+"""Report food recipes whose tags disagree with what the title says.
 
     python3 scripts/check_food_tags.py              # drafts and published
     python3 scripts/check_food_tags.py --drafts     # drafts only
@@ -92,7 +92,7 @@ def fires(hint, fm):
 
 
 def check(fm, hints):
-    """(missing_tags, star_notes) for one recipe's front matter."""
+    """[(tag, why)] the recipe may be missing, from its front matter."""
     tags = [str(t) for t in fm.get("tags") or []]
     missing = []
     for tag, hint in (hints.get("tags") or {}).items():
@@ -102,14 +102,7 @@ def check(fm, hints):
                      else "the recipe says" if hint.get("text_any")
                      else "ingredients include")
             missing.append((tag, f"{where} {' and '.join(repr(w) if hint.get('text_any') else w for w in words)}"))
-    star = str(fm.get("star_ingredient") or "")
-    suggested = [(s, fires(h, fm)) for s, h in (hints.get("star_ingredient") or {}).items()]
-    suggested = [(s, w) for s, w in suggested if w]
-    star_notes = []
-    if suggested and star not in [s for s, _w in suggested]:
-        for s, words in suggested:
-            star_notes.append((s, star, f"title says {' and '.join(words)}"))
-    return missing, star_notes
+    return missing
 
 
 def clashes(fm, hints):
@@ -149,15 +142,11 @@ def main(argv=None):
         if not folder.is_dir():
             print(f"\n{name}: {folder.name}/ is absent (a separate private repo; clone it first).")
             continue
-        tag_rows, blank_rows, differ_rows, clash_rows, scanned = [], [], [], [], 0
+        tag_rows, clash_rows, scanned = [], [], 0
         for path, fm in load(folder):
             scanned += 1
             clash_rows += [(a, b, path.stem) for a, b in clashes(fm, hints)]
-            missing, star_notes = check(fm, hints)
-            for tag, why in missing:
-                tag_rows.append((tag, path.stem, why))
-            for suggested, star, why in star_notes:
-                (blank_rows if not star else differ_rows).append((suggested, path.stem, star, why))
+            tag_rows += [(tag, path.stem, why) for tag, why in check(fm, hints)]
         print(f"\n{'=' * 70}\n{name}: {scanned} recipes")
         print(f"\n  Two tags that never sit together ({len(clash_rows)})")
         for a, b, slug in sorted(clash_rows):
@@ -165,12 +154,6 @@ def main(argv=None):
         print(f"\n  A tag the recipe may be missing ({len(tag_rows)})")
         for tag, slug, why in sorted(tag_rows):
             print(f"    {tag:10s} {slug}  ({why})")
-        print(f"\n  No star, and the title names one ({len(blank_rows)})")
-        for suggested, slug, _star, why in sorted(blank_rows):
-            print(f"    {suggested:10s} {slug}  ({why})")
-        print(f"\n  A star, and the title names a different one ({len(differ_rows)})")
-        for suggested, slug, star, why in sorted(differ_rows):
-            print(f"    {suggested:10s} {slug}  (star is {star}; {why})")
     print("\nNothing was written. Every line is worth an eye, not a verdict.")
     return 0
 

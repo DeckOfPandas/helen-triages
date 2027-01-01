@@ -377,9 +377,10 @@ layout: default
   {% unless _has_body %}{{ _cost_block }}{% endunless %}
 
   {% comment %} ── If you liked this, how about … (heading final) ──
-     Ranked by: the same star ingredient, then more shared mood tags, then more
-     shared other tags plus main ingredients, then more shared non-larder
-     ingredients, then larder staples (_data/food/pantry.yml), then title.
+     Ranked by: the same lead star, then any shared one, then more shared
+     mood tags, then more shared other tags plus main ingredients, then
+     more shared non-larder ingredients, then larder staples
+     (_data/food/pantry.yml), then title.
      _plugins/related_lists.rb ranks; scripts/related_recipes.py is the same
      rule in Python, and a test holds the two equal. DECISIONS §13. {% endcomment %}
   {% assign _related_sorted = page.related_entries %}
