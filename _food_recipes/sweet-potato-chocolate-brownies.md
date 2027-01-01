@@ -7,7 +7,7 @@ makes: "16 squares"
 prep_time: "15 mins plus cooling"
 cook_time: "1 hr 30 min, mostly baking the potatoes"
 main_ingredients: ["sweet potatoes", "almond butter", "cocoa powder", "dark chocolate", "maple syrup", "plain flour"]
-star_ingredient: "root veg"
+star_ingredient: "chocolate"
 tags: ["bakes", "sweet treat"]
 ingredient_groups:
   - items:

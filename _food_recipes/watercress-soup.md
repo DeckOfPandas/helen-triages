@@ -12,6 +12,7 @@ serves: "6"
 prep_time: "30 mins"
 cook_time: "30 mins"
 main_ingredients: ["watercress", "salted butter", "garlic cloves", "onions", "floury potatoes", "fresh horseradish", "vegetable stock"]
+star_ingredient: "greens"
 tags: ["soup", "starter"]
 ingredient_groups:
   - name: "soup"

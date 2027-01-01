@@ -12,7 +12,6 @@ serves: "6–8 as a side"
 prep_time: "15 mins, plus 30 mins salting and at least 1 hr chilling"
 cook_time: "5 mins"
 main_ingredients: ["cucumber", "white wine vinegar", "white caster sugar", "dill", "white mustard seeds", "white peppercorns"]
-star_ingredient: "greens"
 tags: ["side", "festive", "make-ahead"]
 ingredient_groups:
   - name: ""
