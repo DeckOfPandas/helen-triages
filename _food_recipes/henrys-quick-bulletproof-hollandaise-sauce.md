@@ -7,7 +7,7 @@ serves: "4, generously"
 prep_time: "15 mins"
 cook_time: "10 mins"
 main_ingredients: ["unsalted butter", "egg yolks", "lemon juice", "apple cider vinegar"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras", "fiddly and fun"]
 ingredient_groups:
   - items:

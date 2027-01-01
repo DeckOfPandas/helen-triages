@@ -12,7 +12,7 @@ makes: "enough marinade for 4 portions of fish"
 prep_time: "none"
 cook_time: "10 mins"
 main_ingredients: ["mirin", "white miso paste", "sake", "dark soy sauce", "dark brown muscovado sugar"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras"]
 ingredient_groups:
   - items:

@@ -7,7 +7,7 @@ serves: "4"
 prep_time: "10 mins"
 cook_time: "None"
 main_ingredients: ["apple", "cabbage", "fennel", "carrot", "crème fraîche", "lemon", "wholegrain mustard"]
-star_ingredient:
+star_ingredients: ["fruit"]
 tags: ["salad", "no-cook", "make-ahead", "side"]
 ingredient_groups:
   - items:

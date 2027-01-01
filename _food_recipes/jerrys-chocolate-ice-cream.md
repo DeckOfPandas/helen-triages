@@ -7,8 +7,8 @@ makes: "950 ml"
 prep_time: "10 mins"
 cook_time: "None"
 main_ingredients: ["unsweetened chocolate", "cocoa powder", "whipping cream", "eggs", "golden caster sugar", "dark chocolate chips", "whole milk"]
-star_ingredient: "chocolate"
-tags: ["dessert", "ice cream", "make-ahead"]
+star_ingredients: []
+tags: ["dessert", "ice cream", "make-ahead", "chocolatissimo"]
 ingredient_groups:
   - name: "ice cream"
     items:

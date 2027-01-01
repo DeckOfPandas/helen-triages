@@ -8,7 +8,7 @@ old_portions: 10
 prep_time: "30 mins active, plus 20–32 hrs marinating"
 cook_time: "About 3 hrs"
 main_ingredients: ["mutton leg", "plain curd", "mustard oil", "ghee", "onions", "tomatoes", "garam masala powder", "black cardamom pod", "green cardamom pods", "star anise", "cinnamon sticks", "crispy fried onions"]
-star_ingredient: "lamb"
+star_ingredients: ["lamb"]
 internal_temp_ref: slow_cooked
 cooking_methods: lamb
 tags: ["showstopper", "fiddly and fun", "main", "knife and fork"]

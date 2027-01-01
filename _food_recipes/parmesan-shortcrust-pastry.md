@@ -12,7 +12,7 @@ makes: "1 large oven dish"
 prep_time: "15 mins, plus 30 mins resting"
 cook_time: "25 mins"
 main_ingredients: ["parmesan", "plain flour", "unsalted butter", "egg yolks"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras"]
 ingredient_groups:
   - items:

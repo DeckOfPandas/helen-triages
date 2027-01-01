@@ -12,7 +12,7 @@ serves: "4, one 22-cm round dish"
 prep_time: "5 mins with a slicer, 30 mins by hand"
 cook_time: "2 hrs"
 main_ingredients: ["potatoes", "double cream", "whole milk", "garlic cloves", "fine sea salt", "whole nutmeg", "thyme", "salted butter"]
-star_ingredient: "root veg"
+star_ingredients: ["roots and squash"]
 tags: ["side", "carbs party", "make-ahead"]
 ingredient_groups:
   - name: ""

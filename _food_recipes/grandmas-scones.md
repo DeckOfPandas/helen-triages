@@ -7,7 +7,7 @@ makes: "8 scones (2 large rounds of 4)"
 prep_time: "10 mins"
 cook_time: "15–20 mins"
 main_ingredients: ["self-raising flour", "salted butter", "golden caster sugar", "sultanas", "egg", "milk"]
-star_ingredient:
+star_ingredients: []
 tags: ["bakes", "sweet treat"]
 ingredient_groups:
   - items:

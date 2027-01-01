@@ -7,7 +7,7 @@ makes: "950 ml"
 prep_time: "5 mins"
 cook_time: "None"
 main_ingredients: ["single cream", "sweetened condensed milk"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras", "freezable"]
 ingredient_groups:
   - items:

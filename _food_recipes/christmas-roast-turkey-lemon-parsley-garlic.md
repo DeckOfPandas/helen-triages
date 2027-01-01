@@ -8,7 +8,7 @@ old_portions: 8
 prep_time: "30 mins"
 cook_time: "About 2 hrs 45 mins for a 5-kg bird"
 main_ingredients: ["turkey", "salted butter", "lemon", "fresh parsley", "garlic cloves", "streaky bacon", "bay leaves"]
-star_ingredient: "poultry"
+star_ingredients: ["poultry"]
 internal_temp_ref: poultry.whole
 temp_this_recipe: hot_oven
 cooking_methods: turkey

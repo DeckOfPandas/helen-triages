@@ -12,7 +12,7 @@ serves: "10, generously (about 1.2 litres)"
 prep_time: "5 mins"
 cook_time: "45 mins"
 main_ingredients: ["whole milk", "double cream", "vanilla pods", "egg yolks", "golden caster sugar", "cornflour"]
-star_ingredient: "eggs"
+star_ingredients: []
 tags: ["dessert", "extras", "make-ahead", "freezable"]
 ingredient_groups:
   - name: ""

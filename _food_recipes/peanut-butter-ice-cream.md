@@ -7,7 +7,7 @@ makes: "950 ml"
 prep_time: "15 mins"
 cook_time: "None"
 main_ingredients: ["sweet cream base", "smooth peanut butter", "roasted peanuts"]
-star_ingredient:
+star_ingredients: []
 tags: ["dessert", "ice cream", "make-ahead"]
 ingredient_groups:
   - items:

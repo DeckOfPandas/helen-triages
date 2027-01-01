@@ -12,7 +12,7 @@ serves: "2"
 prep_time: "2 mins"
 cook_time: "5 mins"
 main_ingredients: ["sole", "salted butter", "lemon", "flat-leaf parsley", "capers"]
-star_ingredient: "white fish"
+star_ingredients: ["white fish"]
 tags: ["main", "knife and fork"]
 ingredient_groups:
   - items:

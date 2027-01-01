@@ -12,7 +12,7 @@ serves: "4 as a side"
 prep_time: "10 mins"
 cook_time: "30 mins"
 main_ingredients: ["carrots", "olive oil", "fennel seeds", "honey"]
-star_ingredient: "root veg"
+star_ingredients: ["roots and squash"]
 tags: ["virtuous", "side", "festive"]
 ingredient_groups:
   - name: ""

@@ -12,7 +12,7 @@ makes: "9 250-ml jars"
 prep_time: "30 mins"
 cook_time: "1 hr"
 main_ingredients: ["cooking apples", "onion", "cranberries", "dates", "clementines", "golden caster sugar", "ground cloves", "ground ginger", "ground cinnamon", "black pepper", "white wine vinegar"]
-star_ingredient: "fruit"
+star_ingredients: ["fruit"]
 tags: ["extras", "make-ahead", "festive"]
 ingredient_groups:
   - name: ""

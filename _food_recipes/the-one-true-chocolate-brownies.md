@@ -7,8 +7,8 @@ makes: "1 edge-brownie tin, the one I made James buy me"
 prep_time: "10 mins"
 cook_time: "25–30 mins"
 main_ingredients: ["dark chocolate", "unsalted butter", "eggs", "golden granulated sugar", "plain flour"]
-star_ingredient: "chocolate"
-tags: ["bakes", "sweet treat"]
+star_ingredients: []
+tags: ["bakes", "sweet treat", "chocolatissimo"]
 ingredient_groups:
   - items:
     - amount: "300 g"

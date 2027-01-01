@@ -7,7 +7,7 @@ makes: "18 cookies"
 prep_time: "20 mins"
 cook_time: "10 mins"
 main_ingredients: ["peanut butter", "unsalted butter", "plain flour", "dark brown soft sugar", "egg"]
-star_ingredient:
+star_ingredients: []
 tags: ["bakes", "sweet treat"]
 ingredient_groups:
   - items:

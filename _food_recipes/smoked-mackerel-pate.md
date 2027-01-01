@@ -7,7 +7,7 @@ serves: "4, depending on appetite"
 prep_time: "5 mins"
 cook_time: "None"
 main_ingredients: ["smoked mackerel fillets", "cream cheese", "lemon juice"]
-star_ingredient: "oily fish"
+star_ingredients: ["oily fish"]
 tags: ["nibbles", "starter", "no-cook", "make-ahead"]
 ingredient_groups:
   - items:

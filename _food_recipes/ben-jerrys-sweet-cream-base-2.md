@@ -7,7 +7,7 @@ makes: "950 ml"
 prep_time: "5 mins"
 cook_time: "None"
 main_ingredients: ["whipping cream", "single cream", "golden caster sugar"]
-star_ingredient:
+star_ingredients: []
 tags: ["extras"]
 ingredient_groups:
   - items:

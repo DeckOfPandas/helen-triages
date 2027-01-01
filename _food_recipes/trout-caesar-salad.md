@@ -12,7 +12,7 @@ serves: "2"
 prep_time: "5 mins"
 cook_time: "20 mins"
 main_ingredients: ["trout", "romaine lettuce", "parmesan", "anchovies", "rye bread", "mayonnaise", "garlic clove", "red wine vinegar"]
-star_ingredient: "oily fish"
+star_ingredients: ["oily fish"]
 tags: ["salad", "main"]
 ingredient_groups:
   - name: "salad"
