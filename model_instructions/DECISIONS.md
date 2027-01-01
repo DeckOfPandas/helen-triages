@@ -1344,6 +1344,13 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   Helen: *"Freezable is just for entire or almost entire foods that
   freeze...I think!"* So a snowflake printed "confit chicken only" or "sponge
   only" does not set the tag.
+- **2027-01-01 — a twice-baked soufflé is `make-ahead`; a single-baked one
+  says in its method group's title that the base can be frozen.** Helen:
+  *"twice-baked souffles get make ahead please"*, and a single-baked one *"can
+  get a note that the base can be frozen, such as words in the method group
+  title -- none of my current recipes are suitable for entire freezing before
+  cooking."* So neither kind is `freezable`, and the title reads `Make the
+  base (can be frozen)`.
 - **2026-08-12, #187 — a dish is `eggs` only where it is about the egg**, which
   is where its title says so: ajitsuke tamago, baked eggs, a frittata. Egg as
   technique or structure is not: crème brûlée, a custard, a soufflé, a

@@ -1146,6 +1146,9 @@ regardless.
   `make-ahead` are separate axes. A Good Food page that says freezable, by
   its snowflake or in words, sets the tag at ingest; elsewhere it is Helen's.
   A page that freezes only one component ("sponge only") does not set it.
+  A twice-baked soufflé is `make-ahead`; a single-baked one has neither tag,
+  and the method group that makes its base is titled `Make the base (can be
+  frozen)`.
 - `drinks` is anything drinkable that is not a cocktail.
 - `side` is a dish served beside a main (mash, a gratin, roast veg, a slaw);
   `extras` is what is not a dish at all (sauces, stocks, pickles, doughs).

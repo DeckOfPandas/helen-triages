@@ -83,6 +83,7 @@ tags:
     - festive
     # You can make this and stash it for later: all of it, or almost all, not
     # one component. A separate axis from `make-ahead`, never a co-tag of it.
+    # A soufflé whose base freezes says so in that method group's title.
     - freezable
     # This could be dinner. Never with dessert, sweet treat, ice cream, drinks
     # or nibbles; asked about with bakes, extras, side, starter, breakfast or
@@ -93,6 +94,7 @@ tags:
     # serving without losing quality, and what is left for the day is trivial
     # or plain cooking (#216). Not a bake that merely keeps, not an overnight marinade whose
     # dish is still cooked at serving time, not a base recipe or condiment.
+    # A twice-baked soufflé counts.
     - make-ahead
     # `cook_time: "None"`, which test_no_cook_tag_implies_no_cook_time holds
     # to the tag. Melting chocolate is prep, not cooking.

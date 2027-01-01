@@ -213,6 +213,7 @@ argument and the rules each field is read by.
 - 2026-08-09 · §7 · #72 · per-recipe tag calls stand and are not "fixed" for consistency.
 - 2026-12-30 · §7 · freezable is taken from Good Food without asking.
 - 2027-01-01 · §7 · freezable is for a dish that freezes whole, or almost.
+- 2027-01-01 · §7 · a twice-baked soufflé is make-ahead; a single-baked one says in its method group's title that the base can be frozen.
 - 2026-08-12 · §7 · #187 · a dish is eggs only where it is about the egg
 - 2026-10-08 · §7 · food gets no tag deriver; it gets a report.
 - 2026-10-10 · §7 · food tags are proposed by a session reading the draft against each tag's written meaning, for Helen's yes or no.

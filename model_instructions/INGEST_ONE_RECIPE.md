@@ -653,6 +653,9 @@ Meanings you would not guess:
   other. **From Good Food, take `freezable` whenever the page gives it**, by
   the snowflake badge or in words, for the whole dish or almost all of it:
   "sponge only" does not count. From any other source, propose it.
+- **A twice-baked soufflé is `make-ahead`.** A single-baked one takes neither
+  tag: title the method group that makes its base `Make the base (can be
+  frozen)`.
 - **`drinks`** is anything drinkable that is not a cocktail — a cordial, a hot
   chocolate, a frappé, a spiced tea. The rough line is alcohol: a drink with
   none is a food recipe, a drink with some goes to the cocktails site.
