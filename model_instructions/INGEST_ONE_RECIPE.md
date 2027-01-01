@@ -616,9 +616,9 @@ If nothing fits, **leave the field out** rather than coin a term.
 **Mood** — *what you feel like eating, a craving:*
 <!-- vocab:tags:mood start -->
 `bakes`, `carbs party`, `cheese-tastic`, `chocolatissimo`, `dessert`, `drinks`,
-`fakeaway`, `fiddly and fun`, `herbivore-ish`, `ice cream`, `knife and fork`,
-`nibbles`, `one-handed food`, `salad`, `savoury snack`, `showstopper`, `soup`,
-`sweet treat`, `virtuous`
+`eat my feelings`, `fakeaway`, `fiddly and fun`, `herbivore-ish`, `ice cream`,
+`knife and fork`, `nibbles`, `one-handed food`, `salad`, `savoury snack`,
+`showstopper`, `soup`, `sweet treat`, `virtuous`
 <!-- vocab:tags:mood end -->
 
 **Practicalities** — *what the occasion demands of you, regardless:*
@@ -702,6 +702,11 @@ And the plainer ones, as Helen means them:
 - **`chocolatissimo`** — would fix a chocolate craving: dark or milk
   chocolate, or cocoa, is the main flavour. Not chocolate chips, a coating or a
   drizzle, and never white chocolate alone. Judge the dish, not its title.
+- **`eat my feelings`** — what to eat after a terrible day, and possible to
+  cook during one: warm, soft or rich. Long or tedious is fine, tricky is not.
+  The oven or a low simmer controls the temperature, never the cook; browning
+  meat before a braise is fine. Lasagne, yes; steak and noodle bowls, no. Never
+  with `virtuous`, `showstopper` or `fiddly and fun`.
 - **`fakeaway`** — a home version of something you would order in.
 - **`savoury snack`** — a small savoury thing for one or two between meals,
   hot or cold: toasties, fritters, crumpets, things on toast, kale crisps.

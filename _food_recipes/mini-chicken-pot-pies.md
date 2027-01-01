@@ -13,7 +13,7 @@ serves: "4"
 prep_time: "40 mins"
 cook_time: "35 mins"
 main_ingredients: ["chicken", "pancetta", "leeks", "red onion", "garlic cloves", "tarragon", "chicken stock", "semi-skimmed milk", "salted butter", "sweetcorn", "puff pastry", "parmesan"]
-tags: ["main", "freezable", "carbs party"]
+tags: ["main", "freezable", "carbs party", "eat my feelings"]
 star_ingredients: ["poultry"]
 ingredient_groups:
   - name: "filling"
