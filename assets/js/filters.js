@@ -62,6 +62,13 @@ document.addEventListener('DOMContentLoaded', function () {
   var excludePool = document.getElementById('exclude-results-pool');
   var excludeActive = document.getElementById('exclude-active');
 
+  // IN SEASON. The rules are season.js's; season-hearts.js paints the hearts
+  // and holds the page's season data.
+  var Season = HTF.season;
+  var hearts = HTF.seasonHearts;
+  var seasonRow = document.querySelector('.category--season');
+  var allYearBtn = document.getElementById('season-all-year');
+
   // --- Ingredient vocabulary: _data/food/ingredient_words.yml, emitted as JSON
   // by food/index.html. No ingredient words are written in this file.
   var VOCABULARY = (function () {
@@ -576,7 +583,7 @@ function renderResultsPool() {
   // the announced state cannot disagree.
   function syncAriaPressed() {
     if (!matrix) return;
-    matrix.querySelectorAll('.btn-star, .btn-tag').forEach(function(btn) {
+    matrix.querySelectorAll('.btn-star, .btn-tag, .btn-month').forEach(function(btn) {
       btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
     });
   }
@@ -593,6 +600,9 @@ function renderResultsPool() {
     });
     matrix.querySelectorAll('.btn-star').forEach(function(btn) {
       btn.classList.toggle('active', state.star === btn.dataset.star);
+    });
+    matrix.querySelectorAll('.btn-month').forEach(function(btn) {
+      btn.classList.toggle('active', state.month === btn.dataset.month);
     });
   }
 
@@ -613,6 +623,15 @@ function renderResultsPool() {
     update();
   }
 
+  // Single-select, like a star. The switch means nothing without a month, so
+  // it goes back to rest with the last one.
+  function toggleMonth(value) {
+    if (!value) return;
+    state.month = (state.month === value) ? null : value;
+    if (!state.month) state.allYearFoods = false;
+    update();
+  }
+
   function update(preservePage) {
     if (!preservePage) { currentPage = 1; showAll = false; }
     var visibleCount = 0;
@@ -625,6 +644,7 @@ function renderResultsPool() {
     // Matching runs even while the list is suppressed, so the count reflects
     // the filters in effect (#60). Only row visibility and paging are gated.
     var matchingLis = [];
+    var month = state.month && hearts ? Season.monthIndex(state.month) : -1;
 
     items.forEach(function(li) {
       /* The row as FilterState.rowMatchesFilters needs it (#506).
@@ -634,6 +654,8 @@ function renderResultsPool() {
         tags: (li.dataset.tags || '').split(',').filter(Boolean),
         stars: (li.dataset.star || '').split(',').filter(Boolean),
         ingredients: (li.dataset.ingredients || '').split(',').map(function(s) { return s.trim(); }),
+        inSeason: month !== -1 && Season.leadsInSeason(
+          (li.dataset.season || '').split(',').filter(Boolean), month, state.allYearFoods, hearts.data),
         titleFolded: state.nameQuery
           ? HTF.ingredientSearch.fold(
             ((li.querySelector('.recipe-title-link') || {}).textContent || '').toLowerCase())
@@ -761,6 +783,16 @@ function renderResultsPool() {
       if (pageStatusEl) pageStatusEl.textContent = 'page ' + currentPage + ' of ' + totalPages;
     }
 
+    // After the rows: a heart cut off by its row's clamp is measured.
+    if (hearts) hearts.paint(month);
+    if (seasonRow) {
+      // visibility, not display: their space is kept, so no month moves.
+      seasonRow.querySelectorAll('[data-season-shown]').forEach(function (el) {
+        el.style.visibility = state.month ? 'visible' : 'hidden';
+      });
+    }
+    if (allYearBtn) allYearBtn.setAttribute('aria-checked', state.allYearFoods ? 'true' : 'false');
+
     // Order matters between these two: syncAriaPressed() reads the .active
     // class syncFilterButtons() has just painted.
     syncFilterButtons();
@@ -788,6 +820,8 @@ function renderResultsPool() {
     FilterState.replaceQuery(FilterState.buildQuery([
       ['star', state.star ? [state.star] : []],
       ['tag', setList(state.tags)],
+      ['month', state.month ? [state.month] : []],
+      ['allyear', state.allYearFoods ? ['1'] : []],
       ['ing', setList(state.includedIngredients)],
       ['out', setList(state.excludedIngredients)],
       ['q', [nameSearchBox ? nameSearchBox.value : '']],
@@ -805,7 +839,7 @@ function renderResultsPool() {
       if (row.classList.contains('category--star') || row.classList.contains('search')) return;
       var trigger = row.querySelector('.btn-clear-inline');
       if (trigger) {
-        trigger.style.display = row.querySelector('.btn-tag.active') !== null ? 'inline-block' : 'none';
+        trigger.style.display = row.querySelector('.btn-tag.active, .btn-month.active') !== null ? 'inline-block' : 'none';
       }
     });
   }
@@ -836,11 +870,20 @@ function renderResultsPool() {
         return;
       }
 
+      var monthBtn = target.closest && target.closest('.btn-month');
+      if (monthBtn) {
+        toggleMonth(monthBtn.dataset.month);
+        return;
+      }
+
       if (target.classList.contains('btn-clear-inline')) {
         var row = target.closest('.category');
         if (row) {
           if (row.classList.contains('category--star')) {
             state.star = null;
+          } else if (row.classList.contains('category--season')) {
+            state.month = null;
+            state.allYearFoods = false;
           } else {
             row.querySelectorAll('.btn-tag').forEach(function(b) {
               state.tags.delete(b.dataset.tag);
@@ -954,17 +997,24 @@ function renderResultsPool() {
     });
   }
 
-  /* Both are switches (food/index.html): `aria-checked` is the state, and the
-     stylesheet bolds the word it names. Checked means drafts shown, and
-     untried only. The track between the words is drawn here, as
+  /* All are switches: `aria-checked` is the state, and the stylesheet bolds
+     the word it names. Checked means drafts shown, untried only, and all-year
+     foods too. The track between the words is drawn here, as
      ingredient-ticks.js draws the recipe page's. */
-  [draftsBtn, untriedBtn].forEach(function (btn) {
+  [draftsBtn, untriedBtn, allYearBtn].forEach(function (btn) {
     if (!btn) return;
     var track = document.createElement('span');
     track.className = 'ingredient-switch-track';
     track.setAttribute('aria-hidden', 'true');
     btn.insertBefore(track, btn.querySelector('.ingredient-switch-on'));
   });
+  if (allYearBtn) {
+    allYearBtn.addEventListener('click', function () {
+      state.allYearFoods = !!state.month && !state.allYearFoods;
+      update();
+    });
+  }
+
   if (draftsBtn) {
     draftsBtn.hidden = false;
     draftsBtn.addEventListener('click', function () {
@@ -1035,6 +1085,12 @@ function renderResultsPool() {
     wanted.star.forEach(function(value) {
       if (isOffered('.btn-star', 'star', value)) state.star = value;
     });
+
+    var season = FilterState.parseSeason(location.search);
+    if (isOffered('.btn-month', 'month', season.month)) {
+      state.month = season.month;
+      state.allYearFoods = season.allYear;
+    }
 
     /* `?ing=` (#1050, #1462 C3), from the search-for-anything box or the
        address bar. Each value in turn goes into HAS TO HAVE and the pool is

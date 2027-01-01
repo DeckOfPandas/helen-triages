@@ -25,5 +25,14 @@ tag_groups:
     label: "PRACTICALITIES"
     class: category--practicalities
 
+# The months (_includes/food/season-filter.html). `source_url` opens whichever
+# month is pressed; a food's own page is `food_url` and its name there.
+season:
+  label: "IN SEASON"
+  class: category--season
+  source_name: "Is It Rhubarb Yet?"
+  source_url: "https://deckofpandas.github.io/is-it-rhubarb-yet/now/"
+  food_url: "https://deckofpandas.github.io/is-it-rhubarb-yet/"
+
 name_search:
   label: "I KNOW WHAT I WANT"

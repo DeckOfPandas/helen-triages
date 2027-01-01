@@ -109,6 +109,21 @@
     return ship;
   }
 
+  // `?month=aug&allyear=1` is IN SEASON's, one month and its switch. Not a
+  // kind: never comma-split. The caller drops a month no button carries.
+  function parseSeason(search) {
+    var out = { month: '', allYear: false };
+    String(search == null ? '' : search).replace(/^[?#]/, '').split('&').forEach(function (chunk) {
+      var eq = chunk.indexOf('=');
+      if (eq === -1) return;
+      var key = decodeValue(chunk.slice(0, eq));
+      var value = decodeValue(chunk.slice(eq + 1)).trim();
+      if (key === 'month' && value) out.month = value;
+      if (key === 'allyear') out.allYear = value === '1';
+    });
+    return out;
+  }
+
   // The shortlist query is not a kind either, and has two meanings (#1093):
   //   ?shortlist=1                  this browser's own shortlist
   //   ?shortlist=negroni,aviation   a shortlist someone sent, by slug
@@ -195,6 +210,13 @@
 
     // Star ingredient. Single-select.
     star: { empty: function () { return null; }, narrows: true },
+
+    // IN SEASON: a month's three letters. Single-select.
+    month: { empty: function () { return null; }, narrows: true },
+
+    // IN SEASON's switch. It widens what `month` lets through, and filters.js
+    // never leaves it set without one, so alone it narrows nothing.
+    allYearFoods: { empty: function () { return false; }, narrows: false },
 
     // LEAVE OUT (#52). Entries from the derived ingredient index
     // (`data-all-ingredients`), not from main_ingredients, which is a partial
@@ -369,6 +391,9 @@
     // A row answers every star ingredient it has.
     if (s.star && (r.stars || []).indexOf(s.star) === -1) return false;
 
+    // `inSeason` is the caller's answer for the chosen month (season.js).
+    if (s.month && !r.inSeason) return false;
+
     if (s.nameQuery && LV.titleNeedle(String(r.titleFolded || ''), s.nameQuery) === null) return false;
 
     if (!includesRow(r.ingredients || [], s.includedIngredients, familyMatch)) return false;
@@ -472,6 +497,7 @@
     parseQuery: parseQuery,
     parseName: parseName,
     parseShip: parseShip,
+    parseSeason: parseSeason,
     parseShortlist: parseShortlist,
     shortlistQuery: shortlistQuery,
     buildQuery: buildQuery,

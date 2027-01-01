@@ -1,0 +1,84 @@
+---
+layout: default
+site_key: food
+title: Where the season heart sits
+sitemap: false
+excerpt_separator: ""
+---
+
+{% comment %} Candidates for one question: where the heart sits on the word, and on the
+   pressed month (MANUAL 13.11). Real rows, real chips, real CSS. Each candidate
+   sets only the three dials at the top of _sass/food/_season.scss. The phones
+   are this same page in a 390px frame, so the phone rules are the real ones.
+   Goes once Helen has chosen. {% endcomment %}
+
+<style>
+  main { max-width: 1900px; }
+  .pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr)); gap: 2.5rem 1.5rem; }
+  .pick { min-width: 0; padding-left: 1.75rem; }
+  .pick h2 { margin: 0 0 1rem; font-size: 1rem; }
+  .pick .recipe-list { visibility: visible; margin: 1rem 0 0; }
+  .pick .recipe-list li { padding: 1rem 0; }
+  .pick .badge-group, .pick .btn-shortlist { display: none; }
+  .pick--1 { --heart-over: 5px; --heart-drop: 0px; --heart-tilt: 0deg; }
+  .pick--2 { --heart-over: 5px; --heart-drop: 4px; --heart-tilt: 0deg; }
+  .pick--3 { --heart-over: 9px; --heart-drop: 0px; --heart-tilt: 0deg; }
+  .pick--4 { --heart-over: 5px; --heart-drop: 0px; --heart-tilt: -9deg; }
+  .pick-phones { display: flex; gap: 1.5rem; overflow-x: auto; margin: 3rem 0; }
+  .pick-phones iframe { flex: none; width: 390px; height: 470px; border: 1px solid #211f20; }
+  .is-phone .site-header, .is-phone .site-footer, .is-phone .page-search, .is-phone .pick-intro, .is-phone .pick-phones { display: none; }
+  .is-phone .pick-grid { display: block; }
+  .is-phone .pick { display: none; padding-left: 0; }
+</style>
+
+<p class="pick-intro">Each sets the word and the month together. Press the chip or a heart: they work.</p>
+
+{% include icons/season-heart.svg %}
+{% assign slugs = "braised-spiced-red-cabbage-apples,moules-mariniere,perfect-roast-potatoes,sole-meuniere" | split: "," %}
+{% assign names = "as in the picture,a little lower,a little further into the word,tilted a little more" | split: "," %}
+<div class="pick-grid">
+  {% for name in names %}
+  <section class="pick pick--{{ forloop.index }}" data-pick="{{ forloop.index }}">
+    <h2>{{ forloop.index }}. {{ name }}</h2>
+    <div class="category category--season" style="margin: 0;">
+      <div class="category-buttons">
+        {% assign months = "jan,feb,mar" | split: "," %}
+        {% for id in months %}
+        <button type="button" class="btn-month{% if forloop.first %} active{% endif %}" data-month="{{ id }}"><span class="tag-shape" aria-hidden="true"></span>{% include icons/season-heart-mark.svg %}{{ id }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <ul class="recipe-list">
+      {% for recipe in site.food_recipes %}
+        {% assign file = recipe.path | split: "/" | last | remove: ".md" %}
+        {% if slugs contains file %}{% include food/recipe-row.html recipe=recipe attrs=" " %}{% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+
+<div class="pick-phones">
+  {% for name in names %}<iframe title="{{ name }}, at phone width" data-phone="{{ forloop.index }}"></iframe>{% endfor %}
+</div>
+
+{% include food/season-card.html %}
+<script src="{{ '/assets/js/season.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/season-hearts.js' | relative_url }}"></script>
+<script>
+  (function () {
+    var only = (/[?]phone=([1-4])/.exec(location.search) || [])[1];
+    if (only) {
+      document.documentElement.classList.add('is-phone');
+      document.querySelector('.pick--' + only).style.display = 'block';
+    } else {
+      document.querySelectorAll('[data-phone]').forEach(function (frame) {
+        frame.src = '?phone=' + frame.dataset.phone;
+      });
+    }
+    HTF.seasonHearts.paint(0);
+    document.querySelectorAll('.btn-month').forEach(function (btn) {
+      btn.addEventListener('click', function () { btn.classList.toggle('active'); });
+    });
+  })();
+</script>

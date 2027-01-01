@@ -1,0 +1,318 @@
+@use "sass:color";
+@use "food/palette" as *;
+@use "shared/tokens" as *;
+
+// =============================================================================
+// IN SEASON (MANUAL §7.1): the section, the hearts, and the pop-up
+// =============================================================================
+// The month chips are the filter panel's own (_buttons.scss,
+// _category-labels.scss); only what the section adds is here.
+
+// The heart, drawn once in _includes/icons/season-heart.svg, 24px tall. These
+// say where it sits, and both hearts read them, so the two move together:
+// how far it runs over the first letter, how far below the word's middle, and
+// any tilt on top of the 9 degrees in the drawing.
+:root {
+  --heart-over: 5px;
+  --heart-drop: 0px;
+  --heart-tilt: 0deg;
+}
+$heart-height: 24px;
+$heart-width: 22.7px;
+
+.season-heart-source {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.season-heart-mark {
+  display: block;
+  width: $heart-width;
+  height: $heart-height;
+  overflow: visible;
+  color: $color-accent;
+  transform: rotate(var(--heart-tilt));
+}
+
+// --- The section --------------------------------------------------------------
+.season-note {
+  margin: 0;
+  font-size: $text-md;
+  line-height: 1.6;
+  color: $color-clear-text;
+
+  a {
+    color: $color-recipe-link;
+    font-weight: 600;
+    white-space: nowrap;
+    // A border, not an underline, which would stop short of the arrow.
+    border-bottom: 1px solid currentColor;
+
+    &:hover { color: $color-recipe-link-hover; }
+  }
+}
+
+.arrow-out {
+  width: 0.72em;
+  height: 0.72em;
+}
+
+.season-note-tap { margin-left: $space-xs; }
+
+// Smaller than a real one, so the line keeps its height.
+.season-note-heart {
+  display: inline-block;
+  vertical-align: -0.25em;
+  margin: 0 $space-xxs;
+
+  .season-heart-mark {
+    width: 17px;
+    height: 18px;
+  }
+}
+
+// On the pressed month: the chip's left corner, over the tape and under the
+// word. Out of the flow, so a pressed chip is no wider (#389).
+.btn-month .season-heart-mark {
+  display: none;
+  position: absolute;
+  z-index: -1;
+  left: calc(#{$space-md} + var(--heart-over) - 2px - #{$heart-width});
+  top: calc(50% - #{$heart-height * 0.5} - 6px + var(--heart-drop));
+}
+
+.btn-month.active .season-heart-mark { display: block; }
+
+// --- On an ingredient ---------------------------------------------------------
+// The clamp hides the lines after it with `overflow: hidden`, which would cut
+// the hearts too, so the box is padded to hold them and pulled back to its
+// place. A strip of the page's ground, under the hearts, covers the tops of
+// the next line's letters in that padding. Not a `clip-path`: its edge is
+// antialiased and lets specks of them through. A heart that sits lower needs
+// the lines further apart.
+.recipe-list .ingredient-list:has(.season-heart) {
+  --under: calc(8px + var(--heart-drop) / 2);
+  position: relative;
+  max-width: none;
+  line-height: calc(1.5em + var(--heart-drop));
+  padding: 6px 4px var(--under) 32px;
+  margin: -6px -4px calc(-1 * var(--under)) -32px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: auto 0 0;
+    height: var(--under);
+    background: $color-bg;
+  }
+
+  // Past the cut altogether (season-hearts.js).
+  .season-heart[inert],
+  .season-heart[inert] + .ingredient-word { visibility: hidden; }
+}
+
+.ingredient-word { position: relative; }
+
+.ingredient-pill--in-season {
+  color: $color-text;
+  font-weight: 600;
+  // Padding, not a box of its own: a line never breaks between heart and word.
+  padding-left: calc(#{$heart-width} - var(--heart-over));
+
+  .ingredient-word { z-index: 2; }
+
+  // A HAS TO HAVE match sets its own padding, for its tape.
+  &.ingredient-pill--matched { padding-left: calc(#{$heart-width} - var(--heart-over)); }
+
+  // The first in the row hangs in the margin, so its word does not move. A
+  // phone has no margin to hang it in.
+  @media (min-width: 601px) {
+    &:first-child { margin-left: calc(var(--heart-over) - #{$heart-width}); }
+  }
+}
+
+.season-heart {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  // The word's middle: half Selawik's 1.33em line, less half the heart.
+  top: calc(0.68em - #{$heart-height * 0.5} + var(--heart-drop));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  // A bigger place to tap, short of the hearts on the lines either side.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -4px -10px;
+  }
+
+  // Colour, never size (DECISIONS §9.13).
+  .season-heart-mark { transition: color 0.12s ease-in-out; }
+
+  &[aria-expanded="true"] .season-heart-mark { color: $color-recipe-link; }
+
+  @media (hover: hover) {
+    &:hover .season-heart-mark { color: $color-recipe-link; }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+// --- The pop-up: a slice of Is It Rhubarb Yet? --------------------------------
+// That site's paper, ink and two faces, used nowhere else on this one.
+// `--food` is the food's own colour, from the season data.
+.season-card {
+  position: absolute;
+  z-index: 20;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  gap: $space-sm;
+  width: 21rem;
+  max-width: calc(100vw - #{2 * $space-xl});
+  padding: $space-lg;
+  background: $color-rhubarb-paper;
+  color: $color-rhubarb-ink;
+  border-radius: 6px;
+  box-shadow: $shadow-float;
+  font-family: $font-rhubarb-text;
+  letter-spacing: normal;
+
+  // The notch, pointing at the heart.
+  &::before {
+    content: "";
+    position: absolute;
+    left: var(--notch, 28px);
+    top: -8px;
+    border: solid transparent;
+    border-width: 0 10px 9px;
+    border-bottom-color: $color-rhubarb-paper;
+    transform: translateX(-50%);
+  }
+
+  &--above::before {
+    top: auto;
+    bottom: -8px;
+    transform: translateX(-50%) scaleY(-1);
+  }
+
+  p { margin: 0; }
+}
+
+.season-card-words {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.season-card-ask {
+  font-family: $font-rhubarb-display;
+  font-size: $text-lg;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: $color-rhubarb-muted;
+  padding-top: $space-xs;
+}
+
+.season-card-verdict {
+  font-family: $font-rhubarb-display;
+  font-size: $head-md;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--food);
+}
+
+.season-card-line {
+  font-size: $text-sm;
+  font-weight: 700;
+  line-height: 1.35;
+  padding-bottom: $space-lg;
+}
+
+.season-card-link {
+  margin-top: auto;
+  font-size: $text-md;
+  font-weight: 700;
+  color: var(--food);
+  // As above, a border that runs under the arrow.
+  border-bottom: 1.5px solid currentColor;
+  line-height: 1.25;
+
+  &:hover { color: $color-rhubarb-ink; }
+
+  &:focus-visible {
+    outline: 2px solid $color-rhubarb-ink;
+    outline-offset: 2px;
+  }
+}
+
+.season-card-dial {
+  flex: none;
+  align-self: center;
+  width: 108px;
+  height: 108px;
+  margin-right: $space-md;
+}
+
+.season-dial-fresh,
+.season-dial-stored,
+.season-dial-off {
+  stroke: $color-rhubarb-paper;
+  stroke-width: 1.5;
+}
+.season-dial-fresh { fill: var(--food); }
+.season-dial-off { fill: $color-rhubarb-off; }
+.season-dial-stored { fill: color-mix(in oklab, var(--food) 40%, #{$color-rhubarb-off}); }
+
+.season-dial-letter {
+  fill: $color-rhubarb-muted;
+  font-size: 9px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+
+  &--now { fill: $color-rhubarb-ink; }
+}
+
+.season-dial-hand {
+  stroke: $color-rhubarb-ink;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.season-card-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-rhubarb-muted;
+  cursor: pointer;
+
+  svg {
+    display: block;
+    width: 11px;
+    height: 11px;
+    margin: auto;
+  }
+
+  &:hover { color: $color-rhubarb-ink; }
+
+  &:focus-visible {
+    outline: 2px solid $color-rhubarb-ink;
+    outline-offset: -4px;
+  }
+}

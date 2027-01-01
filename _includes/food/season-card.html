@@ -1,0 +1,18 @@
+{% comment %} What a heart opens, filled and placed by season-hearts.js, and the small half
+   of the season data, which filters.js reads too (_plugins/in_season.rb). {% endcomment %}
+<script type="application/json" id="season-foods" data-weeks="{{ '/food/season.json' | relative_url }}?v={{ site.time | date: '%s' }}" data-site="{{ site.data.food.filter_sections.season.food_url }}">
+  {{ site.data.food.in_season | jsonify }}
+</script>
+<template id="season-card">
+  <div class="season-card" role="dialog">
+    <div class="season-card-words">
+      <p class="season-card-ask"></p>
+      <p class="season-card-verdict"></p>
+      <p class="season-card-line"></p>
+      <a class="season-card-link" target="_blank" rel="noopener"><span class="season-card-link-words"></span> {% include icons/arrow-out.svg %}</a>
+    </div>
+    <svg class="season-card-dial" viewBox="-54 -54 108 108" aria-hidden="true" focusable="false"></svg>
+    <button type="button" class="season-card-close" aria-label="close"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</template>
+<template id="season-heart-button"><button type="button" class="season-heart" aria-expanded="false">{% include icons/season-heart-mark.svg %}</button></template>

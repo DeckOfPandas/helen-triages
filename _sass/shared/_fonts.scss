@@ -51,3 +51,21 @@ $font-dir: "../fonts";
   font-display: swap;
   src: url("#{$font-dir}/ibm-plex-mono-600.woff2") format("woff2");
 }
+
+// Is It Rhubarb Yet?'s two faces, for the season pop-up on food's index and
+// nothing else (food/_season.scss). A browser fetches neither until one opens.
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("#{$font-dir}/anton-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("#{$font-dir}/atkinson-hyperlegible-next.woff2") format("woff2");
+}

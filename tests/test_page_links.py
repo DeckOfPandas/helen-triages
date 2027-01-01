@@ -259,6 +259,11 @@ TRUSTED_DYNAMIC = (
     # address from _data/food/temperature_references.yml: out of scope for the
     # same reason.
     re.compile(r"^\{\{\s*r\.url\s*\}\}$"),
+    # Is It Rhubarb Yet?, Helen's other site: the season filter's link and the
+    # fish note's, both from _data/food/filter_sections.yml. External, so out
+    # of scope for the same reason.
+    re.compile(r"^\{\{\s*season_data\.source_url\s*\}\}$"),
+    re.compile(r"^\{\{\s*_rhubarb\s*\}\}(?:\{\{\s*fish\[1\]\.page\s*\}\}|sustainability-and-carbon)/$"),
     # A drink page's mood chips, linking to the cocktails index filtered by
     # that mood, and its related cards' (`include.links`, the same address).
     # `index_home` is `site.data.sites[page.site_key].home`. The

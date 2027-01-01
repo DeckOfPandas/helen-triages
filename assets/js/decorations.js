@@ -345,7 +345,7 @@
       // Every element that can hold a .tag-shape slot must be in this list. A
       // host missing from it makes `host` null and the slot is silently
       // skipped: no shape fetched, no fill shown.
-      var host = slot.closest('.badge, .btn-tag, .btn-star, .ingredient-pill, .title-hit, .btn-chaos, .btn-mood, .btn-pool');
+      var host = slot.closest('.badge, .btn-tag, .btn-star, .btn-month, .ingredient-pill, .title-hit, .btn-chaos, .btn-mood, .btn-pool');
       var text = (host ? host.textContent : '').trim().toLowerCase();
       if (!text) return;
 

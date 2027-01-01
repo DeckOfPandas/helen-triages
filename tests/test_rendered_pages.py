@@ -2417,7 +2417,9 @@ def test_a_shortlist_row_lists_the_main_ingredients_the_index_row_does(prod_site
     """The shortlists page draws its line from `g` and `gl` (#1657), the index
     row from the template: the same names, order and staples."""
     index = (prod_site / "food" / "index.html").read_text(encoding="utf-8")
-    pill = re.compile(r'<span class="ingredient-pill( ingredient-pill--pantry)?">(.*?)</span>')
+    # A food with a season has its name in a span of its own (MANUAL §7.1).
+    pill = re.compile(r'<span class="ingredient-pill( ingredient-pill--pantry)?"(?: data-food="[^"]+")?>'
+                      r'(?:<span class="ingredient-word">)?(.*?)</span>')
     rows = {row.split('"', 1)[0]: [(html_module.unescape(name), bool(staple)) for staple, name in pill.findall(row)]
             for row in index.split('<li data-url="')[1:]}
     blob = _shopping_blob(prod_site)

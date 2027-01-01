@@ -116,6 +116,14 @@
     .tag-shape { color: color.mix($color-practicalities-root, $color-white, 82%); }
   }
 
+  &.category--season .btn-month.active {
+    background: none;
+    color: $color-text;
+    text-shadow: none;
+    -webkit-text-stroke: $faux-bold-stroke $color-text;
+    .tag-shape { color: color.mix($color-season-root, $color-white, 82%); }
+  }
+
   // Focus rings (#1086). .btn-tag's base in _buttons.scss gives every chip a
   // $color-accent ring; these two sections override it with their own hue.
   // .btn-star's override is on the class itself in _buttons.scss.
@@ -127,7 +135,7 @@
     outline-color: $color-practicalities-root;
   }
 
-  // Cocktails' chip with food's tape (#1219): the three chip sections take
+  // Cocktails' chip with food's tape (#1219): the chip sections take
   // the size and spacing of _sass/cocktails/_filters.scss's chips.
   //
   // `:not(.search)` is the scope: the ingredient pool's candidates are
@@ -139,7 +147,8 @@
     .category-buttons { gap: $space-sm; }
 
     .btn-star,
-    .btn-tag {
+    .btn-tag,
+    .btn-month {
       font-size: $text-md;
       line-height: 1.2;
       color: $color-text;
@@ -166,6 +175,11 @@
   &.category--practicalities {
     --chip-hover: #{$color-practicalities-active};
     --chip-tape: #{color.mix($color-practicalities-root, $color-white, 82%)};
+  }
+
+  &.category--season {
+    --chip-hover: #{$color-season-active};
+    --chip-tape: #{color.mix($color-season-root, $color-white, 82%)};
   }
 
   .category-buttons {
@@ -195,7 +209,7 @@
 // THE BLOCKY RULE ON THE INDEX
 // ============================================================================
 // The same mark as the recipe page (shared/_rule.scss, MANUAL §13.1), on the
-// section labels. Five hues here because on the index colour is a code, tied
+// section labels. Six hues here because on the index colour is a code, tied
 // to each section's chips and badges (MANUAL §13.5). Each colour comes from
 // _palette.scss; none is written here. The violet under-rule is
 // $color-section-underline-2, the same variable the recipe page uses.
@@ -207,10 +221,11 @@
 .category--star            .category-label-text { @include overlapping-rule-double($color-star-root,           $color-section-underline-2); }
 .category--mood            .category-label-text { @include overlapping-rule-double($color-mood-root,           $color-section-underline-2); }
 .category--practicalities  .category-label-text { @include overlapping-rule-double($color-practicalities-root, $color-section-underline-2); }
+.category--season          .category-label-text { @include overlapping-rule-double($color-season-root,         $color-section-underline-2); }
 .search--ingredients       .category-label-text { @include overlapping-rule-double($color-ingredient-root,     $color-section-underline-2); }
 .search--name              .category-label-text { @include overlapping-rule-double($color-name-search-root,    $color-section-underline-2); }
 
-// LEAVE OUT spends no hue: it is not one of the five filter categories, so it
+// LEAVE OUT spends no hue: it is not one of the six filter categories, so it
 // keeps the violet rule alone and a grey label, as cocktails' LEAVE OUT does.
 .search--exclude           .category-label-text { @include overlapping-rule-single($color-section-underline-2); }
 .search--exclude           .category-label      { color: $color-clear-text; }

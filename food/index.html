@@ -78,6 +78,8 @@ permalink: /food/
     %}
   {% endfor %}
 
+  {% include food/season-filter.html %}
+
   {% comment %} Has to have and leave out are one question, asked on one line (#586), the
      shape cocktails' `.drink-searches` has. The pair is a real wrapper because
      the gap has to belong to something: grid items do not collapse margins, so
@@ -268,7 +270,7 @@ permalink: /food/
       {% assign _untried = false %}
       {% if site.show_drafts and recipe.meta.made_before != true %}{% assign _untried = true %}{% endif %}
       {% if is_magic_bag %}{% assign _untried = false %}{% endif %}
-      {% capture _row_attrs %} data-tags="{{ recipe.tags | join: ',' }}" data-star="{{ recipe.star_ingredients | join: ',' }}" data-ingredients="{{ recipe.main_ingredients | join: ',' }}" data-all-ingredients="{{ _all_ing | escape }}"{% if _untried %} data-untried{% endif %}{% endcapture %}
+      {% capture _row_attrs %} data-tags="{{ recipe.tags | join: ',' }}" data-star="{{ recipe.star_ingredients | join: ',' }}" data-ingredients="{{ recipe.main_ingredients | join: ',' }}" data-all-ingredients="{{ _all_ing | escape }}"{% if _untried %} data-untried{% endif %} data-season="{{ recipe.in_season.leads | join: ',' }}"{% endcapture %}
       {% include food/recipe-row.html recipe=recipe attrs=_row_attrs draft=is_draft magic_bag=is_magic_bag %}
     {% endif %}
   {% endfor %}
@@ -300,12 +302,18 @@ permalink: /food/
   {{ site.data.food.ingredient_words | jsonify }}
 </script>
 
+{% include food/season-card.html %}
+
 <script src="{{ '/assets/js/ingredient-search.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/list-view.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% comment %} filter-state.js before filters.js: filters.js reads HTF.filterState at
    startup to apply `?star=…&tag=…` (#40). Guarded by
    tests/test_site_config.py::test_filter_state_js_loads_before_filters_js. {% endcomment %}
 <script src="{{ '/assets/js/filter-state.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% comment %} Both before filters.js, which asks the first whether a row is in season and
+   has the second paint the hearts on every update. {% endcomment %}
+<script src="{{ '/assets/js/season.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/season-hearts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/filters.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% comment %} results-bar.js after filters.js: both register a DOMContentLoaded handler,
    and listeners fire in registration order, so the bar's runs after the one

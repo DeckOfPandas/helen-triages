@@ -7,8 +7,11 @@
               {% if _rel.main_ingredients and _rel.main_ingredients.size > 0 %}
                 {%- include food/main-ingredients.html recipe=_rel %}
                 <div class="ingredient-list">
+                  {% comment %} A food with a season carries its name, on the index only: a
+                     recipe page says nothing about seasons (DECISIONS §7). {% endcomment %}
                   {% for _ing in _ordered %}
-                    {% if forloop.index0 < _lead_count %}<span class="ingredient-pill">{{ _ing }}</span>{% else %}<span class="ingredient-pill ingredient-pill--pantry">{{ _ing }}</span>{% endif %}{% unless forloop.last %}<span class="ingredient-sep">,</span>{% endunless %}
+                    {% assign _food = nil %}{% if include.attrs %}{% assign _food = _rel.in_season.foods[_ing] %}{% endif %}
+                    <span class="ingredient-pill{% if forloop.index0 >= _lead_count %} ingredient-pill--pantry{% endif %}"{% if _food %} data-food="{{ _food }}"{% endif %}>{% if _food %}<span class="ingredient-word">{{ _ing }}</span>{% else %}{{ _ing }}{% endif %}</span>{% unless forloop.last %}<span class="ingredient-sep">,</span>{% endunless %}
                   {% endfor %}
                 </div>
               {% endif %}

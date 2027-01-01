@@ -875,3 +875,21 @@ test('buildQuery round-trips a ship value through parseShip', () => {
 test('buildQuery leaves out what parseQuery would drop, so it never writes a lie', () => {
   assert.strictEqual(FS.buildQuery([['tag', ['-fakeaway', '  ', 'soup']]]), 'tag=soup');
 });
+
+// --- IN SEASON ----------------------------------------------------------------
+
+test('a month and its switch are read from the query, and are not kinds', () => {
+  assert.deepStrictEqual(FS.parseSeason('?star=lamb&month=aug&allyear=1'), { month: 'aug', allYear: true });
+  assert.deepStrictEqual(FS.parseSeason('?allyear=0'), { month: '', allYear: false });
+  assert.deepStrictEqual(FS.parseSeason(''), { month: '', allYear: false });
+  assert.ok(!('month' in FS.parseQuery('?month=aug')));
+});
+
+test('a month hides a row that is not in season, and joins the other filters', () => {
+  const state = Object.assign(FS.emptyState(), { month: 'aug' });
+  const row = { stars: ['lamb'], tags: [], ingredients: [], title: 'x' };
+  assert.strictEqual(FS.rowMatchesFilters(Object.assign({ inSeason: true }, row), state), true);
+  assert.strictEqual(FS.rowMatchesFilters(Object.assign({ inSeason: false }, row), state), false);
+  assert.strictEqual(FS.rowMatchesFilters(Object.assign({ inSeason: true }, row),
+    Object.assign(state, { star: 'greens' })), false);
+});
