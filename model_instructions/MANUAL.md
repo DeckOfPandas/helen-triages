@@ -1136,6 +1136,7 @@ regardless.
   merely keeps is not; an overnight marinade is not. `freezable` and
   `make-ahead` are separate axes. A Good Food page that says freezable, by
   its snowflake or in words, sets the tag at ingest; elsewhere it is Helen's.
+  A page that freezes only one component ("sponge only") does not set it.
 - `drinks` is anything drinkable that is not a cocktail.
 - `side` is a dish served beside a main (mash, a gratin, roast veg, a slaw);
   `extras` is what is not a dish at all (sauces, stocks, pickles, doughs).

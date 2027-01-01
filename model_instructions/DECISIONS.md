@@ -1323,6 +1323,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
 - **2026-12-30 — `freezable` is taken from Good Food without asking.** Helen:
   *"please always take from Good Food going forward."* The page says it with a
   snowflake or in words. Any other source is still a question for her.
+- **2027-01-01 — `freezable` is for a dish that freezes whole, or almost.**
+  Helen: *"Freezable is just for entire or almost entire foods that
+  freeze...I think!"* So a snowflake printed "confit chicken only" or "sponge
+  only" does not set the tag.
 - **2026-08-12, #187 — `eggs` is a star ingredient only where the dish is
   about the egg.** Helen's explicit call, reinstating the value three days
   after it was retired. Kept for the ajitsuke tamago, green baked eggs, pink

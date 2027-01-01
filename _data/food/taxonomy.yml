@@ -134,8 +134,8 @@ tags:
     # Christmas or another named feast, and the dish has to be the feast's
     # own: using up the Seder horseradish does not make a chicken festive.
     - festive
-    # You can make this and stash it for later. A separate axis from
-    # `make-ahead` and never a co-tag of it.
+    # You can make this and stash it for later: all of it, or almost all, not
+    # one component. A separate axis from `make-ahead`, never a co-tag of it.
     - freezable
     # This could be dinner. Never with dessert, sweet treat, ice cream, drinks
     # or nibbles; asked about with bakes, extras, side, starter, breakfast or
