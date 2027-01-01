@@ -1,0 +1,13 @@
+# How each fish is rated, listed by fish: the key is the word looked for in an
+# ingredient line. A rating belongs to the fish, so it is never written in a
+# recipe; a recipe's own swap is its `fish_swap` (MANUAL §4).
+#
+# `name` opens the sentence, `rated` and `by` are the rating and who gives it,
+# `as_of` is the month it was read, and `page` is the fish's page on Is It
+# Rhubarb Yet?.
+mackerel:
+  name: "Mackerel"
+  rated: "Avoid"
+  by: "MCS"
+  as_of: "October 2026"
+  page: "mackerel"

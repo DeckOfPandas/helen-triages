@@ -1,0 +1,54 @@
+@use "food/palette" as *;
+@use "shared/tokens" as *;
+
+// =============================================================================
+// HELEN TRIAGES FOOD - RECIPE PAGE: THE FISH NOTE
+// =============================================================================
+// A small fish after an ingredient, and the note under the list it leads to
+// (_includes/food/fish-note.html). Both print: the swap is for the shop.
+
+$fish-width: 1.6rem;
+
+.fish-icon {
+  width: $fish-width;
+  height: auto;
+  aspect-ratio: 26 / 14;
+  color: $color-section-underline-2;
+}
+
+// Sits on the line without opening it up.
+.fish-mark {
+  display: inline-block;
+  margin-left: $space-sm;
+  line-height: 1;
+  vertical-align: -0.1em;
+
+  @media (hover: hover) {
+    &:hover .fish-icon { color: $color-recipe-link; }
+  }
+}
+
+.fish-note {
+  position: relative;
+  margin: $space-xl 0;
+  padding-left: $fish-width + $space-md;
+  font-size: $text-md;
+  // The list's weight, not the page's 300.
+  font-weight: 400;
+  line-height: 1.5;
+  color: $color-clear-text;
+  break-inside: avoid;
+
+  .fish-icon {
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+  }
+
+  p { margin: 0; }
+
+  p a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
