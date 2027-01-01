@@ -122,6 +122,7 @@ argument and the rules each field is read by.
 - 2027-01-01 · §4 · #69 #68 · ingredient groups are listed in the order the method mentions them, and so are the ingredients within a group.
 - 2026-12-16 · §4 · #1548 · a seasoning line stays in an ingredients list only if it tells the cook something the method can't.
 - 2027-01-01 · §4 · ON TRIAL — a recipe that must be begun the day before or earlier says so in start, and the test is whether there is a same-day version.
+- 2027-01-01 · §4 · a fish's rating belongs to the fish, and its swap to the recipe.
 - 2026-08-18 · §4.0 · the gate flag is awaiting_fix, with an underscore, and the gate fails CLOSED.
 - 2026-08-18 · §4.0 · a held-back page is REMOVED from its collection, not hidden from the index.
 - 2026-08-18 · §4.0 · #331 #367 · every agent edit to a recipe sets proofread: false in the same commit, whatever its size.
@@ -240,6 +241,8 @@ argument and the rules each field is read by.
 - 2026-11-05 · §7 · #1462 · A9 — the course labels are filters, and MOOD's drinks and desserts stay as they are.
 - 2026-11-19 · §7 · a non-alcoholic drink is a food recipe tagged drinks; an alcoholic one is a cocktail.
 - 2027-01-01 · §7 · ON TRIAL — feed me now is a button for mains on the table in 45 minutes, worked out at build and written in no recipe.
+- 2027-01-01 · §7 · what is in season is a filter on the food index, worked out at build and written in no recipe, and recipe pages say nothing about it.
+- 2027-01-01 · §7 · a heart never opens on a no — Where this week's verdict is NO or NEARLY in a month that is in season, the pop-up asks about the month instead.
 - 2026-08-01 · §8 · the ingredient picker stays, and so does title search.
 - 2026-08-16 · §8 · #281 · a bad candidate in the exclude (LEAVE OUT) picker is fixed for what ships, not for the drafts.
 - 2026-09-15 · §8 · #1092 · food's HAS TO HAVE picks several ingredients, ANDed.

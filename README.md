@@ -246,3 +246,5 @@ Artwork: most of it is from a paid Shutterstock licence, which needs no credit. 
 
 - **The ship** (the SHIP IT? mark on the cocktails site, `_includes/icons/ship.svg`): created by Ricons, from the [Noun Project](https://thenounproject.com/). CC BY. The credit is owed visibly on the site, so it belongs on an attributions page, linked from the footer, once the icon set settles.
 
+Fonts: Anton and Atkinson Hyperlegible Next, in the season pop-up, are under the [SIL Open Font License](https://openfontlicense.org/).
+

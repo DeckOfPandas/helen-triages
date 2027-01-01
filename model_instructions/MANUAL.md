@@ -593,6 +593,7 @@ main_ingredients: ["cavolo nero", "butter beans", "lemon"]
 star_ingredients: ["greens", "pulses"]     # written by derive_stars.py; §7
 internal_temp_ref: beef.tender_roast   # optional; §14
 doneness: medium_rare                  # optional, only with internal_temp_ref
+fish_swap: "Or swap for North Sea herring."  # optional; the fish note, below
 tags: ["soup"]
 ingredient_groups:
   - name: soup                   # bare noun -- the template adds "For the "
@@ -739,6 +740,14 @@ takes `proofread` down with it.
   (`test_start_is_one_of_its_three_shapes`); "preferably overnight" is a can.
   A same-day wait, such as two hours' chilling, stays in `prep_time`. It is a
   fact, not a tag, and has no filter. A recipe can have both.
+- **The fish note has a half in the recipe and a half outside it.** An
+  ingredient line that names a fish in `_data/food/fish_ratings.yml` gets a
+  small fish, linking to a note under the list
+  (`_includes/food/fish-note.html`). The rating belongs to the fish, so it is
+  in that file and never in a recipe. `fish_swap` belongs to the recipe: a
+  whole sentence, Helen's to write, printed as it stands on the note's first
+  line. A rated fish with no `fish_swap` shows its rating alone. The fish and
+  the note both print.
 - **A method heading says can and must one way each.** Can is bracketed at the
   end: `Make the pear compote (up to 2 days ahead)`. Must goes first, with a
   colon: `Two days before: joint and brine`. `(on the day)` ends a heading too
@@ -1214,6 +1223,48 @@ page information without a filter button, and that split was proposed and
 rejected: if a fact matters while you read, a `notes:` line says more than a
 badge; if it matters while you browse, it needs the filter. Do not build it
 to make the ontology tidy.
+
+### 7.1 In season
+
+Twelve month buttons below PRACTICALITIES, and a heart on each ingredient in
+season in the pressed one. **Seasonality is not a star or a tag and is never
+written in a recipe**, and a recipe page says nothing about it.
+
+**The data is a draft.** `_data/food/season_draft.json` comes from Is It
+Rhubarb Yet? and must be replaced by the final data before this is published.
+Its `about` line says what each key means. A food's `months` letter is `F`
+(fresh), `S` (good, from storage) or `.`; `F` and `S` are in season. `leads`
+and `counts` are what the other site expects this one to work out, and
+`tests/test_in_season.py` compares them.
+
+| Piece | Does |
+|---|---|
+| `_plugins/in_season.rb` | at build: each recipe's leading foods, and the food behind each main ingredient that has a season |
+| `food/season.json` | the 52 weeks of verdicts, fetched when a month is first pressed and never in the index's own HTML |
+| `assets/js/season.js` | the rules and the pop-up's words, with no DOM |
+| `assets/js/season-hearts.js` | paints the hearts, opens and places the pop-up |
+| `filters.js`, `filter-state.js` | the month and the switch as filters: `?month=aug&allyear=1` |
+
+- **A recipe shows if a leading food is in season.** A food leads if it is the
+  first main ingredient, or a main ingredient the title names. The switch lets
+  a leading food in `allYear` count too. A recipe led by a fish in
+  `alwaysAvoid` never shows. An ingredient the data does not list has no
+  season: map it in the data, never by a guess here.
+- **The month is the reader's**, from today's date in the UK in their browser,
+  never the build's.
+- **The pressed month this month** asks "Is it mussels yet?" and answers from
+  this week. Any other month, or a week that says NO or NEARLY, asks about the
+  month and answers with its `best`: a heart never opens on a no.
+- **All-year foods never have a heart**, even with the switch on.
+- A mouse resting on a heart opens it and leaving closes it; a press, tap or
+  key pins it until it is pressed again, the × or Escape. One is open at a
+  time, and a passing mouse never displaces a pinned one.
+- **Nothing moves when a month is pressed** but the list. The sentence and the
+  switch that appear keep their space by `visibility`, and the month's heart is
+  out of the flow.
+- **Trap: a row's ingredients are clamped to a line, and the clamp would cut
+  the hearts.** `_sass/food/_season.scss` pads the box to hold them and covers
+  the next line's tops. A heart past the cut is `inert`.
 
 ---
 
@@ -5064,9 +5115,9 @@ cuts every transition for a reader who asks.
 
 ### 13.4 The index page
 
-Five sections in page order: STAR INGREDIENT, MOOD, PRACTICALITIES, then HAS
-TO HAVE and LEAVE OUT side by side (`.search-pair`), then I KNOW WHAT I WANT,
-the escape hatch, last on purpose. The labels are in
+Six sections in page order: STAR INGREDIENT, MOOD, PRACTICALITIES, IN SEASON
+(§7.1), then HAS TO HAVE and LEAVE OUT side by side (`.search-pair`), then I
+KNOW WHAT I WANT, the escape hatch, last on purpose. The labels are in
 `_data/food/filter_sections.yml`. STAR INGREDIENT renders a chip for every
 group in `_data/food/stars.yml`, in its shop order, that has a button and a
 recipe on this build; the cocktails index renders no chip for an empty mood
@@ -5140,7 +5191,7 @@ compiled CSS: food's `.active` and cocktails' `.is-on`.
 
 ### 13.5 The colour contract, and why the two pages differ
 
-**Index: five hues, one per filter section, in page order.** One source, in
+**Index: six hues, one per filter section, in page order.** One source, in
 `_sass/food/_palette.scss`:
 
 | Root | Hue | Section |
@@ -5148,6 +5199,7 @@ compiled CSS: food's `.active` and cocktails' `.is-on`.
 | `$color-star-root` | `$color-dazzling-dragonfruit` | STAR INGREDIENT |
 | `$color-mood-root` | `$color-wild-wasabi` | MOOD |
 | `$color-practicalities-root` | `$color-sparkling-spirulina` | PRACTICALITIES |
+| `$color-season-root` | `$color-marauding-mint` | IN SEASON |
 | `$color-ingredient-root` | `$color-torrid-tangerine` | HAS TO HAVE |
 | `$color-name-search-root` | `$color-blazing-banana` | I KNOW WHAT I WANT |
 
@@ -5329,6 +5381,10 @@ site's palette.
 | IBM Plex Mono | `$font-label` | one weight |
 
 Every stack keeps a system font as fallback.
+
+The season pop-up alone (§7.1) is a slice of Is It Rhubarb Yet? and wears that
+site's faces, Anton and Atkinson Hyperlegible Next, both under the SIL Open
+Font License. Nothing else may use them, nor the `$color-rhubarb-*` colours.
 
 **Sizes come from one scale**, in `_sass/shared/_tokens.scss`: five text
 sizes, `$text-xxs` (0.7rem) to `$text-lg` (1rem), and six heading sizes,

@@ -727,6 +727,10 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   ginger loaf, *"gorgeous on day 1, becoming increasingly heavenly up to day
   3. Strictly the waiting is optional."* Method headings follow: can goes in
   brackets at the end, must goes first with a colon.
+- **2027-01-01 — a fish's rating belongs to the fish, and its swap to the
+  recipe.** Helen: *"The rating belongs to the fish, so keep it in one shared
+  data file, listed by fish. Shopping lists will use it later."* The swap is
+  `fish_swap`, *"a front-matter field I write by hand."*
 
 ### §4.0 The gate flags
 
@@ -1522,6 +1526,15 @@ No live ruling. The layering, its helpers and the traps met building it are in `
   something that comes in at 50 mins, but which feels feed me now in spirit,
   then include it."* The citrus and soy salmon and the toad in the hole are in
   on that; the roast beef fillet is not.
+- **2027-01-01 — what is in season is a filter on the food index, worked out at
+  build and written in no recipe, and recipe pages say nothing about it.**
+  Helen: *"Recipe pages say nothing about seasons. Their job is cooking."* It
+  is not a star or a tag. The month is today's in the UK, in the browser,
+  *"never from the day the site was built."* One heart means in season
+  everywhere: *"No other icon, no coloured words."*
+- **2027-01-01 — a heart never opens on a no.** Where this week's verdict is NO
+  or NEARLY in a month that is in season, the pop-up asks about the month
+  instead.
 
 ## §8 Ingredient search
 
