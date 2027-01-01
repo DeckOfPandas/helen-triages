@@ -198,6 +198,7 @@ argument and the rules each field is read by.
 - 2026-08-01 · §7 · "declared" and "filterable" are the same thing: a tag shown on the page with no filter button was proposed and rejected.
 - 2026-08-02 · §7 · one-pot and scalable are retired, freezable is kept, and breakfast, extras, festive and starter are practicalities, not moods.
 - 2027-01-01 · §7 · chocolate is a mood, not a star ingredient.
+- 2027-01-01 · §7 · eat my feelings is comfort that can be cooked on a terrible day.
 - 2027-01-01 · §7 · ingredients are sorted once, and a recipe has every star it belongs to.
 - 2027-01-01 · §7 · a recipe's groups are written into its file at ingest and held by a test, never worked out at site build.
 - 2027-01-01 · §7 · greens is whatever wilts within days — asparagus, leeks, fennel, peas, and beans eaten green or in the pod included.

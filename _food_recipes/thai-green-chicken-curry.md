@@ -8,7 +8,7 @@ prep_time: "15 mins"
 cook_time: "30 mins"
 main_ingredients: ["chicken", "Thai green curry paste", "coconut milk", "new potatoes", "green beans", "lemongrass paste", "tamarind paste", "lime", "fish sauce", "flaked almonds"]
 star_ingredients: ["poultry"]
-tags: ["fakeaway", "one-handed food", "freezable", "make-ahead", "main"]
+tags: ["fakeaway", "one-handed food", "freezable", "make-ahead", "main", "eat my feelings"]
 ingredient_groups:
   - items:
     - amount: "½"

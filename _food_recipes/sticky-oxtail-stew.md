@@ -8,7 +8,7 @@ prep_time: "30 mins"
 cook_time: "6 hrs"
 main_ingredients: ["oxtail", "porter", "plum tomatoes", "leeks", "carrots", "celery", "fresh thyme", "fresh rosemary", "fresh bay leaves"]
 star_ingredients: ["beef"]
-tags: ["freezable", "make-ahead", "one-handed food", "main"]
+tags: ["freezable", "make-ahead", "one-handed food", "main", "eat my feelings"]
 ingredient_groups:
   - items:
     - amount: "2.5 kg"
