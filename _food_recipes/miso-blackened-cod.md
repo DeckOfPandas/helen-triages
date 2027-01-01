@@ -11,6 +11,7 @@ source_type: author
 serves: "4"
 prep_time: "10 mins plus marinating for 48–72 hrs"
 cook_time: "10–15 mins"
+start: "2 days before"
 main_ingredients: ["cod", "mirin", "white miso paste", "sake", "dark soy sauce", "dark brown muscovado sugar"]
 star_ingredients: ["white fish"]
 tags: ["fakeaway", "make-ahead", "virtuous", "main", "knife and fork"]
@@ -34,7 +35,7 @@ ingredient_groups:
       item: "cod fillets"
     - item: "garlic powder"
 method_groups:
-  - name: "Marinate (up to three days ahead)"
+  - name: "Two days before: marinate the cod"
     steps:
       - "Bring the sake and mirin to a fast boil, then wait 20 seconds."
       - "Reduce the heat, add the miso and sugar, and whisk until dissolved."

@@ -7,6 +7,7 @@ makes: "1 leg of mutton"
 old_portions: 10
 prep_time: "30 mins active, plus 20–32 hrs marinating"
 cook_time: "About 3 hrs"
+start: "the day before"
 main_ingredients: ["mutton leg", "plain curd", "mustard oil", "ghee", "onions", "tomatoes", "garam masala powder", "black cardamom pod", "green cardamom pods", "star anise", "cinnamon sticks", "crispy fried onions"]
 star_ingredients: ["lamb"]
 internal_temp_ref: slow_cooked
@@ -88,12 +89,12 @@ method_groups:
   - name: "Prepare the leg"
     steps:
       - "Wash and clean the mutton leg and pat dry. Bring it to room temperature. Score deep slits."
-  - name: "Marination stage 1 (overnight, or up to 24 hrs)"
+  - name: "The day before: first marinade"
     steps:
       - "Dry-fry the black cardamom, green cardamom pods, star anise, ajwain, coriander seeds, cumin seeds, cinnamon sticks, ground mace, and ground white peppercorns over a low heat. Switch off the heat as soon as the spices become aromatic, and cool completely."
       - "Grind to a coarse powder. Mix in the ginger paste, garlic paste, salt and mustard oil."
       - "Apply to the mutton leg thoroughly, working it into the slits. Cover with cling film and put it in the fridge overnight, or up to 24 hours."
-  - name: "Marination stage 2 (8 hrs before roasting)"
+  - name: "8 hours before roasting: second marinade"
     steps:
       - "Mix the plain curd, ginger paste, garlic paste, coriander powder, cumin powder, turmeric powder, garam masala powder, sugar, salt, crispy fried onions and mustard oil."
       - "Apply half to the mutton leg, working it into the slits, and return to the fridge for 8 hours. Keep the remaining marinade in the fridge too."

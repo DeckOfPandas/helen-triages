@@ -6,6 +6,7 @@ source_type: book
 serves: "4–6"
 prep_time: "1 hr 30 mins, plus overnight chilling"
 cook_time: "25–35 mins"
+start: "the day before"
 main_ingredients: ["beef fillets", "puff pastry", "wild mushrooms", "Parma ham", "Dijon mustard", "egg yolks", "red wine", "shallots", "beef stock", "thyme"]
 star_ingredients: ["beef"]
 tags: ["showstopper", "make-ahead", "fiddly and fun", "main", "knife and fork"]
@@ -50,7 +51,7 @@ ingredient_groups:
       item: beef stock
       note: "preferably home-made"
 method_groups:
-  - name: "day before: prepare the beef"
+  - name: "The day before: prepare the beef"
     steps:
       - "Wrap each beef fillet tightly in a triple layer of cling film to set its shape. Fridge overnight."
   - name: "On the day: sear and cool"

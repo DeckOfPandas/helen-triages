@@ -32,7 +32,7 @@ ingredient_groups:
     - amount: "2 sprigs"
       item: "rosemary, leaves finely chopped"
 method_groups:
-  - name: "Parboil and fluff (day before)"
+  - name: "Parboil and fluff (up to a day ahead)"
     steps:
     - "Peel the potatoes and cut into 5–6-cm chunks."
     - "Bring the water to the boil in a very large pan. Add the salt, bicarb and potatoes, and bring back to the boil."
