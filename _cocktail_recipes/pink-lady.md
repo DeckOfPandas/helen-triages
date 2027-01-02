@@ -1,6 +1,6 @@
 ---
 title: "Pink Lady"
-tagline: "Deceptively unthreatening."
+tagline: "A debutante, orchard-cask."
 glass:
   - "martini"
   - "coupe"

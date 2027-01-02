@@ -1,6 +1,6 @@
 ---
 title: "Fog Cutter (Bramble style)"
-tagline: "Also causes fog."
+tagline: "Bring your own lighthouse."
 glass:
   - "tiki mug"
 garnish:

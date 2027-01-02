@@ -1,6 +1,6 @@
 ---
 title: "Daisy de Santiago"
-tagline: "I keep meaning to write down that Daisy prefers less sugar. I'm writing it down now."
+tagline: "I'm half crazy, all for the love of… Chartreuse."
 glass:
   - "collins"
 garnish:

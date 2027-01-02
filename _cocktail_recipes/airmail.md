@@ -1,6 +1,6 @@
 ---
 title: "Airmail"
-tagline: "Special delivery."
+tagline: "First-class."
 glass:
   - "flute"
 garnish:

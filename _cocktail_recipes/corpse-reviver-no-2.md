@@ -1,6 +1,6 @@
 ---
 title: "Corpse Reviver #2"
-tagline: "I don't know where #1 and #3 are."
+tagline: "Wildly overqualified for brunch."
 glass:
   - "coupe"
 garnish:

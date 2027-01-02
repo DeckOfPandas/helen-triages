@@ -1,6 +1,6 @@
 ---
 title: "Charleston"
-tagline: "Awesome. Quite cloying."
+tagline: "Terrific company. Slightly cloying."
 glass:
   - "coupe"
 garnish:

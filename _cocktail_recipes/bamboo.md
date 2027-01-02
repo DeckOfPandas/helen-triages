@@ -1,6 +1,6 @@
 ---
 title: "Bamboo"
-tagline: "Mostly wine — fine by me."
+tagline: "A wine bar with the Dewey Decimal System."
 glass:
   - "nick and nora"
 garnish:

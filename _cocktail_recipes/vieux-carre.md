@@ -1,6 +1,6 @@
 ---
 title: "Vieux Carré"
-tagline: "I still can't get this right. Help gratefully received."
+tagline: "A classic I am actively losing a fight with."
 glass:
   - "double old fashioned"
 garnish:
