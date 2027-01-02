@@ -1,6 +1,6 @@
 ---
 title: "Tailspin"
-tagline: "You wanted a Bijou at, like, 7pm, but now it's 1am so..."
+tagline: "It's 1am, there's Campari in your Bijou, and the world is bright and beautiful."
 glass:
   - "coupe"
 garnish:

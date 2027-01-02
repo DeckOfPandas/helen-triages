@@ -1,6 +1,6 @@
 ---
 title: "Myrtille Martini"
-tagline: "As cute as a bilberry."
+tagline: "Things always sound fancier in French."
 glass:
   - "martini"
 garnish: ["skewered blueberry"]

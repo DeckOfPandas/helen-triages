@@ -1,6 +1,6 @@
 ---
 title: "Lemongrass Gimlet"
-tagline: "Lemongrass giving gin all kinds of ideas."
+tagline: "\"Would you like to see something in a Thai restaurant towel?\""
 glass:
   - "old fashioned"
 garnish:

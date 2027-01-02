@@ -1,6 +1,6 @@
 ---
 title: "Bramble"
-tagline: "Foraging, but at hotel bars."
+tagline: "Don't look now, but your gin sour is bleeding out."
 glass:
   - "old fashioned"
 garnish:

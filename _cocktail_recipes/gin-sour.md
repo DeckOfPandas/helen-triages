@@ -1,6 +1,6 @@
 ---
 title: "Gin Sour"
-tagline: "Gentle but sassy."
+tagline: "Fluffy on top, sharks beneath."
 glass:
   - "sour"
 garnish:

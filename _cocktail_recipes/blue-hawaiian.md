@@ -1,6 +1,6 @@
 ---
 title: "Blue Hawaiian"
-tagline: "Look, it's blue, coconut-y and rum-y, what more do you want from me."
+tagline: "Tastes like 1986 and unnervingly tenacious sunscreen."
 glass:
   - "hurricane"
 garnish:

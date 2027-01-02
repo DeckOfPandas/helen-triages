@@ -1,6 +1,6 @@
 ---
 title: "Clover Club"
-tagline: "Best drunk nowhere near a \"gentlemen's club\"."
+tagline: "Somehow neither pompous nor insufferable."
 glass:
   - "coupe"
 garnish:
